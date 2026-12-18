@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/public/
+!/.github/
+!/deploy/
+**/__pycache__/
+*.pyc
+*.zip
+*.key
+*.pem
+.env*
+*.log
+**/Thumbs.db
+**/.DS_Store

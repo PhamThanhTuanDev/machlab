@@ -1,0 +1,163 @@
+#tabs{margin-bottom:11px}
+#cases{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+#cases a{padding:8px 14px;border-radius:9px;color:#495d70;font-size:13px;background:#e9eff2;line-height:1.5}
+#cases a.active{background:#0b7062;color:white}
+#cases small{display:block;color:inherit;font-size:12px;font-weight:450}
+#flow,.boardbox,#meterView{margin-bottom:16px}
+.steps li{padding:6px 10px}
+.steps li.current{padding:8px 10px}
+.steps li div{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+figure{margin:0 auto;text-align:center}
+figure img{display:block;width:100%;object-fit:contain;max-height:182px}
+figcaption{font-size:12px;color:var(--muted);margin-top:9px}
+.metrics,.two{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics p{border-radius:10px;padding:10px 14px;background:#eff8f6}
+.metrics b,.display output{display:block;font-variant-numeric:tabular-nums;font-size:21px;color:var(--teal)}
+.probe{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 13px}
+.probe.done{color:var(--teal);background:var(--soft);border-color:transparent}
+.confirm,.two{margin:14px 0}
+.display{padding:18px 22px;background:#142f41;color:white;border-radius:15px}
+.display small{color:#d4e8f3}
+.display output{color:#163544;background:#dce6c9;font:600 34px/1.4 Consolas,monospace;text-align:right;border-radius:9px;padding:14px;margin:12px 0}
+.scopeGraph svg{width:min(100%,554px);margin:auto;display:block}
+.clip,.error{color:#a04c05;font-size:14px}
+.meter{font-weight:650;color:var(--teal)}
+#instructions .bottomboard{font-size:14px}
+#tabs a,#cases a{text-decoration:none}
+.sheetBlock,.box,section{min-width:0}
+#tables,#computed,#sheet,#allRows,.answer,.mt,.foot,.realWaves{margin-top:18px}
+details summary{cursor:pointer;font-size:15px;font-weight:670;color:var(--teal)}
+details[open] summary{margin-bottom:12px}
+details.measure{padding:12px 2px;border-bottom:1px solid var(--line)}
+details.measure .hint{margin-bottom:9px}
+label select{min-width:0}
+.tabletitle{margin:15px 0 6px;font-size:14px}
+.reportGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:19px;margin-top:16px;align-items:start}
+.realWaves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:15px}
+.realWaves svg,.designPlot svg{width:100%;display:block}
+.waveWrap{min-width:0}
+.waveWrap h3{margin:0 0 6px}
+.waveWrap svg{cursor:crosshair}
+.waveWrap small{display:block;margin:4px auto}
+.reportGrid .box{margin-top:0}
+.reportGrid .eq .term{font-size:17px}
+#computed .eq{padding:9px 12px}
+input[aria-invalid=true]{background:#fff3ea}
+#results summary{display:flex;align-items:center;gap:7px}
+#progress a{font-size:12px}
+.badge{font-size:12px;padding:4px 7px;background:var(--soft);color:var(--teal);border-radius:6px}
+.pole{background:#f1f5f7;padding:10px 14px;border-radius:10px}
+a.btn,button{font-weight:600}
+#tabs a.active{border-color:var(--teal)}
+#knobHint{min-height:86px}
+#nav{gap:19px}
+#probeHint .hint{font-size:13px}
+@media(max-width:980px){
+ .reportGrid{grid-template-columns:1fr}
+ .layout>div{min-width:0}
+ #tabs,#cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #tabs{grid-template-columns:1fr 1fr}
+ #cases a{font-size:12px;padding:8px}#cases small{font-size:11px}
+ #tabs a{padding:7px 10px}
+}
+@media(max-width:660px){
+ #nav{gap:5px}#nav a{font-size:11px}#nav svg{display:none}
+ #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tabs a{padding:8px 3px;white-space:normal}
+ .pin{padding:4px;font-size:10px}.steps li{font-size:13px}#cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .boardbox{padding:0}#board{aspect-ratio:1.68}
+ .metrics b{font-size:17px}
+ .field i,.field select{padding:10px 4px;font-size:13px}
+ .field input{padding:10px 5px;font-size:14px}
+ label{font-size:12px}#instructions .bottomboard{font-size:13px}
+}
+@media print{
+ #paper .realWaves{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
+ #paper figure img{max-width:78mm;max-height:42mm;margin:auto}
+ #paper .waveWrap{break-inside:avoid}
+ #paper .realWaves svg{max-height:50mm}
+ #paper .designPlot svg{max-height:64mm}
+ #paper .tabletitle{break-after:avoid}
+ #paper details{display:block}
+ #paper h2{font-size:14pt}
+ #paper p{font-size:10pt}
+ #paper .sheet:first-child{break-before:auto}
+ #paper .mathpart{break-inside:avoid}
+ #paper .scroll{break-inside:auto}
+ #paper th,#paper td{font-size:9pt}
+ #paper .eq>div{font-size:11pt}
+ #paper .actions,#paper button{display:none!important}
+}
+#tabs[hidden],#cases[hidden]{display:none!important}
+#designOutput li{line-height:1.6;margin:8px 0}
+.designGrid{gap:26px}
+.designGrid>div{min-width:0}
+#designOutput a{overflow-wrap:anywhere}
+@media(max-width:860px){.designGrid{grid-template-columns:1fr}}
+@media print{#paper .designGrid{display:block}#paper .designPlot{break-inside:avoid}}
+
+.reportGrid>div,.form>label,.two>label,.field{min-width:0}
+.reportGrid>div>.box+.box{margin-top:16px}
+.reportGrid>div>.box{overflow-wrap:anywhere}
+#meterView{scroll-margin-top:74px}
+.practice{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.practice button{font-size:12px;padding:6px 9px;min-height:32px}
+.practice .now{border:1px solid var(--teal)}
+.practice .done{color:var(--teal);background:var(--soft)}
+.practice button:disabled{opacity:1;cursor:default}
+#meterView .eq>div{font-size:17px}
+#meterView .display .eq,#meterView .display .eq small{color:#203649}
+#meterView .display .eq small{opacity:1}
+#meterView .display .eq{margin-bottom:0}
+#work .box+.box{margin-top:16px}
+#source{flex-wrap:wrap;display:flex;gap:10px 20px}
+#source a{margin:0}
+@media(max-width:980px){.reportGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:570px){.reportGrid .eq .term{font-size:16px}.field input{width:3em}.reportGrid .field input{flex:1}.two{gap:6px}}
+@media print{
+ #paper .realWaves{grid-template-columns:repeat(3,minmax(0,1fr));margin:2mm 0}
+ #paper .realWaves h3{font-size:8pt}
+ #paper .realWaves small{font-size:7.5pt}
+ #paper .waveWrap text{font-size:21px}
+ #paper .plotNotes{font-size:8pt}
+ #paper .eq .term{font-size:10.5pt;line-height:1.34}
+ #paper .eq{padding:2px 5px;margin:1px 0}
+ #paper .eq small{font-size:8pt;margin:0 7px 1px 0}
+ #paper .eq>div{font-size:10.5pt;line-height:1.25}
+ #paper .schem{margin:1mm 0;grid-template-columns:1fr 1.45fr}
+ #paper .schem img{max-height:35mm;max-width:70mm}
+ #paper .schem figcaption{display:none}
+ #paper .schem p{font-size:9pt;line-height:1.35}
+ #paper .sheet .notes:empty{display:none}
+ #paper .tablepair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start;gap:3mm;break-inside:avoid;margin-bottom:7px}
+ #paper .tablepair th,#paper .tablepair td{font-size:8pt;padding:3px}
+ #paper .tablepair .scroll{margin:0}
+ #paper .tablepair table{min-width:0;width:100%}
+ #paper .tablepair table th:first-child{white-space:normal}
+ #paper .printCompare{break-inside:avoid}
+ #paper .sheet p{margin:4px 0}
+ #paper .printMath{break-inside:avoid}
+ #paper .sheet .mathpart{break-inside:auto}
+ #paper .waveWrap{break-inside:avoid}
+ #paper h3{margin:4px 0}
+ #paper .designPlot{break-inside:avoid}
+}
+
+@media print{
+ #paper .labNotes{break-inside:avoid}
+ #paper .labNotes table{width:100%;min-width:0}
+ #paper .labNotes td,#paper .labNotes th{font-size:8pt;padding:2px 4px}
+ #paper .labNotes p{font-size:8.5pt;line-height:1.28}
+ #paper .worksheet .tablepair td{height:6.6mm;white-space:pre-wrap}
+ #paper .labNotes p:last-child{margin-top:4mm;white-space:nowrap;overflow:hidden}
+}
+
+.phaseView svg{display:block;width:100%;margin:8px 0}
+.phaseKey{display:flex;gap:16px;color:#5079bb;font-size:14px}
+.phaseKey b:nth-child(2){color:#007764}
+.phaseKey b:nth-child(3){color:#bd5326}
+#phaseSlider{width:100%;margin:2px auto 8px;accent-color:var(--teal);padding:0}
+#phaseInfo{font-size:14px}
+#phaseInfo p{margin:8px 0}
+#phaseInfo small{display:block}
+#applyInput{margin:6px 0;white-space:normal}
+

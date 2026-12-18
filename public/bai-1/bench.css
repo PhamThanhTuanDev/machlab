@@ -1,0 +1,39 @@
+.tabrow.labtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.tabrow.labtabs a{min-width:0;gap:7px;white-space:nowrap;font-size:14px;padding:12px 4px}
+.modes,.stationSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0}
+.modes a{font-size:14px;font-weight:600;background:#e6edf3;color:#3d5265;border-radius:10px;line-height:40px;padding:0 19px}
+.modes a.on{background:#107866;color:white}
+#deckWrap svg{width:100%;height:auto;display:block;border-radius:15px;font-weight:650}
+.tipTarget{fill:transparent;cursor:pointer;outline:none}
+.tipTarget:hover,.tipTarget:focus-visible{fill:#00a48e1c;stroke:#0b927f;stroke-width:3;stroke-dasharray:6 4}
+.benchGuide,.benchLead{line-height:1.6;color:#41586a;font-size:15px;margin:4px 0 16px}
+.benchLead{padding:12px 15px;background:#e4f5f0;border-radius:10px;color:#005f52;font-weight:590}
+.safeCheck{display:flex;gap:9px;color:#274358;font-size:14px;background:#f2f6fa;padding:13px;border-radius:12px;line-height:1.48;cursor:pointer}
+.safeCheck input{flex:0 0 18px;height:18px;margin:1px 0;accent-color:#087963}
+.stationSwitch .btn{width:auto;min-width:0}
+.stationSwitch .blackActive,.stationSwitch #blackTip:hover{background:#223445;color:white}
+.stationSwitch .redActive,.stationSwitch #redTip:hover{background:#bc333f;color:white}
+#powerBtn:disabled,#remember:disabled{cursor:not-allowed;opacity:.5}
+#benchMsg{font-size:14px;min-height:44px;line-height:1.55;margin:0;color:#e1f4ff}
+#tryLog td,#tryLog th{min-width:70px;padding:9px 12px}#tryLog th:first-child{min-width:96px}
+#guideBox{margin-top:22px}
+#angPhase,#vset{width:100%;accent-color:#00816a;cursor:pointer;padding:0}
+#vset{margin-top:5px}
+#oscHelp{font-size:14px}
+#work .labtabs .icon{flex:none}
+@media(max-width:1140px){.tabrow.labtabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabrow.labtabs a{font-size:13px}}
+@media(max-width:660px){.tabrow.labtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabrow.labtabs a{font-size:11px;flex-direction:column;gap:5px;padding:8px 0}.modes{gap:5px}.modes a{font-size:12px;line-height:35px;padding:0 10px}.benchGuide,.benchLead{font-size:14px}.stationSwitch{gap:6px}.stationSwitch .btn{padding:7px 10px}.benchControls select{max-width:100%}}
+@media print{.stationSwitch{display:none}#paper h3{break-after:avoid}#paper .scroll{break-inside:avoid}#paper .partxy .plot{max-width:390px}}
+
+/* Sổ đo */
+#work .bench>*{min-width:0}
+#tryLog,#tryLog .scroll{min-width:0;max-width:100%;overflow-x:auto}
+.reviewGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 24px}
+.reviewRow{display:flex;align-items:center;gap:9px;border:1px solid #dde7ee;border-radius:12px;background:white;color:#152f43;text-align:left;font:inherit;font-size:14px;padding:13px;cursor:pointer}
+.reviewRow:hover,.reviewRow:focus-visible{background:#eefaf7;border-color:#46ab97}
+.reviewRow span{flex:1;overflow-wrap:anywhere}
+.reviewRow strong{color:#007761}
+.reviewRow small{display:block;color:#50677b;margin-top:4px;line-height:1.5}
+@media(max-width:760px){.reviewGrid{grid-template-columns:minmax(0,1fr)}}
+
+#genConfig[hidden],#enableOut[hidden]{display:none}#genEq:not(:empty){margin-top:20px}

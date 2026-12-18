@@ -1,0 +1,40 @@
+name: Kiểm tra và xuất bản MạchLab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-machlab
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Kiểm tra liên kết, JavaScript và SHA-256
+        run: |
+          python3 deploy/test_sync.py
+          python3 deploy/check.py "$GITHUB_SHA"
+      - name: Công bố danh sách tệp cho iNET
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "Đã có bản mới hơn trên main."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if [ -n "$(git ls-remote origin refs/heads/published)" ]; then
+            git fetch --depth=1 origin refs/heads/published
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          blob=$(git hash-object -w manifest.json)
+          tree=$(printf '100644 blob %s\tmanifest.json\n' "$blob" | git mktree)
+          id=$(git commit-tree "$tree" "${parent[@]}" -m "Publish $GITHUB_SHA")
+          git push origin "$id:refs/heads/published"

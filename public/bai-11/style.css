@@ -1,0 +1,48 @@
+.turn{margin:10px 0 15px;flex-wrap:wrap;background:white;padding:10px 18px;border:1px solid var(--line);border-radius:14px}
+.turn label{display:flex;align-items:center;gap:14px;margin:0;white-space:nowrap}
+.turn select{width:210px;margin:0}
+.turn span{font-size:14px;font-weight:600;color:var(--teal)}
+#board{aspect-ratio:1.62}
+.pin,.pin:disabled{padding:3px 5px;min-height:20px;font-size:11px;min-width:20px;transform:translate(-50%,7px)}
+.pin.target{z-index:6}
+.pin.chosen{z-index:5}
+#instructions .actions{margin-top:7px}
+#liveGuide{font-size:15px}
+.steps{max-height:365px;overflow-y:auto}
+.scheme img{max-height:245px}
+#need{margin-top:10px}
+#meterView .scopeGraph svg{width:48%;display:inline-block;vertical-align:top;margin:0 1%}
+#flash{display:flex;gap:25px;margin-top:16px}
+#flash b:before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;background:#ff8b39;animation:blink11 var(--period) steps(1) infinite}
+#flash b:last-child:before{animation-delay:calc(var(--period)*-.5)}
+#flash.fast b:before{animation:none}
+@keyframes blink11{50%{background:#633336}}
+@media(prefers-reduced-motion:reduce){#flash b:before{animation:none}}
+@media(max-width:700px){#meterView .scopeGraph svg{width:100%;margin:auto}.turn label{flex-wrap:wrap;gap:3px}.turn span{font-size:12px}.pin,.pin:disabled{font-size:9px;min-width:13px;padding:1px 3px;min-height:16px}}
+@media(max-width:540px){#board{width:620px}.boardbox{overflow:auto}.boardbox .toolbar,.boardbox .caption,#instructions{position:sticky;left:0}.title h1{font-size:18px}.turn select{width:100%}}
+.report11 .box,.report11 .sheetBlock{margin-bottom:16px}
+#work .readingGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.readingGrid .field{margin:4px 0}
+#work .readingGrid label{min-width:0}
+#work .readingGrid input{min-width:0;flex:1}
+.simlabel{color:#9b5208;font-size:12px}
+.t11 td,.t11 th{text-align:center}
+.t11 .sim{background:#fff5de}
+#math11 .eq>div{font-size:18px}
+#math11>p{overflow-wrap:anywhere}
+#paper .wave11 svg,.wave11 svg{display:block;width:100%}
+.wave11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:680px){.wave11{grid-template-columns:1fr}}
+@media print{
+ #paper .wave11{grid-template-columns:1fr 1fr;break-inside:avoid}
+ #paper .wave11 svg{max-height:48mm}
+ #paper .schem img{max-height:40mm}
+ #paper .scroll{break-inside:avoid}
+ #paper .t11{width:100%;min-width:0}
+ #paper .t11 td{height:7mm}
+ #paper .t11 th,#paper .t11 td{font-size:8pt;white-space:normal;overflow-wrap:anywhere;padding:2px}
+ #paper .sheet{break-before:page}
+ #paper .eq{break-inside:avoid}
+ #paper .notes{white-space:pre-wrap}
+ #paper .simlabel{font-size:8pt}
+}
