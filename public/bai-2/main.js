@@ -2,12 +2,16 @@
 function route(){
  destroyBoard?.();destroyBoard=null
  let [p,k]=location.hash.slice(1).split('/')
- page=['lap','do','so'].includes(p)?p:'lap'
+ page=['lap','do','so','lt'].includes(p)?p:'lap'
  id=['0','1','2'].includes(k)?+k:0;part=parts[id];state=labs[id]
- $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Máy hiện sóng'],['so','Báo cáo']].map(([t,l])=>'<a class="'+(page===t?'active':'')+'" href="#'+t+'/'+id+'">'+ic(t)+l+'</a>').join('')
+ $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Máy hiện sóng'],['so','Báo cáo'],['lt','Lý thuyết']].map(([t,l])=>'<a class="'+(page===t?'active':'')+'" href="#'+t+'/'+id+'">'+ic(t==='lt'?'file':t)+l+'</a>').join('')
  $('#tabs').innerHTML=parts.map((v,j)=>'<a href="#'+page+'/'+j+'" class="'+(j===id?'selected':'')+'"><span>0'+(j+1)+'</span>'+v.name+'</a>').join('')
  $('#action').innerHTML=page==='so'?btn('print','In / PDF','main'):page==='do'?'<a class="btn main" href="#so/'+id+'">Ghi số thực đo '+ic('next')+'</a>':'<a class="btn main" href="#do/'+id+'">Chỉnh máy '+ic('next')+'</a>'
  $('#source').innerHTML='<a target="_blank" rel="noopener" href="index.html#tai-lieu/'+part.page+'">Giáo trình · Hình 2-'+part.fig+' ↗</a> <span>Trang 25–27 · Bài 2</span> '+refSafe
+ if(page==='lt'){
+  $('#action').innerHTML='<a class="btn main" href="#lap/'+id+'">Lắp mạch '+ic('next')+'</a>'
+  MLBasics.second($('#work'),id,part)
+ }
  if(page==='lap')assembly()
  if(page==='do')scope()
  if(page==='so')report()

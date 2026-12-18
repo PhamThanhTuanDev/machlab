@@ -3,16 +3,20 @@ function route(){
  destroyBoard?.();destroyBoard=null
  const [t,k]=location.hash.slice(1).split('/')
  const old=state
- page=t==='osc'?'do':['lap','do','so','tk'].includes(t)?t:'lap'
+ page=t==='osc'?'do':['lap','do','so','tk','lt'].includes(t)?t:'lap'
  id=parts[+k]?+k:0;part=parts[id];state=sims[id]
  if(t==='osc'){state.mode='osc';state.zero=false;state.coupling='GND'}
  if(old!==state||page!=='do'||t==='osc'){old.live=false;old.tips=[];old.iso=false}
- $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Tập đo'],['so','Báo cáo'],['tk','Thiết kế']].map(([s,l])=>'<a href="#'+s+'/'+id+'" class="'+(page===s?'active':'')+'">'+ic(s==='tk'?'file':s)+l+'</a>').join('')
+ $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Tập đo'],['so','Báo cáo'],['tk','Thiết kế'],['lt','Lý thuyết']].map(([s,l])=>'<a href="#'+s+'/'+id+'" class="'+(page===s?'active':'')+'">'+ic(s==='tk'||s==='lt'?'file':s)+l+'</a>').join('')
  $('#tabs').hidden=$('#cases').hidden=page==='tk'
  $('#tabs').innerHTML=groups.map((v,g)=>'<a class="'+(part.g===g?'selected':'')+'" href="#'+page+'/'+(g===part.g?id:parts.findIndex(p=>p.g===g))+'"><span>0'+(g+1)+'</span>'+v+'</a>').join('')
  $('#cases').innerHTML=parts.filter(p=>p.g===part.g).map(p=>'<a class="'+(part===p?'active':'')+'" href="#'+page+'/'+p.index+'">'+p.code+'<small>'+p.short+'</small></a>').join('')
  $('#source').innerHTML='<a target="_blank" rel="noopener" href="index.html#tai-lieu/'+(page==='tk'?35:part.pdf)+'">Giáo trình · '+(page==='tk'?'trang 40':part.code)+' ↗</a> <a href="index.html#bao-cao">Các báo cáo</a>'+refSafe
  $('#action').innerHTML=page==='lap'?'<a class="btn main" href="#do/'+id+'">Tập đo '+ic('next')+'</a>':page==='do'?'<a class="btn main" href="#so/'+id+'">Ghi kết quả '+ic('next')+'</a>':btn('print',page==='tk'?'In thiết kế':'In / PDF','main')
+ if(page==='lt'){
+  $('#action').innerHTML='<a class="btn main" href="#lap/'+id+'">Lắp mạch '+ic('next')+'</a>'
+  MLBasics.third($('#work'),id,part,state.d)
+ }
  if(page==='lap')assembly()
  if(page==='do')instruments()
  if(page==='so')report()

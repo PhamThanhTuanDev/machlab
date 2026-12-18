@@ -1,0 +1,81 @@
+"""Optional end-to-end smoke tests. Run with python deploy/browser_check.py 360."""
+from playwright.sync_api import sync_playwright
+import json,sys,http.server,threading,functools
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]/'public'
+class H(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+http.server.ThreadingHTTPServer.request_queue_size=128
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:%d/'%server.server_port
+book=json.loads((root/'site/book.js').read_text('utf-8-sig').split('=',1)[1].strip(';\n '))
+def routes():
+ yield 'index.html',['bai-hoc','video','on-thi','bao-cao','tai-lieu','tai-lieu/19','da-luu']
+ for k,data in book.items():
+  if k=='1': links=['hoc/'+str(i+1) for i in range(4)]+['lab/'+r[0] for r in data['m']]+['baocao/'+r[0] for r in data['r']]
+  else:links=[t+'/'+str(r[0]) for t in ['lap','do','so','tk' if k=='3' else 'lt'] if k!='2' or t!='lt' for r in data['m'] if t!='tk' or r[0]==0]
+  if k=='1':links+=['lt/'+r[0] for r in data['m']]
+  if k in ['2','3']:links+=['lt/'+str(r[0]) for r in data['m']]
+  yield 'ON-THI.html' if k=='thi' else 'BAI-'+k+'.html',links
+def start(pw,width):
+ b=pw.chromium.launch(headless=True,args=['--enable-unsafe-swiftshader']);p=b.new_page(viewport={'width':width,'height':800},is_mobile=width<768,has_touch=width<768)
+ p.route('**/*.mp4',lambda r:r.abort())  # Test lesson controls without streaming large videos.
+ return b,p
+
+def verify(p):
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('requestfailed',lambda r:errors.append(r.url+' '+str(r.failure)) if r.resource_type in ['document','script','stylesheet','font'] else None)
+ p.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
+ total=0
+ for name,links in routes():
+  for link in links:
+   total+=1
+   p.goto(url+name+'#'+link,wait_until='domcontentloaded')
+   p.wait_for_selector('main h1')
+   p.evaluate('document.fonts.ready.then(()=>true)')
+   p.wait_for_timeout(60)
+   issues=p.evaluate("""()=>{
+     const doc=document.documentElement, text=document.body.innerText
+     return [doc.scrollWidth>doc.clientWidth+1 && 'page overflow',
+       /NaN|undefined|Infinity/.test(text) && 'invalid result',
+       document.querySelector('img[src]:not([loading=lazy])')&&
+       [...document.images].some(img=>img.loading!=='lazy'&&img.complete&&!img.naturalWidth)&&'broken image'
+     ].filter(Boolean)
+   }""")
+   if errors or issues:
+    raise AssertionError((name,link,errors,issues))
+ print(f'{total} routes OK')
+ p.goto(url+'BAI-1.html#lt/kit')
+ p.locator('[data-try=m]').fill('975,5')
+ assert '2,45%' in p.inner_text('.ml-result')
+ p.select_option('#ml-basic-topic','tu')
+ p.wait_for_selector('[data-try=c]')
+ assert '100 nF' in p.inner_text('.ml-result')
+ if p.viewport_size['width']<=760:
+  p.goto(url+'BAI-2.html#lap/0')
+  p.locator('.ml-pins summary').tap()
+  p.locator('.ml-pins .suggested').first.tap()
+  p.locator('.ml-pins .suggested').last.tap()
+  assert '2 / 7' in p.inner_text('#liveGuide')
+ p.goto(url+'BAI-3.html#lt/1')
+ assert '7,078' in p.inner_text('.ml-result')
+ p.locator('[data-try=c]').fill('0')
+ assert '121%' in p.inner_text('.ml-result')
+ p.goto(url+'BAI-3.html#so/9')
+ p.locator('input[data-real=viM]').fill('6,25')
+ p.locator('input[data-real=viM]').blur()
+ p.reload()
+ assert p.locator('input[data-real=viM]').input_value()=='6,25'
+ assert not errors, errors
+ print('Interaction checks OK')
+
+if __name__=='__main__':
+ with sync_playwright() as pw:
+  b,p=start(pw,int(sys.argv[1]) if len(sys.argv)>1 else 360)
+  try:
+   verify(p)
+  finally:
+   b.close()
+   server.shutdown()

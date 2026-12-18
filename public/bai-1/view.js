@@ -215,11 +215,16 @@ function colorPreview(){
 function show(){
  if(typeof releaseCap==='function')releaseCap()
  let [p,id]=location.hash.slice(1).split('/')
- route=['lab','baocao'].includes(p)?p:'hoc'
+ route=['lab','baocao','lt'].includes(p)?p:'hoc'
  if(route==='hoc')ep=Number(id)>=1&&Number(id)<=episodes.length&&Number.isInteger(Number(id))?Number(id)-1:0
- if(route==='lab')simID=benches.find(b=>b[0]===id)?.[0]||'kit'
+ if(route==='lab'||route==='lt')simID=benches.find(b=>b[0]===id)?.[0]||'kit'
+ if(route==='hoc')simID=['kit','mau','vr','tu'][ep]
+ if(route==='lab'||route==='lt'||route==='hoc'){
+  reportID=stationRows.find(row=>row[0]===simID)?.[5]||({kit:'1',mau:'1',vr:'2',tu:'3',osc:'cal',chia:'chia'})[simID]||'1'
+ }
  if(route==='baocao')reportID=order.includes(id)?id:'1'
- $('#nav').innerHTML=[['hoc','video','Bài giảng'],['lab','lab','Mô phỏng'],['baocao','file','Báo cáo']].map(([k,n,s])=>'<a href="#'+k+(k==='hoc'?'/'+(ep+1):k==='lab'?'/'+simID:'/'+reportID)+'" '+(route===k?'aria-current="page"':'')+'>'+ic(n,19)+s+'</a>').join('')
+ if(route==='baocao'&&reportLab[reportID]&&!(reportID==='1'&&simID==='kit')&&stationRows.find(row=>row[0]===simID)?.[5]!==reportID)simID=reportLab[reportID]
+ $('#nav').innerHTML=[['hoc','video','Bài giảng'],['lab','lab','Mô phỏng'],['baocao','file','Báo cáo'],['lt','file','Lý thuyết']].map(([k,n,s])=>'<a href="#'+k+(k==='hoc'?'/'+(ep+1):(k==='lab'||k==='lt')?'/'+simID:'/'+reportID)+'" '+(route===k?'aria-current="page"':'')+'>'+ic(n,19)+s+'</a>').join('')
  const oldVideo=$('#vid')
  if(oldVideo){
   oldVideo.onseeked=oldVideo.onplay=oldVideo.ontimeupdate=oldVideo.onended=oldVideo.onloadedmetadata=null
@@ -227,6 +232,7 @@ function show(){
  }
  if(route==='lab')labPage(id)
  else if(route==='baocao')reportPage(id)
+ else if(route==='lt')MLBasics.first($('#main'),simID)
  else videoPage(ep)
  window.scrollTo(0,0)
 }

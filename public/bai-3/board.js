@@ -15,6 +15,7 @@ function board(){
   if(state.tips.includes(k)&&meas)b.classList.add('chosen')
   b.onclick=()=>place(k);buttons[k]=b;$('.pins').append(b)
  }
+ touchPins(frame)
  const host=$('.surface')
  let renderer
  try{renderer=gpu??=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return flatBoard()}

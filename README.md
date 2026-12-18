@@ -34,3 +34,16 @@ Cần Python 3.6+ trên Linux, quyền chạy cron và kết nối HTTPS ra raw.
 Mã trên hosting chỉ tải tệp tĩnh thay đổi từ đúng commit. Sau khi kiểm tra toàn bộ SHA-256, nó thay từng tệp, trang chủ cuối cùng, rồi ghi [mã phiên bản đang chạy](https://machlab.phamthanhtuan.cv/machlab-version.txt). So sánh với `git rev-parse HEAD`. Nếu khác sau hai chu kỳ, kiểm tra Actions, đường dẫn Python và machlab-sync.log trong Home.
 
 Các tệp bị xóa khỏi Git vẫn còn trên hosting cho đến khi quản trị viên dọn thủ công. Bản cũ gần nhất của từng tệp bị thay nằm trong ~/.machlab-sync/previous. Nếu cần quay lại, dùng git revert trên main rồi push. Script trên hosting không tự cập nhật chính nó. Không đưa khóa, tài khoản, dữ liệu riêng hoặc báo cáo đã điền vào kho công khai.
+
+## Kiểm tra giao diện trước khi phát hành
+
+Bộ kiểm tra trình duyệt chạy trên máy phát triển, độc lập với workflow xuất bản. Cần Python, Playwright cho Python và Chromium của Playwright. Chạy từng lệnh riêng từ thư mục gốc.
+
+```sh
+python deploy/browser_check.py 320
+python deploy/browser_check.py 1280
+```
+
+Script mở máy chủ tạm thời trên 127.0.0.1 và dùng một phiên Chromium mới. Các bước kiểm tra gồm điều hướng, kích thước trang, ảnh lỗi, lỗi JavaScript, thay số và lưu phiếu. Script bỏ qua tải MP4. Để kiểm tra phụ đề và âm thanh, cần phát thử video riêng.
+
+Khi sửa JS hoặc CSS có tham số `?v=` trong HTML, cập nhật giá trị đó trên các trang sử dụng tệp để trình duyệt lấy bản mới.

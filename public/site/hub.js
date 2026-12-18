@@ -23,6 +23,7 @@ const titles={
 const topics=Object.keys(titles),label=k=>k==='IC'?'Phụ lục IC':'Bài '+k
 const desc=k=>label(k)+' · '+titles[k][0],file=k=>'BAI-'+k+'.html'
 const lab=(k,i)=>file(k)+(k==='1'?'#lab/'+(i??'kit'):'#lap/'+(i??0))
+const learn=(k,i)=>file(k)+'#lt/'+(i??(k==='1'?'kit':0))
 const rep=(k,i)=>file(k)+(k==='1'?'#baocao/'+(i??1):'#so/'+(i??0))
 const course=k=>k==='1'?file(k)+'#hoc/1':lab(k)
 const exams=book.thi.m.map((a,i)=>({i,title:a[1].split(' · ').slice(1).join(' · '),text:a[1],url:'ON-THI.html#lap/'+i}))
@@ -33,12 +34,13 @@ function read(k,f){try{return JSON.parse(localStorage.getItem('ml.hub.'+k))??f}c
 function save(k,v){try{localStorage.setItem('ml.hub.'+k,JSON.stringify(v));return true}catch{return false}}
 let marks=read('saved',[]);if(!Array.isArray(marks))marks=[]
 const videos=book[1].v.map(([title,desc,img,t],i)=>({title,desc,img,dur:Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),url:'BAI-1.html#hoc/'+(i+1)}))
-const fields=[['Bài 1 · Đo R301 và tín hiệu CAL','Phieu-Bai-1'],['Bài 1 · Vòng màu','Phieu-02'],['Bài 1 · Biến trở','Phieu-03'],['Bài 1 · Tụ điện','Phieu-04'],['Bài 3 · Chỉnh lưu','Phieu-Bai-3'],['Bài 11 · Transistor','Phieu-Bai-11'],['Bài 12 · Ổn áp','Phieu-Bai-12'],['Bài 12 · Cách kẹp que DMM','Kep-que-Bai-12'],['Bài 13 · Op-amp','Phieu-Bai-13'],['Phụ lục IC số','Phieu-Bai-IC'],['Ôn thi · 10 phiếu thực hành','ON-THI']]
+const fields=[['Bài 1 · Đo R301 và tín hiệu CAL','Phieu-Bai-1'],['Bài 1 · Vòng màu','Phieu-02'],['Bài 1 · Biến trở','Phieu-03'],['Bài 1 · Tụ điện','Phieu-04'],['Bài 2 · Đặc tuyến diode','Phieu-Bai-2'],['Bài 3 · Chỉnh lưu','Phieu-Bai-3'],['Bài 11 · Transistor','Phieu-Bai-11'],['Bài 12 · Ổn áp','Phieu-Bai-12'],['Bài 12 · Cách kẹp que DMM','Kep-que-Bai-12'],['Bài 13 · Op-amp','Phieu-Bai-13'],['Phụ lục IC số','Phieu-Bai-IC'],['Ôn thi · 10 phiếu thực hành','ON-THI']]
 const catalog=topics.map(k=>[desc(k),course(k),'Bài học',titles[k].slice(1).join(' ')])
  .concat(exams.map(e=>[e.text,e.url,'Ôn cuối kỳ','vấn đáp '+oral[e.i]]),videos.map((e,i)=>[e.title,e.url,'Video '+(i+1),e.desc]))
 for(const k of topics){
  for(const [id,title,code] of book[k].m){
   const title2=title+(code?' · '+code:'')+(k==='12'&&id>=2&&id<=7?(id>=6?' · Song song':' · Nối tiếp'):'')
+  catalog.push([title2+' · Lý thuyết',learn(k,id),label(k)+' · Công thức'])
   catalog.push([title2,lab(k,id),label(k)+' · Thực hành'])
   if(k!=='1')catalog.push([title2,rep(k,id),label(k)+' · Báo cáo'])
  }
@@ -47,7 +49,13 @@ for(const [id,t] of book[1].r)catalog.push([t,rep('1',id),'Bài 1 · Báo cáo']
 for(const [t,f] of fields)catalog.push([t,f+'.pdf','Phiếu PDF'])
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim()
 function header(key){
- $('#ml-top').innerHTML='<div class="ml-shell ml-head"><a class="ml-brand" href="'+home('bai-hoc')+'"><img width="36" height="36" src="bai-1/mark.svg" alt="">Mạch<b>Lab</b></a><div class="ml-links" role="navigation" aria-label="Toàn website">'+index.map(([n,t])=>'<a '+(key===n?'aria-current="page"':'')+' href="'+home(n)+'">'+t+'</a>').join('')+'</div><button id="ml-search" aria-label="Tìm kiếm">'+svg('search')+'<span>Tìm nhanh</span><kbd>Ctrl K</kbd></button><a href="'+home('da-luu')+'" title="Bài đã lưu" aria-label="Bài đã lưu" class="ml-saved '+(key==='da-luu'?'is-on':'')+'">'+svg('save',21)+(marks.length?'<i></i>':'')+'</a></div>'
+ $('#ml-top').innerHTML='<div class="ml-shell ml-head"><a class="ml-brand" href="'+home('bai-hoc')+'"><img width="36" height="36" src="bai-1/mark.svg" alt="">Mạch<b>Lab</b></a><div class="ml-links" id="ml-links" role="navigation" aria-label="Toàn website">'+index.map(([n,t])=>'<a '+(key===n?'aria-current="page"':'')+' href="'+home(n)+'">'+t+'</a>').join('')+'</div><button id="ml-menu" aria-expanded="false" aria-label="Mở danh mục" aria-controls="ml-links">'+svg('menu',20)+'</button><button id="ml-search" aria-label="Tìm kiếm">'+svg('search')+'<span>Tìm nhanh</span><kbd>Ctrl K</kbd></button><a href="'+home('da-luu')+'" title="Bài đã lưu" aria-label="Bài đã lưu" class="ml-saved '+(key==='da-luu'?'is-on':'')+'">'+svg('save',21)+(marks.length?'<i></i>':'')+'</a></div>'
+ const menu=$('#ml-menu')
+ menu.onclick=()=>{const show=menu.getAttribute('aria-expanded')!=='true'
+  menu.setAttribute('aria-expanded',String(show))
+  menu.setAttribute('aria-label',show?'Đóng danh mục':'Mở danh mục')
+  $('#ml-links').classList.toggle('ml-expanded',show)
+ }
  $('#ml-search').onclick=()=>find(false)
 }
 const dlg=$('#ml-find')
@@ -75,7 +83,7 @@ const marker=k=>'<button class="ml-mark '+(marks.includes(k)?'is-on':'')+'" data
 let key='bai-hoc',pdf=''
 function courseCard(k){
  const [name,d]=titles[k]
- return '<article class="ml-card ml-k'+k+'"><div class="ml-cover"><a href="'+course(k)+'" aria-label="'+desc(k)+'"><img alt="" src="site/'+k+'.webp"><span>'+label(k)+'</span></a>'+marker(k)+'</div><div class="ml-copy"><a class="ml-name" href="'+course(k)+'">'+name+'</a><p>'+d+'</p><div class="ml-card-links"><a href="'+lab(k)+'">'+svg('chip',16)+book[k].m.length+' mô phỏng</a><a href="'+rep(k)+'">'+svg('graph',16)+'Báo cáo</a>'+(k==='1'?'<a href="#video">'+svg('play',14)+'4 video</a>':'')+'</div></div></article>'
+ return '<article class="ml-card ml-k'+k+'"><div class="ml-cover"><a href="'+course(k)+'" aria-label="'+desc(k)+'"><img alt="" src="site/'+k+'.webp"><span>'+label(k)+'</span></a>'+marker(k)+'</div><div class="ml-copy"><a class="ml-name" href="'+course(k)+'">'+name+'</a><p>'+d+'</p><div class="ml-card-links"><a href="'+learn(k)+'">'+svg('book',16)+'Lý thuyết</a><a href="'+lab(k)+'">'+svg('chip',16)+book[k].m.length+' mô phỏng</a><a href="'+rep(k)+'">'+svg('graph',16)+'Báo cáo</a>'+(k==='1'?'<a href="#video">'+svg('play',14)+'4 video</a>':'')+'</div></div></article>'
 }
 function hero(){
  const last=read('last',null),valid=last&&typeof last.u==='string'&&/^(?:ON-THI|BAI-(?:1|2|3|11|12|13|IC))\.html#[\w/-]{1,45}$/.test(last.u)
@@ -150,8 +158,35 @@ document.addEventListener('click',e=>{
  if(key==='da-luu')paint()
  else{b.outerHTML=marker(k);header(key);$('[data-ml-mark="'+k+'"]')?.focus({preventScroll:true})}
 })
+function mobileCourse(){
+ const nav=$('#nav')
+ if(!nav)return
+ for(const a of nav.querySelectorAll('a')){
+  if(a.classList.contains('active'))a.setAttribute('aria-current','page')
+  const label=a.textContent.trim(),short=({'Lắp mạch 3D':'Lắp 3D','Máy hiện sóng':'Hiện sóng','Lý thuyết':'Lý thuyết'})[label]
+  if(short&&short!==label&&!a.dataset.short){a.dataset.short=short;a.setAttribute('aria-label',label)}
+ }
+ for(const id of ['cases','tabs']){
+  const parent=$('#'+id)
+  if(!parent)continue
+  $('#ml-pick-'+id)?.remove()
+  const links=Array.from(parent.querySelectorAll('a'))
+  parent.classList.toggle('ml-compact',links.length>3&&!parent.hidden)
+  if(links.length<=3||parent.hidden)continue
+  const box=document.createElement('label'),sel=document.createElement('select')
+  box.className='ml-pick';box.id='ml-pick-'+id
+  box.append(id==='cases'?'Mạch':current==='thi'?'Đề thi':'Nhóm',sel)
+  for(const a of links){
+   const selected=a.matches('.active,.selected,[aria-current]')
+   const text=Array.from(a.childNodes,n=>n.textContent.trim()).filter(Boolean).join(' · ')
+   sel.add(new Option(current==='thi'?'Đề '+text+' · '+exams[+text-1].title:text,a.getAttribute('href'),selected,selected))
+  }
+  sel.onchange=()=>{location.hash=sel.value}
+  parent.before(box)
+ }
+}
 function refresh(){
- if(current)lessonNav()
+ if(current){lessonNav();mobileCourse()}
  else paint()
 }
 window.addEventListener('hashchange',()=>{refresh();if(!current)window.scrollTo(0,0)})

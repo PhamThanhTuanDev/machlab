@@ -28,3 +28,33 @@ function recordControl(container,action,label='Ghi kết quả vào báo cáo'){
  wrap.append(b,out);container.append(wrap)
  return wrap
 }
+// Nút thay thế dùng chính trình xử lý trên bo để giữ quy tắc chọn cọc.
+function touchPins(frame){
+ const pins=[...frame.querySelectorAll('button[data-pin]:not(:disabled)')]
+ let panel=frame.parentElement.querySelector('.ml-pins')
+ if(!pins.length){panel?.remove();return}
+ if(!panel){
+  panel=document.createElement('details')
+  panel.className='ml-pins'
+  panel.innerHTML='<summary>Chọn cọc bằng nút lớn</summary><div></div>'
+  frame.after(panel)
+ }
+ const container=panel.querySelector('div')
+ container.replaceChildren(...pins.map(pin=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.textContent=pin.textContent
+  button.setAttribute('aria-pressed',String(pin.classList.contains('chosen')))
+  if(pin.classList.contains('target')){
+   button.classList.add('suggested')
+   button.setAttribute('aria-label',pin.textContent+' · cọc gợi ý')
+  }
+  button.onclick=()=>{
+   if(pin.isConnected&&!pin.disabled){
+    pin.click()
+    if(button.isConnected)touchPins(frame)
+   }
+  }
+  return button
+ }))
+}
