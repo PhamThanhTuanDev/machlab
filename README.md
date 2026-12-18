@@ -47,3 +47,10 @@ python deploy/browser_check.py 1280
 Script mở máy chủ tạm thời trên 127.0.0.1 và dùng một phiên Chromium mới. Các bước kiểm tra gồm điều hướng, kích thước trang, ảnh lỗi, lỗi JavaScript, thay số và lưu phiếu. Script bỏ qua tải MP4. Để kiểm tra phụ đề và âm thanh, cần phát thử video riêng.
 
 Khi sửa JS hoặc CSS có tham số `?v=` trong HTML, cập nhật giá trị đó trên các trang sử dụng tệp để trình duyệt lấy bản mới.
+
+## Font công thức
+
+MạchLab ưu tiên Cambria Math do thiết bị cung cấp. Trang dùng STIX Two Math khi không tìm thấy font cục bộ. Quy tắc áp dụng cho cả màn hình và khi in báo cáo từ web. Không chép tệp font Windows vào kho. Xem [quy định về font của Microsoft](https://learn.microsoft.com/en-us/typography/fonts/font-faq).
+
+- [STIX Two Math 2.0.2, WOFF2 nguyên bản](https://github.com/stipub/stixfonts/blob/bea1dc9a3cc2d8b57e412dfd0f448a84382dfe46/archive/STIXv2.0.2/WOFF2/STIX2Math.woff2) được lưu tại public/site/stix-math.woff2.
+- [Giấy phép SIL Open Font License 1.1](public/site/stix-license.txt) đi kèm tệp font.

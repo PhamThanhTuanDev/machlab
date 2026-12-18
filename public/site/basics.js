@@ -1,7 +1,7 @@
 // Kiến thức chuẩn bị. Các phép thử độc lập với phiếu số đo.
 window.MLBasics = (() => {
  const F=(n,d)=>'<span class="ml-fr"><span>'+n+'</span><span>'+d+'</span></span>'
- const eq=(...lines)=>'<div class="ml-math">'+lines.map(l=>'<div>'+l+'</div>').join('')+'</div>'
+ const eq=(...lines)=>'<div class="ml-math">'+lines.map(l=>'<div>'+mlMathSymbols(l)+'</div>').join('')+'</div>'
  const field=(key,label,value)=>'<label>'+label+'<input inputmode="decimal" maxlength="12" data-try="'+key+'" value="'+String(value).replace('.',',')+'"></label>'
  const numText=(x,p=4)=>x!==0&&Math.abs(x)<10**(-p)?x.toExponential(3).replace('.',','):Number(x.toFixed(p)).toLocaleString('vi-VN',{maximumFractionDigits:p})
  const s=(x)=>x<0?'('+numText(x)+')':numText(x)

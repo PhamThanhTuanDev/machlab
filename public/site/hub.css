@@ -262,17 +262,17 @@ body[data-course] #nav a{font-size:11.5px}body[data-course] #nav a svg{width:15p
  body:has(dialog[open]) #ml-up{display:none}
  #ml-end,.ml-home .ml-foot{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
- body .eq>div,body .equ>div,body .ml-math{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-style:normal;font-weight:450;line-height:1.65;font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;letter-spacing:normal}
+ body .eq>div,body .equ>div,body .ml-math{line-height:1.65;letter-spacing:normal}
  body :is(.eq,.equ,.ml-math) :is(.term,.frac,.ml-fr,sub,sup,b){font-style:normal;font-variant-numeric:lining-nums tabular-nums}
  body :is(.eq,.equ,.ml-math) :is(sub,sup){font-size:.74em;line-height:0}
  body :is(.eq,.equ,.ml-math) :is(.frac,.ml-fr){line-height:1.45;max-width:100%}
  body :is(.eq,.equ) .term{max-width:100%;padding-block:3px;overflow-wrap:anywhere;white-space:normal}
- body :is(.eq,.equ) .term:last-child,body .equ b{font-weight:650}
- body .ml-math{font-size:17px}
- body .eq>div,body .equ>div{font-size:18px}
+ body :is(.eq,.equ) .term:last-child,body .equ b{font-weight:400}
+ body .ml-math{font-size:20px}
+ body .eq>div,body .equ>div{font-size:20px}
 }
 @media screen and (max-width:760px){
- body :is(.eq,.equ)>div,body .ml-math,body #math11 .eq>div,body #meterView .eq>div,body .equ div .term,body .reportGrid .eq .term{font-size:16px;line-height:1.7}
+ body :is(.eq,.equ)>div,body .ml-math,body #math11 .eq>div,body #meterView .eq>div,body .equ div .term,body .reportGrid .eq .term{font-size:18px;line-height:1.65}
  .wrap .eq .term,.wrap .equ .term{margin-right:2px;word-break:normal}
  body .ml-math{overflow-wrap:anywhere}
  .wrap .eq .frac>span{padding:1px 3px}
@@ -282,3 +282,21 @@ body[data-course] #nav a{font-size:11.5px}body[data-course] #nav a svg{width:15p
 }
 @media(prefers-reduced-motion:reduce){#ml-dock{transition:none}}
 @media print{#ml-dock,#ml-up{display:none!important}}
+
+/* Windows: local Cambria Math. Other systems: official unmodified STIX math webfont (OFL). */
+@font-face{
+ font-family:"MachLab Math";
+ src:local("Cambria Math"),local("CambriaMath"),url("./stix-math.woff2") format("woff2");
+ font-weight:400;font-style:normal;font-display:swap;
+}
+body .eq>div,body .equ>div,body .ml-math{
+ font-family:"MachLab Math","Cambria Math","Times New Roman",serif;
+ font-style:normal;font-weight:400;font-variant-numeric:lining-nums tabular-nums;
+ font-synthesis:none;
+}
+body :is(.eq,.equ,.ml-math) :is(.term,.frac,.ml-fr,sub,sup,b){
+ font-style:normal;font-weight:400;font-variant-numeric:lining-nums tabular-nums;
+}
+body :is(.eq,.equ,.ml-math) var{font-family:inherit;font-weight:400;font-style:italic;font-synthesis:style}
+body :is(.eq,.equ,.ml-math) :is(sub,sup){font-size:.75em;line-height:0}
+body :is(.eq,.equ,.ml-math) :is(.ml-fr,.frac){vertical-align:middle;text-align:center;line-height:1.32}

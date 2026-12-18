@@ -58,3 +58,13 @@ function touchPins(frame){
   return button
  }))
 }
+
+// Italicize symbols only. Keep numbers, units, descriptors, HTML and entity names intact.
+function mlMathSymbols(fragment){
+ const expr=String(fragment)
+ return expr.replace(/<sub\b[^>]*>.*?<\/sub>|<sup\b[^>]*>.*?<\/sup>|<[^>]+>|&(?:#\d+|#x[\da-f]+|\w+);|[\p{L}\p{M}]+/gu,(word,i)=>{
+  if(!/^(?:[A-Za-zα-ω]|[mfRCVIUL]{2,5})$/u.test(word))return word
+  if(/^(?:mV|mA|mF|V|A|F|H|W|s|m|S|C)$/.test(word)&&/[\d)−—%]\s*$/u.test(expr.slice(0,i)))return word
+  return '<var>'+word+'</var>'
+ })
+}
