@@ -158,6 +158,63 @@ document.addEventListener('click',e=>{
  if(key==='da-luu')paint()
  else{b.outerHTML=marker(k);header(key);$('[data-ml-mark="'+k+'"]')?.focus({preventScroll:true})}
 })
+// One sticky block keeps the course tabs and global bar in sync as their heights change.
+function installScrollNav(){
+ const top=$('#ml-top')
+ const dock=document.createElement('div')
+ dock.id='ml-dock'
+ top.before(dock)
+ for(const node of [top,$('#ml-step'),document.querySelector('body > .bar')]){
+  if(node)dock.append(node)
+ }
+ const up=document.createElement('button')
+ up.id='ml-up'
+ up.type='button'
+ up.title='Lên đầu trang'
+ up.setAttribute('aria-label','Lên đầu trang')
+ up.innerHTML=svg('left',24)
+ up.hidden=true
+ document.body.append(up)
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let last=0,travel=0,queued=false
+ function reveal(){
+  dock.classList.remove('ml-away')
+ }
+ function update(){
+  queued=false
+  const limit=Math.max(0,document.documentElement.scrollHeight-innerHeight)
+  const y=Math.max(0,Math.min(scrollY,limit))
+  const dy=y-last
+  last=y
+  up.hidden=y<Math.min(260,innerHeight*.42)
+  if(!dy&&y>0)return
+  travel=dy*travel<0?dy:travel+dy
+  if(y<12||travel<=-7){
+   reveal()
+   travel=0
+  }else if(travel>=15&&y>40){
+   dock.classList.add('ml-away')
+   const menu=$('#ml-menu')
+   if(menu?.getAttribute('aria-expanded')==='true')menu.click()
+   travel=0
+  }
+ }
+ function schedule(){
+  if(!queued){queued=true;requestAnimationFrame(update)}
+ }
+ window.addEventListener('scroll',schedule,{passive:true})
+ window.addEventListener('resize',schedule)
+ window.addEventListener('pageshow',schedule)
+ window.addEventListener('hashchange',()=>{travel=0;reveal();schedule()})
+ dock.addEventListener('focusin',reveal)
+ up.onclick=()=>{
+  reveal()
+  dock.querySelector('.ml-brand')?.focus({preventScroll:true})
+  window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'})
+ }
+ schedule()
+}
+installScrollNav()
 function mobileCourse(){
  const nav=$('#nav')
  if(!nav)return

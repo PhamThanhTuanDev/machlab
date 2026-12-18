@@ -250,3 +250,35 @@ body[data-course] #nav a{font-size:11.5px}body[data-course] #nav a svg{width:15p
  .ml-result{min-width:0}
 }
 @media screen and (min-width:621px) and (max-width:760px){.ml-home .ml-grid:not(.ml-two){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Shared heading and scroll controls. Keep the document flow intact while moving the bar. */
+#ml-up[hidden]{display:none!important}
+@media screen{
+ #ml-dock{position:sticky;top:0;z-index:9;background:#fff;transition:transform .2s ease-out;box-shadow:0 2px 10px #11344409}
+ #ml-dock.ml-away{transform:translateY(calc(-100% - 8px));pointer-events:none}
+ #ml-up{position:fixed;z-index:8;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));display:grid;place-items:center;min-width:46px;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid white;background:#007965;color:white;box-shadow:0 3px 14px #002f4040;cursor:pointer;touch-action:manipulation}
+ #ml-up:hover{background:#005e50}
+ #ml-up svg{display:block;transform:rotate(90deg)}
+ body:has(dialog[open]) #ml-up{display:none}
+ #ml-end,.ml-home .ml-foot{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body .eq>div,body .equ>div,body .ml-math{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-style:normal;font-weight:450;line-height:1.65;font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;letter-spacing:normal}
+ body :is(.eq,.equ,.ml-math) :is(.term,.frac,.ml-fr,sub,sup,b){font-style:normal;font-variant-numeric:lining-nums tabular-nums}
+ body :is(.eq,.equ,.ml-math) :is(sub,sup){font-size:.74em;line-height:0}
+ body :is(.eq,.equ,.ml-math) :is(.frac,.ml-fr){line-height:1.45;max-width:100%}
+ body :is(.eq,.equ) .term{max-width:100%;padding-block:3px;overflow-wrap:anywhere;white-space:normal}
+ body :is(.eq,.equ) .term:last-child,body .equ b{font-weight:650}
+ body .ml-math{font-size:17px}
+ body .eq>div,body .equ>div{font-size:18px}
+}
+@media screen and (max-width:760px){
+ body :is(.eq,.equ)>div,body .ml-math,body #math11 .eq>div,body #meterView .eq>div,body .equ div .term,body .reportGrid .eq .term{font-size:16px;line-height:1.7}
+ .wrap .eq .term,.wrap .equ .term{margin-right:2px;word-break:normal}
+ body .ml-math{overflow-wrap:anywhere}
+ .wrap .eq .frac>span{padding:1px 3px}
+}
+@media screen and (max-height:540px){
+ #ml-dock{max-height:46vh;overflow-y:auto;overscroll-behavior:auto}
+}
+@media(prefers-reduced-motion:reduce){#ml-dock{transition:none}}
+@media print{#ml-dock,#ml-up{display:none!important}}
