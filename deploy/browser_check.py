@@ -61,8 +61,18 @@ def verify(p):
   assert '2 / 7' in p.inner_text('#liveGuide')
  p.goto(url+'BAI-3.html#lt/1')
  assert '7,078' in p.inner_text('.ml-result')
+ # Keep coefficients and variables outside each root, including after live updates.
+ assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2','3']
+ assert p.evaluate('''() => {
+  const sample=document.createElement('div')
+  sample.innerHTML=mlMathSymbols('4√345 fRC + √0,25')
+  return sample.querySelector('msqrt').namespaceURI==='http://www.w3.org/1998/Math/MathML' &&
+    [...sample.querySelectorAll('msqrt')].map(el=>el.textContent).join('|')==='345|0,25' &&
+    sample.querySelector('var').textContent==='fRC' && sample.firstChild.textContent==='4'
+ }''')
  p.locator('[data-try=c]').fill('0')
  assert '121%' in p.inner_text('.ml-result')
+ assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2']
  p.goto(url+'BAI-3.html#so/9')
  p.locator('input[data-real=viM]').fill('6,25')
  p.locator('input[data-real=viM]').blur()

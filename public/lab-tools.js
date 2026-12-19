@@ -59,9 +59,16 @@ function touchPins(frame){
  }))
 }
 
+// In numeric radicals only the number belongs under the bar: 4√3 fRC → 4 · √(3) · fRC.
+// Leave markup, including attribute values and existing MathML, intact.
+function mlRadicals(html){
+ return String(html).replace(/<[^>]+>|√(\d+(?:[.,]\d+)?)/gu,(raw,n)=>
+  n===undefined ? raw : '<math class="ml-root" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>'+n+'</mn></msqrt></math>')
+}
+
 // Italicize symbols only. Keep numbers, units, descriptors, HTML and entity names intact.
 function mlMathSymbols(fragment){
- const expr=String(fragment)
+ const expr=mlRadicals(fragment)
  return expr.replace(/<sub\b[^>]*>.*?<\/sub>|<sup\b[^>]*>.*?<\/sup>|<[^>]+>|&(?:#\d+|#x[\da-f]+|\w+);|[\p{L}\p{M}]+/gu,(word,i)=>{
   if(!/^(?:[A-Za-zα-ω]|[mfRCVIUL]{2,5})$/u.test(word))return word
   if(/^(?:mV|mA|mF|V|A|F|H|W|s|m|S|C)$/.test(word)&&/[\d)−—%]\s*$/u.test(expr.slice(0,i)))return word

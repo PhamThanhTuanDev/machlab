@@ -40,7 +40,7 @@ function plots(p,r,a){
    return graph(pair[j],step,T*200,0,'CH'+(j+1)+' · '+labels(p)[j],teal,true)
   }
   const from=metrics(p,i).filter(k=>m(k)!=null).map(k=>descriptions[k][0]+(r.origin[mark(k,i)]?' *':''))
-  html+='<h3>'+p.rows[i]+'</h3><div class="wave11">'+make(0)+make(1)+'</div><small>'+(entered?'Đã dùng '+from.join(', ')+'. Thông số trống dùng mẫu. ':'Chưa ghi số, đang xem mô hình. ')+comment+'</small>'
+  html+='<h3>'+p.rows[i]+'</h3><div class="wave11">'+make(0)+make(1)+'</div><small>'+(entered?'Đã dùng '+from.join(', ')+'. Thông số trống dùng mẫu. ':'Chưa ghi số, đang xem mô hình. ')+mlRadicals(comment)+'</small>'
  }
  return html
 }

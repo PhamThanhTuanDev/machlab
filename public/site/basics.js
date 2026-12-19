@@ -18,7 +18,7 @@ window.MLBasics = (() => {
   update()
  }
  const card=(title,body)=>'<section class="ml-study"><h2>'+title+'</h2>'+body+'</section>'
- const quiz=(q,a)=>'<details class="ml-quiz"><summary>'+q+'</summary><p>'+a+'</p></details>'
+ const quiz=(q,a)=>'<details class="ml-quiz"><summary>'+q+'</summary><p>'+mlRadicals(a)+'</p></details>'
  const practice=(url,rep)=>'<div class="ml-practice"><a href="#'+url+'">Thử trên mô phỏng →</a><a href="#'+rep+'">Mở phiếu đo</a></div>'
  const trial=(fields,help='')=>card('Thử thay số','<p>'+help+' Ví dụ này không ghi vào báo cáo.</p><div class="ml-fields">'+fields+'</div><div class="ml-result" aria-live="polite"></div>')
  const wrap=(a,b)=>'<div class="ml-studygrid"><div>'+a+'</div><div>'+b+'</div></div>'

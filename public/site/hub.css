@@ -300,3 +300,11 @@ body :is(.eq,.equ,.ml-math) :is(.term,.frac,.ml-fr,sub,sup,b){
 body :is(.eq,.equ,.ml-math) var{font-family:inherit;font-weight:400;font-style:italic;font-synthesis:style}
 body :is(.eq,.equ,.ml-math) :is(sub,sup){font-size:.75em;line-height:0}
 body :is(.eq,.equ,.ml-math) :is(.ml-fr,.frac){vertical-align:middle;text-align:center;line-height:1.32}
+
+/* Keep the radical in the surrounding inline equation, also inside printed fractions. */
+math.ml-root{
+ font-family:"MachLab Math","Cambria Math","STIX Two Math",math;
+ font-size:1em;font-weight:400;font-style:normal;white-space:nowrap;
+ margin-inline-end:.045em;vertical-align:baseline;
+}
+body :is(.frac,.ml-fr)>span:nth-child(2):has(math.ml-root){padding-top:.23em}
