@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:02.317
+Hai transistor giống hệt nhau.
+
+2
+00:00:02.317 --> 00:00:07.023
+Mắc chồng lên nhau được một loại cổng, mắc cạnh nhau được loại khác.
+
+3
+00:00:07.023 --> 00:00:09.790
+Giáo trình để dấu hỏi ở tên cổng.
+
+4
+00:00:09.790 --> 00:00:14.110
+Mình sẽ đo bốn trường hợp rồi tự gọi tên từng mạch.
+
+5
+00:00:15.940 --> 00:00:17.180
+Nhắc lại tập trước.
+
+6
+00:00:17.180 --> 00:00:21.721
+Cực B không có dòng thì transistor ngắt, đoạn C E như công tắc mở.
+
+7
+00:00:21.721 --> 00:00:25.935
+Cực B có đủ dòng thì bão hòa, đoạn C E như công tắc đóng.
+
+8
+00:00:25.935 --> 00:00:28.740
+Cả bài hôm nay chỉ dùng hai ý này.
+
+9
+00:00:30.740 --> 00:00:31.580
+Mạch thứ nhất.
+
+10
+00:00:31.580 --> 00:00:37.670
+Từ năm vôn qua ba trăm ba mươi ôm đến nút ra, rồi qua Q một, qua Q hai mới xuống mass.
+
+11
+00:00:37.670 --> 00:00:39.611
+LED nối từ nút ra xuống mass.
+
+12
+00:00:39.611 --> 00:00:42.920
+Mỗi ngõ vào có điện trở mười ki lô ôm riêng.
+
+13
+00:00:45.340 --> 00:00:47.504
+Cho cả A và B bằng không.
+
+14
+00:00:47.504 --> 00:00:48.924
+Hai transistor cùng ngắt.
+
+15
+00:00:48.924 --> 00:00:52.193
+Dòng từ nguồn chỉ còn đường qua LED, đèn sáng.
+
+16
+00:00:52.193 --> 00:00:56.180
+Mô phỏng đọc chín phẩy ba bảy mi li ampe qua đèn.
+
+17
+00:00:58.220 --> 00:00:59.460
+Đổi B lên một.
+
+18
+00:00:59.460 --> 00:01:02.216
+Q hai có dòng ở cực B, sẵn sàng dẫn.
+
+19
+00:01:02.216 --> 00:01:07.430
+Nhưng Q một ở trên vẫn ngắt, nên đường xuống mass vẫn hở. LED vẫn sáng như cũ.
+
+20
+00:01:09.460 --> 00:01:12.182
+Đổi lại, A bằng một và B bằng không.
+
+21
+00:01:12.182 --> 00:01:16.095
+Lần này Q một được mở, nhưng Q hai ở dưới chặn lại.
+
+22
+00:01:16.095 --> 00:01:19.400
+Vẫn không có đường xuống mass. LED tiếp tục sáng.
+
+23
+00:01:21.420 --> 00:01:22.985
+Cho cả hai bằng một.
+
+24
+00:01:22.985 --> 00:01:26.742
+Bây giờ hai công tắc cùng đóng, dòng đi thẳng xuống mass.
+
+25
+00:01:26.742 --> 00:01:30.852
+Nút ra chỉ còn vài phần mười vôn, không đủ cho LED dẫn.
+
+26
+00:01:30.852 --> 00:01:33.890
+Đèn tắt, và đây là trường hợp duy nhất.
+
+27
+00:01:36.100 --> 00:01:37.380
+Viết lại thành bảng.
+
+28
+00:01:37.380 --> 00:01:41.325
+Ngõ ra bằng một ở ba hàng đầu, bằng không ở hàng cuối.
+
+29
+00:01:41.325 --> 00:01:48.040
+Phép VÀ cho một khi cả hai là một, còn mạch này ngược lại hoàn toàn. Vậy nó là cổng NAND.
+
+30
+00:01:51.060 --> 00:01:55.312
+Viết thành công thức: Y bằng A nhân B, gạch ngang trên đầu.
+
+31
+00:01:55.312 --> 00:01:56.412
+Thử một hàng.
+
+32
+00:01:56.412 --> 00:02:00.986
+A bằng một, B bằng không, nhân lại được không, đảo lên thành một.
+
+33
+00:02:00.986 --> 00:02:03.690
+Đúng với đèn sáng mà mình vừa thấy.
+
+34
+00:02:06.300 --> 00:02:09.159
+Mạch thứ hai dùng đúng những linh kiện đó.
+
+35
+00:02:09.159 --> 00:02:14.182
+Nhưng hai cực C nối chung vào nút ra, hai cực E cùng nối xuống mass.
+
+36
+00:02:14.182 --> 00:02:18.950
+Nhìn theo đường dòng, bây giờ có hai lối xuống mass thay vì một.
+
+37
+00:02:21.380 --> 00:02:23.229
+Cả hai ngõ vào bằng không.
+
+38
+00:02:23.229 --> 00:02:26.368
+Hai transistor ngắt, cả hai lối đều đóng.
+
+39
+00:02:26.368 --> 00:02:28.921
+Dòng phải đi qua LED, đèn sáng.
+
+40
+00:02:28.921 --> 00:02:31.640
+Trường hợp này giống hệt mạch thứ nhất.
+
+41
+00:02:33.660 --> 00:02:34.900
+Đổi B thành một.
+
+42
+00:02:34.900 --> 00:02:37.756
+Q hai bão hòa và mở một lối xuống mass.
+
+43
+00:02:37.756 --> 00:02:41.482
+Chỉ một lối thôi đã đủ kéo nút ra xuống thấp, LED tắt.
+
+44
+00:02:41.482 --> 00:02:44.350
+Đây là chỗ hai mạch bắt đầu khác nhau.
+
+45
+00:02:46.380 --> 00:02:50.826
+A bằng một, B bằng không thì Q một kéo nút ra xuống, đèn tắt.
+
+46
+00:02:50.826 --> 00:02:54.383
+Cả hai bằng một thì hai con cùng kéo, đèn cũng tắt.
+
+47
+00:02:54.383 --> 00:02:58.200
+Chỉ cần một ngõ vào bằng một, ngõ ra đã xuống không.
+
+48
+00:03:00.420 --> 00:03:01.820
+Lập bảng lần nữa.
+
+49
+00:03:01.820 --> 00:03:05.588
+Ngõ ra bằng một ở hàng đầu, ba hàng sau đều bằng không.
+
+50
+00:03:05.588 --> 00:03:12.840
+Phép HOẶC cho một khi có ít nhất một ngõ vào bằng một, mạch này thì ngược lại. Vậy nó là cổng NOR.
+
+51
+00:03:15.860 --> 00:03:17.560
+Đặt hai bảng cạnh nhau.
+
+52
+00:03:17.560 --> 00:03:20.020
+Hàng đầu và hàng cuối giống hệt.
+
+53
+00:03:20.020 --> 00:03:22.020
+Chỉ hai hàng giữa là khác.
+
+54
+00:03:22.020 --> 00:03:28.360
+Cho nên muốn phân biệt NAND với NOR, bạn phải thử trường hợp không một hoặc một không.
+
+55
+00:03:31.180 --> 00:03:35.279
+Bảng trong giáo trình còn đòi V B E và V C E của từng con.
+
+56
+00:03:35.279 --> 00:03:38.629
+Với mạch nối tiếp, cực E của Q một không nằm ở mass.
+
+57
+00:03:38.629 --> 00:03:43.480
+Vì vậy muốn đo V B E một, que đen phải chạm đúng cực E của Q một.
+
+58
+00:03:46.300 --> 00:03:53.051
+Khi ngõ ra thấp, NAND có hai transistor bão hòa xếp chồng, nên điện áp ra là tổng hai V C E.
+
+59
+00:03:53.051 --> 00:03:57.040
+Mỗi con khoảng một phần mười vôn thì tổng khoảng hai phần mười.
+
+60
+00:03:57.040 --> 00:03:59.495
+NOR chỉ có một con nên thấp hơn.
+
+61
+00:03:59.495 --> 00:04:02.210
+Cả hai đều được coi là mức không.
+
+62
+00:04:05.220 --> 00:04:08.242
+Khi lắp, nối đường năm vôn và đường mass trước.
+
+63
+00:04:08.242 --> 00:04:11.525
+Tiếp theo là đường chính qua các cực C và E.
+
+64
+00:04:11.525 --> 00:04:14.448
+Cuối cùng mới nối hai điện trở vào cực B.
+
+65
+00:04:14.448 --> 00:04:17.790
+Lắp theo thứ tự đó, nhìn lại rất dễ soát.
+
+66
+00:04:20.420 --> 00:04:24.390
+Mức không nghĩa là nối dây xuống mass, không phải rút dây ra.
+
+67
+00:04:24.390 --> 00:04:28.294
+Để hở, cực B có thể nhặt nhiễu và transistor hé dẫn.
+
+68
+00:04:28.294 --> 00:04:33.200
+Mức một thì nối lên năm vôn, vẫn đi qua điện trở mười ki lô ôm.
+
+69
+00:04:35.620 --> 00:04:40.798
+Nếu đèn luôn sáng, đường xuống mass chưa kín, hãy soát các cực C, E và dây mass.
+
+70
+00:04:40.798 --> 00:04:44.523
+Nếu đèn luôn tắt, có con đang dẫn mãi hoặc LED ngược.
+
+71
+00:04:44.523 --> 00:04:48.440
+Đo điện áp ở nút ra trước, rồi mới lần về cực B.
+
+72
+00:04:51.260 --> 00:04:52.640
+Gói lại ba ý.
+
+73
+00:04:52.640 --> 00:04:56.173
+Nối tiếp thì phải đủ cả hai mới kéo xuống, đó là NAND.
+
+74
+00:04:56.173 --> 00:04:59.031
+Song song thì một con là đủ, đó là NOR.
+
+75
+00:04:59.031 --> 00:05:03.320
+Gặp mạch lạ, cứ hỏi khi nào có đường xuống mass, rồi lập bảng.
+
+76
+00:05:06.140 --> 00:05:07.882
+Bạn thử trả lời ba câu.
+
+77
+00:05:07.882 --> 00:05:11.040
+Vào không một thì NAND ra mấy, NOR ra mấy?
+
+78
+00:05:11.040 --> 00:05:15.503
+Muốn đo V B E của Q một trong mạch nối tiếp, que đen đặt ở đâu?
+
+79
+00:05:15.503 --> 00:05:18.600
+Thêm một tầng đảo sau NAND thì được cổng gì?

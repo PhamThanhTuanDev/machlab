@@ -1,0 +1,349 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:05.812
+Mạch bán kỳ bỏ đi một nửa sóng, tải phải nghỉ mười mi li giây trong mỗi chu kỳ.
+
+2
+00:00:05.812 --> 00:00:11.192
+Thêm một diode và dùng thêm điểm giữa của biến áp, cả hai nửa sóng đều có ích.
+
+3
+00:00:11.192 --> 00:00:13.870
+Hôm nay mình lắp và đo mạch đó.
+
+4
+00:00:15.700 --> 00:00:21.476
+Trên bộ thí nghiệm, ba chốt mười hai, sáu và không vôn lấy từ cùng một cuộn dây.
+
+5
+00:00:21.476 --> 00:00:23.622
+Chọn chốt sáu ở giữa làm mốc.
+
+6
+00:00:23.622 --> 00:00:27.693
+Khi đầu mười hai dương hơn mốc, đầu không lại âm hơn mốc.
+
+7
+00:00:27.693 --> 00:00:30.720
+Hai điện áp bằng nhau, nhưng ngược pha.
+
+8
+00:00:33.140 --> 00:00:34.280
+Nhìn sơ đồ.
+
+9
+00:00:34.280 --> 00:00:38.868
+Chân A của D một nối chốt mười hai, chân A của D hai nối chốt không.
+
+10
+00:00:38.868 --> 00:00:42.492
+Hai chân K nối chung, đó là đầu dương của điện áp ra.
+
+11
+00:00:42.492 --> 00:00:46.720
+Điện trở mười ki lô ôm nối từ đây về điểm giữa, chốt sáu.
+
+12
+00:00:49.340 --> 00:00:51.859
+Nửa chu kỳ đầu, chốt mười hai dương.
+
+13
+00:00:51.859 --> 00:00:55.742
+D một dẫn, dòng qua tải từ trên xuống rồi về điểm giữa.
+
+14
+00:00:55.742 --> 00:00:59.050
+Lúc này chốt không đang âm, nên D hai ngắt.
+
+15
+00:01:00.860 --> 00:01:03.026
+Nửa chu kỳ sau thì ngược lại.
+
+16
+00:01:03.026 --> 00:01:05.851
+Chốt không dương, D hai dẫn, D một ngắt.
+
+17
+00:01:05.851 --> 00:01:08.966
+Nhưng hãy nhìn tải, dòng vẫn đi từ trên xuống.
+
+18
+00:01:08.966 --> 00:01:12.260
+Cả hai nửa chu kỳ đều tạo ra bướu dương.
+
+19
+00:01:14.300 --> 00:01:15.560
+Tính trước khi đo.
+
+20
+00:01:15.560 --> 00:01:19.841
+Mỗi nửa cuộn có sáu vôn hiệu dụng, đỉnh tám phẩy bốn chín vôn.
+
+21
+00:01:19.841 --> 00:01:24.422
+Mỗi lúc dòng chỉ đi qua một diode, nên trừ một lần không phẩy bảy.
+
+22
+00:01:24.422 --> 00:01:28.670
+Đỉnh ra là bảy phẩy bảy chín vôn, y như mạch bán kỳ.
+
+23
+00:01:31.300 --> 00:01:36.243
+Số bướu gấp đôi, nên hệ số cũng gấp đôi, thành không phẩy sáu ba sáu.
+
+24
+00:01:36.243 --> 00:01:39.951
+Nhân với bảy phẩy bảy chín, được bốn phẩy chín lăm vôn.
+
+25
+00:01:39.951 --> 00:01:43.300
+Mạch bán kỳ chỉ có hai phẩy bốn tám vôn.
+
+26
+00:01:45.940 --> 00:01:52.742
+Dòng tải bằng bốn phẩy chín lăm vôn chia mười ki lô ôm, được không phẩy bốn chín lăm mi li ampe.
+
+27
+00:01:52.742 --> 00:02:00.120
+Hai diode thay phiên nhau, nên mỗi con chỉ chịu một nửa, khoảng không phẩy hai bốn tám mi li ampe.
+
+28
+00:02:02.740 --> 00:02:05.631
+Điểm yếu của mạch này nằm ở điện áp ngược.
+
+29
+00:02:05.631 --> 00:02:12.571
+Khi D một dẫn, chân K của D hai lên bảy phẩy bảy chín vôn, còn chân A xuống âm tám phẩy bốn chín.
+
+30
+00:02:12.571 --> 00:02:16.590
+Cộng lại gần mười sáu phẩy ba vôn, gấp đôi mạch bán kỳ.
+
+31
+00:02:19.420 --> 00:02:20.760
+Tắt nguồn rồi nối.
+
+32
+00:02:20.760 --> 00:02:25.775
+Chốt mười hai đến chân A của D một, chốt không đến chân A của D hai.
+
+33
+00:02:25.775 --> 00:02:30.004
+Nối hai chân K với nhau, rồi đưa sang đầu trên của điện trở.
+
+34
+00:02:30.004 --> 00:02:33.340
+Cuối cùng, đầu dưới của điện trở về chốt sáu.
+
+35
+00:02:35.940 --> 00:02:38.968
+Ở mạch bán kỳ, kẹp mass đặt ở chốt không.
+
+36
+00:02:38.968 --> 00:02:41.530
+Mạch này thì khác, mốc là chốt sáu.
+
+37
+00:02:41.530 --> 00:02:47.446
+Nhờ giảng viên xác nhận ngõ xoay chiều đã cách ly, rồi đặt cả hai kẹp mass vào chốt sáu.
+
+38
+00:02:47.446 --> 00:02:51.340
+Kênh một vào chốt mười hai, kênh hai vào điện áp ra.
+
+39
+00:02:53.940 --> 00:02:55.220
+Đo bằng đồng hồ.
+
+40
+00:02:55.220 --> 00:03:00.886
+Vôn xoay chiều giữa chốt mười hai và chốt sáu, mô phỏng đọc năm phẩy chín tám vôn.
+
+41
+00:03:00.886 --> 00:03:06.900
+Chuyển sang vôn một chiều, đo điện áp ra so với chốt sáu, được bốn phẩy tám bảy vôn.
+
+42
+00:03:06.900 --> 00:03:09.760
+Gần với bốn phẩy chín lăm đã tính.
+
+43
+00:03:12.380 --> 00:03:16.404
+Đặt hai kênh ở năm vôn mỗi ô, năm mi li giây mỗi ô.
+
+44
+00:03:16.404 --> 00:03:18.717
+Nửa dương, hai sóng gần trùng nhau.
+
+45
+00:03:18.717 --> 00:03:23.544
+Nửa âm của đầu vào, đầu ra vẫn có bướu dương, do D hai đưa sang.
+
+46
+00:03:23.544 --> 00:03:26.520
+Các bướu đứng sát nhau, không còn khoảng nghỉ.
+
+47
+00:03:29.340 --> 00:03:35.242
+Đếm từ đỉnh bướu này đến đỉnh bướu kế tiếp, được hai ô, tức là mười mi li giây.
+
+48
+00:03:35.242 --> 00:03:39.902
+Lấy một chia cho không phẩy không một giây, tần số là một trăm héc.
+
+49
+00:03:39.902 --> 00:03:43.890
+Đây là dấu hiệu nhận biết mạch toàn kỳ đang chạy đúng.
+
+50
+00:03:46.700 --> 00:03:52.532
+Nếu các bướu lại cách nhau bốn ô, tần số còn năm mươi héc, thì một nhánh đã mất.
+
+51
+00:03:52.532 --> 00:03:56.454
+Thường là một diode hở, hoặc dây từ chốt không bị tuột.
+
+52
+00:03:56.454 --> 00:03:59.700
+Tắt nguồn, dùng thang diode đo lại từng con.
+
+53
+00:04:02.340 --> 00:04:06.397
+Tắt nguồn, thêm tụ một trăm mi crô pha ra song song với tải.
+
+54
+00:04:06.397 --> 00:04:09.678
+Cực dương ở điện áp ra, cực âm về chốt sáu.
+
+55
+00:04:09.678 --> 00:04:16.920
+Tụ được nạp lại sau mỗi mười mi li giây, nhanh gấp đôi mạch bán kỳ, nên điện áp chưa kịp tụt nhiều.
+
+56
+00:04:19.540 --> 00:04:23.593
+Công thức giống mạch bán kỳ, chỉ thay số hai bằng số bốn.
+
+57
+00:04:23.593 --> 00:04:29.299
+Bốn nhân năm mươi, nhân mười nghìn ôm, nhân một trăm mi crô pha ra, được hai trăm.
+
+58
+00:04:29.299 --> 00:04:36.800
+Điện áp một chiều bằng hai trăm chia hai trăm lẻ một, nhân bảy phẩy bảy chín, ra bảy phẩy bảy lăm vôn.
+
+59
+00:04:39.820 --> 00:04:43.376
+Gợn chỉ còn vài chục mi li vôn nên phải phóng to.
+
+60
+00:04:43.376 --> 00:04:47.544
+Chuyển kênh hai sang AC, chọn hai mươi mi li vôn mỗi ô.
+
+61
+00:04:47.544 --> 00:04:52.264
+Gợn cao khoảng ba phẩy hai ô, tức sáu mươi bốn mi li vôn đỉnh đỉnh.
+
+62
+00:04:52.264 --> 00:04:56.080
+Điện áp trung bình mô phỏng là bảy phẩy sáu bảy vôn.
+
+63
+00:04:59.100 --> 00:05:07.915
+Gợn gần giống răng cưa, nên lấy sáu mươi ba phẩy chín chia cho hai căn ba, được mười tám phẩy bốn mi li vôn hiệu dụng.
+
+64
+00:05:07.915 --> 00:05:12.845
+Chia cho bảy phẩy sáu bảy vôn, được không phẩy hai bốn phần trăm.
+
+65
+00:05:12.845 --> 00:05:15.610
+Lý thuyết cho không phẩy hai chín, cùng cỡ.
+
+66
+00:05:18.620 --> 00:05:23.741
+Tắt nguồn, cho tụ cũ xả hết rồi thay tụ một nghìn mi crô pha ra.
+
+67
+00:05:23.741 --> 00:05:29.516
+Gợn giảm từ sáu mươi ba phẩy chín xuống sáu phẩy bốn mi li vôn, đúng khoảng mười lần.
+
+68
+00:05:29.516 --> 00:05:33.200
+Trong khi đó, điện áp trung bình hầu như không đổi.
+
+69
+00:05:36.020 --> 00:05:38.111
+Gom ba trường hợp vào một bảng.
+
+70
+00:05:38.111 --> 00:05:40.640
+Không tụ, đo được bốn phẩy tám bảy vôn.
+
+71
+00:05:40.640 --> 00:05:44.227
+Một trăm mi crô pha ra, bảy phẩy sáu bảy vôn.
+
+72
+00:05:44.227 --> 00:05:47.393
+Một nghìn mi crô pha ra, bảy phẩy sáu lăm vôn.
+
+73
+00:05:47.393 --> 00:05:50.920
+Dòng tải lấy điện áp chia cho mười ki lô ôm.
+
+74
+00:05:54.140 --> 00:05:59.712
+Không tụ, bốn phẩy tám bảy so với bốn phẩy chín lăm, lệch một phẩy sáu phần trăm.
+
+75
+00:05:59.712 --> 00:06:02.685
+Một trăm mi crô pha ra lệch một phần trăm.
+
+76
+00:06:02.685 --> 00:06:06.532
+Một nghìn mi crô pha ra lệch một phẩy tám phần trăm.
+
+77
+00:06:06.532 --> 00:06:10.900
+Lý do chính là diode không rơi đúng không phẩy bảy vôn.
+
+78
+00:06:13.940 --> 00:06:15.220
+Ba lỗi hay gặp.
+
+79
+00:06:15.220 --> 00:06:19.033
+Một, kẹp mass ở chốt không theo thói quen của mạch trước.
+
+80
+00:06:19.033 --> 00:06:20.404
+Hai, cắm ngược một diode.
+
+81
+00:06:20.404 --> 00:06:25.677
+Khi đó dòng chạy thẳng từ đầu này sang đầu kia của cuộn dây, rất nóng.
+
+82
+00:06:25.677 --> 00:06:29.160
+Ba, nối tải về chốt không thay vì chốt sáu.
+
+83
+00:06:31.980 --> 00:06:33.840
+Bạn thử trả lời ba câu.
+
+84
+00:06:33.840 --> 00:06:36.280
+Vì sao dòng qua tải không đổi chiều?
+
+85
+00:06:36.280 --> 00:06:38.250
+Tần số gợn là bao nhiêu héc?
+
+86
+00:06:38.250 --> 00:06:40.230
+Kẹp mass đặt ở chốt nào?
+
+87
+00:06:40.230 --> 00:06:44.330
+Tập sau, mình dùng cầu bốn diode, không cần điểm giữa nữa.

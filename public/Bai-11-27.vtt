@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.198
+Chỉ cấp năm vôn một chiều, không cần máy phát sóng, vậy mà hai LED tự thay nhau nháy.
+
+2
+00:00:06.198 --> 00:00:08.366
+Đây là mạch dao động đa hài.
+
+3
+00:00:08.366 --> 00:00:14.100
+Hôm nay mình xem vì sao nó tự chạy, tính tần số, rồi đo bằng máy hiện sóng.
+
+4
+00:00:15.940 --> 00:00:18.082
+Nhìn sơ đồ, hai nửa đối xứng.
+
+5
+00:00:18.082 --> 00:00:22.891
+Mỗi transistor có điện trở một ki lô ôm ở cực C và mười ki lô ôm ở cực B.
+
+6
+00:00:22.891 --> 00:00:29.330
+Điểm đặc biệt là hai tụ: tụ C bốn mốt đi từ Vo hai, qua nút A, sang cực B của T mười một.
+
+7
+00:00:31.940 --> 00:00:34.001
+Giả sử T mười hai vừa dẫn.
+
+8
+00:00:34.001 --> 00:00:36.651
+Vo hai tụt từ năm vôn xuống gần không.
+
+9
+00:00:36.651 --> 00:00:45.450
+Áp trên tụ không đổi ngay được, nên đầu kia của tụ bị kéo theo, nút A xuống khoảng âm bốn phẩy hai vôn. T mười một bị khóa.
+
+10
+00:00:47.860 --> 00:00:52.802
+Rồi dòng qua điện trở mười ki lô ôm nạp vào tụ, nút A bò dần lên.
+
+11
+00:00:52.802 --> 00:00:57.453
+Từ âm bốn phẩy hai vôn, nó đi qua không và tới không phẩy bảy vôn.
+
+12
+00:00:57.453 --> 00:01:00.620
+Khoảng chờ này chính là chiếc đồng hồ của mạch.
+
+13
+00:01:02.820 --> 00:01:06.631
+Khi nút A tới không phẩy bảy vôn, T mười một bắt đầu dẫn.
+
+14
+00:01:06.631 --> 00:01:11.876
+Vo một tụt xuống, tụ C bốn hai kéo nút B xuống âm và khóa T mười hai.
+
+15
+00:01:11.876 --> 00:01:13.598
+Hai con đổi vai cho nhau.
+
+16
+00:01:13.598 --> 00:01:15.560
+Quá trình cứ thế lặp lại.
+
+17
+00:01:17.780 --> 00:01:21.117
+Mỗi nửa chu kỳ dài khoảng không phẩy bảy nhân R nhân C.
+
+18
+00:01:21.117 --> 00:01:23.368
+Cả chu kỳ là một phẩy bốn R C.
+
+19
+00:01:23.368 --> 00:01:25.482
+Tần số bằng một chia cho số đó.
+
+20
+00:01:25.482 --> 00:01:31.390
+Chú ý, R ở đây là điện trở mười ki lô ôm ở cực B, không phải con một ki lô ôm.
+
+21
+00:01:34.220 --> 00:01:37.667
+Trường hợp một, hai tụ một trăm mi crô pha ra.
+
+22
+00:01:37.667 --> 00:01:42.207
+Mười ki lô ôm nhân một trăm mi crô pha ra được đúng một giây.
+
+23
+00:01:42.207 --> 00:01:46.753
+Chu kỳ một phẩy bốn giây, tần số khoảng không phẩy bảy mốt héc.
+
+24
+00:01:46.753 --> 00:01:49.520
+Mỗi đèn giữ khoảng không phẩy bảy giây.
+
+25
+00:01:52.340 --> 00:01:55.577
+Trường hợp hai, đổi sang tụ một mi crô pha ra.
+
+26
+00:01:55.577 --> 00:02:02.221
+R C nhỏ đi một trăm lần, chu kỳ còn mười bốn mi li giây, tần số bảy mươi mốt phẩy bốn héc.
+
+27
+00:02:02.221 --> 00:02:06.840
+Mắt sẽ thấy cả hai đèn sáng liên tục, nên phải dùng máy hiện sóng.
+
+28
+00:02:09.660 --> 00:02:12.758
+Tụ một trăm mi crô pha ra là tụ hóa, có cực.
+
+29
+00:02:12.758 --> 00:02:16.631
+Cực dương nằm ở phía cực C, tức là phía Vo hai và Vo một.
+
+30
+00:02:16.631 --> 00:02:18.955
+Cực âm nằm ở nút A và nút B.
+
+31
+00:02:18.955 --> 00:02:21.280
+Tắt nguồn rồi mới cắm hoặc đổi tụ.
+
+32
+00:02:23.700 --> 00:02:27.983
+Lắp từng nửa một: điện trở cực C, điện trở cực B, transistor, dây mass.
+
+33
+00:02:27.983 --> 00:02:35.749
+Sau cùng mới nối hai dây chéo, từ nút A sang cực B của T mười một, từ nút B sang cực B của T mười hai.
+
+34
+00:02:35.749 --> 00:02:37.730
+Hai dây này hay nhầm nhất.
+
+35
+00:02:40.340 --> 00:02:42.257
+Bật nguồn và nhìn hai đèn.
+
+36
+00:02:42.257 --> 00:02:47.610
+Để đo tần số không cần máy, hãy đếm số lần một đèn sáng trong mười bốn giây.
+
+37
+00:02:47.610 --> 00:02:49.937
+Tính ra phải được khoảng mười lần.
+
+38
+00:02:49.937 --> 00:02:54.840
+Đèn nào sáng ứng với Vo cao hay thấp thì tùy cách mắc khối LED.
+
+39
+00:02:57.460 --> 00:02:58.660
+Sang trường hợp hai.
+
+40
+00:02:58.660 --> 00:03:01.307
+Tắt nguồn, đổi tụ một mi crô pha ra.
+
+41
+00:03:01.307 --> 00:03:06.273
+Kênh một vào nút A, kênh hai vào Vo hai, hai kẹp mass cùng ở mass nguồn.
+
+42
+00:03:06.273 --> 00:03:09.890
+Cả hai kênh để DC, vì mình cần thấy phần âm.
+
+43
+00:03:12.500 --> 00:03:17.568
+Điện áp nằm trong khoảng âm bốn phẩy hai đến năm vôn, nên để hai vôn mỗi ô.
+
+44
+00:03:17.568 --> 00:03:23.998
+Chu kỳ dự đoán mười bốn mi li giây, chọn hai mi li giây mỗi ô thì một chu kỳ dài bảy ô.
+
+45
+00:03:23.998 --> 00:03:25.380
+Vừa một màn hình.
+
+46
+00:03:27.780 --> 00:03:30.629
+Kênh hai là Vo hai, gần như xung vuông.
+
+47
+00:03:30.629 --> 00:03:35.662
+Đúng lúc Vo hai tụt xuống, nút A nhảy xuống âm rồi bò lên theo đường cong.
+
+48
+00:03:35.662 --> 00:03:40.470
+Vừa chạm không phẩy bảy vôn, nó đứng lại và Vo hai lật lên cao.
+
+49
+00:03:43.500 --> 00:03:45.845
+Cạnh lên của Vo hai bị bo tròn.
+
+50
+00:03:45.845 --> 00:03:50.854
+Lý do là khi transistor ngắt, dòng qua một ki lô ôm còn phải nạp cho tụ.
+
+51
+00:03:50.854 --> 00:03:54.867
+Một ki lô ôm nhân một mi crô pha ra là một mi li giây.
+
+52
+00:03:54.867 --> 00:03:58.370
+Cạnh xuống thì transistor kéo thẳng nên dốc đứng.
+
+53
+00:04:01.180 --> 00:04:05.021
+Tắt nguồn, dời kênh một sang nút B, kênh hai sang Vo một.
+
+54
+00:04:05.021 --> 00:04:09.490
+Hình dạng y như trước, chỉ lệch nửa chu kỳ, tức ba phẩy năm ô.
+
+55
+00:04:09.490 --> 00:04:14.960
+Khi vẽ, hãy đặt bốn hình thẳng hàng để thấy rõ Vo một và Vo hai ngược nhau.
+
+56
+00:04:17.780 --> 00:04:21.355
+Đếm số ô giữa hai cạnh xuống liền nhau của Vo hai.
+
+57
+00:04:21.355 --> 00:04:26.163
+Ví dụ được bảy ô, nhân hai mi li giây là mười bốn mi li giây.
+
+58
+00:04:26.163 --> 00:04:31.150
+Lấy một chia cho không phẩy không một bốn, được bảy mươi mốt phẩy bốn héc.
+
+59
+00:04:33.980 --> 00:04:36.206
+So với một mạch mô phỏng khác.
+
+60
+00:04:36.206 --> 00:04:41.929
+Điện trở trung bình sáu phẩy tám hai ki lô ôm, tụ một trăm na nô pha ra.
+
+61
+00:04:41.929 --> 00:04:47.374
+Công thức cho một nghìn không trăm bốn mươi bảy héc, mô phỏng đọc một nghìn héc.
+
+62
+00:04:47.374 --> 00:04:49.820
+Lệch khoảng bốn phẩy năm phần trăm.
+
+63
+00:04:52.820 --> 00:04:58.063
+Mô phỏng M hai lăm dùng bốn mươi bảy ki lô ôm và mười mi crô pha ra.
+
+64
+00:04:58.063 --> 00:05:02.228
+Công thức cho một phẩy năm hai héc, mô phỏng lại chạy một phẩy chín bảy.
+
+65
+00:05:02.228 --> 00:05:07.870
+Vì LED nối tiếp ở cực C, Vo chỉ đổi ba phẩy năm vôn, tụ nạp về sớm hơn.
+
+66
+00:05:10.900 --> 00:05:12.471
+Một lưu ý quan trọng.
+
+67
+00:05:12.471 --> 00:05:17.312
+Cực B bị kéo âm gần bằng điện áp nguồn, ở đây là bốn phẩy hai vôn.
+
+68
+00:05:17.312 --> 00:05:22.394
+Mối nối B E của C một tám một năm chỉ chịu ngược tối đa năm vôn.
+
+69
+00:05:22.394 --> 00:05:25.870
+Nếu tăng nguồn lên mười hai vôn, transistor có thể hỏng.
+
+70
+00:05:28.700 --> 00:05:35.436
+Nếu hai đèn đứng yên, soát hai dây chéo trước tiên, sau đó là cực tính tụ và chân transistor.
+
+71
+00:05:35.436 --> 00:05:40.050
+Đôi khi hai nhánh giống nhau quá, mạch kẹt ở trạng thái cùng dẫn.
+
+72
+00:05:40.050 --> 00:05:42.980
+Tắt nguồn, chờ một chút rồi bật lại.
+
+73
+00:05:45.820 --> 00:05:47.564
+Bạn thử trả lời ba câu.
+
+74
+00:05:47.564 --> 00:05:51.633
+Vì sao nút A xuống âm được, dù nguồn chỉ có cộng năm vôn?
+
+75
+00:05:51.633 --> 00:05:54.249
+Muốn đèn nháy chậm gấp đôi thì đổi gì?
+
+76
+00:05:54.249 --> 00:05:56.514
+Cực dương của tụ nằm về phía nào?
+
+77
+00:05:56.514 --> 00:05:59.740
+Tập sau, mình làm đèn tự bật khi trời tối.

@@ -1,0 +1,349 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.531
+Một con Zener ghi bốn phẩy bảy vôn, nhưng phép đo mô phỏng chỉ cho bốn phẩy hai mốt vôn.
+
+2
+00:00:06.531 --> 00:00:08.613
+Nó hỏng, hay phép đo sai?
+
+3
+00:00:08.613 --> 00:00:13.470
+Hôm nay mình vẽ cả hai nhánh đặc tuyến của nó để tìm câu trả lời.
+
+4
+00:00:15.300 --> 00:00:19.509
+Zener nhìn giống diode thường, vạch trên thân chỉ chân K.
+
+5
+00:00:19.509 --> 00:00:21.697
+Ký hiệu có thêm nét gập ở đầu K.
+
+6
+00:00:21.697 --> 00:00:24.605
+Theo chiều thuận, nó dẫn như diode chỉnh lưu.
+
+7
+00:00:24.605 --> 00:00:30.640
+Theo chiều ngược, khi đủ điện áp, nó cũng dẫn và giữ điện áp gần như cố định.
+
+8
+00:00:32.860 --> 00:00:35.150
+Phần chuẩn bị hỏi thông số của Zener.
+
+9
+00:00:35.150 --> 00:00:38.666
+Lấy mã một nê bốn bảy ba hai A làm ví dụ.
+
+10
+00:00:38.666 --> 00:00:43.739
+Điện áp danh định bốn phẩy bảy vôn, đo tại dòng thử năm mươi ba mi li ampe.
+
+11
+00:00:43.739 --> 00:00:45.457
+Công suất tối đa một oát.
+
+12
+00:00:45.457 --> 00:00:48.580
+Nhớ con số năm mươi ba, lát nữa sẽ dùng.
+
+13
+00:00:51.180 --> 00:00:52.648
+Tắt nguồn rồi nối mạch.
+
+14
+00:00:52.648 --> 00:01:00.515
+Từ chốt sáu vôn xoay chiều vào chân A của Zener, chân K ra điểm M, qua điện trở một ki lô ôm rồi về chốt không.
+
+15
+00:01:00.515 --> 00:01:03.511
+Khác với mạch LED, ở đây không có diode chặn.
+
+16
+00:01:03.511 --> 00:01:06.120
+Mình cần nhìn cả nửa chu kỳ âm.
+
+17
+00:01:08.540 --> 00:01:12.193
+Ở nửa chu kỳ dương, chân A cao hơn chân K.
+
+18
+00:01:12.193 --> 00:01:17.919
+Zener dẫn thuận như diode bình thường, điện áp giữa hai chân khoảng không phẩy bảy vôn.
+
+19
+00:01:17.919 --> 00:01:21.420
+Phần này vẽ nên nhánh bên phải của đặc tuyến.
+
+20
+00:01:23.220 --> 00:01:26.606
+Sang nửa chu kỳ âm, chân K cao hơn chân A.
+
+21
+00:01:26.606 --> 00:01:29.992
+Khi điện áp ngược còn nhỏ, gần như không có dòng.
+
+22
+00:01:29.992 --> 00:01:32.763
+Vượt quá bốn vôn, dòng ngược bắt đầu chạy.
+
+23
+00:01:32.763 --> 00:01:37.640
+Điện trở một ki lô ôm giới hạn dòng, nên con Zener không bị hỏng.
+
+24
+00:01:39.460 --> 00:01:44.716
+Nhờ giảng viên xác nhận ngõ xoay chiều đã cách ly và điểm M được phép nối đất.
+
+25
+00:01:44.716 --> 00:01:47.374
+Sau đó đặt cả hai kẹp mass ở M.
+
+26
+00:01:47.374 --> 00:01:50.091
+Đầu dò kênh một vào chân A của Zener.
+
+27
+00:01:50.091 --> 00:01:53.600
+Đầu dò kênh hai vào đầu điện trở phía chốt không.
+
+28
+00:01:56.020 --> 00:01:58.343
+Nhấn nút X-Y trên máy Pintek.
+
+29
+00:01:58.343 --> 00:02:03.463
+Gạt hai ngõ vào về GND, giảm độ sáng rồi đưa chấm về đúng tâm lưới.
+
+30
+00:02:03.463 --> 00:02:07.020
+Lần này gốc phải ở tâm, vì vệt đi về cả hai phía.
+
+31
+00:02:07.020 --> 00:02:09.860
+Xong thì gạt hai ngõ vào sang DC.
+
+32
+00:02:11.660 --> 00:02:17.117
+Điện áp ngược hơn bốn vôn, nên kênh một đặt một vôn mỗi ô để đủ chỗ phía bên trái.
+
+33
+00:02:17.117 --> 00:02:19.027
+Kênh hai đặt hai vôn mỗi ô.
+
+34
+00:02:19.027 --> 00:02:23.380
+Với điện trở một ki lô ôm, mỗi ô dọc là hai mi li ampe.
+
+35
+00:02:25.620 --> 00:02:28.902
+Kênh hai đo đầu thấp của điện trở nên bị ngược dấu.
+
+36
+00:02:28.902 --> 00:02:32.190
+Kéo núm vị trí có chữ đảo kênh ở kênh hai.
+
+37
+00:02:32.190 --> 00:02:36.067
+Giáo trình ghi đảo kênh A, vì hình vẽ dùng máy đời khác.
+
+38
+00:02:36.067 --> 00:02:40.640
+Trên máy ở lớp, chữ đảo kênh in ngay tại núm của kênh hai.
+
+39
+00:02:42.860 --> 00:02:44.419
+Tính trước hai đỉnh dòng.
+
+40
+00:02:44.419 --> 00:02:51.903
+Nhánh thuận lấy tám phẩy bốn chín trừ không phẩy bảy, chia một ki lô ôm, được bảy phẩy bảy chín mi li ampe.
+
+41
+00:02:51.903 --> 00:02:56.840
+Ở thang hai mi li ampe mỗi ô, vệt cao khoảng ba phẩy chín ô.
+
+42
+00:02:59.460 --> 00:03:07.447
+Nhánh ngược lấy tám phẩy bốn chín trừ bốn phẩy bảy, chia một ki lô ôm, được ba phẩy bảy chín mi li ampe.
+
+43
+00:03:07.447 --> 00:03:10.236
+Vệt xuống thấp khoảng một phẩy chín ô.
+
+44
+00:03:10.236 --> 00:03:14.510
+Vậy nhánh ngược ngắn hơn nhánh thuận, điều này là bình thường.
+
+45
+00:03:17.140 --> 00:03:19.495
+Kiểm tra lại dây rồi bật nguồn.
+
+46
+00:03:19.495 --> 00:03:24.766
+Chấm sáng quét từ nhánh ngược, qua gốc, sang nhánh thuận, năm mươi lần mỗi giây.
+
+47
+00:03:24.766 --> 00:03:28.103
+Vì vậy mắt thấy một đường liền có hai chỗ gập.
+
+48
+00:03:28.103 --> 00:03:31.950
+Đoạn nằm ngang ở giữa là lúc Zener chưa dẫn.
+
+49
+00:03:34.580 --> 00:03:35.980
+Đọc bên phải trước.
+
+50
+00:03:35.980 --> 00:03:38.827
+Đoạn dốc cách tâm khoảng không phẩy bảy ô.
+
+51
+00:03:38.827 --> 00:03:42.273
+Nhân với một vôn mỗi ô được không phẩy bảy vôn.
+
+52
+00:03:42.273 --> 00:03:47.020
+Phần này gần giống con diode chỉnh lưu đã đo ở tập mười sáu.
+
+53
+00:03:49.420 --> 00:03:50.680
+Giờ đọc bên trái.
+
+54
+00:03:50.680 --> 00:03:55.083
+Đáy của vệt cách tâm bốn phẩy hai ô, tức là bốn phẩy hai vôn.
+
+55
+00:03:55.083 --> 00:03:58.601
+Thấp xuống khoảng hai ô, tức là bốn mi li ampe.
+
+56
+00:03:58.601 --> 00:04:03.390
+Ghi cả hai số này đi cùng nhau, vì điện áp Zener phụ thuộc vào dòng.
+
+57
+00:04:06.220 --> 00:04:09.582
+Mạch mô phỏng M không năm giữ mass ở chốt không.
+
+58
+00:04:09.582 --> 00:04:15.751
+Tại đỉnh âm, kênh một đọc âm tám phẩy hai tám vôn, kênh hai âm bốn phẩy không bảy vôn.
+
+59
+00:04:15.751 --> 00:04:22.160
+Lấy hiệu, điện áp ngược là bốn phẩy hai mốt vôn, tại dòng bốn phẩy không bảy mi li ampe.
+
+60
+00:04:25.180 --> 00:04:27.756
+Đây là câu trả lời cho câu hỏi đầu bài.
+
+61
+00:04:27.756 --> 00:04:32.051
+Con số bốn phẩy bảy vôn được đo ở năm mươi ba mi li ampe.
+
+62
+00:04:32.051 --> 00:04:37.466
+Mạch của mình chỉ cho khoảng bốn mi li ampe, nhỏ hơn mười ba lần.
+
+63
+00:04:37.466 --> 00:04:40.083
+Dòng nhỏ hơn thì điện áp thấp hơn.
+
+64
+00:04:40.083 --> 00:04:42.220
+Zener không hỏng, phép đo cũng không sai.
+
+65
+00:04:45.260 --> 00:04:47.392
+Kiểm tra công suất tại đỉnh âm.
+
+66
+00:04:47.392 --> 00:04:54.091
+Bốn phẩy hai mốt vôn nhân bốn phẩy không bảy mi li ampe, được khoảng mười bảy phẩy một mi li oát.
+
+67
+00:04:54.091 --> 00:04:56.811
+So với giới hạn một oát thì rất nhỏ.
+
+68
+00:04:56.811 --> 00:05:01.050
+Vì vậy phải luôn có điện trở, bỏ nó đi là Zener cháy.
+
+69
+00:05:03.660 --> 00:05:05.580
+Đặt ba đặc tuyến cạnh nhau.
+
+70
+00:05:05.580 --> 00:05:10.000
+Diode chỉnh lưu và Zener cùng dẫn thuận quanh không phẩy bảy vôn.
+
+71
+00:05:10.000 --> 00:05:12.680
+LED đỏ cần tới một phẩy tám vôn.
+
+72
+00:05:12.680 --> 00:05:18.200
+Ở chiều ngược, trong khoảng đo này chỉ Zener dẫn, quanh bốn phẩy hai vôn.
+
+73
+00:05:21.020 --> 00:05:23.447
+Gom kết quả ba tập vào một bảng.
+
+74
+00:05:23.447 --> 00:05:28.725
+Mỗi hàng một linh kiện, gồm điện áp gối, điểm dẫn ngược và hai thang đã dùng.
+
+75
+00:05:28.725 --> 00:05:33.720
+Khi làm thật, thay bằng số đo của bạn và ghi rõ giá trị điện trở.
+
+76
+00:05:36.540 --> 00:05:37.800
+Ba lỗi hay gặp.
+
+77
+00:05:37.800 --> 00:05:42.654
+Một, chỉ thấy nhánh thuận, vì còn quên diode chặn của bài LED trong mạch.
+
+78
+00:05:42.654 --> 00:05:47.157
+Hai, vệt bị cắt ở mép trái, vì kênh một để thang quá nhỏ.
+
+79
+00:05:47.157 --> 00:05:50.950
+Ba, hai nhánh lộn ngược lên xuống, vì quên đảo kênh hai.
+
+80
+00:05:53.780 --> 00:05:55.913
+Vẽ vệt vào hình hai gạch sáu.
+
+81
+00:05:55.913 --> 00:06:00.340
+Đặt gốc ở giữa, trục ngang ghi vôn, trục dọc ghi mi li ampe.
+
+82
+00:06:00.340 --> 00:06:06.230
+Đánh dấu điện áp gối bên phải, điện áp Zener bên trái, và ghi dòng tại điểm bạn đọc.
+
+83
+00:06:09.060 --> 00:06:10.889
+Bạn thử trả lời ba câu.
+
+84
+00:06:10.889 --> 00:06:13.301
+Vì sao mạch này không có diode chặn?
+
+85
+00:06:13.301 --> 00:06:17.342
+Vì sao đo được bốn phẩy hai vôn mà nhãn ghi bốn phẩy bảy?
+
+86
+00:06:17.342 --> 00:06:20.115
+Bỏ điện trở đi thì chuyện gì xảy ra?
+
+87
+00:06:20.115 --> 00:06:23.490
+Xong Bài hai rồi, tập sau mình sang chỉnh lưu.

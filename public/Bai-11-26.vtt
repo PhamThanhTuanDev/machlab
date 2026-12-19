@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.527
+Tập trước mình có NAND và NOR, cả hai đều là cổng đảo.
+
+2
+00:00:04.527 --> 00:00:06.950
+Vậy đảo thêm một lần nữa thì sao?
+
+3
+00:00:06.950 --> 00:00:09.513
+Chỉ cần gắn cổng NOT vào phía sau.
+
+4
+00:00:09.513 --> 00:00:13.860
+Hôm nay mình lắp hai mạch ba transistor và tìm tên của chúng.
+
+5
+00:00:15.660 --> 00:00:16.620
+Mạch thứ nhất.
+
+6
+00:00:16.620 --> 00:00:20.869
+Bên trái là Q một và Q hai mắc song song, đúng cổng NOR đã học.
+
+7
+00:00:20.869 --> 00:00:23.440
+Nút ra của tầng này mình gọi là N.
+
+8
+00:00:23.440 --> 00:00:29.580
+Từ N, tín hiệu qua mười ki lô ôm vào cực B của Q ba, LED chuyển sang đầu ra của Q ba.
+
+9
+00:00:32.180 --> 00:00:34.202
+Trước khi bật điện, hãy đoán.
+
+10
+00:00:34.202 --> 00:00:35.980
+N bằng HOẶC rồi đảo.
+
+11
+00:00:35.980 --> 00:00:38.226
+Tầng hai đảo N thêm lần nữa.
+
+12
+00:00:38.226 --> 00:00:41.586
+Hai lần đảo triệt tiêu nhau, còn lại đúng phép HOẶC.
+
+13
+00:00:41.586 --> 00:00:45.710
+Mình đoán đây là cổng OR, giờ đi kiểm từng trường hợp.
+
+14
+00:00:48.340 --> 00:00:49.851
+Cho A và B bằng không.
+
+15
+00:00:49.851 --> 00:00:52.621
+Q một và Q hai cùng ngắt, nút N lên cao.
+
+16
+00:00:52.621 --> 00:00:58.170
+N cao đẩy dòng vào cực B của Q ba, Q ba bão hòa và kéo ngõ ra xuống. LED tắt.
+
+17
+00:01:00.380 --> 00:01:01.580
+Đổi B thành một.
+
+18
+00:01:01.580 --> 00:01:04.024
+Q hai dẫn, kéo N xuống gần không.
+
+19
+00:01:04.024 --> 00:01:06.357
+Q ba mất dòng ở cực B nên ngắt.
+
+20
+00:01:06.357 --> 00:01:12.550
+Dòng từ ba trăm ba mươi ôm bên phải đi qua LED, đèn sáng với chín phẩy ba bảy mi li ampe.
+
+21
+00:01:14.780 --> 00:01:17.938
+Một không thì Q một kéo N xuống, đèn sáng.
+
+22
+00:01:17.938 --> 00:01:20.956
+Một một thì cả hai cùng kéo, đèn cũng sáng.
+
+23
+00:01:20.956 --> 00:01:24.570
+Vậy chỉ cần có một ngõ vào bằng một, đèn đã sáng.
+
+24
+00:01:26.780 --> 00:01:29.096
+Lập bảng có thêm cột N ở giữa.
+
+25
+00:01:29.096 --> 00:01:32.569
+Cột N là bảng NOR, cột ngõ ra ngược lại từng hàng.
+
+26
+00:01:32.569 --> 00:01:34.784
+Ngõ ra bằng không chỉ ở hàng đầu.
+
+27
+00:01:34.784 --> 00:01:37.460
+Đúng như đã đoán, đây là cổng OR.
+
+28
+00:01:40.460 --> 00:01:44.468
+Tập trước, mức cao chỉ có một phẩy chín vôn vì LED ghim.
+
+29
+00:01:44.468 --> 00:01:46.435
+Bây giờ N không gắn LED.
+
+30
+00:01:46.435 --> 00:01:56.130
+Dòng vào cực B bằng năm trừ không phẩy bảy lăm, chia cho ba trăm ba mươi cộng mười nghìn ôm, được khoảng không phẩy bốn một mi li ampe.
+
+31
+00:01:58.940 --> 00:02:03.962
+Dòng đó đi qua ba trăm ba mươi ôm, làm rơi khoảng không phẩy một bốn vôn.
+
+32
+00:02:03.962 --> 00:02:08.538
+Vậy N còn năm trừ không phẩy một bốn, bằng bốn phẩy tám sáu vôn.
+
+33
+00:02:08.538 --> 00:02:12.810
+Đo ở N thấy gần năm vôn là đúng, không phải mạch hỏng.
+
+34
+00:02:15.420 --> 00:02:17.753
+Kiểm tra Q ba có bão hòa không.
+
+35
+00:02:17.753 --> 00:02:23.295
+Dòng C khoảng mười bốn phẩy tám mi li ampe, chia không phẩy bốn một, được ba mươi sáu.
+
+36
+00:02:23.295 --> 00:02:27.670
+Nhỏ hơn bảy mươi là độ lợi thấp nhất của C một tám một năm.
+
+37
+00:02:27.670 --> 00:02:29.680
+Vậy Q ba bão hòa tốt.
+
+38
+00:02:32.300 --> 00:02:34.321
+Mạch thứ hai chỉ đổi tầng đầu.
+
+39
+00:02:34.321 --> 00:02:37.119
+Q một chồng lên Q hai, đúng cổng NAND.
+
+40
+00:02:37.119 --> 00:02:41.270
+Tầng sau vẫn là Q ba với mười ki lô ôm và LED như cũ.
+
+41
+00:02:41.270 --> 00:02:43.820
+Bạn thử đoán tên trước khi nghe tiếp.
+
+42
+00:02:46.820 --> 00:02:49.217
+Ba trường hợp đầu có chung một lý do.
+
+43
+00:02:49.217 --> 00:02:52.616
+Thiếu một ngõ vào thì đường qua Q một, Q hai vẫn hở.
+
+44
+00:02:52.616 --> 00:02:57.910
+N giữ mức cao, Q ba bão hòa và kéo ngõ ra xuống. LED tắt cả ba lần.
+
+45
+00:03:00.140 --> 00:03:01.919
+Cả hai ngõ vào bằng một.
+
+46
+00:03:01.919 --> 00:03:04.885
+Q một và Q hai cùng dẫn, N xuống thấp.
+
+47
+00:03:04.885 --> 00:03:07.851
+Q ba ngắt, dòng đi qua LED và đèn sáng.
+
+48
+00:03:07.851 --> 00:03:10.780
+Trong bốn trường hợp, chỉ trường hợp này sáng.
+
+49
+00:03:13.020 --> 00:03:13.900
+Lập bảng.
+
+50
+00:03:13.900 --> 00:03:16.423
+Cột N là NAND, cột ngõ ra đảo lại.
+
+51
+00:03:16.423 --> 00:03:19.509
+Ngõ ra bằng một chỉ khi cả hai ngõ vào bằng một.
+
+52
+00:03:19.509 --> 00:03:22.590
+Đó là phép VÀ, vậy mạch này là cổng AND.
+
+53
+00:03:25.620 --> 00:03:27.228
+Viết bằng công thức cho gọn.
+
+54
+00:03:27.228 --> 00:03:30.177
+A cộng B, gạch hai lần, còn lại A cộng B.
+
+55
+00:03:30.177 --> 00:03:33.126
+A nhân B, gạch hai lần, còn lại A nhân B.
+
+56
+00:03:33.126 --> 00:03:35.530
+Đảo hai lần là trở về như cũ.
+
+57
+00:03:38.340 --> 00:03:40.378
+Xếp cả bốn cổng vào một bảng.
+
+58
+00:03:40.378 --> 00:03:43.872
+Cột NAND ngược với cột AND, cột NOR ngược với cột OR.
+
+59
+00:03:43.872 --> 00:03:48.500
+Bạn chỉ cần nhớ AND và OR, rồi đảo lại là có hai cổng kia.
+
+60
+00:03:51.740 --> 00:03:54.243
+Mạch hai tầng mà sai thì dò từ giữa.
+
+61
+00:03:54.243 --> 00:03:55.703
+Đo nút N trước.
+
+62
+00:03:55.703 --> 00:03:58.467
+N sai so với bảng thì lỗi nằm ở tầng một.
+
+63
+00:03:58.467 --> 00:04:01.631
+N đúng mà ngõ ra sai thì lỗi nằm ở tầng hai.
+
+64
+00:04:01.631 --> 00:04:04.040
+Một phép đo đã loại được nửa mạch.
+
+65
+00:04:06.860 --> 00:04:09.045
+Tầng đảo còn có ích ở chỗ khác.
+
+66
+00:04:09.045 --> 00:04:12.971
+LED cần hơn chín mi li ampe, việc đó giao cho Q ba.
+
+67
+00:04:12.971 --> 00:04:18.675
+Tầng đầu chỉ cấp không phẩy bốn một mi li ampe, nên mức cao của N giữ gần năm vôn.
+
+68
+00:04:18.675 --> 00:04:21.240
+Vi mạch thật cũng có tầng ra riêng.
+
+69
+00:04:24.060 --> 00:04:25.140
+Ba lỗi hay gặp.
+
+70
+00:04:25.140 --> 00:04:30.635
+Một, quên dây nối từ N sang điện trở mười ki lô ôm, Q ba luôn ngắt nên đèn luôn sáng.
+
+71
+00:04:30.635 --> 00:04:32.598
+Hai, để sót LED ở nút N.
+
+72
+00:04:32.598 --> 00:04:35.500
+Ba, quên nối cực E của Q ba xuống mass.
+
+73
+00:04:38.300 --> 00:04:40.112
+Bạn thử trả lời ba câu.
+
+74
+00:04:40.112 --> 00:04:44.340
+Trong mạch OR, khi A và B bằng không thì N cao hay thấp?
+
+75
+00:04:44.340 --> 00:04:47.058
+Đèn luôn sáng thì nên đo chỗ nào trước?
+
+76
+00:04:47.058 --> 00:04:50.362
+Thêm một tầng đảo nữa sau cổng AND thì được cổng gì?
+
+77
+00:04:50.362 --> 00:04:53.660
+Tập sau, mình làm hai LED thay nhau nháy.
