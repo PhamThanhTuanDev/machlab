@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:02.864
+Đồng hồ điện tử đếm giây bằng gì?
+
+2
+00:00:02.864 --> 00:00:06.388
+Bằng những con IC đếm như bảy bốn LS chín mươi.
+
+3
+00:00:06.388 --> 00:00:09.173
+Nó đếm từ không đến chín rồi quay về không.
+
+4
+00:00:09.173 --> 00:00:11.877
+Đổi vài sợi dây, nó chỉ đếm đến năm.
+
+5
+00:00:11.877 --> 00:00:14.240
+Đây là tập cuối của loạt bài.
+
+6
+00:00:16.060 --> 00:00:17.637
+Cẩn thận ngay từ đầu.
+
+7
+00:00:17.637 --> 00:00:25.303
+Bảy bốn LS chín mươi lấy nguồn ở chân năm và mass ở chân mười, không phải mười bốn và bảy như các cổng logic.
+
+8
+00:00:25.303 --> 00:00:28.310
+Cắm theo thói quen có thể làm hỏng IC.
+
+9
+00:00:31.140 --> 00:00:35.275
+Xung vào có hai chân: mười bốn cho tầng A, một cho tầng B.
+
+10
+00:00:35.275 --> 00:00:40.025
+Ngõ ra QA chân mười hai, QB chân chín, QC chân tám, QD chân mười một.
+
+11
+00:00:40.025 --> 00:00:42.153
+Chân hai, ba để xóa về không.
+
+12
+00:00:42.153 --> 00:00:44.520
+Chân sáu, bảy để đặt lên chín.
+
+13
+00:00:47.740 --> 00:00:49.830
+Bên trong có hai bộ đếm riêng.
+
+14
+00:00:49.830 --> 00:00:52.219
+Tầng A chia hai, tầng B chia năm.
+
+15
+00:00:52.219 --> 00:00:56.040
+Muốn đếm mười, ta nối QA ở chân mười hai về chân một.
+
+16
+00:00:56.040 --> 00:00:57.553
+Hai nhân năm bằng mười.
+
+17
+00:00:57.553 --> 00:01:00.540
+Quên sợi dây này, chỉ có QA nhấp nháy.
+
+18
+00:01:03.340 --> 00:01:05.899
+Bốn đèn có trọng số tám, bốn, hai, một.
+
+19
+00:01:05.899 --> 00:01:09.095
+Cộng trọng số của các đèn đang sáng là ra số.
+
+20
+00:01:09.095 --> 00:01:12.540
+Ví dụ chỉ QC và QA sáng: bốn cộng một bằng năm.
+
+21
+00:01:12.540 --> 00:01:15.150
+Nhớ xếp QD bên trái, QA bên phải.
+
+22
+00:01:18.180 --> 00:01:19.540
+Lắp mạch đếm mười.
+
+23
+00:01:19.540 --> 00:01:21.466
+Xung một héc vào chân mười bốn.
+
+24
+00:01:21.466 --> 00:01:23.517
+Nối chân mười hai với chân một.
+
+25
+00:01:23.517 --> 00:01:29.493
+Bốn chân hai, ba, sáu, bảy đều xuống mass, để IC không bị xóa hay bị đặt lên chín.
+
+26
+00:01:29.493 --> 00:01:32.480
+Mỗi ngõ ra qua một ki lô ôm tới LED.
+
+27
+00:01:35.500 --> 00:01:38.062
+Xung phải nằm giữa không và năm vôn.
+
+28
+00:01:38.062 --> 00:01:42.565
+Trên máy phát, đặt năm vôn đỉnh đỉnh, offset hai phẩy năm vôn.
+
+29
+00:01:42.565 --> 00:01:45.947
+Xem trên máy hiện sóng trước rồi mới nối vào IC.
+
+30
+00:01:45.947 --> 00:01:50.490
+Bạn cũng có thể dùng xung từ mạch năm năm năm ở tập trước.
+
+31
+00:01:53.300 --> 00:01:56.394
+Bảy bốn LS chín mươi đếm ở cạnh xuống.
+
+32
+00:01:56.394 --> 00:01:58.394
+Xung đi lên thì chưa có gì.
+
+33
+00:01:58.394 --> 00:02:02.497
+Đúng lúc xung rơi từ năm vôn về không, số mới tăng một.
+
+34
+00:02:02.497 --> 00:02:06.880
+Trong datasheet, vòng tròn nhỏ ở ngõ xung chính là dấu hiệu này.
+
+35
+00:02:09.500 --> 00:02:11.612
+Cho mạch chạy và nhìn bốn đèn.
+
+36
+00:02:11.612 --> 00:02:15.050
+Không, một, hai, ba, bốn, năm, sáu, bảy, tám, chín.
+
+37
+00:02:15.050 --> 00:02:18.509
+Sau số chín, cả bốn đèn cùng tắt, quay về không.
+
+38
+00:02:18.509 --> 00:02:22.630
+Mô phỏng M năm mươi hai cho đúng mười trạng thái này.
+
+39
+00:02:25.460 --> 00:02:29.510
+Ghi bảng, mỗi xung một hàng, đúng thứ tự QD, QC, QB, QA.
+
+40
+00:02:29.510 --> 00:02:30.980
+Có mười hàng từ không đến chín.
+
+41
+00:02:30.980 --> 00:02:36.260
+Các tổ hợp từ mười đến mười lăm không nằm trong vòng đếm này.
+
+42
+00:02:39.460 --> 00:02:41.998
+Vẽ bốn ngõ ra thẳng cột dưới xung vào.
+
+43
+00:02:41.998 --> 00:02:45.382
+QA đổi ở mỗi cạnh xuống, nên tần số bằng một nửa.
+
+44
+00:02:45.382 --> 00:02:49.330
+QD chỉ lên ở số tám và chín, cứ mười xung mới lặp lại.
+
+45
+00:02:49.330 --> 00:02:52.410
+Vào một héc thì QD ra không phẩy một héc.
+
+46
+00:02:55.420 --> 00:02:58.568
+Giờ muốn đếm sáu trạng thái, từ không đến năm.
+
+47
+00:02:58.568 --> 00:03:02.007
+Ý tưởng: vừa chạm số sáu thì xóa ngay về không.
+
+48
+00:03:02.007 --> 00:03:07.490
+Số sáu viết nhị phân là không một một không, tức QC và QB cùng bằng một.
+
+49
+00:03:10.300 --> 00:03:12.311
+Tháo chân hai và ba khỏi mass.
+
+50
+00:03:12.311 --> 00:03:14.742
+Nối QB, chân chín, về chân hai.
+
+51
+00:03:14.742 --> 00:03:16.352
+Nối QC, chân tám, về chân ba.
+
+52
+00:03:16.352 --> 00:03:21.910
+IC chỉ xóa khi cả hai chân này cùng bằng một, đúng vào lúc chạm số sáu.
+
+53
+00:03:24.940 --> 00:03:26.962
+Kiểm tra xem có xóa nhầm không.
+
+54
+00:03:26.962 --> 00:03:29.424
+Số hai và ba chỉ có QB bằng một.
+
+55
+00:03:29.424 --> 00:03:31.946
+Số bốn và năm chỉ có QC bằng một.
+
+56
+00:03:31.946 --> 00:03:33.907
+Chỉ số sáu mới đủ cả hai.
+
+57
+00:03:33.907 --> 00:03:37.250
+Vậy số sáu chỉ hiện trong chớp mắt rồi về không.
+
+58
+00:03:40.060 --> 00:03:43.681
+Cho chạy: không, một, hai, ba, bốn, năm, rồi về không.
+
+59
+00:03:43.681 --> 00:03:45.470
+Đếm được đúng sáu trạng thái.
+
+60
+00:03:45.470 --> 00:03:53.050
+Ghép một bộ đếm mười cho hàng đơn vị với một bộ đếm sáu cho hàng chục, ta đếm được sáu mươi giây.
+
+61
+00:03:55.860 --> 00:04:00.218
+Trong phần mềm mô phỏng, mạch lúc đầu về không ngay sau số ba.
+
+62
+00:04:00.218 --> 00:04:05.685
+Phải thêm một ki lô ôm và mười mi crô pha ra trên đường QC mới đếm đủ.
+
+63
+00:04:05.685 --> 00:04:08.141
+Đó là cách chữa riêng của mô phỏng.
+
+64
+00:04:08.141 --> 00:04:10.550
+Mạch thật hãy thử nối thẳng trước.
+
+65
+00:04:13.380 --> 00:04:14.740
+Áp dụng cho số khác.
+
+66
+00:04:14.740 --> 00:04:20.576
+Đếm tám trạng thái thì xóa ở số tám, chỉ có QD bằng một, nên nối QD về cả hai chân xóa.
+
+67
+00:04:20.576 --> 00:04:24.990
+Đếm chín thì xóa ở số chín, nối QD và QA về hai chân xóa.
+
+68
+00:04:28.020 --> 00:04:29.280
+Ba lỗi hay gặp.
+
+69
+00:04:29.280 --> 00:04:32.792
+Mạch đứng ở số chín, chân sáu và bảy đang thả nổi.
+
+70
+00:04:32.792 --> 00:04:35.938
+Đứng ở số không, chân hai và ba đang thả nổi.
+
+71
+00:04:35.938 --> 00:04:40.010
+Chỉ có QA nháy, thiếu dây từ chân mười hai về chân một.
+
+72
+00:04:43.020 --> 00:04:50.308
+Vậy là xong cả chặng đường, từ đo điện trở, diode, transistor, nguồn ổn áp, op amp cho đến bộ đếm.
+
+73
+00:04:50.308 --> 00:04:55.054
+Thói quen quan trọng nhất là tính trước, đo sau, rồi giải thích chỗ lệch.
+
+74
+00:04:55.054 --> 00:04:57.670
+Nhớ ghi số đo thật của bạn nhé.
+
+75
+00:05:00.300 --> 00:05:01.540
+Ba câu cuối cùng.
+
+76
+00:05:01.540 --> 00:05:04.791
+Nguồn của bảy bốn LS chín mươi ở chân nào?
+
+77
+00:05:04.791 --> 00:05:07.318
+Vì sao đếm sáu lại nối QB và QC về chân xóa?
+
+78
+00:05:07.318 --> 00:05:11.020
+Mạch đứng mãi ở số chín thì soát chân nào?
+
+79
+00:05:11.020 --> 00:05:13.710
+Chúc bạn làm thí nghiệm vui và thi tốt.

@@ -1,0 +1,301 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.402
+Mạch tập trước đặt transistor nối tiếp với tải.
+
+2
+00:00:03.402 --> 00:00:07.196
+Hôm nay ta làm ngược lại, đặt nó song song.
+
+3
+00:00:07.196 --> 00:00:12.255
+Tải lấy ít thì transistor xả nhiều, tải lấy nhiều thì transistor xả ít.
+
+4
+00:00:12.255 --> 00:00:16.180
+Tổng dòng gần như không đổi, nên điện áp đứng yên.
+
+5
+00:00:18.020 --> 00:00:19.812
+Nhìn hình mười hai gạch sáu.
+
+6
+00:00:19.812 --> 00:00:24.236
+Mọi dòng đều phải đi qua điện trở hai trăm hai mươi ôm.
+
+7
+00:00:24.236 --> 00:00:27.898
+Sau đó chia ba: qua Zener, qua transistor T mười một và qua tải.
+
+8
+00:00:27.898 --> 00:00:32.320
+Zener nối từ ngõ ra về cực B, đầu K ở phía ngõ ra.
+
+9
+00:00:34.940 --> 00:00:37.459
+Đi từ ngõ ra xuống mass theo nhánh Zener.
+
+10
+00:00:37.459 --> 00:00:41.284
+Qua Zener mất V Z, rồi qua mối nối B E mất V B E.
+
+11
+00:00:41.284 --> 00:00:43.748
+Vậy ngõ ra bằng V Z cộng V B E.
+
+12
+00:00:43.748 --> 00:00:47.360
+Nhớ nhé, mạch nối tiếp là trừ, mạch song song là cộng.
+
+13
+00:00:49.980 --> 00:00:54.171
+Trong hình, Zener là ba vôn nên ngõ ra khoảng ba phẩy bảy.
+
+14
+00:00:54.171 --> 00:01:00.062
+Mô phỏng M ba mươi mốt dùng loại bốn phẩy bảy vôn, ngõ ra gần bốn phẩy tám lăm vôn.
+
+15
+00:01:00.062 --> 00:01:03.950
+Vào lớp, xem Zener thật ghi bao nhiêu rồi tính lại.
+
+16
+00:01:06.580 --> 00:01:08.496
+Giả sử ngõ ra nhích lên.
+
+17
+00:01:08.496 --> 00:01:13.266
+Zener giữ áp trên nó gần như cố định, nên cực B nhích lên theo.
+
+18
+00:01:13.266 --> 00:01:17.438
+Transistor dẫn mạnh hơn, hút thêm dòng qua hai trăm hai mươi ôm.
+
+19
+00:01:17.438 --> 00:01:21.530
+Điện áp rơi trên điện trở tăng, kéo ngõ ra xuống lại.
+
+20
+00:01:24.340 --> 00:01:30.110
+Điện trở mười ki lô ôm từ cực B xuống mass cho dòng rò của Zener một lối đi.
+
+21
+00:01:30.110 --> 00:01:33.330
+Nhờ vậy, khi ngõ ra còn thấp, transistor ngắt hẳn.
+
+22
+00:01:33.330 --> 00:01:38.860
+Khi mạch chạy, dòng qua nó chỉ bằng không phẩy bảy vôn chia mười ki lô ôm.
+
+23
+00:01:41.300 --> 00:01:42.540
+Tắt nguồn rồi lắp.
+
+24
+00:01:42.540 --> 00:01:47.125
+Que đen của đồng hồ số ở mass, que đỏ đo ngõ vào rồi ngõ ra.
+
+25
+00:01:47.125 --> 00:01:50.329
+Đồng hồ kim chèn nối tiếp với Zener để đo dòng.
+
+26
+00:01:50.329 --> 00:01:53.210
+Sau đó chỉnh nguồn tăng dần từ năm vôn.
+
+27
+00:01:55.620 --> 00:01:58.287
+Số mô phỏng với tải mười ki lô ôm.
+
+28
+00:01:58.287 --> 00:02:04.695
+Ngõ vào đi từ năm lên mười hai vôn, ngõ ra chỉ đi từ bốn phẩy sáu tám lên bốn phẩy tám lăm.
+
+29
+00:02:04.695 --> 00:02:09.180
+Ngõ vào tăng bảy vôn mà ngõ ra chỉ tăng không phẩy một bảy vôn.
+
+30
+00:02:12.220 --> 00:02:14.383
+Tính dòng tổng tại mười hai vôn.
+
+31
+00:02:14.383 --> 00:02:23.122
+Lấy mười hai trừ bốn phẩy tám lăm, còn bảy phẩy mười lăm vôn, chia hai trăm hai mươi ôm, được ba mươi hai phẩy năm mi li ampe.
+
+32
+00:02:23.122 --> 00:02:27.000
+Trong khi tải chỉ cần chưa tới nửa mi li ampe.
+
+33
+00:02:29.820 --> 00:02:32.160
+Định luật Kirchhoff tại nút ngõ ra.
+
+34
+00:02:32.160 --> 00:02:39.290
+Lấy ba mươi hai phẩy năm, trừ dòng tải không phẩy bốn tám lăm, trừ dòng Zener không phẩy ba hai ba.
+
+35
+00:02:39.290 --> 00:02:44.540
+Còn lại ba mươi mốt phẩy bảy mi li ampe, tất cả đi qua transistor.
+
+36
+00:02:47.380 --> 00:02:48.400
+Tính công suất.
+
+37
+00:02:48.400 --> 00:02:51.940
+Transistor tỏa một trăm năm mươi bốn mi li oát.
+
+38
+00:02:51.940 --> 00:03:00.728
+Điện trở hai trăm hai mươi ôm tỏa hai trăm ba mươi hai mi li oát, gần chạm mức hai trăm năm mươi của loại một phần tư oát.
+
+39
+00:03:00.728 --> 00:03:04.030
+Đừng để lâu ở mười hai vôn, và đừng chạm tay.
+
+40
+00:03:07.060 --> 00:03:09.464
+Bây giờ để sáu vôn và thay tải.
+
+41
+00:03:09.464 --> 00:03:16.635
+Từ mười ki lô ôm xuống một ki lô ôm, ngõ ra chỉ đi từ bốn phẩy bảy bốn xuống bốn phẩy sáu chín vôn.
+
+42
+00:03:16.635 --> 00:03:20.540
+Dòng tải tăng thì dòng qua transistor giảm đúng phần đó.
+
+43
+00:03:23.340 --> 00:03:27.203
+Nhìn thanh dòng tổng, gần sáu mi li ampe ở cả ba mức.
+
+44
+00:03:27.203 --> 00:03:30.281
+Với mười ki lô ôm, gần hết đi qua transistor.
+
+45
+00:03:30.281 --> 00:03:37.180
+Với một ki lô ôm, tải lấy bốn phẩy sáu chín mi li ampe, transistor chỉ còn hơn một mi li ampe.
+
+46
+00:03:39.980 --> 00:03:44.372
+Thay tải một trăm ôm, ngõ ra tụt còn một phẩy tám bảy vôn.
+
+47
+00:03:44.372 --> 00:03:48.497
+Áp này không đủ cho Zener, nên Zener và transistor cùng ngắt.
+
+48
+00:03:48.497 --> 00:03:53.730
+Mạch chỉ còn là cầu chia áp giữa hai trăm hai mươi ôm và một trăm ôm.
+
+49
+00:03:56.340 --> 00:03:58.630
+Kiểm tra bằng công thức cầu chia.
+
+50
+00:03:58.630 --> 00:04:05.862
+Sáu vôn nhân một trăm, chia cho hai trăm hai mươi cộng một trăm, được một phẩy tám bảy lăm vôn.
+
+51
+00:04:05.862 --> 00:04:07.952
+Mô phỏng đọc một phẩy tám bảy.
+
+52
+00:04:07.952 --> 00:04:10.250
+Vậy đúng là transistor đã ngắt.
+
+53
+00:04:12.860 --> 00:04:15.450
+Tải nhỏ nhất còn giữ được là bao nhiêu?
+
+54
+00:04:15.450 --> 00:04:20.000
+Ở sáu vôn, điện trở cấp tối đa năm phẩy bảy ba mi li ampe.
+
+55
+00:04:20.000 --> 00:04:24.547
+Lấy bốn phẩy bảy bốn chia cho dòng đó, được khoảng tám trăm ba mươi ôm.
+
+56
+00:04:24.547 --> 00:04:27.360
+Nhỏ hơn mức này, mạch mất ổn áp.
+
+57
+00:04:30.380 --> 00:04:37.729
+Nếu lỡ chập ngõ ra, hai trăm hai mươi ôm chặn dòng ở hai mươi bảy mi li ampe, transistor không sao.
+
+58
+00:04:37.729 --> 00:04:39.522
+Đây là điểm hơn mạch nối tiếp.
+
+59
+00:04:39.522 --> 00:04:45.230
+Nhưng ở mười hai vôn, điện trở phải chịu hơn sáu trăm mi li oát, nó sẽ cháy.
+
+60
+00:04:48.060 --> 00:04:49.460
+So sánh hai mạch.
+
+61
+00:04:49.460 --> 00:04:55.461
+Mạch song song luôn hút gần như cùng một dòng, kể cả khi không có tải, nên hao điện.
+
+62
+00:04:55.461 --> 00:04:59.644
+Mạch nối tiếp chỉ lấy dòng tải cần, nhưng sợ chập ngõ ra.
+
+63
+00:04:59.644 --> 00:05:02.800
+Vì vậy nguồn dòng lớn thường dùng nối tiếp.
+
+64
+00:05:05.420 --> 00:05:08.349
+Giáo trình hỏi muốn đổi điện áp ra thì đổi gì.
+
+65
+00:05:08.349 --> 00:05:12.072
+Trả lời: thay Zener, vì ngõ ra bằng V Z cộng V B E.
+
+66
+00:05:12.072 --> 00:05:19.050
+Đổi điện trở hai trăm hai mươi ôm chỉ làm thay đổi khả năng cấp dòng, không đổi điện áp ổn áp.
+
+67
+00:05:21.660 --> 00:05:23.000
+Ba lỗi hay gặp.
+
+68
+00:05:23.000 --> 00:05:26.687
+Ngõ ra chỉ khoảng một phẩy bốn vôn, Zener cắm ngược.
+
+69
+00:05:26.687 --> 00:05:30.945
+Ngõ ra gần bằng ngõ vào, nhánh transistor hoặc Zener bị hở.
+
+70
+00:05:30.945 --> 00:05:35.380
+Điện trở nóng bất thường, tắt nguồn ngay và soát lại trị số.
+
+71
+00:05:38.220 --> 00:05:39.873
+Bạn thử trả lời ba câu.
+
+72
+00:05:39.873 --> 00:05:42.769
+Vì sao công thức ở đây là cộng V B E?
+
+73
+00:05:42.769 --> 00:05:45.228
+Khi tải lấy thêm dòng, dòng nào giảm đi?
+
+74
+00:05:45.228 --> 00:05:48.165
+Vì sao tải một trăm ôm làm mạch mất ổn áp?
+
+75
+00:05:48.165 --> 00:05:51.650
+Tập sau, ta gom tất cả vào một con IC ba chân.

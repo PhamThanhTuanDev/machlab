@@ -1,0 +1,277 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:05.210
+Muốn một xung nhịp đều đặn mỗi giây mà không có máy phát sóng thì làm sao?
+
+2
+00:00:05.210 --> 00:00:09.187
+Chỉ cần một con NE năm năm năm, hai điện trở và một tụ.
+
+3
+00:00:09.187 --> 00:00:12.950
+Hôm nay mình lắp nó, tính tần số và đo lại.
+
+4
+00:00:14.780 --> 00:00:17.936
+Đặt khấc bên trái, đếm ngược chiều kim đồng hồ.
+
+5
+00:00:17.936 --> 00:00:21.392
+Chân một mass, chân tám nguồn, chân ba ngõ ra.
+
+6
+00:00:21.392 --> 00:00:25.194
+Chân hai và sáu canh điện áp trên tụ, chân bảy xả tụ.
+
+7
+00:00:25.194 --> 00:00:28.610
+Chân bốn để xóa, nối lên nguồn cho mạch chạy.
+
+8
+00:00:31.620 --> 00:00:32.780
+Nhìn sơ đồ.
+
+9
+00:00:32.780 --> 00:00:35.130
+R A nối từ năm vôn đến chân bảy.
+
+10
+00:00:35.130 --> 00:00:37.522
+R B nối từ chân bảy đến chân sáu.
+
+11
+00:00:37.522 --> 00:00:40.480
+Chân sáu nối chung chân hai và cực dương của tụ.
+
+12
+00:00:40.480 --> 00:00:43.870
+Ngõ ra chân ba qua ba trăm ba mươi ôm tới LED.
+
+13
+00:00:46.700 --> 00:00:50.657
+Bên trong, con năm năm năm chia nguồn thành ba phần bằng nhau.
+
+14
+00:00:50.657 --> 00:00:56.253
+Với năm vôn, mức trên là ba phẩy ba ba vôn, mức dưới là một phẩy sáu bảy.
+
+15
+00:00:56.253 --> 00:00:59.550
+Điện áp tụ cứ chạy qua lại giữa hai mức này.
+
+16
+00:01:02.380 --> 00:01:04.859
+Khi ngõ ra ở mức cao, chân bảy hở.
+
+17
+00:01:04.859 --> 00:01:08.078
+Dòng đi từ nguồn qua R A, qua R B, vào tụ.
+
+18
+00:01:08.078 --> 00:01:09.438
+Điện áp tụ bò lên.
+
+19
+00:01:09.438 --> 00:01:13.570
+Chạm ba phẩy ba ba vôn thì năm năm năm đổi trạng thái, đèn tắt.
+
+20
+00:01:16.180 --> 00:01:19.678
+Lúc này chân bảy được nối xuống mass ở bên trong IC.
+
+21
+00:01:19.678 --> 00:01:22.336
+Tụ xả ngược qua R B vào chân bảy.
+
+22
+00:01:22.336 --> 00:01:27.580
+Điện áp tụ tụt đến một phẩy sáu bảy vôn thì mạch quay lại nạp, đèn sáng.
+
+23
+00:01:30.220 --> 00:01:35.713
+Thời gian sáng bằng không phẩy sáu chín ba, nhân tổng hai điện trở, nhân điện dung.
+
+24
+00:01:35.713 --> 00:01:41.571
+Chín mươi bốn ki lô ôm nhân mười mi crô pha ra là không phẩy chín bốn giây.
+
+25
+00:01:41.571 --> 00:01:44.750
+Nhân tiếp được không phẩy sáu năm mốt giây.
+
+26
+00:01:47.780 --> 00:01:50.217
+Thời gian tắt chỉ có R B.
+
+27
+00:01:50.217 --> 00:01:55.485
+Bốn mươi bảy ki lô ôm nhân mười mi crô pha ra là không phẩy bốn bảy giây.
+
+28
+00:01:55.485 --> 00:01:59.471
+Nhân không phẩy sáu chín ba, được không phẩy ba hai sáu giây.
+
+29
+00:01:59.471 --> 00:02:01.600
+Đúng bằng nửa thời gian sáng.
+
+30
+00:02:04.420 --> 00:02:08.667
+Cộng hai khoảng lại, chu kỳ là không phẩy chín bảy bảy giây.
+
+31
+00:02:08.667 --> 00:02:12.874
+Tần số bằng một chia chu kỳ, được một phẩy không hai héc.
+
+32
+00:02:12.874 --> 00:02:16.060
+Mô phỏng cũng đọc một phẩy không hai héc.
+
+33
+00:02:18.900 --> 00:02:23.611
+Tỉ lệ sáng, hay chu kỳ làm việc, bằng thời gian sáng chia chu kỳ.
+
+34
+00:02:23.611 --> 00:02:26.342
+Kết quả sáu mươi sáu phẩy bảy phần trăm.
+
+35
+00:02:26.342 --> 00:02:33.420
+Vì nạp qua hai điện trở mà xả chỉ qua một, cách mắc này luôn cho tỉ lệ trên năm mươi phần trăm.
+
+36
+00:02:36.220 --> 00:02:37.440
+Tắt nguồn rồi lắp.
+
+37
+00:02:37.440 --> 00:02:40.767
+Chân tám và bốn lên năm vôn, chân một xuống mass.
+
+38
+00:02:40.767 --> 00:02:44.424
+Nối chung chân hai với chân sáu, rồi đến hai điện trở.
+
+39
+00:02:44.424 --> 00:02:47.738
+Cực dương của tụ về chân sáu, cực âm về mass.
+
+40
+00:02:47.738 --> 00:02:50.120
+Cuối cùng là LED ở chân ba.
+
+41
+00:02:52.940 --> 00:02:58.840
+Kênh một đo chân sáu, kênh hai đo chân ba, ghép DC, hai trăm mi li giây một ô.
+
+42
+00:02:58.840 --> 00:03:01.790
+Chân sáu bò lên rồi bò xuống giữa hai mức.
+
+43
+00:03:01.790 --> 00:03:06.180
+Chân ba là xung vuông: tụ đang nạp thì cao, đang xả thì thấp.
+
+44
+00:03:09.220 --> 00:03:14.823
+Đếm ô: đoạn cao khoảng ba phẩy hai lăm ô, đoạn thấp khoảng một phẩy sáu ba ô.
+
+45
+00:03:14.823 --> 00:03:20.487
+Cộng lại bốn phẩy tám tám ô, nhân không phẩy hai giây, được không phẩy chín tám giây.
+
+46
+00:03:20.487 --> 00:03:24.320
+Biên độ ngõ ra ba phẩy hai sáu vôn đỉnh đỉnh.
+
+47
+00:03:27.340 --> 00:03:30.634
+Để ý nhịp sáng đầu tiên dài hơn các nhịp sau.
+
+48
+00:03:30.634 --> 00:03:35.474
+Lúc mới bật, tụ phải nạp từ không vôn, chứ không từ một phẩy sáu bảy.
+
+49
+00:03:35.474 --> 00:03:36.980
+Tính ra khoảng một giây.
+
+50
+00:03:36.980 --> 00:03:39.650
+Từ nhịp thứ hai trở đi thì đều.
+
+51
+00:03:42.460 --> 00:03:44.049
+Giữ hai điện trở, đổi tụ.
+
+52
+00:03:44.049 --> 00:03:48.575
+Tụ một mi crô pha ra cho khoảng mười héc, nháy rất nhanh.
+
+53
+00:03:48.575 --> 00:03:56.280
+Tụ một trăm na nô pha ra cho khoảng một trăm lẻ hai héc, mắt thấy đèn sáng liên tục, phải nhờ máy hiện sóng.
+
+54
+00:03:59.100 --> 00:04:03.535
+Muốn sáng và tắt gần bằng nhau, chọn R B lớn hơn R A thật nhiều.
+
+55
+00:04:03.535 --> 00:04:10.067
+Ví dụ R A một ki lô ôm, R B sáu mươi tám ki lô ôm, tỉ lệ còn năm mươi phẩy bốn phần trăm.
+
+56
+00:04:10.067 --> 00:04:13.320
+Đừng cho R A bằng không, chân bảy sẽ chập nguồn.
+
+57
+00:04:16.340 --> 00:04:19.386
+Mạch thật có thể lệch khá nhiều so với tính.
+
+58
+00:04:19.386 --> 00:04:24.888
+Tụ hóa có sai số tới hai mươi phần trăm, điện trở thường chỉ năm phần trăm.
+
+59
+00:04:24.888 --> 00:04:29.580
+Nếu tần số đo được không phẩy chín héc, đó vẫn là bình thường.
+
+60
+00:04:32.220 --> 00:04:33.500
+Ba lỗi hay gặp.
+
+61
+00:04:33.500 --> 00:04:36.700
+Đèn đứng yên, chân hai và sáu chưa nối chung.
+
+62
+00:04:36.700 --> 00:04:39.580
+Đèn tắt hẳn, chân bốn chưa lên năm vôn.
+
+63
+00:04:39.580 --> 00:04:41.900
+Nháy quá nhanh, lắp nhầm tụ nhỏ.
+
+64
+00:04:41.900 --> 00:04:45.280
+Đo chân sáu, phải thấy điện áp lên xuống chậm.
+
+65
+00:04:48.100 --> 00:04:49.809
+Bạn thử trả lời ba câu.
+
+66
+00:04:49.809 --> 00:04:53.226
+Tụ nạp qua những điện trở nào, xả qua điện trở nào?
+
+67
+00:04:53.226 --> 00:04:55.729
+Tăng tụ gấp đôi thì tần số ra sao?
+
+68
+00:04:55.729 --> 00:04:57.497
+Vì sao nhịp đầu dài hơn?
+
+69
+00:04:57.497 --> 00:05:00.320
+Tập cuối, ta đưa xung này vào bộ đếm.

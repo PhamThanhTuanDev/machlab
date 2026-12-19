@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.101
+Bảy tám không năm chỉ ra đúng năm vôn.
+
+2
+00:00:03.101 --> 00:00:09.698
+Còn LM ba một bảy, vặn một biến trở là áp ra đi từ khoảng hai phẩy sáu đến hơn mười ba vôn.
+
+3
+00:00:09.698 --> 00:00:12.950
+Hôm nay mình tính, chỉnh và thử tải cho nó.
+
+4
+00:00:14.780 --> 00:00:17.115
+Nhìn mặt có chữ, chân hướng xuống.
+
+5
+00:00:17.115 --> 00:00:23.498
+Từ trái sang phải: một là chân chỉnh, viết tắt A D J, hai là ngõ ra, ba là ngõ vào.
+
+6
+00:00:23.498 --> 00:00:24.818
+Nó không có chân mass.
+
+7
+00:00:24.818 --> 00:00:28.080
+Lưng kim loại nối với ngõ ra, đừng để chạm mass.
+
+8
+00:00:30.700 --> 00:00:38.286
+Cả con IC chỉ làm một việc: giữ cho điện áp giữa ngõ ra và chân A D J luôn bằng một phẩy hai lăm vôn.
+
+9
+00:00:38.286 --> 00:00:42.570
+Hiểu điều này là tự suy ra được công thức, không cần học thuộc.
+
+10
+00:00:45.180 --> 00:00:50.129
+Hai đầu R một luôn có một phẩy hai lăm vôn, nên dòng qua nó cố định.
+
+11
+00:00:50.129 --> 00:00:52.487
+Dòng ấy chảy tiếp xuống R hai.
+
+12
+00:00:52.487 --> 00:00:58.540
+Cộng điện áp trên hai điện trở lại, được một phẩy hai lăm nhân một cộng R hai chia R một.
+
+13
+00:01:01.540 --> 00:01:05.956
+Trong hình mười hai gạch mười hai, R một là hai trăm hai mươi ôm.
+
+14
+00:01:05.956 --> 00:01:11.845
+R hai gồm một điện trở hai trăm hai mươi ôm nối tiếp với biến trở hai ki lô ôm.
+
+15
+00:01:11.845 --> 00:01:17.110
+Nên R hai chạy từ hai trăm hai mươi đến hai nghìn hai trăm hai mươi ôm.
+
+16
+00:01:19.940 --> 00:01:26.234
+Ngõ vào lấy từ mười hai vôn xoay chiều, qua cầu diode, rồi tụ một nghìn mi crô pha ra.
+
+17
+00:01:26.234 --> 00:01:28.668
+Điện áp sau tụ khoảng mười lăm vôn.
+
+18
+00:01:28.668 --> 00:01:32.980
+Nhớ đúng cực tụ và không nhầm hai chân xoay chiều của cầu.
+
+19
+00:01:35.580 --> 00:01:39.593
+Vặn biến trở về không, R hai còn hai trăm hai mươi ôm.
+
+20
+00:01:39.593 --> 00:01:45.459
+Hai điện trở bằng nhau, ngõ ra bằng một phẩy hai lăm nhân hai, tức hai phẩy năm vôn.
+
+21
+00:01:45.459 --> 00:01:47.880
+Mô phỏng đọc hai phẩy sáu vôn.
+
+22
+00:01:50.700 --> 00:01:54.724
+Vặn hết cỡ, R hai là hai nghìn hai trăm hai mươi ôm.
+
+23
+00:01:54.724 --> 00:02:00.195
+Thay số: một phẩy hai lăm nhân mười một phẩy không chín, được mười ba phẩy chín vôn.
+
+24
+00:02:00.195 --> 00:02:03.960
+Nhưng mô phỏng chỉ đọc mười ba phẩy ba. Vì sao?
+
+25
+00:02:06.980 --> 00:02:11.585
+Ngõ vào lúc này mười bốn phẩy chín vôn, mà IC cần dư khoảng hai vôn.
+
+26
+00:02:11.585 --> 00:02:18.543
+Không đủ chỗ, nên ngõ ra bị chặn ở mười ba phẩy ba, và gợn lọt ra tới một trăm bốn mươi tám mi li vôn.
+
+27
+00:02:18.543 --> 00:02:20.730
+Đó là dấu hiệu mất ổn áp.
+
+28
+00:02:23.740 --> 00:02:27.503
+Làm ngược lại: muốn năm vôn thì R hai bằng bao nhiêu?
+
+29
+00:02:27.503 --> 00:02:35.050
+Lấy năm chia một phẩy hai lăm được bốn, trừ một còn ba, nhân hai trăm hai mươi, được sáu trăm sáu mươi ôm.
+
+30
+00:02:35.050 --> 00:02:38.350
+Tức là biến trở khoảng bốn trăm bốn mươi ôm.
+
+31
+00:02:41.380 --> 00:02:45.166
+Mô phỏng lại cần sáu trăm hai mươi lăm ôm mới ra năm vôn.
+
+32
+00:02:45.166 --> 00:02:51.165
+Lý do là một phẩy hai lăm chỉ là số danh định, và chân A D J còn có dòng nhỏ chảy ra.
+
+33
+00:02:51.165 --> 00:02:55.160
+Vì vậy, cứ nhìn đồng hồ, xoay chậm rồi dừng ở năm vôn.
+
+34
+00:02:57.980 --> 00:03:01.955
+Chỉnh xong năm vôn thì không đụng biến trở nữa, chỉ thay tải.
+
+35
+00:03:01.955 --> 00:03:07.919
+Cả bốn mức, từ mười ki lô ôm đến một trăm ôm, ngõ ra đều năm phẩy không một vôn.
+
+36
+00:03:07.919 --> 00:03:10.890
+Dòng tải lên tới năm mươi mi li ampe.
+
+37
+00:03:13.700 --> 00:03:21.347
+Nhìn thêm ngõ vào: tải nặng làm nó tụt từ mười lăm phẩy hai xuống mười bốn phẩy năm vôn, vì tụ xả nhanh hơn.
+
+38
+00:03:21.347 --> 00:03:23.340
+Nhưng ngõ ra không nhúc nhích.
+
+39
+00:03:23.340 --> 00:03:27.700
+IC còn dư hơn chín vôn nên nuốt trọn phần thay đổi đó.
+
+40
+00:03:30.340 --> 00:03:32.540
+Tính nhiệt ở tải một trăm ôm.
+
+41
+00:03:32.540 --> 00:03:38.512
+Mười bốn phẩy năm trừ năm, nhân năm mươi mi li ampe, bằng không phẩy bốn bảy lăm oát.
+
+42
+00:03:38.512 --> 00:03:39.792
+IC ấm rõ rệt.
+
+43
+00:03:39.792 --> 00:03:44.430
+Nếu muốn dòng lớn hơn, phải gắn tản nhiệt, có miếng lót cách điện.
+
+44
+00:03:47.260 --> 00:03:48.560
+Hai ví dụ nữa.
+
+45
+00:03:48.560 --> 00:03:53.869
+Sáu vôn: tính tám trăm ba mươi sáu ôm, chỉnh thực tế bảy trăm chín mươi lăm.
+
+46
+00:03:53.869 --> 00:03:58.622
+Mười hai vôn: tính gần một nghìn chín trăm, chỉnh còn một nghìn tám.
+
+47
+00:03:58.622 --> 00:04:02.670
+Công thức cho điểm bắt đầu, đồng hồ cho điểm kết thúc.
+
+48
+00:04:05.700 --> 00:04:07.412
+Ổn áp còn làm sạch gợn.
+
+49
+00:04:07.412 --> 00:04:13.920
+Ở mức mười hai vôn, ngõ vào gợn một trăm bốn mươi bảy mi li vôn, ngõ ra chỉ còn một phẩy hai bốn.
+
+50
+00:04:13.920 --> 00:04:15.527
+Giảm hơn một trăm lần.
+
+51
+00:04:15.527 --> 00:04:18.800
+Muốn xem, đặt máy hiện sóng ở ghép AC.
+
+52
+00:04:21.620 --> 00:04:22.760
+Ba lỗi hay gặp.
+
+53
+00:04:22.760 --> 00:04:26.622
+Ngõ ra kẹt ở một phẩy hai lăm, chân A D J đang chạm mass.
+
+54
+00:04:26.622 --> 00:04:29.651
+Ngõ ra vọt lên sát ngõ vào, R hai bị hở.
+
+55
+00:04:29.651 --> 00:04:31.945
+Xoay mà không đổi, sai chân biến trở.
+
+56
+00:04:31.945 --> 00:04:36.280
+Đo ngay giữa ngõ ra và A D J, phải quanh một phẩy hai lăm.
+
+57
+00:04:39.300 --> 00:04:41.022
+Bạn thử trả lời ba câu.
+
+58
+00:04:41.022 --> 00:04:44.752
+Giữa ngõ ra và chân A D J luôn là bao nhiêu vôn?
+
+59
+00:04:44.752 --> 00:04:47.621
+Muốn ra chín vôn thì R hai khoảng bao nhiêu?
+
+60
+00:04:47.621 --> 00:04:51.558
+Vì sao vặn hết cỡ mà ngõ ra không tới mười ba phẩy chín?
+
+61
+00:04:51.558 --> 00:04:53.620
+Hẹn gặp ở nguồn nhiều ngõ.

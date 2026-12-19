@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.848
+Lúc chập tối, ánh sáng dao động quanh một mức.
+
+2
+00:00:03.848 --> 00:00:07.574
+Nếu mạch chỉ có một ngưỡng, đèn sẽ chớp liên tục.
+
+3
+00:00:07.574 --> 00:00:09.606
+Cách chữa là dùng hai ngưỡng.
+
+4
+00:00:09.606 --> 00:00:14.270
+Hôm nay mình làm mạch Schmitt trigger, rồi đến mạch tự mở đèn.
+
+5
+00:00:16.100 --> 00:00:18.115
+Nhìn hình mười ba gạch ba chín.
+
+6
+00:00:18.115 --> 00:00:19.554
+Tín hiệu vào chân hai.
+
+7
+00:00:19.554 --> 00:00:23.256
+R bốn, một trăm ki lô ôm, đưa ngõ ra về chân ba.
+
+8
+00:00:23.256 --> 00:00:26.463
+R ba, mười ki lô ôm, từ chân ba xuống mass.
+
+9
+00:00:26.463 --> 00:00:28.450
+Nguồn cộng trừ mười hai vôn.
+
+10
+00:00:31.060 --> 00:00:34.570
+Tập trước, hồi tiếp về chân trừ, giúp mạch cân bằng.
+
+11
+00:00:34.570 --> 00:00:39.261
+Lần này hồi tiếp về chân cộng, nên mạch tự đẩy mình tới bão hòa.
+
+12
+00:00:39.261 --> 00:00:43.127
+Ngõ ra chỉ còn hai mức, cộng hoặc trừ mười một vôn.
+
+13
+00:00:43.127 --> 00:00:45.830
+Quy tắc đất ảo không dùng được nữa.
+
+14
+00:00:48.660 --> 00:00:53.585
+Chân ba nhận một phần của ngõ ra, qua cầu chia R bốn và R ba.
+
+15
+00:00:53.585 --> 00:00:57.035
+Ngõ ra dương thì ngưỡng dương, ngõ ra âm thì ngưỡng âm.
+
+16
+00:00:57.035 --> 00:00:59.427
+Vậy ngưỡng do chính ngõ ra quyết định.
+
+17
+00:00:59.427 --> 00:01:02.080
+Đó là lý do mạch có hai ngưỡng.
+
+18
+00:01:04.900 --> 00:01:05.780
+Thay số.
+
+19
+00:01:05.780 --> 00:01:09.597
+Mười một vôn, nhân mười, chia một trăm mười, được đúng một vôn.
+
+20
+00:01:09.597 --> 00:01:12.674
+Ngưỡng trên, viết tắt U T P, là cộng một vôn.
+
+21
+00:01:12.674 --> 00:01:15.840
+Ngưỡng dưới, L T P, là trừ một vôn.
+
+22
+00:01:18.860 --> 00:01:25.983
+Giáo trình in mẫu số là R F cộng R F, nhiều khả năng là gõ nhầm, đúng ra là R I cộng R F.
+
+23
+00:01:25.983 --> 00:01:29.107
+Giáo trình thay mười hai vôn nên ra một phẩy không chín.
+
+24
+00:01:29.107 --> 00:01:32.690
+Dùng mức bão hòa thật mười một vôn thì ra một vôn.
+
+25
+00:01:35.700 --> 00:01:40.398
+Giả sử ngõ ra đang ở cộng mười một vôn, ngưỡng là cộng một vôn.
+
+26
+00:01:40.398 --> 00:01:45.561
+Ngõ vào tăng dần, vừa vượt cộng một vôn thì ngõ ra lật xuống trừ mười một.
+
+27
+00:01:45.561 --> 00:01:48.800
+Ngay lúc đó, ngưỡng đổi thành trừ một vôn.
+
+28
+00:01:51.420 --> 00:01:57.259
+Ngõ vào giảm, qua cộng một vôn thì chưa có gì xảy ra, vì ngưỡng giờ là trừ một.
+
+29
+00:01:57.259 --> 00:02:00.735
+Xuống dưới trừ một vôn, ngõ ra mới lật lên lại.
+
+30
+00:02:00.735 --> 00:02:04.100
+Ở giữa hai ngưỡng, mạch giữ nguyên trạng thái cũ.
+
+31
+00:02:06.700 --> 00:02:09.466
+Khoảng cách hai ngưỡng gọi là độ trễ.
+
+32
+00:02:09.466 --> 00:02:10.846
+Một trừ âm một bằng hai vôn.
+
+33
+00:02:10.846 --> 00:02:17.400
+Nhiễu có biên độ đỉnh đỉnh nhỏ hơn hai vôn thì không thể làm ngõ ra lật qua lật lại.
+
+34
+00:02:17.400 --> 00:02:19.800
+Chính nhờ vậy mà đèn hết chớp.
+
+35
+00:02:22.620 --> 00:02:26.557
+Đưa sóng sin ba vôn hiệu dụng, đỉnh bốn phẩy hai bốn.
+
+36
+00:02:26.557 --> 00:02:29.582
+Ngõ ra là sóng vuông cộng trừ mười một vôn.
+
+37
+00:02:29.582 --> 00:02:34.645
+Giáo trình dùng sáu mươi héc, mô phỏng dùng một ki lô héc, ngưỡng không đổi.
+
+38
+00:02:34.645 --> 00:02:37.120
+Cả hai kênh để ghép DC.
+
+39
+00:02:40.140 --> 00:02:46.965
+Muốn đo ngưỡng, tìm chỗ ngõ ra đổi mức, kéo con trỏ dọc đến đó, rồi đọc điện áp của ngõ vào.
+
+40
+00:02:46.965 --> 00:02:51.309
+Chỗ ngõ ra lao xuống cho ngưỡng trên, chỗ lao lên cho ngưỡng dưới.
+
+41
+00:02:51.309 --> 00:02:53.120
+Ghi cả hai vào bảng.
+
+42
+00:02:55.940 --> 00:02:57.911
+Bảng báo cáo cần sai số.
+
+43
+00:02:57.911 --> 00:03:03.067
+Ví dụ đo được một vôn, lý thuyết theo giáo trình là một phẩy không chín.
+
+44
+00:03:03.067 --> 00:03:07.437
+Lấy hiệu chia cho lý thuyết, được khoảng tám phẩy ba phần trăm.
+
+45
+00:03:07.437 --> 00:03:11.310
+Nguyên nhân là ngõ ra không lên tới mười hai vôn.
+
+46
+00:03:14.340 --> 00:03:16.605
+Giờ đến hình mười ba gạch bốn mốt.
+
+47
+00:03:16.605 --> 00:03:19.840
+R một và quang trở tạo điện áp chân cộng.
+
+48
+00:03:19.840 --> 00:03:23.087
+R hai, biến trở và R ba tạo điện áp chân trừ.
+
+49
+00:03:23.087 --> 00:03:27.740
+Op amp so sánh hai điện áp, rồi điều khiển transistor và relay.
+
+50
+00:03:30.580 --> 00:03:34.368
+Trời tối, quang trở tăng, điện áp chân cộng tăng theo.
+
+51
+00:03:34.368 --> 00:03:40.642
+Khi vượt chân trừ, ngõ ra lên cao, dòng qua điện trở và diode vào cực B.
+
+52
+00:03:40.642 --> 00:03:44.270
+Transistor dẫn, relay hút, đèn sáng. Trời sáng thì ngược lại.
+
+53
+00:03:47.100 --> 00:03:52.065
+Lấy ví dụ quang trở một ki lô ôm khi sáng, năm mươi ki lô ôm khi tối.
+
+54
+00:03:52.065 --> 00:03:57.143
+Điện áp chân cộng là hai phẩy một một vôn khi sáng, mười một vôn khi tối.
+
+55
+00:03:57.143 --> 00:04:00.560
+Vào lớp, bạn đo hai số thật rồi ghi vào bảng.
+
+56
+00:04:03.580 --> 00:04:08.105
+Chân trừ chỉnh được từ không phẩy chín một đến hai phẩy bốn bốn vôn.
+
+57
+00:04:08.105 --> 00:04:14.290
+Nó phải nằm giữa hai số V cộng, nên trong ví dụ này chọn khoảng hai phẩy ba vôn.
+
+58
+00:04:14.290 --> 00:04:17.070
+Nếu không chọn được, phải đổi R một.
+
+59
+00:04:20.100 --> 00:04:26.601
+Nếu cấp nguồn cộng trừ mười hai vôn, ngõ ra có thể xuống âm mười một, làm hỏng mối nối B E.
+
+60
+00:04:26.601 --> 00:04:28.818
+Diode D một chặn áp âm đó.
+
+61
+00:04:28.818 --> 00:04:33.110
+Diode D hai song song cuộn relay, dập xung khi transistor ngắt.
+
+62
+00:04:35.940 --> 00:04:43.850
+Mô phỏng M bốn mươi sáu là mạch biến thể: L M bảy bốn một nguồn cộng trừ mười hai, relay năm vôn, tải là LED.
+
+63
+00:04:43.850 --> 00:04:47.205
+Khi tối hẳn, dòng LED mười phẩy một mi li ampe.
+
+64
+00:04:47.205 --> 00:04:49.620
+Khi rất sáng, gần như bằng không.
+
+65
+00:04:52.220 --> 00:04:57.326
+Để ý: mạch đèn này chỉ có một ngưỡng, nên vẫn có thể chớp lúc chập tối.
+
+66
+00:04:57.326 --> 00:05:03.115
+Thêm một điện trở lớn từ ngõ ra về chân cộng, ta có lại hồi tiếp dương và độ trễ.
+
+67
+00:05:03.115 --> 00:05:06.320
+Đây là gợi ý thêm, giáo trình không yêu cầu.
+
+68
+00:05:08.940 --> 00:05:10.340
+Ba lỗi hay gặp.
+
+69
+00:05:10.340 --> 00:05:13.958
+Schmitt trigger không lật, biên độ vào chưa vượt ngưỡng.
+
+70
+00:05:13.958 --> 00:05:17.511
+Đèn sáng lúc trời sáng, hai chân vào bị đổi chéo.
+
+71
+00:05:17.511 --> 00:05:21.156
+Ngõ ra đổi mà relay im, soát diode và transistor.
+
+72
+00:05:21.156 --> 00:05:24.880
+Chỉ dùng đèn mười hai vôn, không nối điện lưới.
+
+73
+00:05:27.900 --> 00:05:29.548
+Bạn thử trả lời ba câu.
+
+74
+00:05:29.548 --> 00:05:31.625
+Vì sao mạch này có tới hai ngưỡng?
+
+75
+00:05:31.625 --> 00:05:34.517
+Tăng R ba thì độ trễ lớn lên hay nhỏ đi?
+
+76
+00:05:34.517 --> 00:05:38.042
+Biến trở phải đặt V trừ ở đâu so với hai số V cộng?
+
+77
+00:05:38.042 --> 00:05:40.070
+Hẹn gặp ở phần IC số.

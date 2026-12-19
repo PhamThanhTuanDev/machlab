@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.135
+Cuối Bài mười hai có một sơ đồ rất đáng làm: một biến áp mà ra năm mức điện áp.
+
+2
+00:00:06.135 --> 00:00:10.652
+Cộng trừ năm vôn, cộng trừ mười hai vôn, và một ngõ chỉnh được.
+
+3
+00:00:10.652 --> 00:00:13.010
+Mình đọc nó theo từng khối nhé.
+
+4
+00:00:14.820 --> 00:00:16.506
+Đọc từ trái sang phải.
+
+5
+00:00:16.506 --> 00:00:20.324
+Biến áp có điểm giữa, cầu diode, rồi hai tụ lọc lớn.
+
+6
+00:00:20.324 --> 00:00:25.081
+Sau đó tách hai nhánh: phía trên là áp dương, phía dưới là áp âm.
+
+7
+00:00:25.081 --> 00:00:27.920
+Mass chung chính là điểm giữa của biến áp.
+
+8
+00:00:30.540 --> 00:00:31.999
+Áp âm ở đâu ra?
+
+9
+00:00:31.999 --> 00:00:34.332
+Cầu diode cho hai cực cộng và trừ.
+
+10
+00:00:34.332 --> 00:00:40.458
+Khi lấy điểm giữa của biến áp làm mốc không vôn, cực cộng cao hơn mốc, cực trừ thấp hơn mốc.
+
+11
+00:00:40.458 --> 00:00:42.760
+Vậy là có hai nguồn đối xứng.
+
+12
+00:00:45.380 --> 00:00:48.681
+Mỗi nửa cuộn dây là mười lăm vôn hiệu dụng.
+
+13
+00:00:48.681 --> 00:00:55.475
+Nhân căn hai được hai mươi mốt phẩy hai, trừ một diode còn khoảng hai mươi phẩy năm vôn cho mỗi nhánh.
+
+14
+00:00:55.475 --> 00:00:58.600
+Tụ ghi năm mươi vôn nên dư an toàn.
+
+15
+00:01:01.620 --> 00:01:03.908
+Chỗ dễ sai nhất là tụ nhánh âm.
+
+16
+00:01:03.908 --> 00:01:07.055
+Ở nhánh dương, cực cộng của tụ lên phía cộng V.
+
+17
+00:01:07.055 --> 00:01:11.918
+Ở nhánh âm, mass mới là điểm cao hơn, nên cực cộng của tụ phải về mass.
+
+18
+00:01:11.918 --> 00:01:14.180
+Cắm ngược tụ lớn có thể nổ.
+
+19
+00:01:17.020 --> 00:01:22.002
+Nhánh dương có bảy tám mười hai và bảy tám không năm, cùng lấy từ cộng V.
+
+20
+00:01:22.002 --> 00:01:27.516
+Cần tối thiểu mười bốn và bảy vôn, ta có hơn hai mươi, nên cả hai đều ổn áp tốt.
+
+21
+00:01:27.516 --> 00:01:29.490
+Nhớ chân hai là mass.
+
+22
+00:01:31.900 --> 00:01:33.848
+Nhưng dư nhiều cũng có giá.
+
+23
+00:01:33.848 --> 00:01:37.892
+Bảy tám không năm nhận hơn hai mươi vôn, chỉ ra năm vôn.
+
+24
+00:01:37.892 --> 00:01:42.284
+Với tải một trăm mi li ampe, nó tỏa hơn một phẩy năm oát.
+
+25
+00:01:42.284 --> 00:01:46.020
+Vì vậy phải gắn tản nhiệt ngay cả khi dòng không lớn.
+
+26
+00:01:48.860 --> 00:01:52.708
+Nhánh âm dùng bảy chín mười hai và bảy chín không năm.
+
+27
+00:01:52.708 --> 00:01:55.954
+Chân một là mass, chân hai là ngõ vào.
+
+28
+00:01:55.954 --> 00:02:03.550
+Lưng của họ bảy chín mang áp âm, nên không được bắt chung tản nhiệt với họ bảy tám nếu thiếu miếng cách điện.
+
+29
+00:02:06.180 --> 00:02:12.202
+Nhánh thứ năm dùng LM ba một bảy, R một hai trăm bốn mươi ôm, biến trở năm ki lô ôm.
+
+30
+00:02:12.202 --> 00:02:16.473
+Ví dụ đặt biến trở một ki lô ôm, tính ra sáu phẩy bốn sáu vôn.
+
+31
+00:02:16.473 --> 00:02:18.680
+Mô phỏng đọc sáu phẩy bảy lăm.
+
+32
+00:02:21.700 --> 00:02:24.156
+Quanh LM ba một bảy còn ba linh kiện.
+
+33
+00:02:24.156 --> 00:02:27.915
+Tụ mười mi crô pha ra ở chân A D J giúp giảm gợn.
+
+34
+00:02:27.915 --> 00:02:32.707
+Diode cho tụ ấy một đường xả khi ngõ ra bị chập, để không xả ngược qua IC.
+
+35
+00:02:32.707 --> 00:02:35.920
+Tụ một mi crô pha ra giữ ngõ ra ổn định.
+
+36
+00:02:38.740 --> 00:02:42.829
+LED báo nguồn nối từ cộng V qua hai phẩy hai ki lô ôm.
+
+37
+00:02:42.829 --> 00:02:46.215
+Trong mô phỏng, cộng V là mười lăm phẩy ba vôn.
+
+38
+00:02:46.215 --> 00:02:53.730
+Trừ một phẩy chín của LED, chia hai nghìn hai trăm ôm, được sáu phẩy một mi li ampe, đúng bằng số mô phỏng.
+
+39
+00:02:56.540 --> 00:02:58.238
+Đừng lắp hết rồi mới bật.
+
+40
+00:02:58.238 --> 00:03:02.412
+Lắp biến áp, cầu và tụ, đo hai nhánh đã đủ và đúng dấu chưa.
+
+41
+00:03:02.412 --> 00:03:04.842
+Sau đó gắn từng IC, đo từng ngõ.
+
+42
+00:03:04.842 --> 00:03:09.110
+Trước khi sửa, tắt nguồn và xả hai tụ lớn qua một điện trở.
+
+43
+00:03:11.940 --> 00:03:15.727
+Que đen giữ ở điểm giữa, que đỏ lần lượt chạm năm ngõ.
+
+44
+00:03:15.727 --> 00:03:21.817
+Mô phỏng cho cộng năm, cộng mười hai, âm năm, âm mười hai, và sáu phẩy bảy lăm ở ngõ chỉnh.
+
+45
+00:03:21.817 --> 00:03:24.500
+Khi ghi báo cáo, nhớ ghi cả dấu.
+
+46
+00:03:27.340 --> 00:03:32.025
+Nếu đo từ ngõ cộng mười hai sang ngõ âm mười hai thì được bao nhiêu?
+
+47
+00:03:32.025 --> 00:03:35.539
+Lấy mười hai trừ âm mười hai, bằng hai mươi bốn vôn.
+
+48
+00:03:35.539 --> 00:03:39.020
+Đây là lý do không được coi ngõ âm là mass.
+
+49
+00:03:41.820 --> 00:03:46.980
+Muốn cộng trừ mười lăm vôn, thay bằng bảy tám mười lăm và bảy chín mười lăm.
+
+50
+00:03:46.980 --> 00:03:49.772
+Ngõ vào mỗi nhánh phải từ mười bảy vôn.
+
+51
+00:03:49.772 --> 00:03:56.650
+Mô phỏng M ba mươi chín cho cộng mười lăm và âm mười lăm, đo giữa hai ngõ được ba mươi vôn.
+
+52
+00:03:59.260 --> 00:04:00.849
+Một lưu ý an toàn.
+
+53
+00:04:00.849 --> 00:04:06.135
+Phía sơ cấp nối điện lưới hai trăm hai mươi vôn, chạm vào là nguy hiểm chết người.
+
+54
+00:04:06.135 --> 00:04:10.577
+Dùng biến áp có vỏ và cầu chì, nhờ giảng viên đấu phía này.
+
+55
+00:04:10.577 --> 00:04:13.590
+Mình chỉ thực hành từ thứ cấp trở đi.
+
+56
+00:04:16.220 --> 00:04:17.500
+Ba lỗi hay gặp.
+
+57
+00:04:17.500 --> 00:04:20.689
+Hai nhánh lệch nhau bất thường, soát dây điểm giữa.
+
+58
+00:04:20.689 --> 00:04:25.413
+Một nhánh âm không ra áp, gần như chắc là cắm nhầm chân họ bảy chín.
+
+59
+00:04:25.413 --> 00:04:27.978
+Ngõ chỉnh không đổi, soát biến trở.
+
+60
+00:04:27.978 --> 00:04:30.780
+Luôn đo cộng V và trừ V trước.
+
+61
+00:04:33.620 --> 00:04:34.860
+Nhìn lại cả bài.
+
+62
+00:04:34.860 --> 00:04:37.046
+Zener đơn giản nhưng tải yếu.
+
+63
+00:04:37.046 --> 00:04:39.206
+Thêm transistor thì chịu tải tốt hơn.
+
+64
+00:04:39.206 --> 00:04:41.594
+IC ba chân gọn và có bảo vệ.
+
+65
+00:04:41.594 --> 00:04:46.840
+Cần áp cố định thì dùng họ bảy tám, cần chỉnh thì dùng LM ba một bảy.
+
+66
+00:04:49.460 --> 00:04:51.314
+Bạn thử trả lời ba câu.
+
+67
+00:04:51.314 --> 00:04:53.896
+Cực cộng của tụ nhánh âm nối về đâu?
+
+68
+00:04:53.896 --> 00:04:56.949
+Vì sao bảy tám không năm trong mạch này dễ nóng?
+
+69
+00:04:56.949 --> 00:05:00.027
+Đo từ cộng năm sang âm năm được mấy vôn?
+
+70
+00:05:00.027 --> 00:05:03.620
+Tập sau, ta dùng nguồn đối xứng này cho op amp.

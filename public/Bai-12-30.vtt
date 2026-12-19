@@ -1,0 +1,285 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.371
+Tập trước, chỉ với Zener, tải một trăm ôm làm điện áp tụt còn không phẩy bảy ba vôn.
+
+2
+00:00:06.371 --> 00:00:12.282
+Hôm nay thêm đúng một transistor, vẫn tải đó, điện áp ra giữ được ba phẩy bốn mốt vôn.
+
+3
+00:00:12.282 --> 00:00:14.720
+Đó là mạch ổn áp nối tiếp.
+
+4
+00:00:16.540 --> 00:00:18.301
+Đọc hình mười hai gạch hai.
+
+5
+00:00:18.301 --> 00:00:24.666
+Transistor T mười một đứng giữa đường từ ngõ vào tới ngõ ra, cực C phía vào, cực E phía ra.
+
+6
+00:00:24.666 --> 00:00:30.010
+Điện trở một ki lô ôm và Zener bốn phẩy bảy vôn giữ điện áp ở cực B.
+
+7
+00:00:32.420 --> 00:00:34.571
+Cực B bị Zener giữ ở V Z.
+
+8
+00:00:34.571 --> 00:00:37.094
+Từ B sang E luôn mất một V B E.
+
+9
+00:00:37.094 --> 00:00:42.929
+Vì vậy điện áp ra bằng V Z trừ V B E, tức bốn phẩy bảy trừ không phẩy bảy, bằng bốn vôn.
+
+10
+00:00:42.929 --> 00:00:45.240
+Trong công thức không có điện áp vào.
+
+11
+00:00:48.060 --> 00:00:51.514
+Dòng tải đi thẳng từ ngõ vào, qua C, sang E.
+
+12
+00:00:51.514 --> 00:00:56.212
+Nhánh Zener chỉ phải nuôi dòng B, nhỏ hơn dòng tải hơn một trăm lần.
+
+13
+00:00:56.212 --> 00:01:04.000
+Ví dụ, bê ta khoảng một trăm ba mươi tám thì ba mươi bốn mi li ampe chỉ cần gần không phẩy hai lăm mi li ampe.
+
+14
+00:01:06.820 --> 00:01:08.140
+Tắt nguồn rồi lắp.
+
+15
+00:01:08.140 --> 00:01:14.954
+Đồng hồ số để thang vôn một chiều, que đen ở mass, que đỏ lần lượt đo ngõ vào, cực B và ngõ ra.
+
+16
+00:01:14.954 --> 00:01:21.230
+Đồng hồ kim chèn nối tiếp với Zener để đo dòng, nhớ đúng chiều và đúng thang mi li ampe.
+
+17
+00:01:23.860 --> 00:01:26.861
+Giữ tải mười ki lô ôm, tăng ngõ vào theo bảng.
+
+18
+00:01:26.861 --> 00:01:30.254
+Số mô phỏng: ở hai vôn, ngõ ra một phẩy ba tám.
+
+19
+00:01:30.254 --> 00:01:32.304
+Ở bốn vôn, ba phẩy ba bốn.
+
+20
+00:01:32.304 --> 00:01:37.760
+Từ sáu vôn trở lên, ngõ ra chỉ nhích từ ba phẩy năm hai lên ba phẩy sáu ba vôn.
+
+21
+00:01:40.780 --> 00:01:44.538
+Ngõ vào tăng mà ngõ ra đứng yên, vậy phần dư nằm ở đâu?
+
+22
+00:01:44.538 --> 00:01:47.297
+Nằm trên transistor, giữa C và E.
+
+23
+00:01:47.297 --> 00:01:54.920
+Tại mười hai vôn, nó gánh mười hai trừ ba phẩy sáu ba, bằng tám phẩy ba bảy vôn. Dòng Zener cũng tăng theo.
+
+24
+00:01:57.740 --> 00:02:01.102
+Ta tính bốn vôn, mô phỏng lại đọc ba phẩy sáu ba.
+
+25
+00:02:01.102 --> 00:02:07.266
+Đo cực B sẽ thấy ngay lý do: bốn phẩy hai sáu vôn, vì dòng Zener còn nhỏ hơn dòng danh định.
+
+26
+00:02:07.266 --> 00:02:13.690
+Lấy bốn phẩy hai sáu trừ ba phẩy sáu ba, V B E là không phẩy sáu ba vôn, rất hợp lý.
+
+27
+00:02:16.500 --> 00:02:21.731
+Giữ ngõ vào bằng V i o d cộng một vôn, tức bảy vôn, rồi thay tải.
+
+28
+00:02:21.731 --> 00:02:30.910
+Từ mười ki lô ôm xuống một trăm ôm, ngõ ra chỉ đi từ ba phẩy năm lăm xuống ba phẩy bốn mốt vôn, trong khi dòng tải tăng gần một trăm lần.
+
+29
+00:02:33.940 --> 00:02:36.526
+Đặt cạnh nhau, cùng tải một trăm ôm.
+
+30
+00:02:36.526 --> 00:02:42.185
+Zener một mình chỉ còn không phẩy bảy hai bảy vôn, cấp được hơn bảy mi li ampe.
+
+31
+00:02:42.185 --> 00:02:48.100
+Thêm transistor, còn ba phẩy bốn mốt vôn, cấp ba mươi bốn phẩy một mi li ampe.
+
+32
+00:02:50.740 --> 00:02:53.872
+Transistor gánh cả áp lẫn dòng nên sẽ nóng.
+
+33
+00:02:53.872 --> 00:03:00.912
+Lấy bảy trừ ba phẩy bốn mốt, nhân ba mươi bốn phẩy một mi li ampe, được một trăm hai mươi hai mi li oát.
+
+34
+00:03:00.912 --> 00:03:05.360
+C một tám một năm chịu bốn trăm mi li oát, vẫn an toàn.
+
+35
+00:03:08.180 --> 00:03:15.535
+Điểm yếu của mạch nối tiếp: nếu ngõ ra chạm mass, không có gì hạn dòng qua transistor, nó hỏng rất nhanh.
+
+36
+00:03:15.535 --> 00:03:20.730
+Vì vậy thay tải thì tắt nguồn, và giữ hai đầu ngõ ra không chạm nhau.
+
+37
+00:03:23.140 --> 00:03:28.242
+Muốn ngõ ra đứng yên hơn nữa, ta cho mạch tự nhìn điện áp ra rồi tự sửa.
+
+38
+00:03:28.242 --> 00:03:30.812
+Hình mười hai gạch bốn thêm T mười hai.
+
+39
+00:03:30.812 --> 00:03:37.950
+Cầu chia gồm hai phẩy hai ki lô ôm và biến trở mười ki lô ôm lấy mẫu ngõ ra đưa về cực B của nó.
+
+40
+00:03:40.580 --> 00:03:42.934
+Giả sử tải nặng làm ngõ ra giảm.
+
+41
+00:03:42.934 --> 00:03:46.685
+Mẫu đưa về T mười hai giảm theo, nên nó dẫn yếu đi.
+
+42
+00:03:46.685 --> 00:03:52.850
+Điện áp cực B của T mười bốn được nâng lên, T mười bốn dẫn mạnh hơn, kéo ngõ ra trở lại.
+
+43
+00:03:55.660 --> 00:04:00.430
+Cực E của T mười hai bị Zener giữ, nên cực B luôn cao hơn một V B E.
+
+44
+00:04:00.430 --> 00:04:02.538
+Nút này lại là điểm giữa cầu chia.
+
+45
+00:04:02.538 --> 00:04:07.970
+Vậy ngõ ra bằng V Z cộng V B E, nhân với một cộng R bốn hai chia V R một.
+
+46
+00:04:10.780 --> 00:04:13.145
+Trong hình, Zener là ba vôn.
+
+47
+00:04:13.145 --> 00:04:20.007
+Vặn biến trở hết mười ki lô ôm, ngõ ra bằng ba phẩy bảy nhân một phẩy hai hai, khoảng bốn phẩy năm vôn.
+
+48
+00:04:20.007 --> 00:04:22.795
+Vặn biến trở nhỏ lại, ngõ ra tăng lên.
+
+49
+00:04:22.795 --> 00:04:24.880
+Đó là cách chỉnh điện áp.
+
+50
+00:04:27.700 --> 00:04:36.084
+Mô phỏng M ba mươi dùng Zener lớn hơn, đo được bốn phẩy một sáu vôn, và thay transistor D bốn sáu tám bằng loại khác.
+
+51
+00:04:36.084 --> 00:04:39.953
+Thay số vào cùng công thức, được năm phẩy chín ba vôn.
+
+52
+00:04:39.953 --> 00:04:42.470
+Mô phỏng đọc năm phẩy chín hai.
+
+53
+00:04:45.500 --> 00:04:47.965
+Quét ngõ vào từ năm đến mười hai vôn.
+
+54
+00:04:47.965 --> 00:04:51.525
+Ở năm vôn, mạch chưa đủ áp, ngõ ra bốn phẩy ba mốt.
+
+55
+00:04:51.525 --> 00:04:55.887
+Từ bảy vôn, ngõ ra nằm giữa năm phẩy bảy bốn và năm phẩy chín hai.
+
+56
+00:04:55.887 --> 00:04:59.180
+Với mô hình này, chọn V i o d bảy vôn.
+
+57
+00:05:02.180 --> 00:05:05.494
+Giáo trình hỏi tải nhỏ nhất mà mạch còn ổn áp.
+
+58
+00:05:05.494 --> 00:05:09.066
+Ở tám vôn, một ki lô ôm vẫn cho năm phẩy bảy chín.
+
+59
+00:05:09.066 --> 00:05:13.259
+Xuống một trăm ôm, còn năm phẩy ba mốt, tụt gần nửa vôn.
+
+60
+00:05:13.259 --> 00:05:18.010
+Vậy giới hạn nằm giữa hai mức này, bạn thử thêm điện trở trung gian.
+
+61
+00:05:21.020 --> 00:05:26.157
+Tóm lại, mạch một transistor đơn giản, điện áp ra cố định theo Zener.
+
+62
+00:05:26.157 --> 00:05:34.300
+Mạch hai transistor nhiều linh kiện hơn, đổi lại chỉnh được điện áp ra và tự sửa khi tải hay ngõ vào thay đổi.
+
+63
+00:05:36.700 --> 00:05:37.980
+Ba lỗi hay gặp.
+
+64
+00:05:37.980 --> 00:05:41.795
+Ngõ ra bằng ngõ vào, transistor cắm sai hoặc bị nối tắt.
+
+65
+00:05:41.795 --> 00:05:46.770
+Ngõ ra chỉ quanh không vôn, Zener cắm ngược, ghim cực B ở không phẩy bảy.
+
+66
+00:05:46.770 --> 00:05:51.290
+Ngõ ra chạy theo ngõ vào, Zener hở. Đo cực B trước tiên.
+
+67
+00:05:54.100 --> 00:05:56.039
+Bạn thử trả lời ba câu.
+
+68
+00:05:56.039 --> 00:05:59.941
+Vì sao điện áp ra thấp hơn Zener khoảng không phẩy bảy vôn?
+
+69
+00:05:59.941 --> 00:06:04.176
+Khi ngõ vào tăng, phần dư nằm trên linh kiện nào?
+
+70
+00:06:04.176 --> 00:06:08.321
+Muốn tăng ngõ ra của mạch hai transistor thì vặn biến trở thế nào?
+
+71
+00:06:08.321 --> 00:06:10.520
+Hẹn gặp ở mạch song song.
