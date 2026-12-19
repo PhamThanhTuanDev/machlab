@@ -1,0 +1,405 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.435
+Bạn cần lấy sáu vôn để làm bài thực hành.
+
+2
+00:00:03.435 --> 00:00:08.048
+Trên bộ thí nghiệm có chốt sáu vôn dấu ngã và một nguồn chỉnh được.
+
+3
+00:00:08.048 --> 00:00:10.772
+Bạn sẽ chọn thang nào cho từng nguồn?
+
+4
+00:00:10.772 --> 00:00:16.180
+Hôm nay mình tìm đúng mốc, đo lần lượt và ghi vào bảng một gạch mười.
+
+5
+00:00:18.020 --> 00:00:24.095
+Ở các ngõ một chiều trong bài, điện áp giữ gần như một mức khi bạn để nguyên núm chỉnh.
+
+6
+00:00:24.095 --> 00:00:28.912
+Nguồn xoay chiều ở đây có điện áp lúc dương, lúc âm so với mốc.
+
+7
+00:00:28.912 --> 00:00:34.380
+Trên đồng hồ số, tìm vôn một chiều cho nhóm đầu và vôn dấu ngã cho nhóm sau.
+
+8
+00:00:36.220 --> 00:00:38.111
+Nhớ phép đo ở tập năm.
+
+9
+00:00:38.111 --> 00:00:41.853
+Que đen chọn điểm làm mốc, que đỏ chọn điểm cần đo.
+
+10
+00:00:41.853 --> 00:00:45.361
+Với nhóm một chiều, mình tìm chốt ghi GND.
+
+11
+00:00:45.361 --> 00:00:48.512
+Nhóm xoay chiều có mốc riêng ghi không dấu ngã.
+
+12
+00:00:48.512 --> 00:00:52.870
+Bạn dò nhãn trên bộ thí nghiệm đang dùng trước khi đặt que.
+
+13
+00:00:54.700 --> 00:00:57.844
+Tắt bộ thí nghiệm trước khi thu dọn dây nối tải.
+
+14
+00:00:57.844 --> 00:01:04.603
+Mình sẽ đo trực tiếp ở các chốt thấp áp được giao, khi ngõ ra chưa cấp cho mạch bên ngoài.
+
+15
+00:01:04.603 --> 00:01:07.148
+Để nguyên phần cấp điện của bộ thí nghiệm.
+
+16
+00:01:07.148 --> 00:01:12.290
+Khi đã kiểm tra các chốt và đồng hồ, mình mới bật nguồn để đo.
+
+17
+00:01:14.100 --> 00:01:16.534
+Đặt hai mũi que rời nhau trên bàn.
+
+18
+00:01:16.534 --> 00:01:21.097
+Cắm dây đen vào cổng COM, dây đỏ vào cổng có chức năng đo vôn.
+
+19
+00:01:21.097 --> 00:01:23.834
+Trên máy minh họa, cổng này ghi vôn ôm.
+
+20
+00:01:23.834 --> 00:01:29.570
+Một số máy dùng nhãn kết hợp, nên bạn đọc ký hiệu của chính đồng hồ đang dùng.
+
+21
+00:01:31.380 --> 00:01:33.263
+Xoay núm sang vôn một chiều.
+
+22
+00:01:33.263 --> 00:01:38.270
+Với máy chỉnh thang bằng tay, chọn thang lớn hơn độ lớn điện áp dự kiến.
+
+23
+00:01:38.270 --> 00:01:44.480
+Chẳng hạn, thang hai mươi vôn dùng được cho các mức cố định trong bài nếu số nằm trong thang.
+
+24
+00:01:44.480 --> 00:01:48.005
+Khi chưa biết độ lớn, bắt đầu từ thang cao.
+
+25
+00:01:48.005 --> 00:01:51.830
+Máy tự chọn thang thì chỉ cần chọn đúng chế độ.
+
+26
+00:01:53.660 --> 00:01:55.991
+Bật bộ thí nghiệm khi đã sẵn sàng.
+
+27
+00:01:55.991 --> 00:02:00.030
+Cầm que phía sau gờ chặn rồi đặt que đen vào GND.
+
+28
+00:02:00.030 --> 00:02:03.537
+Chạm que đỏ vào chốt cộng năm vôn và chờ số ổn định.
+
+29
+00:02:03.537 --> 00:02:06.771
+Đồng hồ mô phỏng hiện bốn phẩy chín tám vôn.
+
+30
+00:02:06.771 --> 00:02:09.070
+Bạn sẽ ghi số của máy mình.
+
+31
+00:02:11.300 --> 00:02:13.397
+Giữ que đen ở GND.
+
+32
+00:02:13.397 --> 00:02:17.312
+Nhấc que đỏ lên, đưa đến chốt trừ năm vôn rồi mới chạm.
+
+33
+00:02:17.312 --> 00:02:19.989
+Mô phỏng hiện âm năm phẩy không hai vôn.
+
+34
+00:02:19.989 --> 00:02:24.483
+Que đỏ đang ở điện thế thấp hơn que đen, nên số có dấu trừ.
+
+35
+00:02:24.483 --> 00:02:27.440
+Ghi nguyên dấu khi chuyển kết quả sang bảng.
+
+36
+00:02:29.660 --> 00:02:32.043
+Tiếp theo là chốt cộng mười hai vôn.
+
+37
+00:02:32.043 --> 00:02:37.703
+Bạn đọc lại nhãn cạnh chốt rồi chạm que đỏ, trong khi que đen vẫn ở GND.
+
+38
+00:02:37.703 --> 00:02:38.903
+Chờ máy đứng số.
+
+39
+00:02:38.903 --> 00:02:42.171
+Ở đây mình minh họa mười hai phẩy không ba vôn.
+
+40
+00:02:42.171 --> 00:02:45.410
+Kết quả này đi vào cột cộng mười hai vôn.
+
+41
+00:02:47.220 --> 00:02:50.214
+Mình đo chốt trừ mười hai vôn theo cùng cách.
+
+42
+00:02:50.214 --> 00:02:54.766
+Mốc vẫn ở GND, và que đỏ chạm vào chốt có dấu trừ.
+
+43
+00:02:54.766 --> 00:02:58.000
+Máy mô phỏng cho âm mười một phẩy chín sáu vôn.
+
+44
+00:02:58.000 --> 00:03:03.650
+Khi cần điền cột này, bạn đo riêng chốt âm với mốc rồi giữ nguyên dấu đọc được.
+
+45
+00:03:05.460 --> 00:03:12.058
+Với nguồn chỉnh dương, chọn thang một chiều đủ lớn rồi đo chốt cộng vê đê xê so với GND.
+
+46
+00:03:12.058 --> 00:03:17.650
+Giữ hai que ổn định và nhờ bạn cùng bàn vặn chậm núm đến từng đầu hành trình.
+
+47
+00:03:17.650 --> 00:03:22.310
+Đợi số đứng yên ở mỗi đầu rồi ghi giá trị nhỏ nhất và lớn nhất.
+
+48
+00:03:24.740 --> 00:03:29.630
+Đo nguồn chỉnh âm với que đỏ ở trừ vê đê xê và que đen ở GND.
+
+49
+00:03:29.630 --> 00:03:33.280
+Chỉnh núm của ngõ âm đến từng đầu và chờ số ổn định.
+
+50
+00:03:33.280 --> 00:03:37.660
+Khi ghi, nhớ âm mười ba phẩy tám bảy nhỏ hơn âm một phẩy hai sáu.
+
+51
+00:03:37.660 --> 00:03:39.580
+Mình xếp theo số có dấu.
+
+52
+00:03:42.020 --> 00:03:46.959
+Nhấc cả hai que khỏi các chốt một chiều, rồi xoay núm đến vôn dấu ngã.
+
+53
+00:03:46.959 --> 00:03:50.354
+Chọn thang có dư so với nhãn hai mươi bốn vôn.
+
+54
+00:03:50.354 --> 00:03:55.602
+Nếu máy chỉ có thang hai mươi và hai trăm vôn xoay chiều, chọn thang hai trăm.
+
+55
+00:03:55.602 --> 00:03:58.640
+Hai dây vẫn ở các cổng đo điện áp.
+
+56
+00:04:00.460 --> 00:04:04.065
+Tìm chốt ghi không dấu ngã trong khu vực nguồn xoay chiều.
+
+57
+00:04:04.065 --> 00:04:07.138
+Đây là chỗ để đặt que đen cho cả dãy.
+
+58
+00:04:07.138 --> 00:04:10.538
+Mỗi lần mình chọn một chốt xoay chiều cho que đỏ.
+
+59
+00:04:10.538 --> 00:04:16.600
+Hãy đọc nhãn để tránh lấy nhầm GND làm mốc, và đừng nối hai mốc với nhau.
+
+60
+00:04:18.420 --> 00:04:23.393
+Đặt que đen ở không dấu ngã rồi chạm que đỏ vào chốt ba vôn xoay chiều.
+
+61
+00:04:23.393 --> 00:04:24.695
+Chờ số ổn định.
+
+62
+00:04:24.695 --> 00:04:29.723
+Tiếp đó, giữ đen ở mốc, nhấc đỏ rồi chuyển sang chốt sáu vôn xoay chiều.
+
+63
+00:04:29.723 --> 00:04:34.260
+Với chốt sáu vôn, màn hình mô phỏng cho sáu phẩy bốn hai vôn.
+
+64
+00:04:36.460 --> 00:04:40.175
+Đến cặp tiếp theo, vẫn giữ que đen ở không dấu ngã.
+
+65
+00:04:40.175 --> 00:04:43.271
+Đo chốt chín vôn xoay chiều và ghi lại số.
+
+66
+00:04:43.271 --> 00:04:47.296
+Sau đó nhấc que đỏ, đặt vào chốt mười hai vôn xoay chiều.
+
+67
+00:04:47.296 --> 00:04:52.200
+Mỗi chốt có cột riêng, nên bạn ghi từng kết quả ngay khi đọc xong.
+
+68
+00:04:54.020 --> 00:04:58.057
+Hai cột cuối là mười tám và hai mươi bốn vôn xoay chiều.
+
+69
+00:04:58.057 --> 00:05:00.501
+Đặt que đỏ lần lượt vào từng chốt.
+
+70
+00:05:00.501 --> 00:05:03.647
+Đo xong chốt trước thì nhấc đỏ lên mới chuyển.
+
+71
+00:05:03.647 --> 00:05:08.926
+Với chốt hai mươi bốn vôn, máy mô phỏng đọc hai mươi lăm phẩy ba hai vôn.
+
+72
+00:05:08.926 --> 00:05:11.360
+Que đen vẫn ở không dấu ngã.
+
+73
+00:05:13.580 --> 00:05:16.377
+Tại sao số vừa đọc có thể cao hơn nhãn?
+
+74
+00:05:16.377 --> 00:05:21.266
+Điện áp ra của biến áp có thể cao hơn khi ngõ ra chưa nối tải ngoài.
+
+75
+00:05:21.266 --> 00:05:22.436
+Mức chênh tùy bộ thí nghiệm.
+
+76
+00:05:22.436 --> 00:05:27.020
+Nếu số lạ, kiểm tra lại mốc, chế độ và thang rồi đo lại.
+
+77
+00:05:27.020 --> 00:05:30.460
+Khi ghi, để số in và số đọc ở hai hàng riêng.
+
+78
+00:05:32.300 --> 00:05:37.677
+Với sóng sin trong bài, số đọc ở chế độ vôn xoay chiều là giá trị hiệu dụng.
+
+79
+00:05:37.677 --> 00:05:39.948
+Bạn ghi giá trị đó vào bảng.
+
+80
+00:05:39.948 --> 00:05:45.145
+Khi nhìn đồ thị, giá trị đỉnh lại là độ cao từ đường không vôn đến đỉnh sóng.
+
+81
+00:05:45.145 --> 00:05:48.990
+Mình sẽ dùng số hiệu dụng để tính ra giá trị đỉnh.
+
+82
+00:05:50.820 --> 00:05:56.051
+Với sóng sin, điện áp đỉnh bằng điện áp hiệu dụng nhân căn bậc hai của hai.
+
+83
+00:05:56.051 --> 00:06:03.435
+Lấy số mô phỏng sáu phẩy bốn hai vôn, nhân căn bậc hai của hai, mình được xấp xỉ chín phẩy không tám vôn.
+
+84
+00:06:03.435 --> 00:06:08.310
+Ghi kết quả này riêng, còn cột số đọc vẫn là giá trị hiệu dụng.
+
+85
+00:06:11.540 --> 00:06:15.212
+Nếu máy báo quá thang, nhấc que ra trước khi tăng thang.
+
+86
+00:06:15.212 --> 00:06:18.175
+Rà lại cả chế độ và điểm đặt que đen.
+
+87
+00:06:18.175 --> 00:06:24.321
+Nếu dây đỏ còn ở cổng đo dòng, dừng và chuyển về cổng đo vôn khi que đã rời nguồn.
+
+88
+00:06:24.321 --> 00:06:27.320
+Dùng đúng cổng để tránh làm chập hai chốt.
+
+89
+00:06:29.140 --> 00:06:33.957
+Ở phần một chiều của bảng một gạch mười, hàng giá trị ghi dùng cho nhãn.
+
+90
+00:06:33.957 --> 00:06:38.395
+Hàng giá trị đo dùng cho số bạn vừa đọc, kèm dấu và đơn vị.
+
+91
+00:06:38.395 --> 00:06:42.555
+Với mỗi nguồn chỉnh, chừa chỗ cho cả số nhỏ nhất và lớn nhất.
+
+92
+00:06:42.555 --> 00:06:45.820
+Các số ở đây chỉ để minh họa cách điền.
+
+93
+00:06:48.420 --> 00:06:53.450
+Ở phần xoay chiều, điền lần lượt sáu cột từ ba đến hai mươi bốn vôn theo bảng.
+
+94
+00:06:53.450 --> 00:06:57.030
+Ghi số hiệu dụng do đồng hồ đọc, với đơn vị vôn.
+
+95
+00:06:57.030 --> 00:07:01.025
+Chú thích que đen ở không dấu ngã và ghi điều kiện đo.
+
+96
+00:07:01.025 --> 00:07:05.200
+Số trong hình là mô phỏng, khi vào lớp bạn điền số thật.
+
+97
+00:07:07.820 --> 00:07:09.160
+Bạn thử ba câu.
+
+98
+00:07:09.160 --> 00:07:13.473
+Đo chốt trừ năm vôn thì que đen ở đâu và máy hiện dấu gì?
+
+99
+00:07:13.473 --> 00:07:17.399
+Đo chốt sáu vôn dấu ngã thì dùng chế độ nào và mốc nào?
+
+100
+00:07:17.399 --> 00:07:21.209
+Trong bảng, số xoay chiều là hiệu dụng hay giá trị đỉnh?
+
+101
+00:07:21.209 --> 00:07:25.040
+Tập sau, mình chỉnh máy hiện sóng khi màn chưa hiện vệt.

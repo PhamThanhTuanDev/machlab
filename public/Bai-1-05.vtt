@@ -1,0 +1,381 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:02.725
+Trên bàn có một viên pin tiểu.
+
+2
+00:00:02.725 --> 00:00:06.077
+Nhìn bên ngoài thì không biết pin còn mạnh hay yếu.
+
+3
+00:00:06.077 --> 00:00:15.700
+Hôm nay mình dùng đồng hồ số để đo điện áp một chiều, bắt đầu từ viên pin, rồi đo sang mạch điện trở và nguồn của bộ thí nghiệm.
+
+4
+00:00:17.540 --> 00:00:22.786
+Điện áp là độ chênh giữa hai điểm, giống như chênh lệch độ cao giữa hai bậc thang.
+
+5
+00:00:22.786 --> 00:00:25.117
+Vì vậy lúc nào cũng cần hai que.
+
+6
+00:00:25.117 --> 00:00:28.614
+Que đỏ đặt ở điểm A, que đen đặt ở điểm B.
+
+7
+00:00:28.614 --> 00:00:32.080
+Máy hiện điện thế điểm A trừ điện thế điểm B.
+
+8
+00:00:33.900 --> 00:00:38.558
+Pin cho điện áp một chiều, tức là hai cực không tự đổi chỗ cho nhau.
+
+9
+00:00:38.558 --> 00:00:41.187
+Đầu có núm nhô lên là cực dương.
+
+10
+00:00:41.187 --> 00:00:42.705
+Đầu phẳng là cực âm.
+
+11
+00:00:42.705 --> 00:00:48.430
+Giáo trình nhắc rằng khi đo điện áp một chiều, phải chú ý cực tính dương và âm.
+
+12
+00:00:50.260 --> 00:00:52.405
+Trước khi đo, cắm dây vào máy.
+
+13
+00:00:52.405 --> 00:00:54.124
+Dây đen luôn cắm cổng COM.
+
+14
+00:00:54.124 --> 00:00:57.022
+Dây đỏ cắm cổng có chữ vôn và ôm.
+
+15
+00:00:57.022 --> 00:01:01.292
+Hai cổng còn lại dùng để đo dòng điện, bài này không dùng tới.
+
+16
+00:01:01.292 --> 00:01:04.310
+Cắm chắc tay, đẩy hết phần nhựa vào trong.
+
+17
+00:01:06.140 --> 00:01:09.151
+Xoay núm từ vị trí tắt sang đo vôn một chiều.
+
+18
+00:01:09.151 --> 00:01:13.954
+Trên nhiều máy, ký hiệu này là chữ V kèm một vạch liền và một vạch đứt.
+
+19
+00:01:13.954 --> 00:01:17.369
+Chữ V có dấu ngã là đo điện xoay chiều.
+
+20
+00:01:17.369 --> 00:01:20.880
+Xoay xong, nhìn lại màn hình để kiểm tra đơn vị.
+
+21
+00:01:22.700 --> 00:01:27.626
+Nếu máy có nhiều thang, chọn thang lớn hơn giá trị dự kiến và gần nhất.
+
+22
+00:01:27.626 --> 00:01:31.569
+Pin ghi một phẩy năm vôn, nên thang hai vôn là hợp lý.
+
+23
+00:01:31.569 --> 00:01:34.496
+Nguồn mười hai vôn thì dùng thang hai mươi.
+
+24
+00:01:34.496 --> 00:01:38.980
+Chưa biết bao nhiêu, hãy bắt đầu từ thang lớn rồi hạ dần.
+
+25
+00:01:40.820 --> 00:01:44.003
+Cầm que ở phần nhựa, ngón tay nằm sau gờ chặn.
+
+26
+00:01:44.003 --> 00:01:47.764
+Đặt mũi que đen vào đầu phẳng của pin, đó là cực âm.
+
+27
+00:01:47.764 --> 00:01:49.084
+Giữ yên que đen.
+
+28
+00:01:49.084 --> 00:01:54.390
+Lúc này que đỏ chưa chạm đâu cả, nên con số trên màn hình chưa có ý nghĩa.
+
+29
+00:01:56.220 --> 00:02:00.662
+Giữ nguyên que đen, đưa que đỏ chạm vào núm kim loại ở đầu kia.
+
+30
+00:02:00.662 --> 00:02:02.282
+Chờ con số đứng yên.
+
+31
+00:02:02.282 --> 00:02:05.580
+Trong ví dụ này, máy hiện một phẩy năm tám vôn.
+
+32
+00:02:05.580 --> 00:02:10.990
+Vì hai que chạm vào hai đầu của pin, ta nói đồng hồ mắc song song với pin.
+
+33
+00:02:13.820 --> 00:02:15.652
+Bây giờ đổi chỗ hai que.
+
+34
+00:02:15.652 --> 00:02:18.866
+Que đỏ chạm cực âm, que đen chạm cực dương.
+
+35
+00:02:18.866 --> 00:02:23.187
+Con số vẫn là một phẩy năm tám, nhưng có thêm dấu trừ phía trước.
+
+36
+00:02:23.187 --> 00:02:25.731
+Đồng hồ số không hỏng vì chuyện này.
+
+37
+00:02:25.731 --> 00:02:29.350
+Riêng đồng hồ kim, đảo cực sẽ làm kim đập ngược.
+
+38
+00:02:32.180 --> 00:02:34.205
+Viết thành công thức cho dễ nhớ.
+
+39
+00:02:34.205 --> 00:02:37.675
+Điện áp A B bằng điện thế A trừ điện thế B.
+
+40
+00:02:37.675 --> 00:02:42.033
+Nếu đổi thứ tự hai điểm, kết quả đổi dấu, còn độ lớn giữ nguyên.
+
+41
+00:02:42.033 --> 00:02:47.190
+Dấu trừ nghĩa là que đỏ đang nằm ở điểm có điện thế thấp hơn que đen.
+
+42
+00:02:50.020 --> 00:02:54.717
+Ghép hai viên pin nối tiếp, cực dương viên này chạm cực âm viên kia.
+
+43
+00:02:54.717 --> 00:02:59.413
+Viên trên đo được một phẩy năm tám, viên dưới một phẩy năm bảy vôn.
+
+44
+00:02:59.413 --> 00:03:04.370
+Đo cả hai viên cùng lúc, ta được tổng là ba phẩy mười lăm vôn.
+
+45
+00:03:06.980 --> 00:03:10.003
+Điểm đặt que đen gọi là mốc, coi như không vôn.
+
+46
+00:03:10.003 --> 00:03:13.851
+Đặt đen ở điểm C, đỏ ở A, máy hiện ba phẩy mười lăm.
+
+47
+00:03:13.851 --> 00:03:16.324
+Chuyển đỏ xuống B, còn một phẩy năm bảy.
+
+48
+00:03:16.324 --> 00:03:19.742
+Dời que đen lên B, đỏ ở C, số đo thành âm.
+
+49
+00:03:19.742 --> 00:03:22.630
+Vì vậy phải ghi rõ đo giữa hai điểm nào.
+
+50
+00:03:25.460 --> 00:03:27.665
+Đo trong mạch cũng giống đo pin.
+
+51
+00:03:27.665 --> 00:03:30.465
+Mạch vẫn nối kín và đang có điện.
+
+52
+00:03:30.465 --> 00:03:36.470
+Muốn biết điện áp trên điện trở nào, đặt hai que vào hai đầu của chính điện trở đó.
+
+53
+00:03:36.470 --> 00:03:37.930
+Không cần cắt dây.
+
+54
+00:03:37.930 --> 00:03:41.470
+Đây là cách mắc như hình một gạch ba của giáo trình.
+
+55
+00:03:43.900 --> 00:03:49.339
+Lấy hai pin nối tiếp cấp cho hai điện trở, một ki lô ôm và hai ki lô ôm.
+
+56
+00:03:49.339 --> 00:03:54.040
+Điện áp trên R hai bằng điện áp nguồn nhân R hai, chia cho tổng hai điện trở.
+
+57
+00:03:54.040 --> 00:03:56.670
+Thay số vào, ta được hai phẩy một vôn.
+
+58
+00:03:56.670 --> 00:03:59.500
+Đây là số tính, để so với số đo.
+
+59
+00:04:02.700 --> 00:04:07.161
+Đặt que đen vào đầu dưới của R hai, phía nối về cực âm của nguồn.
+
+60
+00:04:07.161 --> 00:04:11.016
+Đặt que đỏ vào điểm nối giữa R một và R hai.
+
+61
+00:04:11.016 --> 00:04:14.232
+Máy hiện hai phẩy không chín vôn, gần bằng số vừa tính.
+
+62
+00:04:14.232 --> 00:04:18.960
+Lệch một chút là bình thường, do dung sai điện trở và đồng hồ.
+
+63
+00:04:21.580 --> 00:04:25.735
+Đo tiếp trên R một, giả sử được một phẩy không sáu vôn.
+
+64
+00:04:25.735 --> 00:04:30.917
+Cộng hai số đo lại, được ba phẩy mười lăm vôn, đúng bằng điện áp của nguồn.
+
+65
+00:04:30.917 --> 00:04:36.500
+Nếu tổng lệch nhiều, kiểm tra lại điểm đặt que, thang đo và các chỗ tiếp xúc.
+
+66
+00:04:39.340 --> 00:04:45.089
+Trên bộ thí nghiệm, khối nguồn một chiều có sẵn chốt ghi GND, đó là mốc không vôn.
+
+67
+00:04:45.089 --> 00:04:48.922
+Đặt que đen vào GND, que đỏ vào chốt cộng năm vôn.
+
+68
+00:04:48.922 --> 00:04:52.435
+Máy hiện khoảng bốn phẩy chín tám vôn là hợp lý.
+
+69
+00:04:52.435 --> 00:04:55.250
+Nhớ đọc nhãn, đừng đoán theo màu chốt.
+
+70
+00:04:57.660 --> 00:05:02.245
+Giữ nguyên que đen ở GND, chuyển que đỏ sang chốt trừ mười hai vôn.
+
+71
+00:05:02.245 --> 00:05:05.136
+Máy hiện âm mười một phẩy chín sáu vôn.
+
+72
+00:05:05.136 --> 00:05:09.275
+Lần này dấu trừ là kết quả đúng, vì chốt này thấp hơn mốc.
+
+73
+00:05:09.275 --> 00:05:11.980
+Đừng đảo que để làm mất dấu trừ.
+
+74
+00:05:14.620 --> 00:05:19.163
+Nếu đo nguồn năm vôn mà để ở thang hai vôn, máy sẽ báo quá thang.
+
+75
+00:05:19.163 --> 00:05:23.516
+Có máy hiện chữ OL, có máy chỉ hiện số một ở bên trái.
+
+76
+00:05:23.516 --> 00:05:27.389
+Nhấc que ra, xoay sang thang hai mươi vôn, rồi đặt que lại.
+
+77
+00:05:27.389 --> 00:05:29.680
+Lúc này sẽ đọc được kết quả.
+
+78
+00:05:32.100 --> 00:05:33.907
+Đây là lỗi nguy hiểm nhất.
+
+79
+00:05:33.907 --> 00:05:38.728
+Nếu dây đỏ còn cắm ở cổng đo dòng, hai que gần như nối tắt với nhau.
+
+80
+00:05:38.728 --> 00:05:43.708
+Chạm vào hai cực nguồn là gây chập, có thể cháy cầu chì hoặc hỏng máy.
+
+81
+00:05:43.708 --> 00:05:47.120
+Trước mỗi lần đo áp, hãy nhìn lại cổng cắm.
+
+82
+00:05:49.740 --> 00:05:53.668
+Một lỗi khác là để núm ở vôn xoay chiều khi đo pin.
+
+83
+00:05:53.668 --> 00:05:58.286
+Nhiều máy sẽ hiện gần không, có máy lại hiện một con số không đúng.
+
+84
+00:05:58.286 --> 00:06:01.543
+Cả hai trường hợp đều không phải điện áp của pin.
+
+85
+00:06:01.543 --> 00:06:04.650
+Xoay núm về vôn một chiều rồi đo lại.
+
+86
+00:06:07.060 --> 00:06:09.585
+Khi ghi vào vở, viết đủ bốn thông tin.
+
+87
+00:06:09.585 --> 00:06:15.689
+Que đỏ đặt ở đâu, que đen đặt ở đâu, con số kèm dấu và đơn vị, cuối cùng là thang đo.
+
+88
+00:06:15.689 --> 00:06:18.195
+Các số trong bảng này chỉ là ví dụ.
+
+89
+00:06:18.195 --> 00:06:20.960
+Vào lớp, bạn ghi số đo thật của mình.
+
+90
+00:06:23.780 --> 00:06:26.663
+Trước khi vào lớp, bạn thử trả lời ba câu.
+
+91
+00:06:26.663 --> 00:06:28.405
+Dây đen cắm cổng nào?
+
+92
+00:06:28.405 --> 00:06:32.042
+Muốn đo điện áp trên một điện trở thì đặt hai que ở đâu?
+
+93
+00:06:32.042 --> 00:06:34.160
+Máy hiện dấu trừ nghĩa là gì?
+
+94
+00:06:34.160 --> 00:06:37.392
+Trả lời được cả ba, bạn đã sẵn sàng đo thật.
+
+95
+00:06:37.392 --> 00:06:39.610
+Hẹn gặp ở bài đo dòng điện.

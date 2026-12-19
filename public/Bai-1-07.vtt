@@ -1,0 +1,357 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.524
+Chạm hai đồng hồ vào cùng một điểm trên mạch điện.
+
+2
+00:00:03.524 --> 00:00:09.172
+Đồng hồ số hiện năm phẩy chín bảy vôn, còn đồng hồ kim chỉ bốn phẩy tám vôn.
+
+3
+00:00:09.172 --> 00:00:11.367
+Không cái nào hỏng cả.
+
+4
+00:00:11.367 --> 00:00:16.780
+Hôm nay mình cùng bạn lắp cầu phân áp, so sánh hai máy và tính nguyên nhân.
+
+5
+00:00:18.580 --> 00:00:23.616
+Để hiển thị số đo, đồng hồ phải rút một dòng điện nhỏ từ chính mạch đang đo.
+
+6
+00:00:23.616 --> 00:00:29.493
+Bạn có thể xem đồng hồ như một điện trở mắc song song nhánh đo, gọi là nội trở.
+
+7
+00:00:29.493 --> 00:00:33.830
+Nội trở càng lớn, dòng rẽ càng nhỏ và mạch càng ít lệch.
+
+8
+00:00:35.660 --> 00:00:39.935
+Mục mười một bài một trong giáo trình bị thiếu trang in hai mươi mốt.
+
+9
+00:00:39.935 --> 00:00:49.034
+Mình dùng ví dụ bổ sung gồm nguồn mười hai vôn và hai điện trở một trăm ki lô ôm, vòng màu nâu, đen, vàng, nhũ vàng.
+
+10
+00:00:49.034 --> 00:00:51.770
+Vào lớp, bạn làm theo mạch thầy giao.
+
+11
+00:00:53.580 --> 00:00:57.322
+Trước khi chạm que, hãy tính áp lý thuyết tại điểm giữa B.
+
+12
+00:00:57.322 --> 00:01:02.190
+Hai điện trở R một và R hai mắc nối tiếp vào nguồn mười hai vôn.
+
+13
+00:01:02.190 --> 00:01:05.891
+Áp tại B bằng nguồn nhân R hai chia tổng hai điện trở.
+
+14
+00:01:05.891 --> 00:01:08.320
+Thay số vào, ra đúng sáu vôn.
+
+15
+00:01:11.340 --> 00:01:14.715
+Khi luyện trên mô phỏng, bạn lắp mạch trên breadboard.
+
+16
+00:01:14.715 --> 00:01:20.004
+Ở đó, năm lỗ cùng cột nối chung với nhau, còn hàng nguồn chạy ngang mép.
+
+17
+00:01:20.004 --> 00:01:24.361
+Trên bộ thí nghiệm ở lớp, mỗi điểm điện là một cụm bốn chốt.
+
+18
+00:01:24.361 --> 00:01:26.900
+Sơ đồ mạch vẫn giống hệt nhau.
+
+19
+00:01:28.740 --> 00:01:30.774
+Luôn tắt nguồn trước khi cắm dây.
+
+20
+00:01:30.774 --> 00:01:35.144
+Cắm R một từ nút A sang B, rồi R hai từ B sang C.
+
+21
+00:01:35.144 --> 00:01:40.866
+Nối nút A vào nguồn dương mười hai vôn thấp áp của bộ thí nghiệm, nút C về GND.
+
+22
+00:01:40.866 --> 00:01:43.100
+Kiểm tra chặt chân rồi bật nguồn.
+
+23
+00:01:44.900 --> 00:01:46.971
+Bắt đầu đo bằng đồng hồ số.
+
+24
+00:01:46.971 --> 00:01:50.227
+Cắm dây đen vào COM, dây đỏ vào cổng vôn ôm.
+
+25
+00:01:50.227 --> 00:01:54.961
+Xoay núm về vôn một chiều, thang hai mươi vôn vì nguồn là mười hai vôn.
+
+26
+00:01:54.961 --> 00:01:59.660
+Đồng hồ số có nội trở khoảng mười mê ga ôm, tức mười triệu ôm.
+
+27
+00:02:01.500 --> 00:02:05.385
+Trước khi đo điểm giữa, kiểm tra xem nguồn đã lên đủ chưa.
+
+28
+00:02:05.385 --> 00:02:08.663
+Đặt que đen ở nút C nối GND làm mốc.
+
+29
+00:02:08.663 --> 00:02:11.795
+Chạm que đỏ vào nút A đầu trên của R một.
+
+30
+00:02:11.795 --> 00:02:15.800
+Ví dụ mô phỏng hiện đúng mười hai vôn, nguồn đã sẵn sàng.
+
+31
+00:02:17.620 --> 00:02:23.155
+Giữ nguyên que đen ở nút C, chuyển que đỏ sang chạm nút B giữa hai điện trở.
+
+32
+00:02:23.155 --> 00:02:24.395
+Chờ số đứng yên.
+
+33
+00:02:24.395 --> 00:02:26.905
+Mô phỏng hiện năm phẩy chín bảy vôn.
+
+34
+00:02:26.905 --> 00:02:32.640
+Kết quả này rất sát mức sáu vôn ta tính, chỉ thấp hơn không phẩy không ba vôn.
+
+35
+00:02:35.260 --> 00:02:37.903
+Thử tính khi đồng hồ số chạm vào mạch.
+
+36
+00:02:37.903 --> 00:02:45.430
+Nội trở mười nghìn ki lô ôm song song một trăm ki lô ôm còn chín mươi chín phẩy không một ki lô ôm.
+
+37
+00:02:45.430 --> 00:02:49.034
+Thay vào công thức, điện áp còn năm phẩy chín bảy vôn.
+
+38
+00:02:49.034 --> 00:02:51.790
+Sai số chỉ không phẩy năm phần trăm.
+
+39
+00:02:55.020 --> 00:02:59.335
+Bây giờ mình chuyển sang đồng hồ kim, gọi là VOM kim.
+
+40
+00:02:59.335 --> 00:03:06.321
+Trên mặt máy có cung vạch chia, dải gương chống nhìn xiên, vít chỉnh điểm không cơ học và núm chọn thang.
+
+41
+00:03:06.321 --> 00:03:11.290
+Góc dưới mặt máy thường ghi độ nhạy hai mươi ki lô ôm mỗi vôn.
+
+42
+00:03:13.100 --> 00:03:17.797
+Trước khi đo, kiểm tra kim có nằm đúng vạch không ở mép trái chưa.
+
+43
+00:03:17.797 --> 00:03:21.554
+Nếu lệch, dùng vít dưới mặt kính chỉnh nhẹ kim về không.
+
+44
+00:03:21.554 --> 00:03:28.390
+Sau đó xoay núm sang vùng đo vôn một chiều, chọn thang mười vôn vì áp dự kiến là sáu vôn.
+
+45
+00:03:30.220 --> 00:03:34.834
+Khi đo điện áp một chiều bằng đồng hồ kim, cực tính giống đồng hồ số.
+
+46
+00:03:34.834 --> 00:03:37.415
+Que đỏ chạm điểm cao hơn là nút B.
+
+47
+00:03:37.415 --> 00:03:40.389
+Que đen chạm mốc GND ở nút C.
+
+48
+00:03:40.389 --> 00:03:45.150
+Riêng đồng hồ kim, không được đảo que vì kim sẽ đập ngược sang trái.
+
+49
+00:03:46.980 --> 00:03:52.707
+Vẫn giữ mạch cầu phân áp đó, đặt que đen ở nút C rồi chạm que đỏ vào nút B.
+
+50
+00:03:52.707 --> 00:03:56.375
+Trên mô phỏng, kim quay sang phải nhưng không tới vạch sáu.
+
+51
+00:03:56.375 --> 00:04:00.980
+Kim dừng ở bốn phẩy tám vôn, thấp hơn đồng hồ số hơn một vôn.
+
+52
+00:04:03.620 --> 00:04:06.923
+Nhìn thẳng góc mặt máy để kim trùng bóng trong gương.
+
+53
+00:04:06.923 --> 00:04:10.858
+Đang để thang mười vôn nên đọc theo cung số cuối là mười.
+
+54
+00:04:10.858 --> 00:04:15.334
+Giữa bốn và năm có năm khoảng, mỗi vạch không phẩy hai vôn.
+
+55
+00:04:15.334 --> 00:04:19.710
+Kim ở vạch thứ tư sau số bốn, tức bốn phẩy tám vôn.
+
+56
+00:04:22.540 --> 00:04:23.840
+Ta tìm nguyên nhân.
+
+57
+00:04:23.840 --> 00:04:27.527
+Mặt đồng hồ kim ghi hai mươi ki lô ôm trên mỗi vôn.
+
+58
+00:04:27.527 --> 00:04:30.651
+Nội trở bằng độ nhạy nhân thang đo đang chọn.
+
+59
+00:04:30.651 --> 00:04:37.520
+Ở thang mười vôn, hai mươi nhân mười ra hai trăm ki lô ôm, nhỏ hơn đồng hồ số năm mươi lần.
+
+60
+00:04:40.540 --> 00:04:48.060
+Khi chạm đồng hồ kim vào nút B và C, nội trở hai trăm ki lô ôm mắc song song R hai một trăm ki lô ôm.
+
+61
+00:04:48.060 --> 00:04:50.418
+Điện trở nửa dưới bằng tích chia tổng.
+
+62
+00:04:50.418 --> 00:04:56.040
+Một trăm nhân hai trăm chia ba trăm ra xấp xỉ sáu mươi sáu phẩy bảy ki lô ôm.
+
+63
+00:04:59.260 --> 00:05:03.843
+Thay sáu mươi sáu phẩy bảy ki lô ôm vào công thức cầu phân áp.
+
+64
+00:05:03.843 --> 00:05:10.824
+Điện áp nút B bằng mười hai nhân sáu mươi sáu phẩy bảy chia tổng với một trăm, ra đúng bốn phẩy tám vôn.
+
+65
+00:05:10.824 --> 00:05:14.730
+So với sáu vôn, sai số đúng hai mươi phần trăm.
+
+66
+00:05:17.940 --> 00:05:20.854
+Đừng nghĩ đồng hồ kim lúc nào cũng sai nhiều.
+
+67
+00:05:20.854 --> 00:05:23.919
+Thử đổi mạch sang hai điện trở một ki lô ôm.
+
+68
+00:05:23.919 --> 00:05:28.230
+Lúc này nội trở hai trăm ki lô ôm gấp hai trăm lần R hai.
+
+69
+00:05:28.230 --> 00:05:32.770
+Áp đo gần sáu vôn, sai số chỉ không phẩy hai lăm phần trăm.
+
+70
+00:05:35.780 --> 00:05:39.325
+Lỗi đầu tiên là đảo ngược que đo áp trên đồng hồ kim.
+
+71
+00:05:39.325 --> 00:05:44.050
+Nếu que đỏ ở GND và que đen ở nút B, kim đập mạnh sang trái.
+
+72
+00:05:44.050 --> 00:05:48.583
+Khác đồng hồ số chỉ hiện dấu trừ, đồng hồ kim dễ cong kim.
+
+73
+00:05:48.583 --> 00:05:51.020
+Thấy kim giật ngược, nhấc que ngay.
+
+74
+00:05:53.620 --> 00:05:57.228
+Lỗi thứ hai là đọc nhầm hàng số trên mặt chia.
+
+75
+00:05:57.228 --> 00:06:03.279
+Để thang mười vôn nhưng đọc theo cung năm mươi, bốn phẩy tám vôn thành hai mươi bốn vôn.
+
+76
+00:06:03.279 --> 00:06:09.950
+Ngoài ra, nhìn xiên từ bên cạnh làm kim lệch khỏi bóng gương, khiến bạn đọc sai vài vạch.
+
+77
+00:06:11.780 --> 00:06:16.307
+Theo trang hai mươi hai giáo trình, bạn tính sai số cho cả hai đồng hồ.
+
+78
+00:06:16.307 --> 00:06:20.993
+Bảng ghi giá trị lý thuyết, số đo, thang đo và sai số phần trăm.
+
+79
+00:06:20.993 --> 00:06:23.376
+Số trên màn hình là số mô phỏng.
+
+80
+00:06:23.376 --> 00:06:26.460
+Vào lớp, bạn đo thật rồi tự ghi lại.
+
+81
+00:06:29.260 --> 00:06:32.000
+Từ thí nghiệm này, bạn nhớ ba kinh nghiệm.
+
+82
+00:06:32.000 --> 00:06:36.057
+Nội trở đồng hồ nên lớn hơn điện trở mạch ít nhất mười lần.
+
+83
+00:06:36.057 --> 00:06:41.376
+Đo điểm có điện trở từ vài chục ki lô ôm trở lên, ưu tiên đồng hồ số.
+
+84
+00:06:41.376 --> 00:06:44.000
+Luôn ghi rõ loại máy và thang đo.
+
+85
+00:06:46.620 --> 00:06:48.799
+Bạn tạm dừng và trả lời ba câu.
+
+86
+00:06:48.799 --> 00:06:52.525
+Vì sao đồng hồ kim đọc thấp hơn trên cầu một trăm ki lô ôm?
+
+87
+00:06:52.525 --> 00:06:57.235
+Đồng hồ hai mươi ki lô ôm mỗi vôn, thang mười vôn có nội trở bao nhiêu?
+
+88
+00:06:57.235 --> 00:07:00.511
+Đo áp VOM kim, que đỏ đặt cực nào?
+
+89
+00:07:00.511 --> 00:07:02.950
+Hẹn gặp ở tập tám về cuộn dây.

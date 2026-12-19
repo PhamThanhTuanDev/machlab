@@ -1,0 +1,357 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.016
+Ở tập trước, bạn đã đưa sóng sin bốn vôn đỉnh, một ki lô héc lên kênh một.
+
+2
+00:00:06.016 --> 00:00:09.720
+Hôm nay mình nối thêm tín hiệu thứ hai vào kênh hai.
+
+3
+00:00:09.720 --> 00:00:13.116
+Hai sóng cùng tần số nhưng không lên đỉnh cùng lúc.
+
+4
+00:00:13.116 --> 00:00:17.080
+Mình sẽ đo độ chênh thời gian và tính góc lệch pha.
+
+5
+00:00:18.900 --> 00:00:22.645
+Muốn tính góc lệch pha, hai sóng phải có cùng chu kỳ.
+
+6
+00:00:22.645 --> 00:00:26.031
+Một chu kỳ trọn vẹn ứng với ba trăm sáu mươi độ.
+
+7
+00:00:26.031 --> 00:00:33.800
+Ta đo độ chênh thời gian giữa hai sóng, chia cho chu kỳ, rồi nhân ba trăm sáu mươi độ để ra góc lệch pha.
+
+8
+00:00:36.220 --> 00:00:40.180
+Trên màn hình, trục ngang là thời gian chạy từ trái sang phải.
+
+9
+00:00:40.180 --> 00:00:45.887
+Kênh nào cắt đường không đi lên ở bên trái hơn thì xảy ra trước, gọi là sớm pha.
+
+10
+00:00:45.887 --> 00:00:49.318
+Kênh ở bên phải xảy ra sau, gọi là trễ pha.
+
+11
+00:00:49.318 --> 00:00:51.710
+Nhớ ghi rõ kênh nào sớm hơn.
+
+12
+00:00:53.940 --> 00:00:59.402
+Mình lấy sóng sin bốn vôn đỉnh, một ki lô héc từ tập trước cấp cho một mạch thử.
+
+13
+00:00:59.402 --> 00:01:05.508
+Mạch gồm điện trở một phẩy sáu ki lô ôm mắc nối tiếp tụ không phẩy một mi crô pha ra.
+
+14
+00:01:05.508 --> 00:01:09.660
+Ở tần số này, mạch tạo góc lệch khoảng bốn mươi lăm độ.
+
+15
+00:01:11.900 --> 00:01:13.280
+Xem sơ đồ mạch.
+
+16
+00:01:13.280 --> 00:01:17.163
+Máy phát nối vào đầu trên của điện trở và điểm mass chung.
+
+17
+00:01:17.163 --> 00:01:20.356
+Kênh một đo điện áp vào ngay tại đầu điện trở.
+
+18
+00:01:20.356 --> 00:01:24.854
+Kênh hai đo điện áp trên tụ tại điểm nối giữa hai linh kiện.
+
+19
+00:01:24.854 --> 00:01:27.890
+Cả hai kênh cùng dùng chung một mốc mass.
+
+20
+00:01:30.100 --> 00:01:34.300
+Trước khi kẹp dây, nhớ quy tắc quan trọng nhất khi đo hai kênh.
+
+21
+00:01:34.300 --> 00:01:40.640
+Bên trong máy, vỏ cổng kênh một, cổng kênh hai và chốt mass nối liền với nhau và nối đất.
+
+22
+00:01:40.640 --> 00:01:45.240
+Vì vậy hai kẹp mass màu đen thực chất là cùng một sợi dây.
+
+23
+00:01:47.660 --> 00:01:52.637
+Khi nối mạch, hãy kẹp dây mass trước vào điểm mốc chung được phép nối đất.
+
+24
+00:01:52.637 --> 00:01:56.369
+Cả hai kẹp đen phải kẹp vào đúng cùng một điểm đó.
+
+25
+00:01:56.369 --> 00:02:02.850
+Thực tế, khi đã kẹp mass của kênh một vào mốc chung, kênh hai cũng đã có chung mốc rồi.
+
+26
+00:02:05.060 --> 00:02:08.970
+Kẹp mass đã chắc chắn, bây giờ mới đặt hai mũi đầu dò.
+
+27
+00:02:08.970 --> 00:02:12.280
+Kiểm tra công tắc cả hai đầu dò đều ở mức một lần.
+
+28
+00:02:12.280 --> 00:02:18.660
+Chạm mũi kênh một vào điểm V một, mũi kênh hai vào điểm V hai nằm giữa điện trở và tụ.
+
+29
+00:02:20.860 --> 00:02:29.717
+Nếu bạn muốn đo điện áp trên điện trở rồi kẹp mass kênh hai vào điểm V hai, đường nối chung trong máy sẽ kéo V hai xuống mass.
+
+30
+00:02:29.717 --> 00:02:32.060
+Tụ điện bị nối tắt ngay lập tức.
+
+31
+00:02:32.060 --> 00:02:36.390
+Mạch bị sai lệch, còn trên mạch nguồn có thể gây chập cháy.
+
+32
+00:02:39.020 --> 00:02:40.891
+Chuyển sang mặt máy hiện sóng.
+
+33
+00:02:40.891 --> 00:02:44.634
+Hai dây đầu dò cắm vào cổng kênh một và kênh hai.
+
+34
+00:02:44.634 --> 00:02:50.619
+Nhìn cần chọn chế độ dọc ở giữa hai kênh, gạt từ kênh một xuống vị trí hai kênh.
+
+35
+00:02:50.619 --> 00:02:54.250
+Màn hình lập tức hiện cả hai đường sáng cùng lúc.
+
+36
+00:02:56.460 --> 00:03:00.562
+Trước khi đo pha, hãy đặt đường không vôn của hai kênh trùng nhau.
+
+37
+00:03:00.562 --> 00:03:03.540
+Gạt cần ngõ vào cả hai kênh về nối mass.
+
+38
+00:03:03.540 --> 00:03:08.693
+Xoay hai núm dịch dọc để cả hai vạch cùng nằm đúng đường giữa màn hình.
+
+39
+00:03:08.693 --> 00:03:11.400
+Xong mới gạt cả hai sang DC.
+
+40
+00:03:13.820 --> 00:03:19.096
+Kiểm tra các núm tinh chỉnh đỏ và khối ngang đều ở vị trí chuẩn và đẩy vào.
+
+41
+00:03:19.096 --> 00:03:22.780
+Núm dịch dọc kênh hai cũng đẩy vào để không đảo sóng.
+
+42
+00:03:22.780 --> 00:03:29.910
+Đặt cả hai kênh ở hai vôn mỗi ô, còn thang thời gian chung là không phẩy hai mi li giây mỗi ô.
+
+43
+00:03:32.340 --> 00:03:38.016
+Để hai sóng đứng yên, gạt chế độ kích ở tự động và chọn nguồn kích là kênh một.
+
+44
+00:03:38.016 --> 00:03:42.503
+Kênh một lấy từ máy phát nên biên độ lớn, rất ổn định làm mốc.
+
+45
+00:03:42.503 --> 00:03:47.650
+Nếu hình còn trôi ngang, xoay chậm núm mức kích cho hai sóng đứng yên.
+
+46
+00:03:49.860 --> 00:03:51.764
+Nhìn hai sóng trên màn hình.
+
+47
+00:03:51.764 --> 00:03:56.843
+Đường màu xanh lá là kênh một, đỉnh hai ô tức bốn vôn như tập trước.
+
+48
+00:03:56.843 --> 00:04:05.990
+Đường màu xanh dương là kênh hai trên tụ, đỉnh khoảng một phẩy bốn mốt ô, tức hai phẩy tám ba vôn, thấp hơn và dịch sang phải.
+
+49
+00:04:08.620 --> 00:04:10.285
+Trước hết, đo chu kỳ T.
+
+50
+00:04:10.285 --> 00:04:15.581
+Trên kênh một, đếm số ô ngang giữa hai lần cắt đường không đi lên kế tiếp nhau.
+
+51
+00:04:15.581 --> 00:04:16.901
+Ta được năm ô.
+
+52
+00:04:16.901 --> 00:04:23.090
+Nhân năm ô với không phẩy hai mi li giây mỗi ô, ra một mi li giây, khớp một ki lô héc.
+
+53
+00:04:25.700 --> 00:04:32.313
+Tiếp theo, đo khoảng lệch ngang giữa hai sóng ngay trên đường không vôn, tại hai sườn đi lên gần nhau.
+
+54
+00:04:32.313 --> 00:04:36.407
+Đọc ở đây chính xác hơn đỉnh vì sườn sóng dốc và rõ.
+
+55
+00:04:36.407 --> 00:04:42.650
+Ví dụ này lệch không phẩy sáu hai lăm ô, tức không phẩy một hai lăm mi li giây.
+
+56
+00:04:45.460 --> 00:04:48.029
+Thay số vào công thức trang hai mươi ba.
+
+57
+00:04:48.029 --> 00:04:54.585
+Lấy không phẩy một hai lăm chia một mi li giây, nhân ba trăm sáu mươi độ, được bốn mươi lăm độ.
+
+58
+00:04:54.585 --> 00:05:01.320
+Vì hai kênh chung thang ngang, chia thẳng không phẩy sáu hai lăm cho năm ô cũng ra bốn mươi lăm độ.
+
+59
+00:05:04.540 --> 00:05:08.622
+Khoảng không phẩy sáu hai lăm ô hơi nhỏ nên dễ đọc lệch.
+
+60
+00:05:08.622 --> 00:05:13.021
+Hãy chuyển thang thời gian sang không phẩy một mi li giây mỗi ô.
+
+61
+00:05:13.021 --> 00:05:17.856
+Một chu kỳ giãn thành mười ô, khoảng lệch thành một phẩy hai lăm ô.
+
+62
+00:05:17.856 --> 00:05:20.970
+Chia lại vẫn ra đúng bốn mươi lăm độ.
+
+63
+00:05:23.980 --> 00:05:26.803
+Giáo trình còn giới thiệu chế độ X-Y.
+
+64
+00:05:26.803 --> 00:05:31.392
+Nhấn nút X-Y, kênh một thành trục ngang, kênh hai thành trục dọc.
+
+65
+00:05:31.392 --> 00:05:36.490
+Gạt hai kênh về nối mass, giảm độ sáng, đưa chấm về giữa màn hình.
+
+66
+00:05:36.490 --> 00:05:41.030
+Rồi gạt sang DC, hai sóng sin ghép thành một hình elip.
+
+67
+00:05:43.460 --> 00:05:47.762
+Trên hình elip, A là tổng chiều cao, B là đoạn cắt trên trục dọc.
+
+68
+00:05:47.762 --> 00:05:50.529
+Công thức là sin góc pha bằng B chia A.
+
+69
+00:05:50.529 --> 00:05:55.517
+Đặt kênh hai ở một vôn mỗi ô, B bốn ô, A năm phẩy sáu sáu ô.
+
+70
+00:05:55.517 --> 00:05:58.990
+Chia ra không phẩy bảy không bảy, ứng bốn mươi lăm độ.
+
+71
+00:06:02.220 --> 00:06:06.806
+Nếu muốn xem điện áp trên điện trở, đừng dời kẹp mass sang điểm V hai.
+
+72
+00:06:06.806 --> 00:06:11.718
+Cứ giữ kẹp mass ở mốc chung, kênh một ở V một, kênh hai ở V hai.
+
+73
+00:06:11.718 --> 00:06:16.810
+Chọn chế độ cộng và kéo đảo kênh hai, màn hình sẽ hiện hiệu hai điện áp.
+
+74
+00:06:19.420 --> 00:06:22.328
+Hai lỗi nhỏ nhưng làm sai hẳn góc pha.
+
+75
+00:06:22.328 --> 00:06:27.275
+Nếu đường không vôn kênh hai lệch khỏi vạch giữa, điểm cắt sẽ trượt ngang.
+
+76
+00:06:27.275 --> 00:06:33.638
+Nếu núm dịch dọc kênh hai bị kéo ra, sóng lộn ngược và lệch thêm một trăm tám mươi độ.
+
+77
+00:06:33.638 --> 00:06:36.160
+Nhớ kiểm tra kỹ trước khi đọc.
+
+78
+00:06:38.780 --> 00:06:41.887
+Đừng thấy kênh hai ở bên phải mà tưởng đi trước.
+
+79
+00:06:41.887 --> 00:06:46.917
+Thời gian tăng từ trái sang phải, nên đường bên trái luôn sớm hơn.
+
+80
+00:06:46.917 --> 00:06:51.039
+Nếu đặt hai thang điện áp khác nhau, nhớ nhân đúng từng kênh.
+
+81
+00:06:51.039 --> 00:06:54.450
+Xem xong elip cũng nhớ nhả nút X-Y.
+
+82
+00:06:57.060 --> 00:07:04.330
+Trong báo cáo, ghi bảng gồm thang điện áp từng kênh, thang thời gian chung, chu kỳ, độ chênh và góc pha.
+
+83
+00:07:04.330 --> 00:07:10.023
+Vẽ hai sóng trên cùng một lưới, đánh dấu đường không vôn và ghi rõ kênh sớm pha.
+
+84
+00:07:10.023 --> 00:07:13.200
+Các số trên bảng này chỉ là mô phỏng.
+
+85
+00:07:16.020 --> 00:07:18.842
+Bạn tự trả lời ba câu trước khi vào lớp.
+
+86
+00:07:18.842 --> 00:07:20.857
+Hai kẹp mass phải kẹp ở đâu?
+
+87
+00:07:20.857 --> 00:07:25.085
+Vì sao đặt hai đường không vôn trùng nhau trước khi đo pha?
+
+88
+00:07:25.085 --> 00:07:29.900
+Chu kỳ năm ô, lệch không phẩy sáu hai lăm ô thì góc pha bao nhiêu?
+
+89
+00:07:29.900 --> 00:07:32.900
+Tập sau sang bài hai, đo đặc tuyến diode.

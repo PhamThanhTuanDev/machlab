@@ -1,0 +1,385 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.623
+Bạn vừa biết cách đo điện áp bằng cách chạm que vào hai điểm.
+
+2
+00:00:04.623 --> 00:00:09.633
+Giờ muốn biết dòng đang chạy qua điện trở thì có đặt que như cũ được không?
+
+3
+00:00:09.633 --> 00:00:16.160
+Mình sẽ dùng một mạch nhỏ để tìm chỗ chèn đồng hồ, đọc kết quả và ghi vào bảng.
+
+4
+00:00:17.980 --> 00:00:24.103
+Điện áp cho biết độ chênh giữa hai đầu điện trở, nên vôn kế mắc song song với điện trở.
+
+5
+00:00:24.103 --> 00:00:26.120
+Dòng điện thì đi qua nhánh.
+
+6
+00:00:26.120 --> 00:00:30.330
+Muốn đo trực tiếp, mình mở nhánh rồi chèn ampe kế vào đó.
+
+7
+00:00:30.330 --> 00:00:34.680
+Trong mạch này, dòng qua đồng hồ cũng là dòng qua điện trở.
+
+8
+00:00:36.500 --> 00:00:43.070
+Mình dùng nguồn năm vôn một chiều có giới hạn dòng của bộ thí nghiệm và điện trở một ki lô ôm.
+
+9
+00:00:43.070 --> 00:00:47.952
+Bạn đọc nhãn nguồn và xác nhận giới hạn dòng với giảng viên trước khi dùng.
+
+10
+00:00:47.952 --> 00:00:52.130
+Trên hình, A và B là hai điểm nối bằng dây nối tắt.
+
+11
+00:00:53.940 --> 00:00:56.069
+Gọi I là dòng qua điện trở.
+
+12
+00:00:56.069 --> 00:01:00.326
+Theo định luật Ôm, I bằng điện áp trên điện trở chia cho R.
+
+13
+00:01:00.326 --> 00:01:04.767
+Với mạch lý tưởng chỉ có một tải, điện áp trên tải là năm vôn.
+
+14
+00:01:04.767 --> 00:01:10.620
+Năm chia cho một nghìn được không phẩy không không năm ampe, tức là năm mi li ampe.
+
+15
+00:01:13.660 --> 00:01:16.341
+Một ampe bằng một nghìn mi li ampe.
+
+16
+00:01:16.341 --> 00:01:19.452
+Một mi li ampe bằng một nghìn mi crô ampe.
+
+17
+00:01:19.452 --> 00:01:25.319
+Vậy không phẩy không không năm ampe cũng là năm mi li ampe, hay năm nghìn mi crô ampe.
+
+18
+00:01:25.319 --> 00:01:29.360
+Khi đọc đồng hồ, bạn nhìn đơn vị trước khi chép số.
+
+19
+00:01:32.180 --> 00:01:37.348
+Trước khi đổi từ đo áp sang đo dòng, bạn tắt đầu ra của nguồn thấp áp.
+
+20
+00:01:37.348 --> 00:01:40.996
+Từ đây đến bước kiểm tra que đo, mình giữ nguồn tắt.
+
+21
+00:01:40.996 --> 00:01:45.212
+Đừng chỉ xoay núm đồng hồ về tắt rồi tưởng mạch đã mất điện.
+
+22
+00:01:45.212 --> 00:01:47.640
+Công tắc cần tắt là của nguồn.
+
+23
+00:01:49.460 --> 00:01:51.286
+Dây đen vẫn ở cổng com.
+
+24
+00:01:51.286 --> 00:01:56.357
+Trên máy minh họa, dây đỏ chuyển từ cổng vôn ôm sang cổng mi li ampe.
+
+25
+00:01:56.357 --> 00:01:59.970
+Giáo trình có máy dùng chung cổng vôn và mi li ampe.
+
+26
+00:01:59.970 --> 00:02:04.940
+Bạn đọc ký hiệu trên máy đang dùng và kiểm tra giới hạn của cổng đó.
+
+27
+00:02:06.740 --> 00:02:13.045
+Mình dự kiến năm mi li ampe, nên trên máy mẫu sẽ chọn thang hai mươi mi li ampe một chiều.
+
+28
+00:02:13.045 --> 00:02:15.200
+Thang này lớn hơn dòng dự kiến.
+
+29
+00:02:15.200 --> 00:02:20.622
+Cổng mười ampe dành cho dòng lớn hơn và phải theo giới hạn ghi trên máy.
+
+30
+00:02:20.622 --> 00:02:23.770
+Với mạch này, mình dùng cổng mi li ampe.
+
+31
+00:02:25.580 --> 00:02:28.745
+Giữ nguồn tắt, rồi rút dây nối giữa A và B.
+
+32
+00:02:28.745 --> 00:02:31.274
+Bạn chỉ cần tháo dây ở chỗ định đo.
+
+33
+00:02:31.274 --> 00:02:34.371
+Từ A, đường dây về phía cực dương của nguồn.
+
+34
+00:02:34.371 --> 00:02:37.951
+Từ B, đường dây đi tiếp qua điện trở về mốc của nguồn.
+
+35
+00:02:37.951 --> 00:02:40.800
+Hai điểm này là hai đầu của chỗ hở.
+
+36
+00:02:42.620 --> 00:02:45.814
+Bạn cầm que ở phần cách điện, phía sau gờ chặn.
+
+37
+00:02:45.814 --> 00:02:49.590
+Đặt que đen vào B, là đầu bên tải của chỗ vừa mở.
+
+38
+00:02:49.590 --> 00:02:51.682
+Tay giữ que ở đúng điểm đó.
+
+39
+00:02:51.682 --> 00:02:55.087
+Que đỏ vẫn để rời nên đường qua đồng hồ chưa kín.
+
+40
+00:02:55.087 --> 00:02:57.400
+Lúc này mình vẫn chưa bật nguồn.
+
+41
+00:02:59.220 --> 00:03:02.253
+Giữ que đen ở B và đưa que đỏ vào A.
+
+42
+00:03:02.253 --> 00:03:05.837
+Bây giờ hai đầu chỗ hở đã nối với nhau qua đồng hồ.
+
+43
+00:03:05.837 --> 00:03:12.990
+Nếu lần theo dây, bạn sẽ đi từ phía dương của nguồn qua que đỏ, qua đồng hồ, qua que đen rồi đến điện trở.
+
+44
+00:03:14.820 --> 00:03:18.483
+Trước khi cấp điện, bạn rà lại cổng cắm và thang đo.
+
+45
+00:03:18.483 --> 00:03:24.589
+Nhìn tiếp đường dây từ cực dương, qua đồng hồ rồi qua điện trở, cuối cùng về mốc của nguồn.
+
+46
+00:03:24.589 --> 00:03:26.075
+Đó là một vòng kín.
+
+47
+00:03:26.075 --> 00:03:31.870
+Hình một gạch bốn và hình một gạch năm minh họa nguyên tắc chèn đồng hồ như vậy.
+
+48
+00:03:33.700 --> 00:03:37.245
+Khi hai que đã tiếp xúc chắc, bạn mới bật đầu ra.
+
+49
+00:03:37.245 --> 00:03:43.152
+Mũi tên cho thấy chiều dòng quy ước đi từ cực dương, qua đồng hồ và tải rồi về mốc.
+
+50
+00:03:43.152 --> 00:03:46.302
+Mình giữ cả hai que yên để chờ số ổn định.
+
+51
+00:03:46.302 --> 00:03:49.320
+Nếu que tuột, tắt nguồn trước khi đặt lại.
+
+52
+00:03:51.140 --> 00:03:55.013
+Trong mô phỏng, màn hình hiện năm phẩy không không mi li ampe.
+
+53
+00:03:55.013 --> 00:03:59.018
+Giá trị này khớp với số tính vì ví dụ dùng mạch lý tưởng.
+
+54
+00:03:59.018 --> 00:04:03.979
+Khi bạn đo ở bàn, điện áp nguồn và điện trở có thể khác giá trị ghi.
+
+55
+00:04:03.979 --> 00:04:07.740
+Hãy ghi con số thực sự hiện trên máy, kèm đơn vị.
+
+56
+00:04:09.580 --> 00:04:13.319
+Để thử dấu, mình tắt nguồn rồi đổi vị trí hai que.
+
+57
+00:04:13.319 --> 00:04:15.933
+Bây giờ đỏ ở B và đen ở A.
+
+58
+00:04:15.933 --> 00:04:19.429
+Khi bật lại, mô phỏng hiện âm năm phẩy không không mi li ampe.
+
+59
+00:04:19.429 --> 00:04:22.463
+Dòng trong điện trở vẫn đi theo chiều cũ.
+
+60
+00:04:22.463 --> 00:04:26.270
+Dấu trừ cho biết dòng đi vào đồng hồ từ phía que đen.
+
+61
+00:04:28.780 --> 00:04:31.807
+Đọc xong, bạn tắt đầu ra trước khi nhấc que.
+
+62
+00:04:31.807 --> 00:04:35.885
+Mình rút cả hai que rồi lắp lại dây nối giữa A và B.
+
+63
+00:04:35.885 --> 00:04:39.610
+Mạch về lại cách mắc ban đầu, với điện trở nối vào nguồn.
+
+64
+00:04:39.610 --> 00:04:43.090
+Nếu buổi thực hành đã xong, cứ để đầu ra tắt.
+
+65
+00:04:44.900 --> 00:04:50.311
+Khi hai que đã rời mạch, mình trả dây đỏ về cổng vôn ôm và xoay núm về tắt.
+
+66
+00:04:50.311 --> 00:04:51.775
+Dây đen vẫn ở com.
+
+67
+00:04:51.775 --> 00:04:55.153
+Nếu máy dùng chung cổng, bạn chỉ cần trả núm về tắt.
+
+68
+00:04:55.153 --> 00:04:59.970
+Lần đo áp sau, nhớ kiểm tra cả cổng cắm lẫn chế độ vôn một chiều.
+
+69
+00:05:01.780 --> 00:05:07.575
+Tuyệt đối đừng chạm hai que vào hai cực nguồn khi đồng hồ đang ở chế độ đo dòng.
+
+70
+00:05:07.575 --> 00:05:12.840
+Đường đo dòng có điện trở rất nhỏ nên cách mắc đó có thể làm chập nguồn.
+
+71
+00:05:12.840 --> 00:05:15.240
+Cầu chì cổng đo dòng có thể đứt.
+
+72
+00:05:15.240 --> 00:05:19.120
+Nguồn có giới hạn dòng vẫn phải mắc đồng hồ đúng cách.
+
+73
+00:05:20.940 --> 00:05:25.445
+Nếu máy hiện OL hay O V, giáo trình gọi đó là quá thang.
+
+74
+00:05:25.445 --> 00:05:29.049
+Tắt nguồn rồi kiểm tra cách mắc và chọn thang phù hợp.
+
+75
+00:05:29.049 --> 00:05:34.396
+Nếu số gần không khi mình chờ khoảng năm mi li ampe, hãy rà cổng và tiếp xúc.
+
+76
+00:05:34.396 --> 00:05:38.320
+Nếu vẫn vậy, kiểm tra cầu chì theo hướng dẫn của máy.
+
+77
+00:05:40.140 --> 00:05:42.933
+Có cách khác khi bạn muốn giữ nguyên dây nối.
+
+78
+00:05:42.933 --> 00:05:46.124
+Tắt nguồn để chuẩn bị đồng hồ ở chế độ vôn một chiều.
+
+79
+00:05:46.124 --> 00:05:50.394
+Giữ dây nối A và B, đặt hai que lên hai đầu điện trở.
+
+80
+00:05:50.394 --> 00:05:52.988
+Đỏ ở đầu B, đen ở đầu về mốc.
+
+81
+00:05:52.988 --> 00:05:56.320
+Sau khi hai que đã chạm, mới bật nguồn để đọc.
+
+82
+00:05:58.140 --> 00:06:02.711
+Trong ví dụ mô phỏng, điện áp trên tải là năm phẩy không không vôn.
+
+83
+00:06:02.711 --> 00:06:06.524
+Chia cho một nghìn ôm, mình suy ra năm mi li ampe.
+
+84
+00:06:06.524 --> 00:06:14.010
+Nếu bạn cần đo lại điện trở để tính, hãy tắt nguồn và tách một đầu điện trở khỏi mạch trước khi đo ôm.
+
+85
+00:06:17.020 --> 00:06:20.405
+Trong bảng, mình ghi nguồn, tải, cổng, thang và vị trí hai que.
+
+86
+00:06:20.405 --> 00:06:24.529
+Ghi riêng dòng tính, số mô phỏng và dòng thực đo.
+
+87
+00:06:24.529 --> 00:06:29.154
+Khi làm ở bàn, bạn điền số của mình, kể cả dấu trừ nếu có.
+
+88
+00:06:29.154 --> 00:06:33.500
+Bạn cũng có thể ghi dòng suy ra từ điện áp ở một hàng riêng.
+
+89
+00:06:35.300 --> 00:06:37.837
+Bạn tạm dừng khi thấy đủ ba câu.
+
+90
+00:06:37.837 --> 00:06:41.191
+Muốn đo dòng trực tiếp, mình đặt đồng hồ ở đâu?
+
+91
+00:06:41.191 --> 00:06:43.660
+Trước khi đổi chỗ hai que, phải làm gì?
+
+92
+00:06:43.660 --> 00:06:48.098
+Vì sao không đặt đồng hồ đang đo dòng ngang hai cực nguồn?
+
+93
+00:06:48.098 --> 00:06:51.480
+Trả lời xong rồi xem phần giải trên hình nhé.
+
+94
+00:06:55.100 --> 00:07:02.064
+Hôm nay bạn đã chèn đồng hồ vào nhánh để đo dòng, rồi trả máy về trạng thái sẵn sàng cho lần đo sau.
+
+95
+00:07:02.064 --> 00:07:07.648
+Tập tới, mình sẽ đo điện áp tại cùng một điểm bằng đồng hồ số và đồng hồ kim.
+
+96
+00:07:07.648 --> 00:07:11.410
+Bạn thử đoán vì sao hai máy có thể hiện khác nhau.

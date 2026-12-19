@@ -1,0 +1,357 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:02.255
+Đề bài cho đúng một dòng.
+
+2
+00:00:02.255 --> 00:00:05.905
+Điện áp bằng bốn sin hai nghìn pi tê, đơn vị vôn.
+
+3
+00:00:05.905 --> 00:00:12.605
+Làm sao để dòng chữ này hiện thành sóng trên máy, và hình vẽ của bạn có đủ số để tính ngược lại?
+
+4
+00:00:12.605 --> 00:00:14.780
+Hôm nay mình làm từng bước.
+
+5
+00:00:16.580 --> 00:00:18.372
+Đặt phương trình cạnh dạng chung.
+
+6
+00:00:18.372 --> 00:00:22.339
+Số đứng trước sin là điện áp đỉnh, ở đây là bốn vôn.
+
+7
+00:00:22.339 --> 00:00:28.426
+Số nhân với thời gian là tần số góc ô mê ga, ở đây là hai nghìn pi ra đi an trên giây.
+
+8
+00:00:28.426 --> 00:00:32.070
+Chỉ hai số này là đủ để tính mọi thứ còn lại.
+
+9
+00:00:34.500 --> 00:00:37.388
+Tần số bằng tần số góc chia cho hai pi.
+
+10
+00:00:37.388 --> 00:00:43.454
+Thay số vào, hai nghìn pi chia cho hai pi, còn lại một nghìn héc, tức là một ki lô héc.
+
+11
+00:00:43.454 --> 00:00:49.490
+Nhiều bạn bỏ sót chữ pi, ra ba trăm mười tám héc, và chỉnh máy phát sai ngay từ đầu.
+
+12
+00:00:52.100 --> 00:00:54.539
+Chu kỳ là một chia cho tần số.
+
+13
+00:00:54.539 --> 00:00:59.722
+Một chia một nghìn được không phẩy không không một giây, tức là một mi li giây.
+
+14
+00:00:59.722 --> 00:01:04.250
+Nghĩa là cứ sau một mi li giây, sóng lặp lại đúng hình cũ.
+
+15
+00:01:06.660 --> 00:01:10.103
+Bốn vôn là khoảng từ đường không vôn lên đến đỉnh.
+
+16
+00:01:10.103 --> 00:01:13.092
+Trên màn hình, đo từ đáy lên đỉnh dễ hơn.
+
+17
+00:01:13.092 --> 00:01:18.500
+Khoảng đó gấp đôi, nên điện áp đỉnh đỉnh là hai nhân bốn, bằng tám vôn.
+
+18
+00:01:20.940 --> 00:01:25.014
+Tính thêm giá trị hiệu dụng để lát nữa so với đồng hồ số.
+
+19
+00:01:25.014 --> 00:01:30.247
+Lấy bốn vôn chia căn bậc hai của hai, được xấp xỉ hai phẩy tám ba vôn.
+
+20
+00:01:30.247 --> 00:01:35.580
+Công thức này chỉ dùng cho sóng sin, sóng vuông hay tam giác có hệ số khác.
+
+21
+00:01:38.220 --> 00:01:40.724
+Chưa vội bật máy, mình đoán trước hình.
+
+22
+00:01:40.724 --> 00:01:42.364
+Màn hình cao tám ô.
+
+23
+00:01:42.364 --> 00:01:46.652
+Nếu chọn hai vôn mỗi ô, tám vôn sẽ chiếm bốn ô, nằm gọn ở giữa.
+
+24
+00:01:46.652 --> 00:01:51.440
+Chọn một vôn mỗi ô thì sóng cao đúng tám ô, sát mép và khó đọc.
+
+25
+00:01:53.860 --> 00:01:55.582
+Bề ngang có mười ô.
+
+26
+00:01:55.582 --> 00:02:00.619
+Chọn không phẩy hai mi li giây mỗi ô, một chu kỳ một mi li giây dài năm ô.
+
+27
+00:02:00.619 --> 00:02:03.803
+Như vậy màn hình chứa vừa đúng hai chu kỳ.
+
+28
+00:02:03.803 --> 00:02:07.280
+Giờ bạn đã biết hình đúng phải trông như thế nào.
+
+29
+00:02:09.700 --> 00:02:14.618
+Máy phát sóng ở mỗi phòng có thể khác nhau, nhưng đều có bốn nhóm núm.
+
+30
+00:02:14.618 --> 00:02:19.722
+Chọn dạng sóng, chọn tần số, chỉnh biên độ và chỉnh độ lệch một chiều.
+
+31
+00:02:19.722 --> 00:02:22.296
+Tín hiệu đi ra ở đầu nối ghi output.
+
+32
+00:02:22.296 --> 00:02:26.650
+Hình này chỉ để minh họa, bạn dò theo nhãn trên máy thật.
+
+33
+00:02:29.060 --> 00:02:30.960
+Nhấn nút có hình sóng sin.
+
+34
+00:02:30.960 --> 00:02:38.100
+Chọn dải một ki lô héc rồi xoay núm tần số cho đến khi máy báo một phẩy không không không ki lô héc.
+
+35
+00:02:38.100 --> 00:02:45.130
+Nếu máy không có màn hình số, chỉnh gần đúng thôi, lát nữa máy hiện sóng sẽ cho biết chính xác.
+
+36
+00:02:47.540 --> 00:02:52.351
+Đưa độ lệch một chiều về không, vì phương trình không có số cộng thêm.
+
+37
+00:02:52.351 --> 00:02:54.916
+Biên độ thì vặn về nhỏ nhất trước.
+
+38
+00:02:54.916 --> 00:02:56.881
+Nối dây xong mới tăng dần.
+
+39
+00:02:56.881 --> 00:03:01.270
+Làm vậy bạn không bao giờ đưa nhầm điện áp lớn vào mạch.
+
+40
+00:03:03.500 --> 00:03:06.624
+Nối đầu đỏ của máy phát vào đầu dò kênh một.
+
+41
+00:03:06.624 --> 00:03:10.132
+Nối đầu đen của máy phát với kẹp mass của đầu dò.
+
+42
+00:03:10.132 --> 00:03:12.872
+Hai dây mass phải gặp nhau ở cùng một điểm.
+
+43
+00:03:12.872 --> 00:03:17.960
+Nếu kẹp mass vào đầu đỏ, ngõ ra của máy phát có thể bị chập xuống đất.
+
+44
+00:03:20.580 --> 00:03:23.062
+Làm lại thứ tự của tập mười ba.
+
+45
+00:03:23.062 --> 00:03:26.975
+Gạt ngõ vào kênh một về mass, chỉnh vạch sáng trùng đường giữa.
+
+46
+00:03:26.975 --> 00:03:28.686
+Xong gạt sang DC.
+
+47
+00:03:28.686 --> 00:03:33.870
+Để DC thì nếu máy phát còn lệch một chiều, bạn sẽ nhìn thấy ngay.
+
+48
+00:03:36.100 --> 00:03:41.589
+Đặt núm điện áp kênh một ở hai vôn, núm thời gian ở không phẩy hai mi li giây.
+
+49
+00:03:41.589 --> 00:03:46.211
+Kiểm tra núm tinh chỉnh màu đỏ đang ở vị trí chuẩn và được đẩy vào.
+
+50
+00:03:46.211 --> 00:03:49.360
+Công tắc trên đầu dò để ở mức một lần.
+
+51
+00:03:51.580 --> 00:03:55.743
+Giờ xoay núm biên độ của máy phát thật chậm, mắt nhìn màn hình.
+
+52
+00:03:55.743 --> 00:03:57.023
+Sóng cao dần lên.
+
+53
+00:03:57.023 --> 00:03:59.946
+Khi từ đáy đến đỉnh đúng bốn ô thì dừng.
+
+54
+00:03:59.946 --> 00:04:03.140
+Đây là lúc biên độ đã đúng với đề bài.
+
+55
+00:04:05.540 --> 00:04:12.311
+Nếu một chu kỳ chưa đủ năm ô, chỉnh núm tần số của máy phát, không chỉnh núm thời gian của máy hiện sóng.
+
+56
+00:04:12.311 --> 00:04:18.081
+Ví dụ ở đây một chu kỳ mới dài bốn ô, tức là một nghìn hai trăm năm mươi héc.
+
+57
+00:04:18.081 --> 00:04:20.930
+Giảm tần số cho đến khi đủ năm ô.
+
+58
+00:04:23.340 --> 00:04:26.271
+Hàm sin bắt đầu từ không rồi đi lên.
+
+59
+00:04:26.271 --> 00:04:31.463
+Muốn hình giống vậy, chọn kích bằng kênh một, sườn lên, rồi xoay núm mức kích.
+
+60
+00:04:31.463 --> 00:04:37.280
+Điểm bắt đầu ở mép trái trượt dần về đường không vôn. Chỉnh đến đó thì dừng.
+
+61
+00:04:39.700 --> 00:04:43.309
+Đếm theo chiều dọc, từ đáy lên đỉnh được bốn ô.
+
+62
+00:04:43.309 --> 00:04:48.350
+Theo chiều ngang, chọn hai điểm sóng cắt đường không vôn và cùng đi lên.
+
+63
+00:04:48.350 --> 00:04:50.567
+Khoảng cách giữa chúng là năm ô.
+
+64
+00:04:50.567 --> 00:04:55.380
+Dùng điểm cắt sẽ chính xác hơn dùng đỉnh, vì đỉnh sóng khá tù.
+
+65
+00:04:58.380 --> 00:05:03.243
+Bốn ô nhân hai vôn được tám vôn đỉnh đỉnh, chia hai được bốn vôn.
+
+66
+00:05:03.243 --> 00:05:08.769
+Năm ô nhân không phẩy hai mi li giây được một mi li giây, suy ra một nghìn héc.
+
+67
+00:05:08.769 --> 00:05:12.390
+Hai số này đưa trở lại đúng phương trình của đề.
+
+68
+00:05:15.420 --> 00:05:20.091
+Đặt đồng hồ số ở vôn xoay chiều, mô phỏng đọc hai phẩy tám ba vôn.
+
+69
+00:05:20.091 --> 00:05:23.303
+Máy không sai, vì đồng hồ báo giá trị hiệu dụng.
+
+70
+00:05:23.303 --> 00:05:28.558
+Lưu ý, nhiều đồng hồ chỉ đo chính xác ở tần số thấp, vài trăm héc trở xuống.
+
+71
+00:05:28.558 --> 00:05:32.030
+Ở một ki lô héc, hãy tin máy hiện sóng hơn.
+
+72
+00:05:34.660 --> 00:05:36.895
+Chuyển sang hình một gạch ba mươi.
+
+73
+00:05:36.895 --> 00:05:39.983
+Trước khi vẽ sóng, ghi thang cho hai trục.
+
+74
+00:05:39.983 --> 00:05:45.006
+Mỗi ô dọc là hai vôn, mỗi ô ngang là không phẩy hai mi li giây.
+
+75
+00:05:45.006 --> 00:05:49.160
+Thiếu hai con số này thì người đọc không tính lại được gì.
+
+76
+00:05:51.580 --> 00:05:54.412
+Chia một chu kỳ thành bốn phần bằng nhau.
+
+77
+00:05:54.412 --> 00:06:04.818
+Tại không, không phẩy hai lăm, không phẩy năm, không phẩy bảy lăm và một mi li giây, điện áp lần lượt là không, bốn, không, trừ bốn và không.
+
+78
+00:06:04.818 --> 00:06:08.010
+Chấm năm điểm rồi nối bằng đường cong trơn.
+
+79
+00:06:11.020 --> 00:06:12.280
+Ba lỗi hay gặp.
+
+80
+00:06:12.280 --> 00:06:16.219
+Một, chỉnh đỉnh đỉnh bằng bốn vôn, sóng chỉ cao hai ô.
+
+81
+00:06:16.219 --> 00:06:20.585
+Hai, độ lệch chưa về không, cả sóng bị đẩy lên khỏi đường giữa.
+
+82
+00:06:20.585 --> 00:06:26.140
+Ba, núm tinh chỉnh không ở vị trí chuẩn, hình đẹp nhưng số ô không còn đúng.
+
+83
+00:06:28.980 --> 00:06:30.779
+Bạn thử với phương trình khác.
+
+84
+00:06:30.779 --> 00:06:33.397
+Điện áp bằng ba sin bốn nghìn pi tê.
+
+85
+00:06:33.397 --> 00:06:34.997
+Tần số là bao nhiêu?
+
+86
+00:06:34.997 --> 00:06:37.455
+Điện áp đỉnh đỉnh là bao nhiêu?
+
+87
+00:06:37.455 --> 00:06:41.873
+Ở thang không phẩy một mi li giây mỗi ô, một chu kỳ dài mấy ô?
+
+88
+00:06:41.873 --> 00:06:43.672
+Đáp án hiện ngay sau đây.
+
+89
+00:06:43.672 --> 00:06:46.930
+Tập sau, mình đo độ lệch pha giữa hai sóng.

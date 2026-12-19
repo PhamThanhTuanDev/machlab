@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.033
+Tập trước, mình dùng đồng hồ để tìm chiều dẫn của diode và dò từng nhánh cầu diode.
+
+2
+00:00:06.033 --> 00:00:09.697
+Nếu thay diode bằng chiếc đèn báo trên bàn thì sao?
+
+3
+00:00:09.697 --> 00:00:15.690
+Bạn sẽ thử cho đèn sáng qua điện trở, rồi đổi sang Zener để đo điện áp ghim.
+
+4
+00:00:17.500 --> 00:00:19.766
+LED cũng có anode và cathode.
+
+5
+00:00:19.766 --> 00:00:25.025
+Với loại chân cắm trong hình, khi hai chân còn nguyên, chân dài là anode, ký hiệu A.
+
+6
+00:00:25.025 --> 00:00:27.552
+Chân ngắn là cathode, ký hiệu K.
+
+7
+00:00:27.552 --> 00:00:33.170
+Nếu cả hai chân đã bị cắt, bạn dùng phép thử hai chiều để tìm lại cực.
+
+8
+00:00:34.980 --> 00:00:37.454
+Nhìn ký hiệu theo chiều từ trên xuống.
+
+9
+00:00:37.454 --> 00:00:42.301
+Dòng thuận đi vào chân A, qua LED, rồi ra chân K ở phía có vạch.
+
+10
+00:00:42.301 --> 00:00:45.323
+Hai mũi tên nhỏ hướng ra ngoài chỉ ánh sáng.
+
+11
+00:00:45.323 --> 00:00:50.450
+Khi lắp đèn báo, mình sẽ đặt chân A về phía dương qua một điện trở.
+
+12
+00:00:52.860 --> 00:01:00.200
+Trước khi thử bằng thang diode, bạn tắt nguồn của bộ thí nghiệm rồi tách linh kiện khỏi phần mạch còn lại.
+
+13
+00:01:00.200 --> 00:01:05.020
+Nếu linh kiện có sẵn trên bo, hãy rút các dây nối đến chốt của nó.
+
+14
+00:01:05.020 --> 00:01:09.120
+Dòng thử lúc này chỉ đi qua linh kiện đang kiểm tra.
+
+15
+00:01:10.940 --> 00:01:15.152
+Cắm que đen vào cổng COM và que đỏ vào cổng đo vôn ôm.
+
+16
+00:01:15.152 --> 00:01:18.260
+Giáo trình dùng thang điện trở nhỏ nhất để thử LED.
+
+17
+00:01:18.260 --> 00:01:24.184
+Với đồng hồ số trong bài này, bạn chọn thang diode để đọc sụt áp thuận bằng vôn.
+
+18
+00:01:24.184 --> 00:01:26.600
+Thang này tự cấp dòng thử nhỏ.
+
+19
+00:01:28.420 --> 00:01:32.281
+Chạm que đen vào chân K, rồi chạm que đỏ vào chân A.
+
+20
+00:01:32.281 --> 00:01:35.216
+Ví dụ mô phỏng hiện một phẩy tám không vôn.
+
+21
+00:01:35.216 --> 00:01:41.382
+Với LED đỏ, khoảng một phẩy sáu đến một phẩy chín vôn là giá trị tham khảo ở dòng thử nhỏ.
+
+22
+00:01:41.382 --> 00:01:43.750
+Đèn có thể chỉ sáng rất mờ.
+
+23
+00:01:46.380 --> 00:01:48.299
+Nhấc hai que rồi đổi chỗ.
+
+24
+00:01:48.299 --> 00:01:51.037
+Bây giờ que đỏ chạm K, que đen chạm A.
+
+25
+00:01:51.037 --> 00:01:58.262
+Trong ví dụ mô phỏng, đồng hồ báo OL vì LED đang phân cực ngược và hầu như không dẫn ở phép thử này.
+
+26
+00:01:58.262 --> 00:02:01.420
+Ghi kết quả cạnh lần thử thuận để so sánh.
+
+27
+00:02:04.020 --> 00:02:09.681
+Bạn có thể gặp LED xanh dương hoặc trắng báo OL cả hai chiều dù đèn vẫn tốt.
+
+28
+00:02:09.681 --> 00:02:13.933
+Một số đồng hồ không cấp đủ điện áp thử để đèn dẫn thuận.
+
+29
+00:02:13.933 --> 00:02:20.370
+Sau khi kiểm tra tiếp xúc, mình sẽ dùng một nguồn thấp áp và điện trở nối tiếp để thử lại.
+
+30
+00:02:22.780 --> 00:02:23.760
+Giữ nguồn tắt.
+
+31
+00:02:23.760 --> 00:02:29.605
+Từ chốt cộng năm vôn của bộ thí nghiệm, nối qua điện trở một ki lô ôm đến chân A.
+
+32
+00:02:29.605 --> 00:02:33.166
+Nối chân K về chốt GND của cùng khối nguồn.
+
+33
+00:02:33.166 --> 00:02:38.470
+Dòng qua điện trở cũng là dòng qua đèn vì cả hai nằm trên cùng một nhánh.
+
+34
+00:02:40.300 --> 00:02:44.255
+Áp trên điện trở bằng áp nguồn trừ sụt áp thuận của LED.
+
+35
+00:02:44.255 --> 00:02:47.638
+Theo định luật Ôm, lấy hiệu đó chia cho điện trở.
+
+36
+00:02:47.638 --> 00:02:51.308
+Với năm vôn nguồn, giả sử LED rơi một phẩy tám vôn.
+
+37
+00:02:51.308 --> 00:02:56.460
+Chia ba phẩy hai vôn cho một nghìn ôm, được ba phẩy hai mi li ampe.
+
+38
+00:02:59.660 --> 00:03:04.924
+Kiểm tra chân A hướng về phía nguồn dương qua điện trở và chân K về mốc.
+
+39
+00:03:04.924 --> 00:03:07.091
+Sau đó bật nguồn để quan sát.
+
+40
+00:03:07.091 --> 00:03:09.278
+LED đỏ trong mô phỏng sáng lên.
+
+41
+00:03:09.278 --> 00:03:12.954
+Độ sáng trên bàn còn tùy loại LED và dòng thực tế.
+
+42
+00:03:12.954 --> 00:03:16.330
+Quan sát xong thì tắt nguồn trước khi tháo dây.
+
+43
+00:03:18.140 --> 00:03:20.625
+Nếu đèn không sáng, hãy tắt nguồn trước.
+
+44
+00:03:20.625 --> 00:03:28.288
+Kiểm tra xem hai dây có về đúng chốt cộng và mốc của nguồn, điện trở có nối tiếp và LED có đúng chiều không.
+
+45
+00:03:28.288 --> 00:03:34.730
+Đừng bỏ điện trở để thử cho sáng hơn, vì dòng có thể tăng quá mức và làm hỏng LED.
+
+46
+00:03:37.140 --> 00:03:41.494
+Giống diode rời ở tập trước, đầu có vạch trên thân Zener là cathode.
+
+47
+00:03:41.494 --> 00:03:42.761
+Đầu kia là anode.
+
+48
+00:03:42.761 --> 00:03:46.375
+Ký hiệu trên sơ đồ có vạch gấp ở phía cathode.
+
+49
+00:03:46.375 --> 00:03:53.410
+Mã bốn vê bảy chỉ điện áp ghim danh định bốn phẩy bảy vôn khi dùng Zener theo chiều ngược.
+
+50
+00:03:55.220 --> 00:03:58.253
+Tắt nguồn và tách Zener khỏi mạch trước khi thử.
+
+51
+00:03:58.253 --> 00:04:03.410
+Trên đồng hồ số, giữ thang diode, đặt que đen vào K và que đỏ vào A.
+
+52
+00:04:03.410 --> 00:04:06.703
+Ví dụ mô phỏng hiện không phẩy bảy không vôn.
+
+53
+00:04:06.703 --> 00:04:10.040
+Đây là điện áp thuận ở dòng thử của đồng hồ.
+
+54
+00:04:11.860 --> 00:04:15.949
+Nhấc que ra rồi đảo lại, đỏ ở K và đen ở A.
+
+55
+00:04:15.949 --> 00:04:21.913
+Với đồng hồ mô phỏng, điện áp thử không đủ đưa Zener này vào vùng dẫn ngược, nên máy hiện OL.
+
+56
+00:04:21.913 --> 00:04:26.250
+Cặp kết quả phù hợp với phép kiểm tra sơ bộ trong giáo trình.
+
+57
+00:04:28.860 --> 00:04:34.721
+Số thuận và chữ OL giúp bạn kiểm tra sơ bộ, nhưng chưa cho biết điện áp ghim.
+
+58
+00:04:34.721 --> 00:04:44.180
+Muốn đọc giá trị đó, ta cấp nguồn đủ cao qua điện trở, đặt Zener ngược chiều, rồi dùng thang vôn một chiều đo giữa hai chân của nó.
+
+59
+00:04:46.620 --> 00:04:48.697
+Giữ nguồn tắt khi lắp mạch mới.
+
+60
+00:04:48.697 --> 00:04:54.682
+Từ chốt cộng mười hai vôn một chiều, đi qua điện trở một ki lô ôm rồi đến chân K có vạch.
+
+61
+00:04:54.682 --> 00:04:57.160
+Nối chân A về GND.
+
+62
+00:04:57.160 --> 00:05:01.280
+Lần này K ở phía dương để Zener làm việc theo chiều ngược.
+
+63
+00:05:03.100 --> 00:05:04.710
+Chuyển sang vôn một chiều.
+
+64
+00:05:04.710 --> 00:05:08.370
+Nếu chỉnh thang bằng tay, dùng thang hai mươi vôn nếu có.
+
+65
+00:05:08.370 --> 00:05:13.950
+Khi nguồn còn tắt, đặt que đen vào A và que đỏ vào K, ngay sau điện trở.
+
+66
+00:05:13.950 --> 00:05:18.860
+Hai que nằm ở hai đầu Zener nên đồng hồ mắc song song với nó.
+
+67
+00:05:20.700 --> 00:05:24.180
+Giữ nguyên hai que, bật nguồn rồi đợi số ổn định.
+
+68
+00:05:24.180 --> 00:05:27.000
+K cao hơn A nên máy hiện giá trị dương.
+
+69
+00:05:27.000 --> 00:05:29.400
+Mô phỏng đọc bốn phẩy hai sáu vôn.
+
+70
+00:05:29.400 --> 00:05:37.160
+Số này thấp hơn bốn phẩy bảy vôn vì dòng ở đây nhỏ hơn dòng thử của nhà sản xuất. Đọc xong thì tắt nguồn.
+
+71
+00:05:39.780 --> 00:05:44.090
+Dòng qua Zener bằng điện áp rơi trên điện trở chia cho điện trở.
+
+72
+00:05:44.090 --> 00:05:48.420
+Lấy mười hai vôn trừ bốn phẩy bảy vôn, còn bảy phẩy ba vôn.
+
+73
+00:05:48.420 --> 00:05:52.425
+Chia cho một nghìn ôm, ta được bảy phẩy ba mi li ampe.
+
+74
+00:05:52.425 --> 00:05:55.290
+Đây là số tính từ giá trị danh định.
+
+75
+00:05:58.500 --> 00:06:02.086
+Công suất Zener bằng điện áp ghim nhân dòng qua nó.
+
+76
+00:06:02.086 --> 00:06:08.606
+Lấy bốn phẩy bảy vôn nhân bảy phẩy ba mi li ampe, được khoảng ba mươi bốn mi li oát.
+
+77
+00:06:08.606 --> 00:06:15.060
+Trước khi dùng linh kiện thật, hãy đối chiếu công suất cho phép của Zener và của điện trở.
+
+78
+00:06:18.300 --> 00:06:22.775
+Ở bảng một gạch bảy, tìm đúng cột theo nhãn LED trên bo số bốn.
+
+79
+00:06:22.775 --> 00:06:25.865
+Đánh dấu tốt hoặc hư sau khi đã kiểm tra.
+
+80
+00:06:25.865 --> 00:06:32.675
+Bạn có thể ghi thêm sụt áp thuận, kết quả ngược và việc đèn có sáng khi cấp nguồn qua điện trở.
+
+81
+00:06:32.675 --> 00:06:35.030
+Hãy điền kết quả của chính bạn.
+
+82
+00:06:37.860 --> 00:06:43.139
+Bảng một gạch tám có hàng ghi điện áp ghim và hai hàng đánh dấu tốt hoặc hư.
+
+83
+00:06:43.139 --> 00:06:47.025
+Ghi rõ giá trị bạn đọc từ mã hay đo bằng mạch một chiều.
+
+84
+00:06:47.025 --> 00:06:53.370
+Ghi sụt áp thuận và chữ OL ở phần ghi chú riêng để tránh nhầm với điện áp ghim.
+
+85
+00:06:56.180 --> 00:06:59.225
+Với LED còn nguyên chân, chân dài là chân nào?
+
+86
+00:06:59.225 --> 00:07:04.045
+Nếu LED trắng hiện OL ở cả hai chiều, bạn sẽ thử lại thế nào?
+
+87
+00:07:04.045 --> 00:07:08.280
+Khi đo điện áp ghim, que đỏ và que đen đặt ở chân nào?
+
+88
+00:07:08.280 --> 00:07:12.170
+Tập sau, mình dùng đồng hồ để tìm ba chân của transistor.

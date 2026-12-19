@@ -1,0 +1,377 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.060
+Transistor nhìn từ ngoài chỉ thấy ba chân giống nhau.
+
+2
+00:00:04.060 --> 00:00:07.875
+Cắm nhầm một chân là mạch không chạy, có khi hỏng linh kiện.
+
+3
+00:00:07.875 --> 00:00:15.990
+Hôm nay mình dùng đồng hồ số, đo sáu lần, để biết chân nào là B, C, E và transistor thuộc loại nào.
+
+4
+00:00:17.820 --> 00:00:21.306
+Quay mặt phẳng có chữ về phía bạn, chân hướng xuống dưới.
+
+5
+00:00:21.306 --> 00:00:24.907
+Đánh số từ trái sang phải là một, hai, ba.
+
+6
+00:00:24.907 --> 00:00:30.061
+Ta chưa vội gọi tên chân, vì mỗi loại transistor có thể xếp chân khác nhau.
+
+7
+00:00:30.061 --> 00:00:33.220
+Cứ ghi số trước, đo xong mới gọi tên.
+
+8
+00:00:35.060 --> 00:00:37.140
+Transistor lưỡng cực có hai loại.
+
+9
+00:00:37.140 --> 00:00:39.540
+Trên ký hiệu, chân E có mũi tên.
+
+10
+00:00:39.540 --> 00:00:43.060
+Mũi tên đi ra ngoài là NPN, đi vào trong là PNP.
+
+11
+00:00:43.060 --> 00:00:48.440
+Chân B dùng để điều khiển, dòng lớn chạy giữa hai chân C và E.
+
+12
+00:00:50.660 --> 00:00:55.346
+Với đồng hồ đo, transistor giống hai con diode chung nhau ở chân B.
+
+13
+00:00:55.346 --> 00:00:58.438
+Loại NPN dẫn từ B ra hai chân kia.
+
+14
+00:00:58.438 --> 00:01:02.494
+Loại PNP thì ngược lại, dẫn từ hai chân kia vào B.
+
+15
+00:01:02.494 --> 00:01:07.320
+Hình này chỉ giúp ta đo, ghép hai diode rời không thành transistor được.
+
+16
+00:01:09.740 --> 00:01:15.982
+Mã của Nhật bắt đầu bằng hai S, nhưng trên thân thường bỏ bớt, chỉ còn chữ cái và số.
+
+17
+00:01:15.982 --> 00:01:20.538
+Theo giáo trình, chữ A và B là loại PNP, chữ C và D là loại NPN.
+
+18
+00:01:20.538 --> 00:01:25.640
+Ví dụ C một tám một năm là NPN, A một không một năm là PNP.
+
+19
+00:01:28.060 --> 00:01:30.357
+Tắt nguồn và tách transistor khỏi mạch.
+
+20
+00:01:30.357 --> 00:01:34.771
+Dây đen ở cổng COM, dây đỏ ở cổng vôn ôm, núm ở thang diode.
+
+21
+00:01:34.771 --> 00:01:42.400
+Nhớ lại tập chín, ở thang này que đỏ của đồng hồ số là cực dương, số hiện ra là điện áp tính bằng vôn.
+
+22
+00:01:44.220 --> 00:01:49.111
+Ba chân ghép được ba cặp, là một với hai, một với ba và hai với ba.
+
+23
+00:01:49.111 --> 00:01:52.476
+Mỗi cặp đo xuôi rồi đo ngược, tổng cộng sáu lần.
+
+24
+00:01:52.476 --> 00:01:57.140
+Kẻ sẵn một bảng sáu hàng, đo lần nào ghi lần đó để không bị nhầm.
+
+25
+00:01:59.540 --> 00:02:02.015
+Mình đo một con transistor chưa biết loại.
+
+26
+00:02:02.015 --> 00:02:06.216
+Đặt đỏ ở chân một, đen ở chân hai, máy hiện OL.
+
+27
+00:02:06.216 --> 00:02:08.662
+Đảo hai que, vẫn là OL.
+
+28
+00:02:08.662 --> 00:02:11.605
+Hai chân này không dẫn với nhau theo cả hai chiều.
+
+29
+00:02:11.605 --> 00:02:14.030
+Ghi lại rồi sang cặp tiếp theo.
+
+30
+00:02:16.260 --> 00:02:18.972
+Đặt đỏ ở chân một, đen ở chân ba.
+
+31
+00:02:18.972 --> 00:02:23.795
+Lần này máy hiện không phẩy sáu năm năm vôn, tức là có một mối nối đang dẫn.
+
+32
+00:02:23.795 --> 00:02:26.339
+Đảo hai que thì máy báo OL.
+
+33
+00:02:26.339 --> 00:02:30.630
+Vậy giữa hai chân này có một diode, chiều dẫn từ một sang ba.
+
+34
+00:02:33.060 --> 00:02:34.080
+Còn cặp cuối.
+
+35
+00:02:34.080 --> 00:02:38.457
+Đỏ ở chân hai, đen ở chân ba, máy hiện không phẩy sáu hai một vôn.
+
+36
+00:02:38.457 --> 00:02:40.117
+Đảo lại thì OL.
+
+37
+00:02:40.117 --> 00:02:45.680
+Vậy trong sáu lần đo chỉ có đúng hai lần ra số, bốn lần còn lại đều báo OL.
+
+38
+00:02:48.100 --> 00:02:50.726
+Nhìn lại bảng, chỉ xét hai lần có số.
+
+39
+00:02:50.726 --> 00:02:55.062
+Lần thứ nhất dùng chân một và ba, lần thứ hai dùng chân hai và ba.
+
+40
+00:02:55.062 --> 00:02:59.500
+Chân ba có mặt ở cả hai lần, vậy chân ba chính là chân B.
+
+41
+00:03:02.140 --> 00:03:05.783
+Ở cả hai lần có số, que đen nằm yên tại chân B.
+
+42
+00:03:05.783 --> 00:03:09.327
+Dòng đi từ hai chân kia vào B, đúng với loại PNP.
+
+43
+00:03:09.327 --> 00:03:13.190
+Nếu ngược lại, que đỏ nằm yên ở B, thì đó là NPN.
+
+44
+00:03:13.190 --> 00:03:16.140
+Con transistor trong ví dụ này là PNP.
+
+45
+00:03:18.780 --> 00:03:20.509
+Còn hai chân một và hai.
+
+46
+00:03:20.509 --> 00:03:25.665
+Mối nối giữa B và E thường có điện áp lớn hơn mối nối giữa B và C một chút.
+
+47
+00:03:25.665 --> 00:03:29.397
+Chân một cho không phẩy sáu năm năm, lớn hơn, nên là E.
+
+48
+00:03:29.397 --> 00:03:32.230
+Chân hai cho số nhỏ hơn, nên là C.
+
+49
+00:03:35.060 --> 00:03:36.280
+Ta viết kết luận.
+
+50
+00:03:36.280 --> 00:03:40.670
+Transistor loại PNP, chân một là E, chân hai là C, chân ba là B.
+
+51
+00:03:40.670 --> 00:03:43.523
+Vẽ ký hiệu bên cạnh để tự kiểm tra.
+
+52
+00:03:43.523 --> 00:03:46.900
+Mũi tên nằm ở chân E và hướng vào trong.
+
+53
+00:03:46.900 --> 00:03:50.200
+Cách xếp chân này giống loại A một không một năm.
+
+54
+00:03:52.820 --> 00:03:55.140
+Làm nhanh với C một tám một năm.
+
+55
+00:03:55.140 --> 00:04:00.386
+Giữ que đỏ ở chân ba, que đen chạm chân một, máy hiện không phẩy sáu sáu tám.
+
+56
+00:04:00.386 --> 00:04:03.212
+Chạm chân hai, máy hiện không phẩy sáu ba bốn.
+
+57
+00:04:03.212 --> 00:04:08.000
+Que đỏ nằm yên ở B, vậy đây là NPN, và chân một là E.
+
+58
+00:04:10.820 --> 00:04:13.961
+Trên linh kiện thật, ba chân nằm rất gần nhau.
+
+59
+00:04:13.961 --> 00:04:18.746
+Hãy tách nhẹ chân ra và đặt mũi que từ hai phía để không chạm nhầm.
+
+60
+00:04:18.746 --> 00:04:22.215
+Nếu số nhảy liên tục, thường là do que chưa chạm chắc.
+
+61
+00:04:22.215 --> 00:04:26.470
+Trên bộ thí nghiệm, cắm que vào chốt sẽ dễ hơn.
+
+62
+00:04:28.900 --> 00:04:31.558
+Giáo trình yêu cầu xác định chân của bốn loại.
+
+63
+00:04:31.558 --> 00:04:35.144
+C một tám một năm và D bốn sáu tám là NPN.
+
+64
+00:04:35.144 --> 00:04:38.550
+A một không một năm và B năm sáu hai là PNP.
+
+65
+00:04:38.550 --> 00:04:42.927
+Nhìn từ mặt chữ, cả bốn loại thường xếp theo thứ tự E, C, B.
+
+66
+00:04:42.927 --> 00:04:44.770
+Hãy đo lại để xác nhận.
+
+67
+00:04:47.780 --> 00:04:51.510
+Transistor lưỡng cực thông thường có đúng hai lần ra số.
+
+68
+00:04:51.510 --> 00:04:55.840
+Nếu chỉ còn một lần hoặc không có lần nào, một mối nối đã đứt.
+
+69
+00:04:55.840 --> 00:05:01.110
+Nếu có cặp chân ra số gần không ở cả hai chiều, cặp đó đã bị chập.
+
+70
+00:05:01.110 --> 00:05:03.540
+Cả hai trường hợp đều phải thay.
+
+71
+00:05:06.140 --> 00:05:10.339
+Trong giáo trình có thêm phần dùng đồng hồ kim, và quy tắc ngược lại.
+
+72
+00:05:10.339 --> 00:05:16.035
+Ở thang ôm của đồng hồ kim, que đen nối với cực dương của pin bên trong.
+
+73
+00:05:16.035 --> 00:05:19.382
+Vì vậy que đen đứng yên ở B lại là NPN.
+
+74
+00:05:19.382 --> 00:05:23.030
+Trước khi kết luận, nhớ xem mình đang dùng máy nào.
+
+75
+00:05:25.860 --> 00:05:29.327
+Hình một gạch hai sáu trong giáo trình đo bằng thang ôm.
+
+76
+00:05:29.327 --> 00:05:37.142
+Nhiều đồng hồ số hiện nay cấp điện áp rất thấp ở thang này, nên mối nối không dẫn và cả sáu lần đều OL.
+
+77
+00:05:37.142 --> 00:05:41.750
+Thang diode cho số rõ ràng hơn, lại phân biệt được E với C.
+
+78
+00:05:43.580 --> 00:05:48.562
+Nếu đồng hồ có lỗ cắm ghi hFE, cắm transistor đúng loại và đúng chân.
+
+79
+00:05:48.562 --> 00:05:52.572
+Số hiện ra là hệ số khuếch đại dòng, bằng dòng C chia dòng B.
+
+80
+00:05:52.572 --> 00:05:59.570
+Ví dụ một trăm tám mươi, thì mười mi crô ampe ở B cho khoảng một phẩy tám mi li ampe ở C.
+
+81
+00:06:02.580 --> 00:06:05.843
+JFET cũng có ba chân nhưng tên là D, S và G.
+
+82
+00:06:05.843 --> 00:06:09.789
+Dùng thang ôm, cặp chân có điện trở như nhau khi đảo que là D và S.
+
+83
+00:06:09.789 --> 00:06:11.029
+Chân còn lại là G.
+
+84
+00:06:11.029 --> 00:06:14.263
+Khi que đỏ ở G mà máy ra số, đó là kênh N.
+
+85
+00:06:14.263 --> 00:06:16.760
+Que đen ở G ra số là kênh P.
+
+86
+00:06:19.380 --> 00:06:22.761
+Bảng một gạch chín yêu cầu ghi loại, tốt hay hư.
+
+87
+00:06:22.761 --> 00:06:27.234
+Mình thêm hai số đo và thứ tự chân để sau này đối chiếu.
+
+88
+00:06:27.234 --> 00:06:29.404
+Ghi đúng tên in trên bộ thí nghiệm.
+
+89
+00:06:29.404 --> 00:06:34.220
+Con nào chưa chắc thì đo lại sáu lần, đừng đoán theo con bên cạnh.
+
+90
+00:06:37.020 --> 00:06:38.745
+Bạn thử trả lời ba câu.
+
+91
+00:06:38.745 --> 00:06:41.079
+Sáu lần đo, transistor tốt có mấy lần ra số?
+
+92
+00:06:41.079 --> 00:06:45.644
+Đồng hồ số có que đỏ đứng yên ở B thì là loại nào?
+
+93
+00:06:45.644 --> 00:06:48.865
+Trong hai số đo, số lớn hơn thuộc về chân nào?
+
+94
+00:06:48.865 --> 00:06:51.940
+Tập sau, mình đo các nguồn của bộ thí nghiệm.

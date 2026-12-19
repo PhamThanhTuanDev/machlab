@@ -1,0 +1,369 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.111
+Diode giống như một cái van, dòng điện đi được chiều này mà không đi được chiều kia.
+
+2
+00:00:06.111 --> 00:00:10.389
+Cầm một con diode trên tay, làm sao biết chiều nào là chiều dẫn?
+
+3
+00:00:10.389 --> 00:00:16.640
+Hôm nay mình trả lời bằng hai lần đo, rồi áp dụng cho cầu diode có bốn chân.
+
+4
+00:00:18.460 --> 00:00:19.860
+Diode có hai chân.
+
+5
+00:00:19.860 --> 00:00:23.671
+Anode viết tắt là chữ A, cathode viết tắt là chữ K.
+
+6
+00:00:23.671 --> 00:00:26.999
+Trên thân có một vạch khác màu nằm lệch về một đầu.
+
+7
+00:00:26.999 --> 00:00:28.712
+Đầu có vạch là cathode.
+
+8
+00:00:28.712 --> 00:00:32.700
+Dòng điện theo quy ước đi vào anode và ra ở cathode.
+
+9
+00:00:34.540 --> 00:00:38.930
+Trên sơ đồ, diode là một tam giác chạm vào một vạch đứng.
+
+10
+00:00:38.930 --> 00:00:42.227
+Mũi tam giác chỉ chiều dòng điện được phép đi.
+
+11
+00:00:42.227 --> 00:00:46.062
+Vạch đứng trên ký hiệu ứng với vạch in trên thân.
+
+12
+00:00:46.062 --> 00:00:51.010
+Đặt hai hình thẳng hàng, bạn sẽ thấy anode cùng phía, cathode cùng phía.
+
+13
+00:00:52.820 --> 00:00:58.604
+Khi anode nối về phía dương, ta gọi là phân cực thuận, diode dẫn và đèn sáng.
+
+14
+00:00:58.604 --> 00:01:03.148
+Quay ngược diode lại, cathode nối về phía dương, đó là phân cực ngược.
+
+15
+00:01:03.148 --> 00:01:06.740
+Diode gần như không cho dòng đi qua, đèn tắt.
+
+16
+00:01:09.140 --> 00:01:11.949
+Mã in trên thân dùng để tra thông số.
+
+17
+00:01:11.949 --> 00:01:17.198
+Hai con số cần xem là dòng tối đa và điện áp ngược tối đa.
+
+18
+00:01:17.198 --> 00:01:22.394
+Theo bảng trong giáo trình, loại bốn không không bảy chịu một ampe và một nghìn vôn.
+
+19
+00:01:22.394 --> 00:01:26.210
+Loại bốn không không một chỉ chịu năm mươi vôn ngược.
+
+20
+00:01:28.620 --> 00:01:31.263
+Tắt nguồn và rút các dây nối với diode.
+
+21
+00:01:31.263 --> 00:01:34.492
+Dây đen ở cổng COM, dây đỏ ở cổng vôn ôm.
+
+22
+00:01:34.492 --> 00:01:36.841
+Xoay núm đến vị trí có hình diode.
+
+23
+00:01:36.841 --> 00:01:42.680
+Hai que chưa chạm vào đâu nên máy hiện OL, nghĩa là chưa có đường cho dòng đi.
+
+24
+00:01:44.500 --> 00:01:50.870
+Ở thang này, đồng hồ số tự đẩy một dòng rất nhỏ ra que đỏ, đi qua diode rồi về que đen.
+
+25
+00:01:50.870 --> 00:01:54.924
+Con số trên màn hình là điện áp rơi trên diode, tính bằng vôn.
+
+26
+00:01:54.924 --> 00:01:57.790
+Vì vậy que đỏ đóng vai trò cực dương.
+
+27
+00:02:00.020 --> 00:02:03.858
+Đặt que đỏ vào anode, que đen vào cathode, phía có vạch.
+
+28
+00:02:03.858 --> 00:02:08.437
+Trong ví dụ này máy hiện không phẩy năm tám hai vôn.
+
+29
+00:02:08.437 --> 00:02:13.148
+Giáo trình ghi lân cận không phẩy sáu vôn là diode đang được phân cực thuận.
+
+30
+00:02:13.148 --> 00:02:16.690
+Các con diode khác nhau sẽ lệch nhau một chút.
+
+31
+00:02:19.300 --> 00:02:21.046
+Bây giờ đổi chỗ hai que.
+
+32
+00:02:21.046 --> 00:02:24.106
+Que đỏ ở phía có vạch, que đen ở phía kia.
+
+33
+00:02:24.106 --> 00:02:27.638
+Máy hiện OL, nghĩa là diode không dẫn theo chiều này.
+
+34
+00:02:27.638 --> 00:02:31.780
+Một lần ra số, một lần OL, vậy diode này còn tốt.
+
+35
+00:02:34.420 --> 00:02:36.392
+Ta luôn phải đo đủ hai lần.
+
+36
+00:02:36.392 --> 00:02:40.455
+Một lần ra khoảng không phẩy sáu, một lần OL là còn tốt.
+
+37
+00:02:40.455 --> 00:02:43.308
+Cả hai lần đều OL là diode bị đứt.
+
+38
+00:02:43.308 --> 00:02:47.638
+Cả hai lần đều ra số rất nhỏ, gần không, là diode bị nối tắt.
+
+39
+00:02:47.638 --> 00:02:49.910
+Hai trường hợp sau đều phải thay.
+
+40
+00:02:52.940 --> 00:02:57.237
+Nếu vạch trên thân đã mờ, cứ đặt que theo một chiều bất kỳ.
+
+41
+00:02:57.237 --> 00:02:59.132
+Thấy OL thì đảo lại.
+
+42
+00:02:59.132 --> 00:03:05.824
+Ở lần hiện khoảng không phẩy sáu vôn, chân đang chạm que đỏ chính là anode, chân kia là cathode.
+
+43
+00:03:05.824 --> 00:03:08.040
+Đánh dấu ngay để khỏi nhầm.
+
+44
+00:03:10.460 --> 00:03:14.202
+Đừng vội kết luận khi thấy số khác không phẩy sáu.
+
+45
+00:03:14.202 --> 00:03:19.596
+Diode chỉnh lưu loại silic thường cho từ không phẩy năm đến không phẩy bảy vôn.
+
+46
+00:03:19.596 --> 00:03:24.333
+Diode Schottky thấp hơn, chỉ khoảng không phẩy hai đến không phẩy bốn vôn.
+
+47
+00:03:24.333 --> 00:03:27.300
+Hãy tra mã trên thân rồi so sánh.
+
+48
+00:03:29.100 --> 00:03:34.654
+Nếu diode còn nối với linh kiện khác, dòng của máy có thể đi vòng qua đường song song.
+
+49
+00:03:34.654 --> 00:03:39.302
+Khi đó chiều ngược vẫn có thể ra số, làm bạn tưởng diode hỏng.
+
+50
+00:03:39.302 --> 00:03:44.200
+Cách xử lý là tắt nguồn, tách một chân ra khỏi mạch rồi đo lại.
+
+51
+00:03:46.420 --> 00:03:49.648
+Cầu diode gói bốn con diode trong một khối nhựa.
+
+52
+00:03:49.648 --> 00:03:52.716
+Hai chân ghi dấu ngã là ngõ vào xoay chiều.
+
+53
+00:03:52.716 --> 00:03:57.123
+Chân cộng là ngõ ra dương, theo giáo trình đây là chân dài nhất.
+
+54
+00:03:57.123 --> 00:03:59.326
+Chân còn lại là ngõ ra âm.
+
+55
+00:03:59.326 --> 00:04:01.790
+Luôn đọc ký hiệu in trên thân.
+
+56
+00:04:03.620 --> 00:04:05.020
+Mở sơ đồ ra xem.
+
+57
+00:04:05.020 --> 00:04:08.847
+Diode một và diode hai đi từ hai chân dấu ngã về chân cộng.
+
+58
+00:04:08.847 --> 00:04:12.699
+Diode ba và diode bốn đi từ chân trừ ra hai chân dấu ngã.
+
+59
+00:04:12.699 --> 00:04:16.810
+Nhớ hình này, mỗi lần đo chỉ là đo một diode như lúc nãy.
+
+60
+00:04:19.220 --> 00:04:21.002
+Giữ que đen ở chân cộng.
+
+61
+00:04:21.002 --> 00:04:26.661
+Đặt que đỏ vào chân dấu ngã thứ nhất, máy hiện không phẩy năm sáu vôn, đó là diode một.
+
+62
+00:04:26.661 --> 00:04:32.250
+Chuyển que đỏ sang chân dấu ngã còn lại, số gần như cũ, đó là diode hai.
+
+63
+00:04:34.860 --> 00:04:37.325
+Bây giờ giữ que đỏ ở chân trừ.
+
+64
+00:04:37.325 --> 00:04:44.947
+Đặt que đen vào chân dấu ngã thứ nhất để thử diode ba, rồi chuyển sang chân dấu ngã còn lại để thử diode bốn.
+
+65
+00:04:44.947 --> 00:04:48.570
+Cả hai lần cũng cho khoảng không phẩy năm sáu vôn.
+
+66
+00:04:51.180 --> 00:04:53.943
+Làm lại bốn lần đo với hai que đổi chỗ.
+
+67
+00:04:53.943 --> 00:04:56.646
+Lần này cả bốn nhánh đều phải báo OL.
+
+68
+00:04:56.646 --> 00:04:59.192
+Như vậy một cầu diode cần tám lần đo.
+
+69
+00:04:59.192 --> 00:05:03.320
+Đủ bốn số gần nhau và bốn lần OL thì cầu còn tốt.
+
+70
+00:05:05.940 --> 00:05:07.501
+Có một cách thử nhanh.
+
+71
+00:05:07.501 --> 00:05:10.856
+Đặt que đỏ ở chân trừ, que đen ở chân cộng.
+
+72
+00:05:10.856 --> 00:05:18.742
+Dòng phải đi qua hai diode nối tiếp, nên số đọc gần bằng hai lần không phẩy năm sáu, tức khoảng một phẩy một vôn.
+
+73
+00:05:18.742 --> 00:05:21.500
+Cách này không thay được tám lần đo.
+
+74
+00:05:24.540 --> 00:05:27.039
+Đo giữa hai chân dấu ngã thì sao?
+
+75
+00:05:27.039 --> 00:05:32.492
+Đi đường nào cũng gặp một diode quay ngược, nên máy báo OL ở cả hai chiều.
+
+76
+00:05:32.492 --> 00:05:36.238
+Nếu chỗ này ra số gần không, đã có diode bị nối tắt.
+
+77
+00:05:36.238 --> 00:05:38.480
+Không được cấp điện cho cầu đó.
+
+78
+00:05:40.900 --> 00:05:42.180
+Xem ví dụ này.
+
+79
+00:05:42.180 --> 00:05:46.940
+Ba nhánh đều bình thường, riêng nhánh ba hiện gần không ở cả hai chiều.
+
+80
+00:05:46.940 --> 00:05:49.226
+Vậy diode ba đã bị nối tắt.
+
+81
+00:05:49.226 --> 00:05:54.830
+Bốn diode nằm chung một vỏ nên ta không thay riêng được, phải thay cả cầu diode.
+
+82
+00:05:57.460 --> 00:06:03.809
+Lỗi thứ nhất là quên rằng đồng hồ kim ở thang ôm có cực ngược lại, que đen mới là cực dương.
+
+83
+00:06:03.809 --> 00:06:06.703
+Lỗi thứ hai là chỉ đo một chiều đã kết luận.
+
+84
+00:06:06.703 --> 00:06:11.860
+Lỗi thứ ba là đo khi mạch còn điện, vừa sai vừa có thể hỏng máy.
+
+85
+00:06:14.260 --> 00:06:20.209
+Bảng một gạch năm dùng cho các diode rời, bảng một gạch sáu dùng cho bốn nhánh của cầu.
+
+86
+00:06:20.209 --> 00:06:23.417
+Giáo trình chỉ yêu cầu đánh dấu tốt hoặc hư.
+
+87
+00:06:23.417 --> 00:06:28.940
+Bạn nên ghi thêm số đo thuận và ngược để sau này có cơ sở kiểm tra lại.
+
+88
+00:06:31.740 --> 00:06:33.507
+Bạn thử trả lời ba câu.
+
+89
+00:06:33.507 --> 00:06:35.254
+Đầu có vạch là chân nào?
+
+90
+00:06:35.254 --> 00:06:38.318
+Đo hai chiều đều OL thì diode bị gì?
+
+91
+00:06:38.318 --> 00:06:42.904
+Đặt đỏ ở chân trừ và đen ở chân cộng của cầu, máy hiện khoảng bao nhiêu?
+
+92
+00:06:42.904 --> 00:06:45.840
+Tập sau, mình thử LED và diode Zener.
