@@ -61,6 +61,7 @@ function videoTick(){
 function videoPage(i){
  ep=i>=0&&i<episodes.length?i:0
  const [title,desc,img,duration,groups]=episodes[ep],stem='Bai-1-'+pad(ep+1),sheet='Phieu-'+(ep?pad(ep+1):'Bai-1')
+ const more=(window.MachLabVideos||[]).filter(v=>v.k==='1')
  const count=lessons[ep].length,cur=+prefs['e'+ep]||0
  playing=-1;held=-1;clickTime=0
  $('#main').innerHTML=heading('Làm quen thiết bị và linh kiện','<a class="btn primary" href="#lab/'+['kit','mau','vr','tu'][ep]+'">'+ic('lab',18)+'Thử mô phỏng '+ic('arrow',16)+'</a>')+
@@ -74,8 +75,9 @@ function videoPage(i){
  return '<details '+(!g?'open':'')+'><summary><span>'+pad(g+1)+'</span>'+name+'<small>'+time(lessons[ep][j][0])+'</small>'+ic('down',16)+'</summary>'+lessons[ep].slice(j,end).map(([t,word],z)=>'<button data-step="'+(j+z)+'"><span>'+ic('play',13)+word+'</span><time>'+time(t)+'</time></button>').join('')+'</details>'
  }).join('')+'</div></section>'+
  panel('Tự kiểm tra',qaBlock([0,4,6,10][ep],[4,6,8,14][ep]),'book')+'</div>'+
- '<aside class="sidecol"><section class="card playlist"><div class="row"><h2>Danh sách tập</h2><span class="count">' +episodes.length+' tập</span></div>'+
+ '<aside class="sidecol"><section class="card playlist"><div class="row"><h2>Danh sách tập</h2><span class="count">' +(episodes.length+more.length)+' tập</span></div>'+
  episodes.map(([t,d,p,sec],j)=>'<a class="episode '+(ep===j?'active':'')+'" href="#hoc/'+(j+1)+'"><div class="thumb"><img src="bai-1/media/'+p+'.webp" alt=""><small>'+time(Math.round(sec))+'</small></div><div><small>TẬP '+pad(j+1)+'</small><strong>'+t+'</strong></div>'+(ep===j?ic('wave',20):ic('next',16))+'</a>').join('')+
+ more.map(v=>'<a class="episode" href="index.html#video/'+v.n+'"><div class="thumb"><img src="site/video/'+pad(v.n)+'.webp" alt="" loading="lazy"><small>'+time(v.s)+'</small></div><div><small>TẬP '+pad(v.n)+'</small><strong>'+v.t+'</strong></div>'+ic('next',16)+'</a>').join('')+
  '</section><section class="card links"><h2>Phiếu bổ trợ tập '+pad(ep+1)+'</h2><div class="filelinks"><a href="'+sheet+'.pdf" target="_blank"><b>PDF</b>Phiếu in '+ic('export',16)+'</a><a href="'+sheet+'.docx" download><b>W</b>Phiếu Word '+ic('export',16)+'</a></div><a class="link" href="index.html#tai-lieu/'+[1,4,5,6][ep]+'" target="_blank">'+ic('book',17)+'Giáo trình của thầy '+ic('arrow',15)+'</a></section>'+
  '<section class="card links"><h2>Thực hành theo tập</h2>'+benches.filter(b=>b[3]===ep&&b[0]!=='chia').map(([k,t,icon])=>'<a class="shortcut" href="#lab/'+k+'">'+ic(icon)+t+ic('next',15)+'</a>').join('')+'<a class="shortcut" href="#baocao/'+([1,1,2,3][ep])+'">'+ic('file')+'Điền bảng 1-'+([1,1,2,3][ep])+ic('next',15)+'</a></section>'+
  '<a class="route" href="index.html#bai-hoc">'+ic('list',17)+'Lộ trình môn học '+ic('arrow',15)+'</a></aside></div>'

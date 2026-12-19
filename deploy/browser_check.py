@@ -10,8 +10,9 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,direc
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url='http://127.0.0.1:%d/'%server.server_port
 book=json.loads((root/'site/book.js').read_text('utf-8-sig').split('=',1)[1].strip(';\n '))
+films=json.loads((root/'site/videos.js').read_text('utf-8').split('=',1)[1].strip(';\n '))
 def routes():
- yield 'index.html',['bai-hoc','video','on-thi','bao-cao','tai-lieu','tai-lieu/19','da-luu']
+ yield 'index.html',['bai-hoc','video','on-thi','bao-cao','tai-lieu','tai-lieu/19','da-luu']+['video/'+str(v['n']) for v in films]+['video/bai-'+k for k in dict.fromkeys(v['k'] for v in films)]
  for k,data in book.items():
   if k=='1': links=['hoc/'+str(i+1) for i in range(4)]+['lab/'+r[0] for r in data['m']]+['baocao/'+r[0] for r in data['r']]
   else:links=[t+'/'+str(r[0]) for t in ['lap','do','so','tk' if k=='3' else 'lt'] if k!='2' or t!='lt' for r in data['m'] if t!='tk' or r[0]==0]
