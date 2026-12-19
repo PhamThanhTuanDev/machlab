@@ -143,9 +143,9 @@ function equations(p,r,i,a){
   return h+(x===null?hint('Cần bốn điện áp ngõ ra cùng xung ở mức rõ ràng.'):eq('Giá trị từ bốn số ghi','N','8QD + 4QC + 2QB + QA',[3,2,1,0].map(j=>(1<<j)+' × '+logic(read(r,bits[j],i))).join(' + '),x)+hint(x===w.count?'Khớp trạng thái dự kiến.':'Kiểm tra thứ tự QA đến QD và chân xóa.'))
  }
  const high=read(r,'th',i),low=read(r,'tl',i),T=high+low,ok=high>0&&low>0
- h+=eq('Nạp tụ · Ω và F','t<sub>H</sub>','ln 2 (R<sub>A</sub> + R<sub>B</sub>) C','ln 2 × ('+n(a.ra)+' + '+n(a.rb)+') × '+n(a.c,11),fmtU(w.th,'ms',7))+
+ h+=eq('Nạp tụ · Ω và F','t<sub>H</sub>','ln 2 (R<sub>A</sub> + R<sub>B</sub>) C','ln 2 × '+n(a.ra+a.rb)+' × '+n(a.c,11),fmtU(w.th,'ms',7))+
  eq('Xả tụ','t<sub>L</sub>','ln 2 R<sub>B</sub> C','ln 2 × '+n(a.rb)+' × '+n(a.c,11),fmtU(w.tl,'ms',7))+
- eq('Tần số dự báo · ln 2 ≈ 0,693','f',frac('1','ln 2 (R<sub>A</sub> + 2R<sub>B</sub>) C'),frac('1','ln 2 × ('+n(a.ra)+' + 2 × '+n(a.rb)+') × '+n(a.c,11)),fmtU(w.f,'Hz'))
+ eq('Tần số dự báo · ln 2 ≈ 0,693','f',frac('1','ln 2 (R<sub>A</sub> + 2R<sub>B</sub>) C'),frac('1','ln 2 × '+n(a.ra+2*a.rb)+' × '+n(a.c,11)),fmtU(w.f,'Hz'))
  if(!ok)return h+hint('Nhập hai khoảng thời gian lớn hơn 0 để tính từ số đo.')
  return h+eq('Chu kỳ đã ghi','T','t<sub>H</sub> + t<sub>L</sub>',n(high*1000,8)+' + '+n(low*1000,8),fmtU(T,'ms',7))+
  eq('Tần số từ chu kỳ','f',frac('1','T'),frac('1',n(T,12)),fmtU(1/T,'Hz'))+

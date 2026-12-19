@@ -17,7 +17,7 @@ const faq=[
  ['Vì sao dùng hai loại đồng hồ lại có sai số khác nhau?','Vôn kế mắc song song làm thay đổi điện trở tương đương. Khi trở vào của đồng hồ rất lớn so với trở kháng nguồn tại điểm đo, ảnh hưởng giảm. So sánh sai số từng máy bằng số đo thực.'],
  ['Đặt máy phát cho Hình 1-30 như thế nào?','Theo trang 24, biên độ đỉnh là 4 V, điện áp đỉnh–đỉnh 8 V, tần số góc 2000π rad/s. Chia cho 2π được 1 kHz, tương đương chu kỳ 1 ms. Dùng sóng sin, offset 0 V và kiểm tra điện áp thực trên tải.'],
  ['Dấu trừ trên tụ nhôm chỉ chân nào?','Với tụ nhôm phân cực trong tập này, chân ở phía sọc có dấu trừ là chân âm. Không áp dụng quy tắc sọc này cho mọi loại tụ.'],
- ['Tụ ghi 104K thì đọc thế nào?','10 × 10⁴ pF = 100 000 pF = 100 nF = 0,1 µF. K chỉ dung sai ±10%.'],
+ ['Tụ ghi 104K thì đọc thế nào?',mlMathSymbols('10 × 10⁴ pF = 100 000 pF = 100 nF = 0,1 µF')+'. K chỉ dung sai ±10%.'],
  ['Đo qua hai dây hay cắm vào Cx?','Theo đúng loại máy. Thực hiện trên tụ nhỏ đã cách ly, xả an toàn và kiểm tra điện áp dư. Máy dùng ổ Cx thì cắm theo dấu trên ổ. Chỉ dùng hai dây nếu máy hỗ trợ.'],
  ['Giá trị nào ghi vào Bảng 1-3?','Giá trị đọc trên thân tụ hoặc giải từ mã. Số đo DMM dùng để đối chiếu. Đánh một ô tình trạng sau khi đã kiểm tra đủ.'],
  ['Sao cuộn dây đo được Ω mà bảng ghi µH?','Ω là điện trở của dây quấn. µH là độ tự cảm, đọc từ mã hoặc máy đo L. Một số Ω thấp không loại trừ chập vòng.'],
@@ -115,6 +115,11 @@ function hasExtra(k){
 }
 function asPlain(el){
   const clone=el.cloneNode(true);$$('sup',clone).forEach(f=>f.prepend('^'));$$('br',clone).forEach(f=>f.replaceWith('  '))
+  $$('msqrt,msup,msub,msubsup,mfrac,mspace',clone).reverse().forEach(el=>{
+   const [a,b,c]=Array.from(el.children,n=>n.textContent)
+   const plain={msqrt:'√('+el.textContent+')',msup:a+'^'+b,msub:a+'_'+b,msubsup:a+'_'+b+'^'+c,mfrac:'('+a+') / ('+b+')',mspace:' '}
+   el.replaceWith(plain[el.localName])
+  })
   $$('.frac',clone).reverse().forEach(f=>f.replaceWith('('+f.children[0].textContent+') / ('+f.children[1].textContent+')'))
   $$('small',clone).forEach(f=>f.append('   '))
   return clone.textContent

@@ -1,5 +1,7 @@
 # MạchLab
 
+Người mới tham gia dự án, Claude và Antigravity có thể bắt đầu từ [tài liệu bàn giao](BAN-GIAO.md).
+
 Website thực hành điện tử cơ bản, gồm các bài học, mô phỏng, báo cáo và ôn thi. Địa chỉ [machlab.phamthanhtuan.cv](https://machlab.phamthanhtuan.cv/).
 
 ## Sửa bài và phát hành

@@ -41,39 +41,39 @@ function equations(p,r,i,a,print){
   e('Chọn RC ban đầu · xấp xỉ tam giác','RC',frac('1','2√3 f r'),frac(1,'2√3 × '+n(a.f)+' × 0,20'),fmtU(q,'ms'))
   e('Giữ tụ, tìm tải','R',frac('RC','C'),frac(n(q,7),n(a.c,9)),fmtU(q/a.c,'Ω'))
   e('Đỉnh sau diode','Vₚ','√2 Vi(rms) − VD','√2 × '+n(a.ac)+' − '+n(a.vd),fmtU(peak))
-  e('Điện áp trung bình xấp xỉ','Vₒ(DC)',frac('2fRC','1 + 2fRC')+' · Vₚ',frac(n(k),'1 + '+n(k))+' × '+n(peak),fmtU(k*peak/(1+k)))
+  e('Điện áp trung bình xấp xỉ','V<sub>o(DC)</sub>',frac('2fRC','1 + 2fRC')+' · Vₚ',frac(n(k),'1 + '+n(k))+' × '+n(peak),fmtU(k*peak/(1+k)))
   e('Dự báo gần đúng theo gợn tam giác','r',frac('100%','2√3 f R C'),frac('100%','2√3 × '+n(a.f)+' × '+n(a.r)+' × '+n(a.c,9)),n(100/(2*Math.sqrt(3)*a.f*a.r*a.c))+' %')
   if(has('pp')&&m('pp')>=0)e('Nếu gợn gần tam giác','Vg(rms)',frac('ΔVpp','2√3'),frac(n(m('pp')),'2√3'),fmtU(m('pp')/(2*Math.sqrt(3))))
   const rip=rippleOf(r,i)
   if(rip!=null){
-   e(m('ac')!=null?'Dùng RMS thành phần AC':'Ước tính từ gợn đỉnh–đỉnh','r',frac('Vg(rms)','Vₒ(DC)')+' × 100%',frac(n(rip*m('dc'),6),n(m('dc')))+' × 100%',n(rip*100)+' %')
+   e(m('ac')!=null?'Dùng RMS thành phần AC':'Ước tính từ gợn đỉnh–đỉnh','r',frac('Vg(rms)','V<sub>o(DC)</sub>')+' × 100%',frac(n(rip*m('dc'),6),n(m('dc')))+' × 100%',n(rip*100)+' %')
    e('Chênh với mục tiêu','Δr','r − 20%',n(rip*100)+'% − 20%',n(100*rip-20)+' điểm %')
-   if(rip>0)e('Gợi ý thử lại khi giữ nguyên C','R mới','R × r / 0,20',n(a.r)+' × '+n(rip,6)+' / 0,20',fmtU(a.r*rip/.2,'Ω'))
+   if(rip>0)e('Gợi ý thử lại khi giữ nguyên C','R<sub>mới</sub>',frac('R × r','0,20'),frac(n(a.r)+' × '+n(rip,6),'0,20'),fmtU(a.r*rip/.2,'Ω'))
   }else if(!print)out+=hint('Cần Vo DC dương và gợn pp hoặc RMS riêng phần AC. Để trống ô RMS nếu chỉ đếm ô trên màn hình.')
   if(m('dc')>0)e('Công suất do phần DC, còn thêm thành phần AC','Pdc',frac('Vdc²','RL'),frac(n(m('dc'))+'²',n(a.r)),fmtU(m('dc')**2/a.r,'mW'))
  }else if(t==='reg'){
   const total=a.rs+a.vr
-  e('Điện trở từ ADJ xuống GND','R dưới','R1 (Vđặt / 1,25 − 1)',n(a.r)+' × ('+p.target+' / 1,25 − 1)',fmtU(a.r*(p.target/1.25-1),'Ω'))
+  e('Điện trở từ ADJ xuống GND','R<sub>dưới</sub>','R1 ('+frac('Vđặt','1,25')+' − 1)',n(a.r)+' × ('+frac(p.target,'1,25')+' − 1)',fmtU(a.r*(p.target/1.25-1),'Ω'))
   const req=a.r*(p.target/1.25-1)-a.rs
-  e('Núm VR cần đặt','VR','R dưới − R2',n(req+a.rs)+' − '+n(a.rs),fmtU(req,'Ω'))
+  e('Núm VR cần đặt','VR','R<sub>dưới</sub> − R2',n(req+a.rs)+' − '+n(a.rs),fmtU(req,'Ω'))
   if(req<0||req>2000)warn('Ra ngoài dải VR 0–2 kΩ. Kiểm tra lại R1, R2.')
   e('Bỏ qua dòng ADJ','Vₒ','1,25 (1 + '+frac('R2 + VR','R1')+')','1,25 (1 + '+frac(n(total),n(a.r))+')',fmtU(w.goal))
   e('Ước lượng nguồn sau cầu','Vmin','√2 VAC − 2VD − ΔV','√2 × '+n(a.ac)+' − 2 × '+n(a.vd)+' − '+n(w.ripple),fmtU(w.peak-w.ripple))
   if(has('dc')){
-   e('Dòng tải','I tải',frac('Vo','RL'),frac(n(m('dc')),n(a.rl)),fmtU(m('dc')/a.rl,'mA'))
+   e('Dòng tải','I<sub>tải</sub>',frac('Vo','RL'),frac(n(m('dc')),n(a.rl)),fmtU(m('dc')/a.rl,'mA'))
    e('Sai lệch','ε',frac('|Vo − Vđặt|','Vđặt')+' × 100%',frac('|'+n(m('dc'))+' − '+p.target+'|',p.target)+' × 100%',n(100*Math.abs(m('dc')-p.target)/p.target)+' %')
    if(has('vadj'))e('Kiểm tra chuẩn IC','Vref','Vₒ − Vadj',n(m('dc'))+' − '+n(m('vadj')),fmtU(m('dc')-m('vadj')))
    if(has('vi')){
     e('Dự trữ điện áp trung bình','ΔV','Vi − Vo',n(m('vi'))+' − '+n(m('dc')),fmtU(m('vi')-m('dc')))
-    e('Ước lượng nhiệt IC','P','(Vi − Vo)(Vo / RL + 1,25 / R1)','('+n(m('vi'))+' − '+n(m('dc'))+') × ('+n(m('dc'))+' / '+n(a.rl)+' + 1,25 / '+n(a.r)+')',fmtU((m('vi')-m('dc'))*(m('dc')/a.rl+1.25/a.r),'mW'))
+    e('Ước lượng nhiệt IC','P','(Vi − Vo)('+frac('Vo','RL')+' + '+frac('1,25','R1')+')','('+n(m('vi'))+' − '+n(m('dc'))+') × ('+frac(n(m('dc')),n(a.rl))+' + '+frac('1,25',n(a.r))+')',fmtU((m('vi')-m('dc'))*(m('dc')/a.rl+1.25/a.r),'mW'))
    }
   }
  }else if(t==='nand'||t==='nor'){
   const N=t==='nand'?2:1,ic=(a.u-N*a.sat)/a.rc
-  e('Dòng qua RC khi ngõ ra thấp','Irc',frac('VCC − nVCEsat','RC'),frac(n(a.u)+' − '+N+' × '+n(a.sat),n(a.rc)),fmtU(ic,'mA'))
-  e('Thiết kế thử với β cưỡng bức 10','RB tối đa',frac('VH − VBE − VE','Irc / 10'),frac(n(a.u)+' − '+n(a.be)+' − '+n((N-1)*a.sat),n(ic/10,7)),fmtU((a.u-a.be-(N-1)*a.sat)*10/ic,'Ω'))
+  e('Dòng qua RC khi ngõ ra thấp','Irc',frac('VCC − n VCEsat','R<sub>C</sub>'),frac(n(a.u)+' − '+N+' × '+n(a.sat),n(a.rc)),fmtU(ic,'mA'))
+  e('Thiết kế thử với β cưỡng bức 10','R<sub>B,max</sub>',frac('VH − VBE − VE',frac('Irc','10')),frac(n(a.u)+' − '+n(a.be)+' − '+n((N-1)*a.sat),n(ic/10,7)),fmtU((a.u-a.be-(N-1)*a.sat)*10/ic,'Ω'))
   if(w.ib<ic/10)warn('Dòng base có thể thiếu theo tiêu chí thiết kế. Kiểm tra RB trước khi coi khóa đã bão hòa.')
-  if(has('vo'))e('Dòng qua RC từ số đo','Irc',frac('VCC − Y','RC'),frac(n(a.u)+' − '+n(m('vo')),n(a.rc)),fmtU((a.u-m('vo'))/a.rc,'mA'))
+  if(has('vo'))e('Dòng qua RC từ số đo','Irc',frac('VCC − Y','R<sub>C</sub>'),frac(n(a.u)+' − '+n(m('vo')),n(a.rc)),fmtU((a.u-m('vo'))/a.rc,'mA'))
   if(t==='nand'){
    if(has('ce1','ce2'))e('Kiểm tra Vo từ hai transistor nối tiếp','Vo','VCE1 + VCE2',n(m('ce1'))+' + '+n(m('ce2')),fmtU(m('ce1')+m('ce2')))
    if(has('ic1','ic2'))e('Kiểm tra dòng tại nút E1 nối C2','IB1','IC2 − IC1',n(m('ic2')*1000)+' − '+n(m('ic1')*1000),fmtU(m('ic2')-m('ic1'),'mA'))
@@ -96,16 +96,16 @@ function equations(p,r,i,a,print){
   }
   if(has('vo')&&Y==null)warn('Mức Y chưa rõ. Quy ước luyện tập dùng ≤0,8 V cho 0 và ≥2 V cho 1 với nguồn 5 V.')
  }else if(t==='light'){
-  e('Nhánh cảm biến · quy ước điểm A','VA = V+',frac('U · RQT','R1 + RQT'),frac(n(a.u)+' × '+n(w.qt),n(a.r1)+' + '+n(w.qt)),fmtU(w.vp))
-  e('Ngưỡng đặt','V−',frac('U · R3','R2 + VR + R3'),frac(n(a.u)+' × '+n(a.r3),n(a.r2)+' + '+n(a.pot)+' + '+n(a.r3)),fmtU(w.vn))
-  if(has('vp','vn'))e('So sánh tại hai đầu vào','ΔV','VA − V−',n(m('vp'))+' − '+n(m('vn')),fmtU(m('vp')-m('vn')))
+  e('Nhánh cảm biến · quy ước điểm A','VA = V<sub>+</sub>',frac('U · RQT','R1 + RQT'),frac(n(a.u)+' × '+n(w.qt),n(a.r1)+' + '+n(w.qt)),fmtU(w.vp))
+  e('Ngưỡng đặt','V<sub>−</sub>',frac('U · R3','R2 + VR + R3'),frac(n(a.u)+' × '+n(a.r3),n(a.r2)+' + '+n(a.pot)+' + '+n(a.r3)),fmtU(w.vn))
+  if(has('vp','vn'))e('So sánh tại hai đầu vào','ΔV','VA − V<sub>−</sub>',n(m('vp'))+' − '+n(m('vn')),fmtU(m('vp')-m('vn')))
   const l=read(r,'vp',0),h=read(r,'vp',1)
   if(l!=null&&h!=null)out+=hint('Giữ '+fmtU(l)+' < V− < '+fmtU(h)+'. '+(l>=h?'Đo lại sáng và tối.':'Xác nhận đèn thực sự đổi trạng thái và ghi vào nhận xét.'))
  }else if(t==='osc'){
-  e('Mỗi nửa chu kỳ đối xứng','t½','ln(2) · RB · C','0,693 × '+n(w.r)+' × '+n(w.c,10),fmtU(w.T/2,'ms'))
+  e('Mỗi nửa chu kỳ đối xứng','t<sub>1/2</sub>','ln(2) · RB · C','0,693 × '+n(w.r)+' × '+n(w.c,10),fmtU(w.T/2,'ms'))
   e('Tần số dự báo','f',frac(1,'2 ln(2) RB C'),frac(1,'2 × 0,693 × '+n(w.r)+' × '+n(w.c,10)),fmtU(1/w.T,'Hz'))
   e('Thiết kế 1 kHz · giữ C nhanh','RB',frac(1,'2 ln(2) f C'),frac(1,'2 × 0,693 × 1000 × '+n(a.c,10)),fmtU(1/(2*Math.LN2*1000*a.c),'Ω'))
-  if(i&&m('T')>0)e('Gợi ý chỉnh đều hai RB','RB mới','RB × fđo / 1000',n(w.r)+' × '+n(1/m('T'))+' / 1000',fmtU(w.r/m('T')/1000,'Ω'))
+  if(i&&m('T')>0)e('Gợi ý chỉnh đều hai RB','R<sub>B,mới</sub>',frac('RB × fđo','1000'),frac(n(w.r)+' × '+n(1/m('T')),'1000'),fmtU(w.r/m('T')/1000,'Ω'))
  }else if(isAmp(p)){
   const inv=t==='inv',sign=inv?'−':'1 + ',k=inv?7:8
   e('Thiết kế điện trở hồi tiếp','Rf',inv?'|Av| Rin':'(Av − 1) Rg',k+' × '+n(a.r),fmtU(k*a.r,'Ω'))

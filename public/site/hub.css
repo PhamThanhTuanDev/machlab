@@ -308,3 +308,30 @@ math.ml-root{
  margin-inline-end:.045em;vertical-align:baseline;
 }
 body :is(.frac,.ml-fr)>span:nth-child(2):has(math.ml-root){padding-top:.23em}
+
+/* Equations use native math layout on screen and on the printed worksheet. */
+math.ml-expr{
+ font-family:"MachLab Math","Cambria Math","STIX Two Math",math;
+ font-size:1em;font-style:normal;font-weight:400;font-synthesis:none;
+ math-style:normal;letter-spacing:normal;white-space:nowrap;
+ margin-block:.19em;vertical-align:baseline;
+}
+math.ml-expr mtext{font-style:normal}
+math.ml-expr mfrac mfrac{math-style:compact}
+math.ml-expr .ml-answer{color:var(--sea,#007965)}
+body :is(.eq,.equ) .term{vertical-align:baseline}
+body :is(.eq,.equ,.ml-math)>div{max-width:100%;min-width:0}
+@media screen{
+ body :is(.eq,.equ,.ml-math)>div{overflow-x:auto;overflow-y:hidden;padding-block:.18em}
+}
+@media print{
+ body :is(.eq,.equ,.ml-math)>div{overflow:visible}
+ body :is(.eq,.equ,.ml-math){break-inside:avoid}
+}
+
+@media screen{
+ body :is(.eq,.equ,.ml-math)>div{container-type:inline-size}
+ @container (max-width:330px){
+  math.ml-expr.ml-long{font-size:clamp(15px,6.1cqi,1em)}
+ }
+}

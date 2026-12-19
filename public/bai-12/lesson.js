@@ -210,7 +210,7 @@ function equations(p,r,i,a,print){
  }
  if(t==='z'){
   const x=vi??v.vi
-  h+=eq(vi===null?'Zener · dùng Vi đặt':'Zener · dùng Vi đã ghi',out,'min(V<sub>Z</sub> và '+frac(vin+' · '+rt,'R + '+rt)+')','min('+n(vz)+' và '+frac(n(x)+mul+n(rl),n(rs)+' + '+n(rl))+')',fmtU(Math.min(vz,x*rl/(rs+rl))))
+  h+=eq(vi===null?'Zener · dùng Vi đặt':'Zener · dùng Vi đã ghi',out,'min(V<sub>Z</sub>, '+frac(vin+' · '+rt,'R + '+rt)+')','min('+n(vz)+', '+frac(n(x)+mul+n(rl),n(rs)+' + '+n(rl))+')',fmtU(Math.min(vz,x*rl/(rs+rl))))
  }else if(t==='pass'||t==='shunt'){
   let op=t==='pass'?' − ':' + '
   h+=eq('Trong vùng ổn áp',out,'V<sub>Z</sub>'+op+'V<sub>BE</sub>',n(vz)+op+n(be),fmtU(v.goal))
@@ -223,7 +223,7 @@ function equations(p,r,i,a,print){
   h+=eq('Cầu và tụ · xấp xỉ đỉnh không tải','V<sub>i,đỉnh</sub>','√2 V<sub>AC</sub> − 2V<sub>D</sub>','√2 × '+n(a.ac)+' − 2 × '+n(a.vd),fmtU(v.peak))
   h+=eq('Công thức rút gọn tr. 115 nếu chỉ tính VR1',out,'1,25 (1 + '+frac('VR','R')+')','1,25 (1 + '+frac(n(v.rv),n(a.r67))+')',fmtU(1.25*(1+v.rv/a.r67)))
   h+=eq('Theo Hình 12-12, bỏ qua dòng ADJ',vGoal,'1,25 (1 + '+frac('R<sub>68</sub> + VR<sub>1</sub>','R<sub>67</sub>')+')','1,25 (1 + '+frac(n(a.r68)+' + '+n(v.rv),n(a.r67))+')',fmtU(v.goal))
-  if(p.load)h+=eq('VR1 để đặt 5 V','VR<sub>1</sub>','R<sub>67</sub> (5 / 1,25 − 1) − R<sub>68</sub>',n(a.r67)+' × 3 − '+n(a.r68),fmtU(3*a.r67-a.r68,'Ω'))
+  if(p.load)h+=eq('VR1 để đặt 5 V','VR<sub>1</sub>','R<sub>67</sub> ('+frac('5','1,25')+' − 1) − R<sub>68</sub>',n(a.r67)+' × 3 − '+n(a.r68),fmtU(3*a.r67-a.r68,'Ω'))
  }else{
   h+=eq('Mỗi nửa cuộn · một diode trên mỗi rail','|V<sub>p</sub>|','√2 V<sub>AC</sub> − V<sub>D</sub>','√2 × '+n(a.ac)+' − '+n(a.vd),fmtU(v.peak))
   h+=eq('Gợn đỉnh–đỉnh xấp xỉ','ΔV',frac('I<sub>tổng</sub>','2fC'),frac(L(a.draw),'2 × '+n(a.f)+' × '+n(a.cap,7)),fmtU(v.ripple))

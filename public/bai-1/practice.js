@@ -38,7 +38,7 @@ function xyResult(d,p='xy'){
  const x=Math.asin(b/a)*180/Math.PI,valid=tilt==='up'||tilt==='down'||a===b
  const c=tilt==='down'
  return (valid?xyPlot(a,b,c):'')+eq('Tỉ số trên trục Y',chain('|sin φ|',frac('B','A'),frac(fmt(b),fmt(a)),fmt(b/a,6)))+
- eq('Góc chính · máy tính ở chế độ độ',chain('α','arcsin(B/A)','arcsin('+fmt(b)+' / '+fmt(a)+')',fmt(x,3)+'°'))+
+ eq('Góc chính · máy tính ở chế độ độ',chain('α','arcsin('+frac('B','A')+')','arcsin('+frac(fmt(b),fmt(a))+')',fmt(x,3)+'°'))+
  (valid?eq('Độ lớn góc lệch pha',c?chain('|φ|','180° − α','180° − '+fmt(x,3)+'°',fmt(180-x,3)+'°'):chain('|φ|','α',fmt(x,3)+'°')):warn('Có hai khả năng '+fmt(x,3)+'° hoặc '+fmt(180-x,3)+'°. Chọn hướng nghiêng của vệt khi hai kênh không bị đảo cực.'))+
  '<p class="hint">Hai sóng sin cùng tần số, tâm ở gốc. Hình minh họa chuẩn hóa, không biểu thị biên độ thật. Muốn biết kênh nào sớm hơn, chuyển về chế độ hai kênh theo thời gian.</p>'
 }

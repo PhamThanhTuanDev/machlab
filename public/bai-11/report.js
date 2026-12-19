@@ -55,7 +55,7 @@ function grid(p,r,print=false){
 function theoryText(){
  return '<p><b>Cách đọc tên chân.</b> B là cực nền nhận điều khiển, C là cực góp và E là cực phát. VBE là điện áp chân B so với E. VCE là điện áp chân C so với E. Đặt đen ở E của đúng transistor, đỏ lần lượt ở B và C.</p><p><b>1 · Ngắt.</b> Với NPN, hai tiếp giáp B–E và B–C không được phân cực thuận đủ để dẫn. Mô hình lý tưởng xem chúng bị phân cực ngược. IB và IC gần 0. Trong bài này nối B về 0 V cũng có thể làm Q ngắt.</p>'+
  '<p><b>2 · Bão hòa.</b> Cả B–E và B–C phân cực thuận. Q như khóa đóng, VCE còn một điện áp nhỏ. Dòng IC do nguồn và tải giới hạn.</p>'+
- '<p><b>3 · Điều kiện.</b> IC ≤ βIB. Nếu βIB nhỏ hơn dòng mà tải cần, transistor ở vùng tích cực khi B–E dẫn và B–C phân cực ngược.</p>'+
+ '<p><b>3 · Điều kiện.</b> '+mlMathSymbols('IC ≤ βIB')+'. Nếu βIB nhỏ hơn dòng mà tải cần, transistor ở vùng tích cực khi B–E dẫn và B–C phân cực ngược.</p>'+
  eq('4 · Ràng buộc ở mạch emitter nối mass với tải RC','I<sub>B</sub>',frac('V<sub>in</sub> − V<sub>BE</sub>','R<sub>B</sub>'))+
  eq('Dòng collector khi bão hòa','I<sub>C,sat</sub>',frac('V<sub>CC</sub> − V<sub>CE,sat</sub>','R<sub>C</sub>'))+
  eq('Cần RB ≤ giới hạn sau','R<sub>B,max</sub>','β R<sub>C</sub> · '+frac('V<sub>in</sub> − V<sub>BE</sub>','V<sub>CC</sub> − V<sub>CE,sat</sub>'))+
@@ -83,18 +83,18 @@ function math11(p,r,i,print=false){
  const v=compute(p,a,i),read=(k,u='V')=>getV(d,'r'+i+'_'+k,u),m=read('vce'),ib=read('ib','µA'),ic=read('ic','mA')
  const {u,be,beta,sat,rc}=a
  if(t==='sat'||t==='not'){
-  let str=t==='sat'?eq('Tổng trở base · '+rows(p)[i],'R<sub>B</sub>','R cố định + VR',fmt(a.r)+' + '+vr[i]*1000,fmt(v.rb)+' Ω')+
+  let str=t==='sat'?eq('Tổng trở base · '+rows(p)[i],'R<sub>B</sub>','R<sub>cố định</sub> + VR',fmt(a.r)+' + '+vr[i]*1000,fmt(v.rb)+' Ω')+
    eq('Điều kiện RB ≤ RB,max','R<sub>B,max</sub>','βR<sub>C</sub> '+frac('VCC − VBE','VCC − VCE,sat'),fmt(beta)+' × '+fmt(rc)+' × '+frac(fmt(u)+' − '+fmt(be),fmt(u)+' − '+fmt(sat)),fmt(beta*rc*(u-be)/(u-sat)/1000,4)+' kΩ'):''
   str+=eq('Dòng base dự kiến','I<sub>B</sub>',frac('max(0, Vin − VBE)','RB'),frac('max(0, '+fmt(v.va)+' − '+fmt(be)+')',fmt(v.rb)),fmt(v.ib*1e6,4)+' µA')+
-   eq('Giới hạn bởi tải','I<sub>C,sat</sub>',frac('VCC − VCE,sat','RC'),frac(fmt(u)+' − '+fmt(sat),fmt(rc)),fmt((u-sat)/rc*1e3,5)+' mA')+
-   eq('Mô hình gần đúng','I<sub>C</sub>','min(βIB, IC,sat)','min('+fmt(v.ib*beta*1000,4)+' · mA, '+fmt((u-sat)/rc*1e3,4)+' mA)',fmt(v.ic*1e3,4)+' mA')
-  if(t==='sat')str+=eq('Điện áp dự kiến','V<sub>CE</sub>','VCC − IC RC',fmt(u)+' − '+fmt(v.ic,8)+' × '+fmt(rc),fmt(v.vce,5)+' V')
+   eq('Giới hạn bởi tải','I<sub>C,sat</sub>',frac('VCC − VCE,sat','R<sub>C</sub>'),frac(fmt(u)+' − '+fmt(sat),fmt(rc)),fmt((u-sat)/rc*1e3,5)+' mA')+
+   eq('Mô hình gần đúng','I<sub>C</sub>','min(βIB, IC,sat)','min('+fmt(v.ib*beta*1000,4)+' mA, '+fmt((u-sat)/rc*1e3,4)+' mA)',fmt(v.ic*1e3,4)+' mA')
+  if(t==='sat')str+=eq('Điện áp dự kiến','V<sub>CE</sub>','VCC − IC R<sub>C</sub>',fmt(u)+' − '+fmt(v.ic,8)+' × '+fmt(rc),fmt(v.vce,5)+' V')
   const vbe=read('vbe'),va=t==='not'?read('va'):u
   if(vbe!==null&&va!==null)str+=eq('Dòng base suy từ điện áp đo','I<sub>B</sub>',frac('Vin − VBE,đo','RB'),frac(fmt(va)+' − ('+fmt(vbe)+')',fmt(v.rb)),fmt((va-vbe)/v.rb*1e6,4)+' µA')
-  if(m!==null)str+=eq('Từ số đo · '+(t==='not'?'tổng dòng qua R2, có nhánh LED':'dòng collector suy ra'),'I<sub>R</sub>',frac('VCC − VCE,đo','RC'),frac(fmt(u)+' − ('+fmt(m)+')',fmt(rc)),fmt((u-m)/rc*1000,5)+' mA')
+  if(m!==null)str+=eq('Từ số đo · '+(t==='not'?'tổng dòng qua R2, có nhánh LED':'dòng collector suy ra'),'I<sub>R</sub>',frac('VCC − VCE,đo','R<sub>C</sub>'),frac(fmt(u)+' − ('+fmt(m)+')',fmt(rc)),fmt((u-m)/rc*1000,5)+' mA')
   if(ib!==null&&ic!==null)str+=hint('Kiểm tra IC ≤ βIB · '+fmt(ic*1000,5)+' mA '+(ic<=beta*ib?'≤':'>')+' '+fmt(beta)+' × '+fmt(ib*1000,6)+' mA. Đối chiếu thêm VCE và phân cực B–C, nhất là khi IB gần 0.')
-  if(ib>0&&ic!==null)str+=eq('Tỉ số dòng đo được','β ép',frac('IC','IB'),frac(fmt(ic*1000,6)+' mA',fmt(ib*1000,7)+' mA'),fmt(ic/ib,4))
-  if(m!=null&&v.vce>0)str+=eq('Sai số VCE','δ',frac('|VCE đo − VCE LT|','|VCE LT|')+' × 100%',frac('|'+fmt(m)+' − '+fmt(v.vce)+'|',fmt(v.vce))+' × 100%',fmt(Math.abs(m-v.vce)/v.vce*100,3)+'%')
+  if(ib>0&&ic!==null)str+=eq('Tỉ số dòng đo được','β<sub>ép</sub>',frac('IC','IB'),frac(fmt(ic*1000,6)+' mA',fmt(ib*1000,7)+' mA'),fmt(ic/ib,4))
+  if(m!=null&&v.vce>0)str+=eq('Sai số VCE','δ',frac('|V<sub>CE,đo</sub> − V<sub>CE,LT</sub>|','|V<sub>CE,LT</sub>|')+' × 100%',frac('|'+fmt(m)+' − '+fmt(v.vce)+'|',fmt(v.vce))+' × 100%',fmt(Math.abs(m-v.vce)/v.vce*100,3)+'%')
   return str+hint('Trạng thái dự kiến ở '+rows(p)[i]+' · '+v.q+(t==='not'?' · LED '+(v.led?'sáng':'tắt'):'')+'. Ghi TT BJT theo quan sát và phép đo.')
  }
  if(t==='osc'){
@@ -103,7 +103,7 @@ function math11(p,r,i,print=false){
   eq('Tần số lý thuyết','f<sub>LT</sub>',frac('1','1,4RC'),frac('1',fmt(v.T,9)),fmt(v.f,5)+' Hz')
   if(n>0&&sec>0)str+=eq('Chu kỳ từ lưới','T','N × Time/div',fmt(n)+' × '+fmt(sec*1000,6),fmt(T*1000,6)+' ms')+
    eq('Tần số đo','f',frac('1','T'),frac('1',fmt(T,9)),fmt(1/T,6)+' Hz')+
-   eq('Sai số','δ',frac('|f đo − f LT|','f LT')+' × 100%',frac('|'+fmt(1/T)+' − '+fmt(v.f)+'|',fmt(v.f))+' × 100%',fmt(Math.abs(v.T/T-1)*100,4)+'%')
+   eq('Sai số','δ',frac('|f<sub>đo</sub> − f<sub>LT</sub>|','f<sub>LT</sub>')+' × 100%',frac('|'+fmt(1/T)+' − '+fmt(v.f)+'|',fmt(v.f))+' × 100%',fmt(Math.abs(v.T/T-1)*100,4)+'%')
   else str+=hint('Nhập số ô ngang N của một chu kỳ và thời gian mỗi ô.')
   return str
  }
@@ -112,7 +112,7 @@ function math11(p,r,i,print=false){
   let str=eq('Ngưỡng ước lượng hai tiếp giáp','V<sub>ng</sub>','2VBE','2 × '+fmt(be),fmt(2*be)+' V')
   if(qt>0)str+=eq('Phân áp chưa tính dòng vào base','V<sub>B1,hở</sub>',frac('12 RQT','R1 + VR + RQT'),frac('12 × '+fmt(qt),fmt(a.rs)+' + '+fmt(pot)+' + '+fmt(qt)),fmt(12*qt/(a.rs+pot+qt))+' V')
   const q1=getV(d,'r0_qt','kΩ'),q2=getV(d,'r1_qt','kΩ')
-  if(q1>0&&q2>0)str+=eq('Tỉ lệ tối / sáng','k',frac('R tối','R sáng'),frac(fmt(q2),fmt(q1)),fmt(q2/q1,3))+hint(q2>q1?'Phù hợp với quang trở tăng khi bị che.':'Kiểm tra nhãn sáng, tối và điều kiện đo.')
+  if(q1>0&&q2>0)str+=eq('Tỉ lệ tối / sáng','k',frac('R<sub>tối</sub>','R<sub>sáng</sub>'),frac(fmt(q2),fmt(q1)),fmt(q2/q1,3))+hint(q2>q1?'Phù hợp với quang trở tăng khi bị che.':'Kiểm tra nhãn sáng, tối và điều kiện đo.')
   return str
  }
  if(t==='ttl'){

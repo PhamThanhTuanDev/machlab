@@ -32,7 +32,6 @@ function parseN(x,signed=false){
 function opt(list,val){return list.map(o=>{const [k,v]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(k)+'"'+(String(k)===String(val)?' selected':'')+'>'+esc(v)+'</option>'}).join('')}
 const box=(a,b='',cl='')=>'<article class="card '+cl+'"><div class="cap">'+a+'</div>'+b+'</article>';
 const src=(s,n='')=>'<span class="src '+n+'">'+s+'</span>';
-const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
 const eq=(label,html)=>'<div class="equ"><small>'+label+'</small><div>'+mlMathSymbols(html)+'</div></div>';
 const warn=s=>'<div class="callout">'+ic('info',17)+'<span>'+s+'</span></div>';
 function toast(s){$('#notice').textContent=s;$('#notice').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#notice').hidden=true,3200)}

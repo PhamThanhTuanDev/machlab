@@ -11,8 +11,7 @@ const opt=(pairs,v)=>pairs.map(p=>{let [k,l]=Array.isArray(p)?p:[p,p];return '<o
 const box=(title,html,cl='')=>'<article class="box '+cl+'"><h2>'+title+'</h2>'+html+'</article>'
 const hint=(s,cl='')=>'<div class="hint '+cl+'">'+s+'</div>'
 const btn=(id,l,cl='')=>'<button type="button" id="'+id+'" class="'+cl+'">'+l+'</button>'
-const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
-const eq=(l,...a)=>'<div class="eq"><small>'+l+'</small><div>'+a.map((x,i)=>'<span class="term">'+(i?'= ':'')+mlMathSymbols(x)+'</span>').join(' ')+'</div></div>'
+const eq=mlEquation
 const svg=(w,h,b,t)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(t)+'">'+b+'</svg>'
 function msg(s){let e=$('#toast');e.textContent=s;e.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,3400)}
 const icons={

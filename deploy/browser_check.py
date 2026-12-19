@@ -34,11 +34,18 @@ def verify(p):
    total+=1
    p.goto(url+name+'#'+link,wait_until='domcontentloaded')
    p.wait_for_selector('main h1')
+   p.evaluate("document.querySelectorAll('main details:has(.ml-expr)').forEach(el=>el.open=true)")
    p.evaluate('document.fonts.ready.then(()=>true)')
    p.wait_for_timeout(60)
    issues=p.evaluate("""()=>{
      const doc=document.documentElement, text=document.body.innerText
-     return [doc.scrollWidth>doc.clientWidth+1 && 'page overflow',
+     const malformed=[...doc.querySelectorAll('main math :is(mfrac,msup,msub,msubsup,mover)')]
+       .find(el=>el.children.length!==(el.localName==='msubsup'?3:2))
+     const wide=[...doc.querySelectorAll('main :is(.eq,.equ,.ml-math)>div')]
+       .find(el=>el.clientWidth && el.scrollWidth>el.clientWidth+2)
+     return [malformed && 'MathML: '+malformed.outerHTML,
+       wide && 'wide equation: '+wide.textContent,
+       doc.scrollWidth>doc.clientWidth+1 && 'page overflow',
        /NaN|undefined|Infinity/.test(text) && 'invalid result',
        document.querySelector('img[src]:not([loading=lazy])')&&
        [...document.images].some(img=>img.loading!=='lazy'&&img.complete&&!img.naturalWidth)&&'broken image'
@@ -48,11 +55,16 @@ def verify(p):
     raise AssertionError((name,link,errors,issues))
  print(f'{total} routes OK')
  p.goto(url+'BAI-1.html#lt/kit')
+ assert p.evaluate('''() => {
+  const div=document.createElement('div')
+  div.innerHTML=mlMathSymbols(frac('V<sub>L</sub>²','2√3'))
+  return asPlain(div)
+ }''')=='(V_L^2) / (2√(3))'
  p.locator('[data-try=m]').fill('975,5')
- assert '2,45%' in p.inner_text('.ml-result')
+ assert '2,45%' in p.text_content('.ml-result')
  p.select_option('#ml-basic-topic','tu')
  p.wait_for_selector('[data-try=c]')
- assert '100 nF' in p.inner_text('.ml-result')
+ assert '100nF' in p.text_content('.ml-result')
  if p.viewport_size['width']<=760:
   p.goto(url+'BAI-2.html#lap/0')
   p.locator('.ml-pins summary').tap()
@@ -60,7 +72,7 @@ def verify(p):
   p.locator('.ml-pins .suggested').last.tap()
   assert '2 / 7' in p.inner_text('#liveGuide')
  p.goto(url+'BAI-3.html#lt/1')
- assert '7,078' in p.inner_text('.ml-result')
+ assert '7,078' in p.text_content('.ml-result')
  # Keep coefficients and variables outside each root, including after live updates.
  assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2','3']
  assert p.evaluate('''() => {
@@ -68,11 +80,24 @@ def verify(p):
   sample.innerHTML=mlMathSymbols('4√345 fRC + √0,25')
   return sample.querySelector('msqrt').namespaceURI==='http://www.w3.org/1998/Math/MathML' &&
     [...sample.querySelectorAll('msqrt')].map(el=>el.textContent).join('|')==='345|0,25' &&
-    sample.querySelector('var').textContent==='fRC' && sample.firstChild.textContent==='4'
+    [...sample.querySelectorAll('mi')].map(x=>x.textContent).join('')==='fRC' &&
+    sample.querySelector('mn').textContent==='4'
+ }''')
+ assert p.evaluate('''() => {
+  const sample=document.createElement('div')
+  sample.innerHTML=mlMathSymbols(frac('V<sub>o(DC)</sub>²', '1 + '+frac('R₁','R₂'))+' = 3,14 mW')
+  return sample.querySelector('mfrac mfrac') && sample.querySelector('msubsup').textContent==='Vo(DC)2'
+   && sample.querySelectorAll('msub').length===2
+   && sample.querySelector('math:last-child mtext').textContent==='mW'
  }''')
  p.locator('[data-try=c]').fill('0')
- assert '121%' in p.inner_text('.ml-result')
+ assert '121%' in p.text_content('.ml-result')
  assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2']
+ p.goto(url+'ON-THI.html#so/0')
+ p.wait_for_selector('main .eq mfrac', state='attached')
+ assert 'i(rms)' in p.locator('main .eq msub mtext').all_text_contents()
+ p.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+ assert p.locator('#paper mfrac msqrt').count()>0
  p.goto(url+'BAI-3.html#so/9')
  p.locator('input[data-real=viM]').fill('6,25')
  p.locator('input[data-real=viM]').blur()

@@ -37,7 +37,7 @@ const facts=[
 ]
 function theory(i){
  return '<p>'+(i===2?'K ở VA, A ở 0~.':'A ở VA, K ở 0~.')+' CH1 đo điện thế tại 0~ trừ VA. CH2 đo sụt áp trên điện trở theo chiều từ R₁ sang R₂. Từ định luật Ohm, chia sụt áp này cho R để tìm dòng. Quy ước dòng dương từ A sang K.</p>'+
- '<p>'+(i===2?'V<sub>D</sub> = U<sub>CH1</sub>, I<sub>D</sub> = −U<sub>CH2</sub>/R. Đọc cả gối thuận và gối ngược.':'V<sub>D</sub> = −U<sub>CH1</sub>, I<sub>D</sub> = U<sub>CH2</sub>/R. '+(i===1?'Mũi CH2 ở sau D1.':'Mũi CH2 ở 6~.'))+'</p>'
+ eq('Điện áp diode','V<sub>D</sub>',(i===2?'':'−')+'U<sub>CH1</sub>')+eq('Dòng diode','I<sub>D</sub>',frac((i===2?'−':'')+'U<sub>CH2</sub>','R'))+'<p>'+(i===2?'Đọc cả gối thuận và gối ngược.':i===1?'Mũi CH2 ở sau D1.':'Mũi CH2 ở 6~.')+'</p>'
 }
 const input=(obj,k,l,group='',ph='')=>'<label>'+l+'<input '+(group?'data-meta':'data-lab')+'="'+k+'" maxlength="90" type="'+(k==='date'?'date':'text')+'" value="'+esc(obj[k])+'" placeholder="'+ph+'"></label>'
 const note=(obj,k,l,group=false)=>'<label>'+l+'<textarea '+(group?'data-meta':'data-lab')+'="'+k+'" rows="3" maxlength="2200">'+esc(obj[k])+'</textarea></label>'

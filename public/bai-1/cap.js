@@ -163,7 +163,7 @@ function capLab(){
   if(cx && !can && !inserted)msg=allowed?'Tụ gốm không phân cực, có thể cắm theo cả hai chiều.':msg
   move(showB,showR,b==='L'||r==='R')
   $('#capTip').textContent=msg;$('#capLCD').textContent=reading
-  const calc=can?eq('Trị số đọc trên vỏ','C₀ = 100 µF · U định mức = 16 V'):codeForm(10,Number(item[1][2]),item[2]*1e6)
+  const calc=can?eq('Trị số đọc trên vỏ','C₀ = 100 µF · U<sub>định mức</sub> = 16 V'):codeForm(10,Number(item[1][2]),item[2]*1e6)
   $('#capCalc').innerHTML=panel('Đọc và đối chiếu',calc+(success?deviation('Hai số cùng đơn vị µF','C',item[3],item[2])+tolerancesEq('C',item[2],item[4],'µF')+'<p class="hint">'+(can?'Dung sai ±20% chỉ là giả thiết của ví dụ. ':'Chữ K cho biết dung sai ±10%. ')+'Đo được điện dung trong khoảng chưa đủ kết luận tụ tốt.</p>':'')+jump(3,25,'Xem cách điền Bảng 1-3'),'graph')
   if(success)offer1($('#capCalc'),3,s=>({[s+'n']:fmt(item[2],8),[s+'nU']:'µF',[s+'m']:fmt(item[3],8),[s+'mU']:'µF',[s+'mark']:item[1]}))
  }
