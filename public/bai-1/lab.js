@@ -90,7 +90,7 @@ function drawLab(){
  labUpdate()
 }
 // Tín hiệu đang nối vào CH1 và cách chép vị trí núm sang phần tính.
-const oscSource=()=>sim.wave==='square'?{V:2,T:.001,fn:t=>t*1000%1<.5?1:-1}:{V:8,T:.001,fn:t=>4*Math.sin(2000*Math.PI*t)}
+const oscSource=()=>sim.wave==='square'?{V:2,T:.001,fn:t=>t*1000%1<.5?2:0}:{V:8,T:.001,fn:t=>4*Math.sin(2000*Math.PI*t)}
 function oscForm(){
  const r=MLOsc.reading()
  Object.assign(sim,{wv:String(r.scale).replace('.',','),wvU:'V',wt:String(r.time).replace('.',','),wtU:'ms',wgain:String(r.gain)})
@@ -133,7 +133,7 @@ function labUpdate(){
   $('#vgraph').innerHTML=potGraph(r,x,a,b)+'<div>'+eq('Đầu 1 đến con chạy','R₁₂ = '+(min?'Rₑ + (R₁₃ − 2Rₑ) × x':'R₁₃ × x')+' = '+(min?'20 + ':'')+fmt(r-2*min)+' × '+x+'% = '+fmt(a)+' Ω')+eq('Phần còn lại','R₂₃ = R₁₃ − R₁₂ = '+fmt(r)+' − '+fmt(a)+' = '+fmt(b)+' Ω')+'</div>'
  }else if(k==='osc'){
   $('#labReport').href=sim.wave==='square'?'#baocao/cal':'#baocao/osc'
-  $('#oscHelp').textContent=sim.wave==='square'?'Tín hiệu mẫu của Pintek trong giáo trình là sóng vuông 2 Vpp, 1 kHz. Kiểm tra nhãn CAL và GND trên máy trước khi nối CH1.':'Hình 1-30 dùng máy phát sin 1 kHz, 8 Vpp và offset 0 V. Xác nhận chung mốc, trở tải và giới hạn đầu vào. Chỉnh thang để thấy trọn sóng.'
+  $('#oscHelp').textContent=sim.wave==='square'?'Tín hiệu mẫu của Pintek trong giáo trình là sóng vuông 2 Vpp, 1 kHz. Ở chế độ DC, sóng nằm trọn phía trên vạch 0 V, từ 0 lên 2 V. Ở AC, sóng chia đều hai bên vạch giữa. Kiểm tra nhãn CAL và GND trên máy trước khi nối CH1.':'Hình 1-30 dùng máy phát sin 1 kHz, 8 Vpp và offset 0 V. Xác nhận chung mốc, trở tải và giới hạn đầu vào. Chỉnh thang để thấy trọn sóng.'
   oscBench()
   const o=scopeCalc(sim,'w'),t=oscSource(),near=(a,b)=>Math.abs(a/b-1)<.06
   $('#oscDrawing').innerHTML=o.V&&o.T?'<p class="hint">Hình dựng lại từ số ô bạn đếm</p>'+drawScope(o,sim.wave,true):'';el.innerHTML=scopeEq(o)

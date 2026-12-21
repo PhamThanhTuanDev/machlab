@@ -84,7 +84,7 @@ function showMeter(rebuild){
   MLOsc.feed([probe,probe],s.live)
   const values=w&&(inputSig(k)?w.vi:s.coupling==='AC'?w.ac:w.dc)
   const fn=s.coupling==='GND'?()=>0:s.live&&values?t=>z*values[Math.floor((t*a.f%1)*values.length)]:null
-  const info=!s.live?'Chỉnh GND để lấy đường 0. Mũi tên chỉ mốc 0 V.':s.coupling!==mode?'Đang xem chế độ khác. Để chép hình cần '+mode+'.':inputSig(k)?'Chọn thang vừa đủ để thấy cả đỉnh trên và đỉnh dưới.':mode==='AC'?'Đọc khoảng dọc lớn nhất đến nhỏ nhất. Mô phỏng lý tưởng đã loại DC.':'Với máy có MEAN, đọc trung bình cả chu kỳ. Không lấy đỉnh làm mức DC.'
+  const info=!s.live?'Chỉnh GND để lấy đường 0. Mũi tên chỉ mốc 0 V.':s.coupling!==mode?'Đang xem chế độ khác. Để chép hình cần '+mode+'.':inputSig(k)?'Chọn thang vừa đủ để thấy cả đỉnh trên và đỉnh dưới.':mode==='AC'?'Đọc khoảng dọc lớn nhất đến nhỏ nhất. Mô phỏng lý tưởng đã loại DC. Trên máy thật, đoạn nằm ngang có thể hơi nghiêng vì ngõ AC làm yếu tần số thấp.':'Với máy có MEAN, đọc trung bình cả chu kỳ. Không lấy đỉnh làm mức DC.'
   $('#meterView').innerHTML='<div class="box scopeGraph">'+graph(fn,s.y*s.gain,s.x,s.pos,ch+' · '+s.coupling+' / '+p.wave+' '+trace(p,k),ch==='CH1'?'#ffce66':'#72e1fb')+'<p>'+info+'</p>'+(s.live&&s.coupling===mode?'<p class="meter">'+(inputSig(k)?'Vpp = '+fmt(a.v*2*Math.SQRT2)+' V · T = '+fmt(1000/a.f)+' ms':mode==='AC'?'Vpp = '+fmt(w.pp,5)+' V · RMS = '+fmt(w.rms,5)+' V':'MEAN = '+fmt(z*w.mean)+' V')+'</p>':'')+'</div>'
  }
  const readOK=s.live&&(dm||s.coupling===mode&&!MLOsc.problem([at],{lock:true}))

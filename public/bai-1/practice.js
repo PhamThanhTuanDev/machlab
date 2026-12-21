@@ -250,11 +250,11 @@ function generatorLab(){
    const e=el(key);e.setAttribute('aria-pressed',String(b));e.classList.toggle('primary',b);e.textContent=b?z:a
   }
   $('#labReport').href=c?'#baocao/cal':'#baocao/osc'
-  el('genTarget').textContent=c?'Tín hiệu CAL trên máy theo giáo trình là sóng vuông 2 Vpp, 1 kHz. Chọn GND để lấy tâm, sau đó chuyển sang AC.':'Hình 1-30 yêu cầu 4 sin(2000πt) V. Chọn 8 Vpp, 1 kHz, offset 0 V. Sau khi lấy đường 0 hãy chuyển CH1 sang DC.'
+  el('genTarget').textContent=c?'Tín hiệu CAL trên máy theo giáo trình là sóng vuông 2 Vpp, 1 kHz. Chọn GND để lấy tâm, sau đó chuyển sang AC. Ở chế độ DC, sóng nằm trọn phía trên vạch 0 V, từ 0 lên 2 V. Ở AC, sóng chia đều hai bên vạch giữa.':'Hình 1-30 yêu cầu 4 sin(2000πt) V. Chọn 8 Vpp, 1 kHz, offset 0 V. Sau khi lấy đường 0 hãy chuyển CH1 sang DC.'
   el('connections').innerHTML=wireImage(c,ready)
   el('genHelp').textContent=!earth?'Kẹp dây mass của đầu dò vào GND của nguồn tín hiệu.':!tip?'Đặt mũi đầu dò vào '+(c?'vòng CAL.':'điểm tín hiệu OUT.') :!ready?'Đã nối hai dây. Bật ngõ ra của máy phát.':ref?'Đường sáng ở giữa là mốc 0 V. Chuyển CH1 sang '+(c?'AC.':'DC.'):'Đếm độ cao từ đáy tới đỉnh và khoảng ngang giữa hai đỉnh liên tiếp.'
   const o={x,y,sv,st,V,T,f,probe}
-  MLOsc.feed([{fn:c?t=>t*f%1<.5?V/2:-V/2:t=>V/2*Math.sin(2*Math.PI*f*t),T},null],ready)
+  MLOsc.feed([{fn:c?t=>t*f%1<.5?V:0:t=>V/2*Math.sin(2*Math.PI*f*t),T},null],ready)
   const bad=MLOsc.problem([0],{lock:ready&&!ref}),read=ready&&!ref&&!bad
   MLOsc.guide(!ready?el('genHelp').textContent:bad||(ref&&!look.zeros[0]?'Vặn POSITION CH1 cho đường sáng nằm đúng vạch giữa.':el('genHelp').textContent),earth&&tip?null:{label:earth?'2. Đặt đầu dò':'1. Kẹp GND',run:()=>el(earth?'attachSignal':'attachGround').click()})
   const guide=[y>8?'Vệt vượt chiều cao. Tăng V/div.':y<1?'Vệt thấp. Giảm V/div.':'',x>10?'Chưa đủ một chu kỳ. Tăng Time/div.':x<.25?'Quá nhiều chu kỳ. Giảm Time/div.':'',!c&&(V!==8||f!==1000)?'Tín hiệu khác yêu cầu Hình 1-30.':''].filter(Boolean)

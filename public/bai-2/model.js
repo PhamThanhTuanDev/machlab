@@ -63,7 +63,7 @@ function solve(p,u,r){
  const vf=(kind,i)=>kind==='led'?.105*Math.log1p(i/2e-7)+.004*i:.051*Math.log1p(i/1e-5)+.002*i
  let lo=0,hi=Math.abs(u)*1000/r
  if(u<0&&!z)return {X:led?0:-u,Y:0,vd:led?0:u,i:0,u}
- const drop=i=>z&&u>=0?4.65*(1-Math.exp(-i/.09))+.01*i:vf(p.kind,i)+(led?vf('si',i):0)
+ const drop=i=>z&&u>=0?.26*Math.log1p(i/8.8e-8)+.012*i:vf(p.kind,i)+(led?vf('si',i):0)
  for(let j=0;j<44;j++){let m=(lo+hi)/2;if(drop(m)+m*r/1000>Math.abs(u))hi=m;else lo=m}
  const amps=Math.sign(u)*(lo+hi)/2,Y=amps*r/1000,X=-(u-Y-(led?vf('si',amps):0))
  return {X,Y,vd:sgn*X,i:-sgn*amps,u}

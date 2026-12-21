@@ -124,7 +124,7 @@ function setupRanges(p,s){
 function labels(p){return p.type==='reg'?['Vi sau cầu','Vo ổn áp']:p.type==='osc'?['C Q1','C Q2']:['Vi','Vo']}
 function scopeMeter(el,p,s,a,w){
  const ac=s.couple==='DC / AC',v1=s.scale*s.gain,v2=s.ch2*s.gain
- const base=ac?(w.dc??(w.hi+w.lo)/2):0,dc=Number.isFinite(base)?base:0
+ const base=ac?Array.from({length:600},(_,j)=>w.fn[1](j*w.T/600)).reduce((x,y)=>x+y)/600:0,dc=Number.isFinite(base)?base:0
  const y=[w.fn[0],x=>w.fn[1](x)-dc]
  const names=labels(p)
  MLOsc.feed([0,1].map(j=>({fn:w.fn[j],T:w.T||.02})),s.live)

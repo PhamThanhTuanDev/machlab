@@ -22,13 +22,14 @@ function plots(p,r,a){
    comment='Đường ra giữ biên dạng nạp xả RC. Khi không có ΔVpp, dùng gần đúng 2√3 lần gợn RMS nếu đã ghi.'
   }else if(t==='reg'){
    const vi=m('vi')??v.vi,vo=m('dc')??v.dc,pp=positive('pp',v.pp)
-   pair=[x=>vi+v.ripple*(.5-x%T/T),x=>vo+pp*(.5-x%T/T)]
-   comment='Gợn gần đúng răng cưa, chu kỳ sau chỉnh lưu toàn kỳ. Khi Vi thiếu dự trữ, kiểm tra lại dạng thực.'
+   const wave=x=>v.fn[0](x*v.T/T)-v.vi
+   pair=[x=>vi+wave(x),x=>vo+pp*wave(x)/(v.ripple||1)]
+   comment='Tụ xả gần thẳng rồi nạp lại nhanh, chu kỳ sau chỉnh lưu toàn kỳ. Khi Vi thiếu dự trữ, kiểm tra lại dạng thực.'
   }else if(t==='osc'){
    const hi=m('hi')??v.hi,lo=m('lo')??v.lo,dt=m('dt')??T/2
-   const pulse=x=>((x/T%1)+1)%1<.5?hi:lo
+   const pulse=x=>{const u=((x/T%1)+1)%1;return u<.5?hi-(hi-lo)*Math.exp(-u*v.T/v.tau):lo}
    pair=[pulse,x=>pulse(x-dt)]
-   comment='Xung vuông minh họa với thời gian mức cao 50%.'
+   comment='Cạnh xuống dựng đứng, cạnh lên bo tròn vì tụ nạp qua RC. Thời gian mức cao lấy 50%.'
   }else{
    const ip=positive('ip',v.ip),op=positive('op',Math.min(2*fixed.sat,ip*Math.abs(v.gain))),dt=m('dt')??(t==='inv'?T/2:0)
    pair=[x=>ip/2*Math.sin(omega*x),x=>m('op')!=null?op/2*Math.sin(omega*(x-dt)):Math.max(-fixed.sat,Math.min(fixed.sat,ip/2*Math.abs(v.gain)*Math.sin(omega*(x-dt))))]

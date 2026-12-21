@@ -56,12 +56,17 @@ function names11(p=part,s=state){return Object.fromEntries(Object.entries(networ
 function samples11(p,a,which,manual){
  if(p.type==='ttl'){
   const f=a.f,hi=manual?.voh??3.55,lo=manual?.vol??.2,vi=t=>a.amp/2*(1+Math.sin(t*f*2*Math.PI))
-  return [vi,t=>hi+(lo-hi)*Math.min(1,Math.max(0,(vi(t)-(manual?.vil??1.1))/Math.max(.01,(manual?.vih??1.6)-(manual?.vil??1.1))))]
+  // Đặc tuyến TTL: Q2 dẫn trước nên Vo giảm thoải, tới khi Q4 dẫn thì Vo rơi nhanh.
+  const vil=manual?.vil??1.1,gap=Math.max(.01,(manual?.vih??1.6)-vil),x0=Math.max(0,vil-gap),x1=vil+.4*gap,x2=vil+.7*gap,mid=hi-.34*(hi-lo)
+  const line=(x,a,b,p,q)=>p+(q-p)*(x-a)/(b-a)
+  return [vi,t=>{const x=vi(t);return x<=x0?hi:x<x1?line(x,x0,x1,hi,mid):x<x2?line(x,x1,x2,mid,lo):lo}]
  }
  const T=manual?.T??1.4*a.rt*a.c
  const shift=t=>(t/T+(which?.5:0))%1
  const hi=manual?.hi??a.u,lo=manual?.lo??.2,top=manual?.top??.7,bot=manual?.bot??.7-(a.u-.2)
- return [t=>{const x=shift(t);return x>=.5?top:bot+(top-bot)*(1-Math.exp(-x*1.4))/(1-Math.exp(-.7))},t=>shift(t)<.5?lo:hi]
+ return [t=>{const x=shift(t);return x>=.5?top:bot+(top-bot)*(1-Math.exp(-x*1.4))/(1-Math.exp(-.7))},t=>{
+  // Khi transistor ngắt, tụ ghép còn phải nạp qua điện trở collector nên cạnh lên bị bo tròn.
+  const x=shift(t);return x<.5?lo:hi-(hi-lo)*Math.exp(-(x-.5)*1.4*a.rt/a.rl)}]
 }
 function setup(){
  const s=state,t=part.type,q=task(),osc=q[4]==='OSC',current=['ib','ic'].includes(q[0]),ohm=t==='lamp',l=names11()
@@ -104,7 +109,7 @@ function monitor(){
   MLOsc.feed(fn.map(fn=>({fn,T:period})),s.live)
   el.innerHTML='<div class="box scopeGraph">'+graph(s.live?fn[0]:s.couple==='GND'?()=>0:null,v,s.time,0,'CH1 · '+(s.i?'B':'A')+' · '+s.couple,'#ffcd5f')+graph(s.live?fn[1]:s.couple==='GND'?()=>0:null,s.ch2*s.gain,s.time,0,'CH2 · '+(ttl?'OUT':s.i?'Vo₁':'Vo₂')+' · '+s.couple,'#72e5ec')+
   (s.live?eq('Một chu kỳ từ cạnh lên đến cạnh lên','T','N × Time/div',fmt(period*1000/s.time,5)+' × '+fmt(s.time),fmt(period*1000,5)+' ms')+
-   hint(ttl?'Mẫu chuyển mức giả định. VOH = 3,55 V, VOL = 0,2 V, VIH = 1,6 V, VIL = 1,1 V. Đối chiếu bằng máy thật.':'Mỗi nhánh đảo trạng thái sau khoảng '+fmt(w.T*500,5)+' ms. Đếm N ô theo chiều ngang. '+(w.T*1000>s.time*10?'Tăng Time/div để đủ chu kỳ.':'')):'')+'</div>'
+   hint(ttl?'Khi Vi tăng, Vo giảm thoải trước rồi mới rơi nhanh. Mẫu chuyển mức giả định. VOH = 3,55 V, VOL = 0,2 V, VIH = 1,6 V, VIL = 1,1 V. Đối chiếu bằng máy thật.':'Mỗi nhánh đảo trạng thái sau khoảng '+fmt(w.T*500,5)+' ms. Đếm N ô theo chiều ngang. Cạnh xuống của CH2 dựng đứng, cạnh lên bo tròn vì tụ nạp qua điện trở collector. Nếu còn cắm LED, mức cao đo được sẽ thấp hơn nguồn. '+(w.T*1000>s.time*10?'Tăng Time/div để đủ chu kỳ.':'')):'')+'</div>'
   if(s.live)recordControl(el,()=>{
    const prefix=s.i?'b':'a'
    const vals=ttl?{voh:'3,55',vol:'0,2',vih:'1,6',vil:'1,1'}:{[prefix+'t']:fmt(s.time,6),[prefix+'tU']:'ms',[prefix+'n']:fmt(period*1000/s.time,8),[prefix+'hi']:fmt(a.u),[prefix+'lo']:'0,2',[prefix+'top']:'0,7',[prefix+'bot']:fmt(.9-a.u)}

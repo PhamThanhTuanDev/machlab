@@ -60,10 +60,11 @@ function compute(p,a,i){
  if(t==='reg'){
   const peak=Math.SQRT2*a.ac-2*a.vd,T=.5/a.f,goal=1.25*(1+(a.rs+a.vr)/a.r)
   const ripple=Math.min(peak,(goal/a.rl+1.25/a.r)*T/a.cap)
-  const ramp=t=>peak-ripple*((t/T)%1),out=t=>Math.max(0,Math.min(goal,ramp(t)-a.drop))
-  let mean=0
-  for(let j=0;j<500;j++)mean+=out(T*(j+.5)/500)/500
-  return {peak,ripple,vi:peak-ripple/2,goal,dc:mean,vadj:Math.max(0,mean-1.25),pp:out(0)-out(.999999*T),T,turn:a.vr/2000,fn:[ramp,out]}
+  // Tụ xả gần thẳng rồi nạp lại theo đỉnh của nửa hình sin sau cầu.
+  const ramp=t=>{const x=(t/T)%1;return Math.max(peak-ripple*x,(peak+2*a.vd)*Math.abs(Math.cos(Math.PI*x))-2*a.vd)},out=t=>Math.max(0,Math.min(goal,ramp(t)-a.drop))
+  let mean=0,vi=0,low=Infinity
+  for(let j=0;j<500;j++){const x=T*(j+.5)/500,y=out(x);mean+=y/500;vi+=ramp(x)/500;low=Math.min(low,y)}
+  return {peak,ripple,vi,goal,dc:mean,vadj:Math.max(0,mean-1.25),pp:out(0)-low,T,turn:a.vr/2000,fn:[ramp,out]}
  }
  if(t==='nand'||t==='nor'){
   const A=+(i>=2),B=i%2,low=t==='nand'?A&&B:A||B,vo=low?(t==='nand'?2:1)*a.sat:u
@@ -79,7 +80,7 @@ function compute(p,a,i){
  }
  if(t==='osc'){
   const r=i?a.r:a.slow,c=i?a.c:a.cs,T=2*Math.LN2*r*c,hi=u,lo=.2
-  return {r,c,T,dt:T/2,hi,lo,led:!i,fn:[x=>x%T<T/2?hi:lo,x=>x%T<T/2?lo:hi]}
+  return {r,c,T,dt:T/2,hi,lo,led:!i,tau:a.rc*c,fn:[0,T/2].map(d=>x=>{const y=(x+d)%T;return y<T/2?hi-(hi-lo)*Math.exp(-y/(a.rc*c)):lo})}
  }
  if(isAmp(p)){
   const gain=(t==='inv'?0:1)+(t==='inv'?-1:1)*a.rf/a.r,T=1/a.f,sin=x=>a.amp/2*Math.sin(2*Math.PI*x/T)
