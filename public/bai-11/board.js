@@ -98,7 +98,7 @@ function board(){
    piece(-.94,.94,.038,steel);piece(-.69,.69,.208,diode?dark:0xe9ce95)
    if(diode)piece(.39,.55,.22,0xf2f3ee)
    else{
-    const res=parseFloat(o.desc.replace(',','.'))*(o.desc.endsWith('k')?1000:1)
+    const res=parseFloat(o.desc.replace(',','.'))*(o.desc.endsWith('M')?1e6:o.desc.endsWith('k')?1000:1)
     const exp=Math.floor(Math.log10(res))-1,first=Math.round(res/10**exp)
     const bands=[0x121821,0x753d1e,0xc63529,0xf08024,0xe9c844,0x399763,0x265bba,0x8243a3,0x999999,0xffffff]
     if(Number.isFinite(first)&&bands[exp]!=null&&Math.abs(first*10**exp-res)<.001)

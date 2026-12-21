@@ -29,14 +29,17 @@ const spec=[
  ['sat',36,'11-1','Bão hòa · 470 Ω'],['sat',37,'11-1','Bão hòa · 1 kΩ'],['not',37,'11-2','NOT · một transistor'],
  ['ttl',38,'11-3','NOT · TTL'],['nand',38,'11-5','Nối tiếp · NAND'],['nor',39,'11-4','Song song · NOR'],
  ['or',40,'11-5','Thêm tầng đảo · OR'],['and',40,'11-6','Thêm tầng đảo · AND'],
- ['osc',41,'11-14','Đa hài · 100 µF'],['osc',41,'11-14','Đa hài · 1 µF'],['lamp',42,'11-16','Đèn tự bật khi tối']]
+ ['osc',41,'11-14','Đa hài · 100 µF'],['osc',41,'11-14','Đa hài · 1 µF'],['lamp',42,'11-16','Đèn tự bật khi tối'],
+ ['rb',36,'11-1','Một điện trở RB'] // Thêm ở cuối để giữ chỉ số các phiếu đã lưu.
+]
 const groups=['Bão hòa BJT','Cổng logic','Đa hài','Đèn tự động']
-const parts=spec.map(([type,pdf,fig,name],idx)=>({type,pdf,fig,name,idx,g:idx<2?0:idx<8?1:idx<10?2:3,pg:pdf+(pdf<41?62:65)}))
+const parts=spec.map(([type,pdf,fig,name],idx)=>({type,pdf,fig,name,idx,g:idx<2||type==='rb'?0:idx<8?1:idx<10?2:3,pg:pdf+(pdf<41?62:65)}))
 const gates=['nand','nor','or','and']
-const vr=[0,20,40,80,160,200],loads=[2,1,.5]
+const vr=[0,20,40,80,160,200],rbs=[50,1e5,1e6,1.5e6],loads=[2,1,.5]
 function rows(p){
  switch(p.type){
  case 'sat':return vr.map(v=>v+' kΩ')
+ case 'rb':return rbs.map(ohms)
  case 'not':return ['A = 0 V','A = 5 V']
  case 'ttl':return ['Sin 1 kHz',...['GND','VCC'].flatMap(a=>loads.map(r=>'Tải → '+a+' · '+fmt(r)+' kΩ'))]
  case 'osc':return ['A và Vo₂','B và Vo₁']
@@ -44,16 +47,17 @@ function rows(p){
  default:return ['00','01','10','11'].map(v=>'A = '+v[0]+' · B = '+v[1])
  }
 }
+const ohms=v=>v>=1e6?fmt(v/1e6)+' MΩ':v>=1e3?fmt(v/1e3)+' kΩ':fmt(v)+' Ω'
 const units={Ω:1,'kΩ':1e3,'MΩ':1e6,'µF':1e-6,nF:1e-9,V:1,mV:1e-3,ms:1e-3,'µs':1e-6,Hz:1,kHz:1e3,'µA':1e-6,mA:1e-3}
 const opts={Ω:['Ω','kΩ'],kΩ:['kΩ','Ω','MΩ'],'µF':['µF','nF'],ms:['ms','µs'],V:['V','mV'],Hz:['Hz','kHz'],'µA':['µA','mA'],mA:['mA','µA']}
 const defs={u:['Nguồn DC','V',5],beta:['Hệ số β','',150],be:['VBE khi dẫn','V',.7],sat:['VCE bão hòa','V',.2],r:['R cố định vào B','Ω',470],rc:['Điện trở collector','Ω',330],rb:['R1 · vào A','kΩ',10],rb2:['R2 · vào B','kΩ',10],rf:['R4 · tầng đảo','kΩ',10],r5:['R5 · tầng ra','Ω',330],led:['VF LED','V',1.9],rt:['R26 và R27','kΩ',10],c:['C41 và C42','µF',100],rl:['R50 và R51','kΩ',1],rs:['R1 · phân áp','kΩ',4.7],pot:['VR đang dùng','kΩ',5],bright:['QT sáng mẫu','kΩ',.7],dark:['QT tối mẫu','kΩ',33],delay:['C10','µF',10],f:['Tần số sin','Hz',1000],amp:['Điện áp sin Vpp','V',5]}
 const keys=p=>({
- sat:'u beta be sat r rc',not:'u beta be sat rb rc led',ttl:'f amp',osc:'u rt c rl',lamp:'rs pot bright dark delay be',
+ sat:'u beta be sat r rc',rb:'u beta be sat rc',not:'u beta be sat rb rc led',ttl:'f amp',osc:'u rt c rl',lamp:'rs pot bright dark delay be',
  nand:'u beta be sat rb rb2 rc led',nor:'u beta be sat rb rb2 rc led',or:'u beta be sat rb rb2 rc rf r5 led',and:'u beta be sat rb rb2 rc rf r5 led'
 })[p.type].split(' ')
 function defaults(p){
  const d={}
- for(const k of keys(p)){d[k]=String(k==='r'&&p.idx===1?1000:k==='c'&&p.idx===9?1:defs[k][2]);d[k+'U']=defs[k][1]}
+ for(const k of keys(p)){d[k]=String(k==='beta'&&p.type==='rb'?120:k==='r'&&p.idx===1?1000:k==='c'&&p.idx===9?1:defs[k][2]);d[k+'U']=defs[k][1]}
  return d
 }
 const val=(d,k)=>{const v=num(d[k],true);return v===null?null:v*(units[d[k+'U']]||1)}
@@ -72,11 +76,12 @@ function blank(){
 }
 function validate(raw){
  const out=blank()
- if(raw?.version!==1||raw.items?.length!==parts.length)throw Error()
+ if(raw?.version!==1||!(raw.items?.length>=11&&raw.items.length<=parts.length))throw Error()
  const str=v=>{if(typeof v!=='string'||v.length>3500)throw Error();return v}
  for(const k of ['name','student','date','group','general'])out[k]=str(raw[k])
  for(const [i,v] of out.items.entries()){
-  const o=raw.items[i];v.notes=str(o.notes)
+  const o=raw.items[i];if(!o)continue // Bản lưu cũ có 11 phiếu.
+  v.notes=str(o.notes)
   for(const k of Object.keys(v.d)){
    let a=str(o.d[k])
    if(k.endsWith('U')&&!(opts[v.d[k]]||[v.d[k]]).includes(a))throw Error()
@@ -99,6 +104,7 @@ const labs=parts.map(p=>({d:defaults(p),i:0,n:0,live:false,sel:'',tips:[],msg:''
 let id=0,part=parts[0],state=labs[0],page='lap',destroyBoard=null
 const warning='Thực hành với nguồn DC thấp áp của bộ thí nghiệm. Ngắt nguồn trước khi lắp hoặc đổi dây, kiểm tra tụ đã xả. Xác minh chân E, C, B theo đúng mã và hướng nhìn của linh kiện. Trên bo ảo, các cọc đã được đưa ra riêng.'
 const explain={
+ rb:'Thay cả biến trở và điện trở nối tiếp bằng một điện trở RB từ nguồn 5 V vào chân B. RB nhỏ thì IB lớn, transistor bão hòa. RB lớn thì IB nhỏ, transistor ở vùng khuếch đại và IC gần bằng βIB.',
  sat:'Vặn VR tăng làm dòng vào B giảm. Khi dòng base không còn đủ để kéo VCE xuống gần mức bão hòa, transistor chuyển sang vùng tích cực.',
  not:'A thấp thì Q1 ngắt, dòng đi từ nguồn qua R2 và LED xuống mass. A cao thì Q1 kéo collector xuống thấp, LED tắt.',
  nand:'Hai transistor nối tiếp. Chỉ khi cả hai cùng dẫn mới có đường kéo ngõ ra xuống thấp. LED chỉ tắt ở 11.',
@@ -111,10 +117,10 @@ const explain={
 }
 function compute(p,a,i){
  const {u,beta,be,sat,rc}=a,t=p.type
- if(t==='sat'||t==='not'){
-  const rb=t==='sat'?a.r+1000*vr[i]:a.rb,va=t==='sat'||i?u:0,ib=Math.max(0,(va-be)/rb),limit=(u-sat)/rc,ic=Math.min(limit,beta*ib)
+ if(['sat','rb','not'].includes(t)){
+  const rb=t==='sat'?a.r+1000*vr[i]:t==='rb'?rbs[i]:a.rb,va=t!=='not'||i?u:0,ib=Math.max(0,(va-be)/rb),limit=(u-sat)/rc,ic=Math.min(limit,beta*ib)
   const vce=Math.min(t==='not'?a.led:u,u-rc*ic)
-  return {va,rb,ib,ic,vbe:ib?be:0,vce,led:t==='sat'?null:vce===a.led&&beta*ib<(u-a.led)/rc,q:ib===0?'Ngắt':ic>=limit?'Bão hòa':'Tích cực'}
+  return {va,rb,ib,ic,vbe:ib?be:0,vce,led:t!=='not'?null:vce===a.led&&beta*ib<(u-a.led)/rc,q:ib===0?'Ngắt':ic>=limit?'Bão hòa':t==='rb'?'Khuếch đại':'Tích cực'}
  }
  if(gates.includes(t)){
   const series=['nand','and'].includes(t),inv=['or','and'].includes(t),A=i>=2,B=!!(i%2),pulled=series?A&&B:A||B
@@ -138,7 +144,7 @@ function network(p,s){
   pins[k]=[x,z,l,n];(nodes[n]??=[]).push(k)
  }
  const cell=(name,kind,ports,nets,desc='')=>parts3.push({name,kind,ports,nets,desc})
- const r=(name,v,a,b)=>cell(name,'R',['1','2'],[a,b],v>=1000?fmt(v/1000,2)+'k':fmt(v,1)+'Ω')
+ const r=(name,v,a,b)=>cell(name,'R',['1','2'],[a,b],v>=1e6?fmt(v/1e6,2)+'M':v>=1000?fmt(v/1000,2)+'k':fmt(v,1)+'Ω')
  const q=(num,b,c,e='G')=>cell(num,'Q',['E','C','B'],[e,c,b])
  const cap=(n,u,v,c)=>cell(n,'C',['+','−'],[u,v],fmt(c*1e6,3)+'µF')
  const led=(n='OUT')=>cell('LED','LED',['A','K'],[n,'G'])
@@ -147,6 +153,8 @@ function network(p,s){
  put('V',fmt(d.u)+'V','V',-5.65,-2.65);put('G','GND','G',-5.65,2.7)
  if(t==='sat'){
   pot('V','W',1000*vr[i]);r('RB',d.r,'W','B');r('RC',d.rc,'V','Y');q('Q1','B','Y')
+ }else if(t==='rb'){
+  r('RB',rbs[i],'V','B');r('RC',d.rc,'V','Y');q('Q1','B','Y')
  }else if(t==='not'){
   input('A');r('R1',d.rb,'A','B');q('Q1','B','Y');r('R2',d.rc,'V','Y');led('Y')
  }else if(gates.includes(t)){
@@ -183,7 +191,7 @@ function network(p,s){
  const name={V:'Nguồn dương',G:'Mass chung',A:'A',B:'B',X:'Nút phân áp',OUT:'Đầu ra',O1:'Vo₁',O2:'Vo₂',M:'Giữa hai BJT',N:'Cuộn relay',LG:'Mạch đèn riêng',LV:'Nguồn đèn',L:'Tiếp điểm'}
  for(const [key,arr] of Object.entries(nodes)){
   // Không mắc LED vào phía sau khe đo dòng collector.
-  if(key==='Y'&&['not','sat'].includes(t))arr.sort((a,b)=>(a==='Q1C')-(b==='Q1C'))
+  if(key==='Y'&&['not','sat','rb'].includes(t))arr.sort((a,b)=>(a==='Q1C')-(b==='Q1C'))
   for(let j=1;j<arr.length;j++)wires.push([arr[j-1],arr[j],(t==='ttl'?'Nút '+key:name[key])||'Nút '+key,key])
  }
  wires.sort((a,b)=>Number(['V','G'].includes(b[3]))-Number(['V','G'].includes(a[3])))
@@ -191,6 +199,7 @@ function network(p,s){
 }
 function plan(p,s){
  const t=p.type,i=s.i
+ if(t==='rb')return [['vce','VCE','Q1E','Q1C'],['ib','IB','Q1B','RB2',i?'µA':'mA'],['ic','IC','Q1C','RC2','mA']]
  if(t==='sat'||t==='not')return [...(t==='not'?[['va','VA','G','A']]:[]),['vbe','VBE','Q1E','Q1B'],['vce','VCE','Q1E','Q1C'],['ib','IB','Q1B',t==='sat'?'RB2':'R12','µA'],['ic','IC','Q1C',t==='not'?'LEDA':'RC2','mA']]
  if(gates.includes(t))return [['va','VA','G','A'],['vb','VB','G','B'],...['1','2'].flatMap(j=>[['be'+j,'VBE'+j,'Q'+j+'E','Q'+j+'B'],['ce'+j,'VCE'+j,'Q'+j+'E','Q'+j+'C']])]
  if(t==='lamp')return [['qt','R quang trở','QT1','QT2','kΩ']]

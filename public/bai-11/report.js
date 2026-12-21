@@ -5,6 +5,7 @@ const getV=(d,k,u='V')=>{const a=num(d[k],true);return a===null?null:a*(units[d[
 const columns=p=>{
  const g=[['va','VA','V'],['vb','VB','V'],['be1','VBE1','V'],['be2','VBE2','V'],['ce1','VCE1','V'],['ce2','VCE2','V'],['q1','TT Q1',BJT],['q2','TT Q2',BJT],['led','LED',LED]]
  const sat=[['vbe','VBE','V'],['vce','VCE','V'],['ib','IB','µA'],['ic','IC','mA'],['q','TT BJT',BJT]]
+ if(p.type==='rb')return [...sat.slice(1,4),['q','TT BJT',['','Ngắt','Khuếch đại','Bão hòa']]]
  return p.type==='sat'?sat:p.type==='not'?[g[0],...sat,g[8]]:g
 }
 const field11=(d,k,label,u,attr='entry')=>{
@@ -49,6 +50,10 @@ function grid(p,r,print=false){
  const values=i=>fields11(p,i).map(f=>display(r,f,print))
  if(p.type==='ttl')return [['Mức (V)',...ttlCols.map(k=>k.toUpperCase())],['Tham khảo TTL','≥ 2,4','≤ 0,4','≥ 2','≤ 0,8'],['Thực hành',...values(0)],['RL (Ω)','2000','1000','500',''],['RL xuống GND',...([1,2,3].map(i=>values(i)[0])),'V'],['RL lên VCC',...([4,5,6].map(i=>values(i)[0])),'V']]
  if(p.type==='sat')return [['VR3',...row],['VR3 + R2 (kΩ)',...vr.map(u=>a.r==null?'—':fmt(a.r/1000+u))],...head().map((l,j)=>[l,...row.map((_,i)=>values(i)[j])])]
+ if(p.type==='rb')return [['RB',...row],...head().map((l,j)=>[l,...row.map((_,i)=>values(i)[j])]),['IC / IB',...row.map((_,i)=>{
+  const ib=getV(r.m,'r'+i+'_ib','µA'),ic=getV(r.m,'r'+i+'_ic','mA')
+  return ib>0&&ic!==null?fmt(ic/ib,3)+(r.origin['r'+i+'_ib']||r.origin['r'+i+'_ic']?' *':''):print?'':'—'
+ })]]
  if(p.type==='lamp')return [['Trạng thái','R quang (kΩ)','Đèn','VR (kΩ)'],...row.map((v,i)=>[v,...values(i)])]
  return [[p.type==='osc'?'Kênh':p.type==='not'?'Đặt A':'A B',...head()],...row.map((v,i)=>[gates.includes(p.type)?['00','01','10','11'][i]:v,...values(i)])]
 }
@@ -82,18 +87,18 @@ function math11(p,r,i,print=false){
  if(!valid(p,a))return hint('Thông số ngoài dải. Hãy kiểm tra giá trị và đơn vị.','warn')
  const v=compute(p,a,i),read=(k,u='V')=>getV(d,'r'+i+'_'+k,u),m=read('vce'),ib=read('ib','µA'),ic=read('ic','mA')
  const {u,be,beta,sat,rc}=a
- if(t==='sat'||t==='not'){
-  let str=t==='sat'?eq('Tổng trở base · '+rows(p)[i],'R<sub>B</sub>','R<sub>cố định</sub> + VR',fmt(a.r)+' + '+vr[i]*1000,fmt(v.rb)+' Ω')+
+ if(['sat','rb','not'].includes(t)){
+  let str=t==='rb'?eq('RB lớn nhất còn bão hòa','R<sub>B,max</sub>','βR<sub>C</sub> '+frac('VCC − VBE','VCC − VCE,sat'),fmt(beta)+' × '+fmt(rc)+' × '+frac(fmt(u)+' − '+fmt(be),fmt(u)+' − '+fmt(sat)),fmt(beta*rc*(u-be)/(u-sat)/1000,4)+' kΩ')+(v.ib>.05?hint('IB tính được là '+fmt(v.ib*1e3,1)+' mA, vượt mức tối đa 50 mA của 2SC1815. Không lắp giá trị này trên bộ thật.','warn'):''):t==='sat'?eq('Tổng trở base · '+rows(p)[i],'R<sub>B</sub>','R<sub>cố định</sub> + VR',fmt(a.r)+' + '+vr[i]*1000,fmt(v.rb)+' Ω')+
    eq('Điều kiện RB ≤ RB,max','R<sub>B,max</sub>','βR<sub>C</sub> '+frac('VCC − VBE','VCC − VCE,sat'),fmt(beta)+' × '+fmt(rc)+' × '+frac(fmt(u)+' − '+fmt(be),fmt(u)+' − '+fmt(sat)),fmt(beta*rc*(u-be)/(u-sat)/1000,4)+' kΩ'):''
   str+=eq('Dòng base dự kiến','I<sub>B</sub>',frac('max(0, Vin − VBE)','RB'),frac('max(0, '+fmt(v.va)+' − '+fmt(be)+')',fmt(v.rb)),fmt(v.ib*1e6,4)+' µA')+
    eq('Giới hạn bởi tải','I<sub>C,sat</sub>',frac('VCC − VCE,sat','R<sub>C</sub>'),frac(fmt(u)+' − '+fmt(sat),fmt(rc)),fmt((u-sat)/rc*1e3,5)+' mA')+
    eq('Mô hình gần đúng','I<sub>C</sub>','min(βIB, IC,sat)','min('+fmt(v.ib*beta*1000,4)+' mA, '+fmt((u-sat)/rc*1e3,4)+' mA)',fmt(v.ic*1e3,4)+' mA')
-  if(t==='sat')str+=eq('Điện áp dự kiến','V<sub>CE</sub>','VCC − IC R<sub>C</sub>',fmt(u)+' − '+fmt(v.ic,8)+' × '+fmt(rc),fmt(v.vce,5)+' V')
+  if(t!=='not')str+=eq('Điện áp dự kiến','V<sub>CE</sub>','VCC − IC R<sub>C</sub>',fmt(u)+' − '+fmt(v.ic,8)+' × '+fmt(rc),fmt(v.vce,5)+' V')
   const vbe=read('vbe'),va=t==='not'?read('va'):u
   if(vbe!==null&&va!==null)str+=eq('Dòng base suy từ điện áp đo','I<sub>B</sub>',frac('Vin − VBE,đo','RB'),frac(fmt(va)+' − ('+fmt(vbe)+')',fmt(v.rb)),fmt((va-vbe)/v.rb*1e6,4)+' µA')
   if(m!==null)str+=eq('Từ số đo · '+(t==='not'?'tổng dòng qua R2, có nhánh LED':'dòng collector suy ra'),'I<sub>R</sub>',frac('VCC − VCE,đo','R<sub>C</sub>'),frac(fmt(u)+' − ('+fmt(m)+')',fmt(rc)),fmt((u-m)/rc*1000,5)+' mA')
-  if(ib!==null&&ic!==null)str+=hint('Kiểm tra IC ≤ βIB · '+fmt(ic*1000,5)+' mA '+(ic<=beta*ib?'≤':'>')+' '+fmt(beta)+' × '+fmt(ib*1000,6)+' mA. Đối chiếu thêm VCE và phân cực B–C, nhất là khi IB gần 0.')
-  if(ib>0&&ic!==null)str+=eq('Tỉ số dòng đo được','β<sub>ép</sub>',frac('IC','IB'),frac(fmt(ic*1000,6)+' mA',fmt(ib*1000,7)+' mA'),fmt(ic/ib,4))
+  if(ib!==null&&ic!==null)str+=hint('Kiểm tra IC ≤ βIB · '+fmt(ic*1000,5)+' mA '+(ic<=beta*ib*1.000001?'≤':'>')+' '+fmt(beta)+' × '+fmt(ib*1000,6)+' mA. Đối chiếu thêm VCE và phân cực B–C, nhất là khi IB gần 0.')
+  if(ib>0&&ic!==null)str+=eq(t==='rb'&&m>.3?'Hệ số khuếch đại từ số đo':'Tỉ số dòng đo được',t==='rb'&&m>.3?'β':'β<sub>ép</sub>',frac('IC','IB'),frac(fmt(ic*1000,6)+' mA',fmt(ib*1000,7)+' mA'),fmt(ic/ib,4))
   if(m!=null&&v.vce>0)str+=eq('Sai số VCE','δ',frac('|V<sub>CE,đo</sub> − V<sub>CE,LT</sub>|','|V<sub>CE,LT</sub>|')+' × 100%',frac('|'+fmt(m)+' − '+fmt(v.vce)+'|',fmt(v.vce))+' × 100%',fmt(Math.abs(m-v.vce)/v.vce*100,3)+'%')
   return str+hint('Trạng thái dự kiến ở '+rows(p)[i]+' · '+v.q+(t==='not'?' · LED '+(v.led?'sáng':'tắt'):'')+'. Ghi TT BJT theo quan sát và phép đo.')
  }
@@ -163,6 +168,15 @@ function answers(p,r){
  let s='<p>'+explain[t]+'</p>'
  if(gates.includes(t)||t==='not')s+=table11([['Đầu vào','Logic dự kiến','LED dự kiến','Ghi trên phiếu'],...rows(p).map((v,i)=>{const on=compute(p,param(p,r.d),i).led;return [v,on?'1':'0',on?'Sáng':'Tắt',r.m['r'+i+'_led']||'—']})])+'<p>Cổng '+t.toUpperCase()+' · '+({nand:'Y = ¬(A · B)',nor:'Y = ¬(A + B)',and:'Y = A · B',or:'Y = A + B',not:'Y = ¬A'})[t]+'. Mức 1 và 0 ở đây quy theo trạng thái sáng và tắt của LED.</p>'
  if(t==='sat')s+='<p>Thử so RB tại cột cuối còn bão hòa với RB,max. Nếu VR tăng qua giới hạn, IC giảm và VCE tăng. Sai khác có thể do β, nhiệt độ, sai số điện trở hoặc sụt áp của đồng hồ khi mắc nối tiếp.</p>'
+ if(t==='rb'){
+  const a=param(p,r.d)
+  if(valid(p,a)){
+   const v=rbs.map((_,i)=>compute(p,a,i)),edge=(a.u-a.sat)/a.rc*rbs[1]/(a.u-a.be)
+   s+='<h3>Kết quả tính với β = '+fmt(a.beta)+'</h3>'+table11([['RB',...rows(p)],['IB',...v.map(x=>x.ib>=.001?fmt(x.ib*1e3,2)+' mA':fmt(x.ib*1e6,2)+' µA')],['IC (mA)',...v.map(x=>fmt(x.ic*1e3,3))],['VCE (V)',...v.map(x=>fmt(x.vce,2))],['TT BJT',...v.map(x=>x.q)]])+
+   '<p><b>Kiểm tra cột RB = 100 kΩ.</b> Với R3 = '+fmt(a.rc)+' Ω, transistor ở vùng khuếch đại khi β dưới khoảng '+fmt(edge,0)+'. Hãy nhìn VCE đo được. VCE khoảng 0,2 V là bão hòa, VCE lớn hơn rõ rệt là khuếch đại.</p>'
+  }
+  s+='<p><b>Tính β = IC / IB ở vùng khuếch đại.</b> Dùng các cột 100 kΩ, 1 MΩ và 1,5 MΩ nếu VCE cho thấy transistor chưa bão hòa. Ở vùng bão hòa, IC bị R3 giới hạn nên tỉ số IC / IB nhỏ hơn β thật.</p>'
+ }
  if(t==='ttl')s+='<p>Trong mô hình thử, mức cao tương đương nguồn 3,55 V nối tiếp 130 Ω khi cấp dòng. Khi tải kéo lên VCC, nhánh diode ra ngắt và mức cao tiến về 5 V. Đây là ví dụ định tính.</p><p>Khi A thấp, OUT đang cao. RL xuống GND hút dòng từ đầu ra nên giảm RL thường làm VOH giảm. RL lên VCC kéo lên cùng chiều mức cao. Muốn đánh giá khả năng hút dòng ở mức thấp phải khảo sát riêng khi OUT thấp.</p><p>Hàng tham khảo lấy giới hạn của <a href="https://www.ti.com/lit/ds/symlink/sn7404.pdf" target="_blank" rel="noopener">TI SN7404</a> tại điều kiện thử của hãng. Không dùng làm số đo mạch rời.</p>'
  if(t==='osc')s+='<p>Giữ R = 10 kΩ, giảm C từ 100 µF xuống 1 µF thì thời gian nạp giảm khoảng 100 lần và tần số tăng khoảng 100 lần. Gợn thực tế phụ thuộc linh kiện và tải.</p>'
  if(t==='lamp')s+='<p>Đo QT sáng và tối khi đã tách riêng. Lắp lại đúng chiều C10 và diode. Chỉnh VR sao cho đèn tắt khi sáng, bật khi che. T1 đệm và cấp dòng điều khiển, T2 làm khóa. Khi sáng đủ mạnh cả hai có thể ngắt. Khi tối T1 dẫn, T2 cần đủ dòng base để bão hòa. Kiểm chứng bằng VBE, VCE và trạng thái tiếp điểm. Giá trị phân áp chỉ là ước lượng do thiếu thông số cuộn relay và độ nhạy thực tế.</p>'

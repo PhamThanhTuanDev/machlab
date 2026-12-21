@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 626 500" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#111">
+<rect width="626" height="500" fill="#fff"/>
+<g fill="none" stroke-width="2.6" stroke="#e02020"><path d="M420 62v52M420 96H168V150M168 250v66H352M420 196v42M420 400v40"/></g>
+<g fill="none" stroke-width="2.6" stroke="#111"><path d="M375 45h88M420 45v20M420 112v12l-10 6 20 10-20 10 20 10-20 10 20 10-10 6v12M168 150v14l-12 7 24 12-24 12 24 12-24 12 24 12-12 7v14M398 442h44M406 451h28M414 460h12"/></g>
+<g fill="none" stroke-width="2.6" stroke="#1818e8"><path d="M350 316h40M390 286v60M390 302l30-24v-42M390 330l30 24v48"/></g>
+<path d="M420 354l-15-4 8-11z" fill="#1818e8"/><g fill="#e02020"><circle cx="420" cy="96" r="5"/><circle cx="168" cy="96" r="5"/></g>
+<text x="386" y="32">VCC</text><text x="470" y="68">5 V</text><text x="440" y="150">R3</text><text x="440" y="180">330 Ω</text>
+<text x="196" y="186">RB</text><text x="196" y="215" font-size="20">50 Ω, 100 kΩ,</text><text x="196" y="241" font-size="20">1 MΩ, 1,5 MΩ</text>
+<text x="446" y="310" fill="#1818e8">Q1</text><text x="446" y="340" fill="#1818e8">2SC1815</text>
+<text x="322" y="306" font-size="20">B</text><text x="396" y="262" font-size="20">C</text><text x="396" y="386" font-size="20">E</text>
+</svg>
