@@ -199,21 +199,7 @@ document.addEventListener('click',e=>{
  if(key==='da-luu')paint()
  else{b.outerHTML=marker(k);header(key);$('[data-ml-mark="'+k+'"]')?.focus({preventScroll:true})}
 })
-// Short landscape screens pin only the course tabs, otherwise half the view is covered.
-function measureDock(){
- const dock=$('#ml-dock'),tabs=dock.querySelector('.bar'),skip=innerHeight<=540&&tabs?tabs.offsetTop:0
- dock.style.top=-skip+'px'
- document.documentElement.style.setProperty('--ml-dock',dock.offsetHeight-skip+'px')
-}
-// Header and course tabs stay pinned to the top. --ml-dock keeps anchors clear of them.
 function installScrollNav(){
- const top=$('#ml-top')
- const dock=document.createElement('div')
- dock.id='ml-dock'
- top.before(dock)
- for(const node of [top,$('#ml-step'),document.querySelector('body > .bar')]){
-  if(node)dock.append(node)
- }
  const up=document.createElement('button')
  up.id='ml-up'
  up.type='button'
@@ -236,10 +222,8 @@ function installScrollNav(){
  window.addEventListener('resize',schedule)
  window.addEventListener('pageshow',schedule)
  window.addEventListener('hashchange',schedule)
- window.addEventListener('resize',measureDock)
- new ResizeObserver(measureDock).observe(dock)
  up.onclick=()=>{
-  dock.querySelector('.ml-brand')?.focus({preventScroll:true})
+  $('.ml-brand')?.focus({preventScroll:true})
   window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'})
  }
  schedule()
@@ -275,7 +259,6 @@ function mobileCourse(){
 function refresh(){
  if(current){lessonNav();mobileCourse()}
  else paint()
- measureDock()
 }
 window.addEventListener('hashchange',()=>{refresh();if(!current){window.scrollTo(0,0);showSet()}})
 window.addEventListener('pageshow',e=>{if(e.persisted){marks=read('saved',marks);if(!Array.isArray(marks))marks=[];refresh()}})
