@@ -199,7 +199,13 @@ document.addEventListener('click',e=>{
  if(key==='da-luu')paint()
  else{b.outerHTML=marker(k);header(key);$('[data-ml-mark="'+k+'"]')?.focus({preventScroll:true})}
 })
-// One sticky block keeps the course tabs and global bar in sync as their heights change.
+// Short landscape screens pin only the course tabs, otherwise half the view is covered.
+function measureDock(){
+ const dock=$('#ml-dock'),tabs=dock.querySelector('.bar'),skip=innerHeight<=540&&tabs?tabs.offsetTop:0
+ dock.style.top=-skip+'px'
+ document.documentElement.style.setProperty('--ml-dock',dock.offsetHeight-skip+'px')
+}
+// Header and course tabs stay pinned to the top. --ml-dock keeps anchors clear of them.
 function installScrollNav(){
  const top=$('#ml-top')
  const dock=document.createElement('div')
@@ -217,28 +223,11 @@ function installScrollNav(){
  up.hidden=true
  document.body.append(up)
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let last=0,travel=0,queued=false
- function reveal(){
-  dock.classList.remove('ml-away')
- }
+ let queued=false
  function update(){
   queued=false
   const limit=Math.max(0,document.documentElement.scrollHeight-innerHeight)
-  const y=Math.max(0,Math.min(scrollY,limit))
-  const dy=y-last
-  last=y
-  up.hidden=y<Math.min(260,innerHeight*.42)
-  if(!dy&&y>0)return
-  travel=dy*travel<0?dy:travel+dy
-  if(y<12||travel<=-7){
-   reveal()
-   travel=0
-  }else if(travel>=15&&y>40){
-   dock.classList.add('ml-away')
-   const menu=$('#ml-menu')
-   if(menu?.getAttribute('aria-expanded')==='true')menu.click()
-   travel=0
-  }
+  up.hidden=Math.min(scrollY,limit)<Math.min(260,innerHeight*.42)
  }
  function schedule(){
   if(!queued){queued=true;requestAnimationFrame(update)}
@@ -246,10 +235,10 @@ function installScrollNav(){
  window.addEventListener('scroll',schedule,{passive:true})
  window.addEventListener('resize',schedule)
  window.addEventListener('pageshow',schedule)
- window.addEventListener('hashchange',()=>{travel=0;reveal();schedule()})
- dock.addEventListener('focusin',reveal)
+ window.addEventListener('hashchange',schedule)
+ window.addEventListener('resize',measureDock)
+ new ResizeObserver(measureDock).observe(dock)
  up.onclick=()=>{
-  reveal()
   dock.querySelector('.ml-brand')?.focus({preventScroll:true})
   window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'})
  }
@@ -286,6 +275,7 @@ function mobileCourse(){
 function refresh(){
  if(current){lessonNav();mobileCourse()}
  else paint()
+ measureDock()
 }
 window.addEventListener('hashchange',()=>{refresh();if(!current){window.scrollTo(0,0);showSet()}})
 window.addEventListener('pageshow',e=>{if(e.persisted){marks=read('saved',marks);if(!Array.isArray(marks))marks=[];refresh()}})

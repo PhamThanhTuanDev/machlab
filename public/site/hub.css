@@ -254,8 +254,10 @@ body[data-course] #nav a{font-size:11.5px}body[data-course] #nav a svg{width:15p
 /* Shared heading and scroll controls. Keep the document flow intact while moving the bar. */
 #ml-up[hidden]{display:none!important}
 @media screen{
- #ml-dock{position:sticky;top:0;z-index:9;background:#fff;transition:transform .2s ease-out;box-shadow:0 2px 10px #11344409}
- #ml-dock.ml-away{transform:translateY(calc(-100% - 8px));pointer-events:none}
+ #ml-dock{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 2px 10px #11344409}
+ html{scroll-padding-top:var(--ml-dock,0px)}
+ body :is(#entry,#meterView){scroll-margin-top:12px}
+ body .directory{top:calc(var(--ml-dock,74px) + 16px);max-height:calc(100vh - var(--ml-dock,74px) - 34px)}
  #ml-up{position:fixed;z-index:8;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));display:grid;place-items:center;min-width:46px;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid white;background:#007965;color:white;box-shadow:0 3px 14px #002f4040;cursor:pointer;touch-action:manipulation}
  #ml-up:hover{background:#005e50}
  #ml-up svg{display:block;transform:rotate(90deg)}
@@ -277,10 +279,6 @@ body[data-course] #nav a{font-size:11.5px}body[data-course] #nav a svg{width:15p
  body .ml-math{overflow-wrap:anywhere}
  .wrap .eq .frac>span{padding:1px 3px}
 }
-@media screen and (max-height:540px){
- #ml-dock{max-height:46vh;overflow-y:auto;overscroll-behavior:auto}
-}
-@media(prefers-reduced-motion:reduce){#ml-dock{transition:none}}
 @media print{#ml-dock,#ml-up{display:none!important}}
 
 /* Windows: local Cambria Math. Other systems: official unmodified STIX math webfont (OFL). */
@@ -335,7 +333,7 @@ body :is(.eq,.equ,.ml-math)>div{max-width:100%;min-width:0}
   math.ml-expr.ml-long{font-size:clamp(15px,6.1cqi,1em)}
  }
 }
-.ml-jump{margin-bottom:4px}.ml-set{scroll-margin-top:90px}
+.ml-jump{margin-bottom:4px}.ml-set{scroll-margin-top:0}
 .ml-watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:22px;align-items:start}
 .ml-watch>*{min-width:0}.ml-player{border-radius:19px;overflow:hidden;background:#0c202e;aspect-ratio:16/9}.ml-player video{display:block;width:100%;height:100%}
 .ml-crumb a,.ml-home .ml-turn a{color:var(--ml-teal);font-weight:610}.ml-home .ml-pagehead .ml-crumb{margin:0 0 6px;font-size:14px}
