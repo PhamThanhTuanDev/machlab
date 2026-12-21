@@ -87,9 +87,10 @@ function xyPlot(p,a,w,real=[]){
 }
 function scopeMeter(el,p,s,a,w){
  const fns=waveforms(p,a,w),scale=s.scale*s.gain
+ MLOsc.feed(fns.map(fn=>({fn,T:1/a.f})),s.live)
  const visible=j=>s.live?fns[j]:s.couple==='GND'?()=>0:null
  const st=p.type==='schmitt',blocked=st&&!w.switches
- el.innerHTML='<div class="box scopeGraph">'+graph(visible(0),scale,s.time,0,'CH1 · Vi · '+s.couple,'#ffcd5f')+graph(visible(1),scale,s.time,0,'CH2 · Vo · '+s.couple,'#72e5ec')+
+ el.innerHTML='<div class="box scopeGraph">'+graph(visible(0),scale,s.time,0,'CH1 · Vi · '+s.couple,'#ffcd5f')+graph(visible(1),s.ch2*s.gain,s.time,0,'CH2 · Vo · '+s.couple,'#72e5ec')+
  (s.live?eq('Chu kỳ sin vào','T',frac('1','f'),frac('1',fmt(a.f)),fmtU(1/a.f,'ms'))+hint(summary(p,a,0))+btn('xy','Xem X–Y','pale')+'<div id="xyView" hidden>'+xyPlot(p,a,w)+'</div>'+
  hint(st?'Đặt vạch thời gian tại chỗ Vo đổi mức, đọc độ cao của Vi tính từ 0 V. Đầu dò chưa bù ×10 cần nhân thêm 10 khi quy đổi.':'X–Y dùng CH1 ngang, CH2 dọc. Hai điểm tuyến tính ghi từ mô hình phóng đại, khó đọc trực tiếp trên thang V/ô này.'):'')+'</div>'
  if(!s.live)return

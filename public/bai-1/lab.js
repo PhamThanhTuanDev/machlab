@@ -19,7 +19,7 @@ function displayBand(a){
  const n=a.ids.length,xpos=n===4?[154,217,280,409]:[148,204,260,316,418]
  return svg(560,155,'<defs><linearGradient id="resbody" x2="0" y2="1"><stop stop-color="#9b7d59"/><stop offset=".25" stop-color="#fff0c5"/><stop offset=".65" stop-color="#efcd92"/><stop offset="1" stop-color="#ae895f"/></linearGradient><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#080e16" stop-opacity=".28"/><stop offset=".22" stop-color="white" stop-opacity=".24"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#080e16" stop-opacity=".3"/></linearGradient><clipPath id="bodymask"><path d="M98 67 Q98 20 130 20H165 Q194 29 217 29H330 Q363 29 393 20 H430 Q462 20 462 67T430 114 H393 Q364 105 330 105 H217 Q194 105 165 114 H130 Q98 114 98 67Z"/></clipPath></defs>'+line(20,67,540,67,'#91a1ab',8)+'<g clip-path="url(#bodymask)"><rect x="98" y="20" width="364" height="94" fill="url(#resbody)"/>'+a.ids.map((k,j)=>'<rect x="'+(xpos[j]-10)+'" y="19" width="20" height="96" fill="'+palette[k]+'"/>').join('')+'<rect x="98" y="20" width="364" height="94" fill="url(#shine)"/></g>'+a.ids.map((k,j)=>textSVG(xpos[j],143,j===n-1?'±'+fmt(a.t)+'%':j===n-2?'×'+fmt(a.k):k)).join(''),a.ids.map(v=>colorWords[v]).join(' · '))
 }
-Object.assign(sim,{kitA:'0',kitB:'0',kitRange:'2',mauA:'0',mauB:'0',mauRange:'200',bn:'4',b0:'1',b1:'0',b2:'4',b3:'10',b4:'1',vrA:'1',vrB:'3',vrRange:'20',vrR:'9,8',pos:'25',wy:'4',wv:'0,5',wx:'5',wt:'0,2',wave:'square',divU:'12',divr:'100',divs:'100',divd:'10',diva:'200'})
+Object.assign(sim,{kitA:'0',kitB:'0',kitRange:'2',mauA:'0',mauB:'0',mauRange:'200',bn:'4',b0:'1',b1:'0',b2:'4',b3:'10',b4:'1',vrA:'1',vrB:'3',vrRange:'20',vrR:'9,8',pos:'25',wy:'',wv:'1',wx:'',wt:'0,2',wave:'square',divU:'12',divr:'100',divs:'100',divd:'10',diva:'200'})
 function setBands(d,p,n){
  const values=n===4?[1,0,4,10]:[2,2,0,1,1]
  d[p+'n']=String(n);values.forEach((v,i)=>d[p+i]=String(v))
@@ -80,14 +80,35 @@ function drawLab(){
   right=dial(k)+ctrl(sim,'vrR','Điện trở toàn dải R₁₃','kΩ','R')+'<div id="result"></div>'
   after=panel('Quan hệ giữa ba cặp chân','<div class="grid2" id="vgraph"></div><p class="hint">Mẫu tuyến tính. x là vị trí con chạy, Rₑ là phần dư ở mỗi đầu. Với toàn dải 9,80 kΩ, hai đầu có phần dư minh họa 0,02 kΩ như tập 03. Mẫu khác dùng mô hình lý tưởng.</p>','graph')
  }else if(k==='osc'){
-  left='<div id="oscDrawing"></div><p class="hint" id="oscHelp"></p><div class="stationSwitch"><button type="button" class="btn pale" data-signal="cal">CAL 2 Vpp</button><button type="button" class="btn pale" data-signal="sin">Hình 1-30</button><a href="#lab/phat" class="link">Nối máy phát →</a></div>'+selectField(sim,'wave','Dạng tín hiệu',[['square','Sóng vuông CAL'],['sin','Sóng sin']])
-  right=scopeForm(sim,'w')+'<div id="result"></div>'
+  left='<div class="stationSwitch"><button type="button" class="btn '+(sim.wave==='square'?'primary':'pale')+'" data-signal="cal">CAL 2 Vpp</button><button type="button" class="btn '+(sim.wave==='sin'?'primary':'pale')+'" data-signal="sin">Hình 1-30</button><a href="#lab/phat" class="link">Nối máy phát →</a></div><p class="hint" id="oscHelp"></p><div id="oscDrawing"></div>'
+  right='<div id="oscForm">'+scopeForm(sim,'w')+'</div><div id="oscCheck"></div><div class="stationSwitch"><button type="button" class="btn pale" id="oscCount">Đếm ô giúp tôi</button></div><div id="result"></div>'
  }else{
   left='<div id="divDrawing"></div>'+sub+divInputs(sim,'div')
   right='<div id="result"></div>'
  }
- $('#work').innerHTML='<div class="bench">'+panel(name,left)+panel(k==='osc'?'Đọc và tính':k==='chia'?'Điện áp trên R₂':'Kết quả đo thử',right,'meter')+'</div>'+after+(k==='kit'||k==='vr'||k==='mau'?warn('Chỉ đo Ω khi đã tách nguồn, xác nhận hết điện và loại bỏ các nhánh song song. Giữ phần nhựa của que, nhấc hai que trước khi đổi thang trên máy thật.'):'')
+ $('#work').innerHTML=(k==='osc'?'<div id="oscHost"></div>':'')+'<div class="bench">'+panel(k==='osc'?'Nối đầu dò CH1 vào':name,left)+panel(k==='osc'?'Đọc và tính':k==='chia'?'Điện áp trên R₂':'Kết quả đo thử',right,'meter')+'</div>'+after+(k==='kit'||k==='vr'||k==='mau'?warn('Chỉ đo Ω khi đã tách nguồn, xác nhận hết điện và loại bỏ các nhánh song song. Giữ phần nhựa của que, nhấc hai que trước khi đổi thang trên máy thật.'):'')
  labUpdate()
+}
+// Tín hiệu đang nối vào CH1 và cách chép vị trí núm sang phần tính.
+const oscSource=()=>sim.wave==='square'?{V:2,T:.001,fn:t=>t*1000%1<.5?1:-1}:{V:8,T:.001,fn:t=>4*Math.sin(2000*Math.PI*t)}
+function oscForm(){
+ const r=MLOsc.reading()
+ Object.assign(sim,{wv:String(r.scale).replace('.',','),wvU:'V',wt:String(r.time).replace('.',','),wtU:'ms',wgain:String(r.gain)})
+ $('#oscForm').innerHTML=scopeForm(sim,'w')
+}
+function oscBench(){
+ const src=oscSource(),r=()=>MLOsc.reading(),first=!$('#oscHost .osc')
+ const step=()=>{
+  const bad=MLOsc.problem([0],{lock:true})||(r().a==='GND'?(r().zeros[0]?'Đường 0 đã ở giữa. Gạt CH1 sang '+(sim.wave==='square'?'AC hoặc DC':'DC')+' để xem tín hiệu.':'Vặn POSITION CH1 cho đường sáng nằm đúng vạch giữa.'):'')
+  MLOsc.guide(bad||'Hình đứng yên. Đếm số ô dọc từ đáy tới đỉnh và số ô ngang của một chu kỳ.')
+ }
+ MLOsc.mount($('#oscHost'),{vert:0,src:0,oncal:()=>$('[data-signal=cal]').click(),onchange:k=>{
+  if(['v1','time','probe','fit','preset'].includes(k)&&(parseN(sim.wv)!==r().scale||parseN(sim.wt)!==r().time||+sim.wgain!==r().gain)){sim.wy=sim.wx='';oscForm();labUpdate()}
+  step()
+ }}).feed([src,null])
+ if(first)oscForm()
+ step()
+ $('#oscCount').onclick=()=>{oscForm();sim.wy=fmt(src.V/(r().scale*r().gain),4);sim.wx=fmt(src.T*1000/r().time,4);$('#oscForm').innerHTML=scopeForm(sim,'w');labUpdate()}
 }
 function labUpdate(){
  const k=simID,el=$('#result')
@@ -113,7 +134,10 @@ function labUpdate(){
  }else if(k==='osc'){
   $('#labReport').href=sim.wave==='square'?'#baocao/cal':'#baocao/osc'
   $('#oscHelp').textContent=sim.wave==='square'?'Tín hiệu mẫu của Pintek trong giáo trình là sóng vuông 2 Vpp, 1 kHz. Kiểm tra nhãn CAL và GND trên máy trước khi nối CH1.':'Hình 1-30 dùng máy phát sin 1 kHz, 8 Vpp và offset 0 V. Xác nhận chung mốc, trở tải và giới hạn đầu vào. Chỉnh thang để thấy trọn sóng.'
-  const o=scopeCalc(sim,'w');$('#oscDrawing').innerHTML=drawScope(o,sim.wave,true);el.innerHTML=scopeEq(o)
+  oscBench()
+  const o=scopeCalc(sim,'w'),t=oscSource(),near=(a,b)=>Math.abs(a/b-1)<.06
+  $('#oscDrawing').innerHTML=o.V&&o.T?'<p class="hint">Hình dựng lại từ số ô bạn đếm</p>'+drawScope(o,sim.wave,true):'';el.innerHTML=scopeEq(o)
+  $('#oscCheck').innerHTML=!o.V||!o.T?'<p class="hint">Thang và hệ số đầu dò lấy theo núm trên máy. Đếm ô trên màn hình rồi nhập vào đây.</p>':near(o.V,t.V)&&near(o.T,t.T)?'<p class="hint">Đúng. Số đếm khớp tín hiệu '+fmt(t.V)+' Vpp, '+fmt(1/t.T)+' Hz.</p>':warn((near(o.V,t.V)?'':'Chiều cao chưa khớp, đếm lại từ đáy tới đỉnh. ')+(near(o.T,t.T)?'':'Độ rộng chưa khớp, đếm lại một chu kỳ trọn vẹn. ')+'Kiểm tra cả VAR, PULL và hệ số đầu dò.')
  }else{
   const o=divider(sim,'div');$('#divDrawing').innerHTML=divFig(o)
   el.innerHTML=divEq(o)+deviation('Sai số dự kiến · DMM','U',o.dmm,o.theory)+deviation('Sai số dự kiến · VOM','U',o.ana,o.theory)
@@ -146,7 +170,7 @@ function simEdit(el){
 function simClick(el){
  const k=simID,a=el.dataset
  if(a.signal){
- Object.assign(sim,{wave:a.signal==='cal'?'square':'sin',wy:'4',wx:'5',wv:a.signal==='cal'?'0,5':'2',wvU:'V',wt:'0,2',wtU:'ms',wgain:'1'})
+ Object.assign(sim,{wave:a.signal==='cal'?'square':'sin',wy:'',wx:''})
  drawLab();return
  }
  if(a.count){setBands(sim,'b',+a.count);sim.mauA=sim.mauB='0';sim.mauRange=+a.count===4?'200':'20'}

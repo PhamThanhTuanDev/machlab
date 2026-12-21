@@ -36,23 +36,17 @@ function instruments(){
  box('Lượt đo '+(dm?'DMM':chFor(p,k))+'<span class="counter">Mô phỏng</span>','<div class="actions two">'+btn('dm','Đồng hồ DMM',dm?'pale':'')+btn('osc','Máy hiện sóng',dm?'':'pale')+'</div>'+
  select('sig','Đại lượng',signalList(p).map(b=>[b,(dm?'':chFor(p,b)+' · ')+desc[b]]),k)+
  '<div id="rounds"></div><div id="probeHint"></div><div id="settings">'+(dm?'<div class="form">'+select('jack','Đen COM · đỏ vào',[['','Chọn cổng'],['v','VΩ'],['a','mA'] ],s.jack)+select('range','Chức năng',[['','Chọn thang'],['AC','V~ · AC'],['DC','V⎓ · DC'],['A','mA DC']],s.range)+'</div>':
- '<div class="form">'+select('chan','Đầu cáp BNC',['','CH1','CH2'],s.chan)+select('coupling','Ghép kênh',['GND','DC','AC'],s.coupling)+select('y','Volt / div',scales.map(v=>[v,v<1?fmt(v*1000)+' mV':fmt(v)+' V']),s.y)+select('x','Time / div · ms',[.1,.2,.5,1,2,5,10,20],s.x)+select('gain','Hệ số đầu dò',probeOptions,s.gain)+'<label>Vị trí đường 0<input id="pos" type="range" min="-3" max="3" step=".1" value="'+s.pos+'"></label></div><div class="actions">'+btn('zero','Lấy gốc 0 V')+btn('fit','Vừa lưới')+btn('photoGuide','Ảnh máy lớp','text')+'</div>')+'</div><label class="check confirm"><input type="checkbox" id="iso" '+(s.iso?'checked':'')+'>Tôi hiểu mốc đo và điều kiện cách ly của nguồn thử.</label>'+btn('power','Bật nguồn thử','main wide'))+
+ hint('Cắm cáp, gạt công tắc và vặn núm ngay trên máy hiện sóng bên dưới.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','text')+'</div>')+'</div><label class="check confirm"><input type="checkbox" id="iso" '+(s.iso?'checked':'')+'>Tôi hiểu mốc đo và điều kiện cách ly của nguồn thử.</label>'+btn('power','Bật nguồn thử','main wide'))+
  box('Điểm cần nhớ',guideMeasure(p)+hint(caution(p),'warn')+'<p>'+(dm?'Mắc DMM song song. Giữ dây đỏ ở VΩ cho cả hai lượt đo áp. Chỉ dùng số AC đầu ra để tính độ gợn khi máy hỗ trợ True RMS đo riêng thành phần AC và đủ dải tần.':'Dùng quét theo thời gian, tắt X–Y. Đưa kênh về GND, lấy gốc rồi chọn đúng chế độ. DC cho toàn bộ tín hiệu, AC bỏ mức trung bình. Chọn VAR ở CAL và điều chỉnh trigger để vệt ổn định.')+'</p>')+'</div></div>'+hint(safe,'warn')
- function detach(){s.live=false;s.tips=[];s.iso=false;s.msg='';s.zero=false}
+ function detach(){s.live=false;s.tips=[];s.iso=false;s.msg='';s.zero=false;MLOsc.plug(false);MLOsc.rezero()}
  $('#restart').onclick=()=>{detach();instruments()}
  for(const m of ['dm','osc'])$('#'+m).onclick=()=>{detach();s.mode=m;s.coupling='GND';instruments()}
  $('#sig').onchange=e=>{detach();s.sig=e.target.value;s.coupling='GND';s.range='';s.chan='';instruments()}
  for(const el of all('#settings select,#settings input,#iso'))el.oninput=()=>{s[el.id]=el.type==='checkbox'?el.checked:['x','y','gain','pos'].includes(el.id)?+el.value:el.value;s.msg='';showMeter(el.id==='chan')}
  if(!dm){
   $('#photoGuide').onclick=scopeGuide
-  $('#zero').onclick=()=>{s.zero=true;s.pos=0;$('#pos').value=0;showMeter(false)}
-  $('#fit').onclick=()=>{
-   const a=params(s.d,p,k.endsWith('2')?1:0),w=simulate(a),mode=waveIndex(k),peak=Math.max(...w[mode].map(Math.abs))
-   s.y=scales.find(v=>v*s.gain*3.7>=peak)||20;s.x=[.1,.2,.5,1,2,5,10,20].find(v=>v>=200/a.f)||20
-   $('#x').value=s.x;$('#y').value=s.y;s.pos=0;$('#pos').value=0;showMeter(false)
-  }
  }
- $('#power').onclick=()=>{s.live=!s.live;s.msg='';showMeter(true);if(s.live)$('#meterView').scrollIntoView({block:'nearest'})}
+ $('#power').onclick=()=>{s.live=!s.live;s.msg='';showMeter(true);if(s.live){if(dm)$('#meterView').scrollIntoView({block:'nearest'});else MLOsc.show()}}
  showMeter(true)
 }
 function attach(key){
@@ -67,25 +61,33 @@ function attach(key){
 function showMeter(rebuild){
  const s=state,p=part,dm=s.mode==='dm',k=s.sig,mode=reqMode(k),ch=chFor(p,k),[b,r]=contacts(p,k).map(e=>labels()[e])
  const first=dm?'Que đen COM':'Kẹp mass '+ch,second=dm?'Que đỏ VΩ':'Mũi '+ch
- const next=!ready()?'Chưa lắp xong mạch.':s.tips.length<2?(s.tips.length?second+' → '+r:first+' → '+b):dm?(s.jack!=='v'?'Chọn cổng VΩ. Không đo áp bằng cổng dòng.':s.range!==mode?'Chọn V '+mode+'.':''):s.chan!==ch?'Cắm đầu dò vào '+ch+'.':!s.zero?'Chọn GND rồi bấm Lấy gốc 0 V.':s.coupling!==mode?'Chuyển '+ch+' về '+mode+'.':''
+ const at=ch==='CH2'?1:0,look=()=>{
+  const r=MLOsc.reading()
+  Object.assign(s,{chan:r.plug[0]?'CH1':r.plug[1]?'CH2':'',coupling:at?r.b:r.a,y:at?r.ch2:r.scale,x:r.time,gain:r.gain,pos:r.pos[at],zero:r.zeros[at]})
+ }
+ if(!dm){
+  MLOsc.bench($('#meterView'),{single:true,vert:at,src:at,onchange:()=>{const old=s.chan;look();showMeter(old!==s.chan)}});look()
+ }
+ const next=!ready()?'Chưa lắp xong mạch.':(s.tips.length<2?(s.tips.length?second+' → '+r:first+' → '+b):dm?(s.jack!=='v'?'Chọn cổng VΩ. Không đo áp bằng cổng dòng.':s.range!==mode?'Chọn V '+mode+'.':''):MLOsc.problem([at])||(!s.live&&!s.zero?'Gạt '+ch+' về GND rồi chỉnh POSITION '+ch+' cho vệt nằm ở vạch giữa.':''))||(dm?'':s.coupling!==mode?'Gạt '+ch+' sang '+mode+'.':'')
  const h=ready()?'<b>'+(s.msg||next||(!s.live?'Đã nối đúng. Xác nhận mốc đo rồi bật nguồn thử.':'Tắt nguồn thử và tháo que trước khi đổi lượt đo.'))+'</b>':'<a href="#lap/'+id+'">Lắp mạch trước →</a> hoặc '+btn('sample','Nối mẫu','text')
  $('#instructions').innerHTML='<div class="bottomboard">'+h+'</div>'
  if($('#sample'))$('#sample').onclick=()=>{s.n=tasks().length;s.rev=s.flip=false;if(!rangeOK(s.d,p))s.d=presets(p);instruments()}
  $('#probeHint').innerHTML='<p class="probe'+(s.tips.length>0?' done':'')+'">'+first+'<b>'+b+'</b></p><p class="probe'+(s.tips.length>1?' done':'')+'">'+second+'<b>'+r+'</b></p>'+hint((dm?'Chọn V '+mode:ch+' · '+mode+' · '+p.wave+' '+trace(p,k))+(k==='dc2'?' · Giữ dấu âm khi đo so với điểm giữa.':''))
  for(const el of all('#dm,#osc,#restart,#sig,#jack,#range,#iso,#chan'))el.disabled=s.live
- if(!dm){$('#zero').disabled=s.coupling!=='GND';$('#fit').disabled=!ready()}
  $('#power').disabled=!s.live&&(!!next||!s.iso);$('#power').textContent=s.live?'Tắt nguồn thử':'Bật nguồn thử'
  const a=params(s.d,p,k.endsWith('2')?1:0),w=good(a)?simulate(a):null,z=sign(k)
  if(dm){
   const v=s.live?fmt(inputSig(k)?a.v:mode==='DC'?z*w.mean:w.rms,5)+' V':'—'
   $('#meterView').innerHTML='<div class="display"><span>DMM · '+esc(s.range)+' &nbsp; '+(s.live?'ON':'OFF')+'</span><output>'+v+'</output><small>'+ (mode==='DC'?'Giá trị trung bình có dấu':inputSig(k)?'Điện áp hiệu dụng nguồn sin':'RMS phần xoay chiều, đã loại DC')+'</small></div>'
  }else{
+  const raw=w&&(inputSig(k)?w.vi:w.dc),probe=raw&&{fn:t=>z*raw[Math.floor((t*a.f%1)*raw.length)],T:1/a.f}
+  MLOsc.feed([probe,probe],s.live)
   const values=w&&(inputSig(k)?w.vi:s.coupling==='AC'?w.ac:w.dc)
   const fn=s.coupling==='GND'?()=>0:s.live&&values?t=>z*values[Math.floor((t*a.f%1)*values.length)]:null
   const info=!s.live?'Chỉnh GND để lấy đường 0. Mũi tên chỉ mốc 0 V.':s.coupling!==mode?'Đang xem chế độ khác. Để chép hình cần '+mode+'.':inputSig(k)?'Chọn thang vừa đủ để thấy cả đỉnh trên và đỉnh dưới.':mode==='AC'?'Đọc khoảng dọc lớn nhất đến nhỏ nhất. Mô phỏng lý tưởng đã loại DC.':'Với máy có MEAN, đọc trung bình cả chu kỳ. Không lấy đỉnh làm mức DC.'
   $('#meterView').innerHTML='<div class="box scopeGraph">'+graph(fn,s.y*s.gain,s.x,s.pos,ch+' · '+s.coupling+' / '+p.wave+' '+trace(p,k),ch==='CH1'?'#ffce66':'#72e1fb')+'<p>'+info+'</p>'+(s.live&&s.coupling===mode?'<p class="meter">'+(inputSig(k)?'Vpp = '+fmt(a.v*2*Math.SQRT2)+' V · T = '+fmt(1000/a.f)+' ms':mode==='AC'?'Vpp = '+fmt(w.pp,5)+' V · RMS = '+fmt(w.rms,5)+' V':'MEAN = '+fmt(z*w.mean)+' V')+'</p>':'')+'</div>'
  }
- const readOK=s.live&&(dm||s.coupling===mode)
+ const readOK=s.live&&(dm||s.coupling===mode&&!MLOsc.problem([at],{lock:true}))
  if(readOK&&!s.done.includes(s.mode+k))s.done.push(s.mode+k)
  const checklist=signalList(p).filter(a=>!dm||!a.startsWith('ac'))
  $('#rounds').innerHTML='<div class="practice">'+checklist.map(a=>'<button data-round="'+a+'" class="'+(s.done.includes(s.mode+a)?'done ':'')+(a===k?'now':'')+'" '+(s.live?'disabled':'')+'>'+(s.done.includes(s.mode+a)?'✓ ':'')+(a.startsWith('vi')?'Vi':a.startsWith('dc')?'Vo DC':'Gợn')+(p.dual?(a.endsWith('2')?'₂':'₁'):'')+'</button>').join('')+'</div><small>Lượt đã tập · '+checklist.filter(a=>s.done.includes(s.mode+a)).length+'/'+checklist.length+' · tắt nguồn để đổi lượt</small>'
@@ -111,6 +113,7 @@ function showMeter(rebuild){
   if(mismatch)Object.assign(d,s.d)
   d.note=trialNote(d.note);save();return '#so/'+id
  })
+ if(!dm)MLOsc.finish($('#meterView'),s,next,[at],s.iso)
  const act=$('#action a')
  if(act){
   act.innerHTML=readOK?'Ghi và xem báo cáo '+ic('next'):'Mở báo cáo '+ic('next')

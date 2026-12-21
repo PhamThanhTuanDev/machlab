@@ -19,6 +19,7 @@ MạchLab là website thực hành Điện tử cơ bản bằng tiếng Việt 
 
 | Nơi sửa | Vai trò |
 | --- | --- |
+| public/site/osc.js, site/osc.css | Máy hiện sóng tương tác dùng chung (MLOsc). Bài học gọi mount hoặc bench để đặt máy, feed để cấp hai tín hiệu, reading để lấy vị trí núm, problem để biết vì sao chưa đọc được. |
 | public/index.html, site/book.js, site/hub.js, site/hub.css | Trang chủ, dữ liệu điều hướng, thanh cuộn và giao diện chung. book.js chứa dữ liệu mà bộ kiểm thử cũng đọc. |
 | public/BAI-*.html, ON-THI.html | Điểm vào. Các script defer dùng chung phạm vi toàn cục trên mỗi trang. Giữ đúng thứ tự nạp. |
 | public/lab-tools.js, site/basics.js | Vạch chia nhỏ, ghi kết quả, nút chọn cọc, định dạng toán học và phần lý thuyết tương tác Bài 1–3. |

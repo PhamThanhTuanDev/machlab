@@ -56,7 +56,7 @@ function names11(p=part,s=state){return Object.fromEntries(Object.entries(networ
 function setup(){
  const s=state,t=part.type,q=task(),osc=q[4]==='OSC',current=q[4]==='mA',l=names11()
  const mode=osc?'Máy hiện sóng · hai kênh':current?'DMM · đo dòng':'DMM · đo áp'
- const meter=osc?'<div class="form">'+select('couple','Ghép CH1 / CH2',['GND','DC','DC / AC'],s.couple)+select('scale','CH1 · V/ô',scales,s.scale)+select('ch2','CH2 · V/ô',scales,s.ch2)+select('src','Trigger cạnh lên',['CH1','CH2'],s.src)+select('time','Time / div · ms',[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1000],s.time)+select('gain','Hai đầu dò',probeOptions,s.gain)+'</div><div class="actions">'+btn('zero','Lấy gốc 0 V')+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':'<div class="form">'+select('port','Đen COM · đỏ ở',[['','Chọn cổng'],'VΩ','mA'],s.port)+select('range','Chức năng',[['','Chọn thang'],'V DC','mA DC','Ω'],s.range)+'</div>'
+ const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng bên dưới. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':'<div class="form">'+select('port','Đen COM · đỏ ở',[['','Chọn cổng'],'VΩ','mA'],s.port)+select('range','Chức năng',[['','Chọn thang'],'V DC','mA DC','Ω'],s.range)+'</div>'
  const prep=current?'Ngắt nguồn và mở đúng một dây. Cắm DMM nối tiếp qua khe hở. Dòng quy ước vào đỏ, ra đen. Không đặt thang dòng song song hai đầu nguồn. Dùng đầu vào có cầu chì, chọn thang đủ lớn theo máy. Tắt nguồn, phục hồi dây và trả que đỏ về VΩ sau khi đo.':''
  const wire=pinsOf(q).map((k,j)=>'<p class="probe '+(j<s.tips.length?'done':'')+'">'+(osc?['Mass CH1','Mũi CH1','Mass CH2','Mũi CH2'][j]:['Đen COM',current?'Đỏ mA':'Đỏ VΩ'][j])+'<b>'+l[k]+'</b></p>').join('')
  return box(mode,select('mode','Lượt đo',plan(part,s).map(v=>[v[0],v[1]]),q[0])+(prep?hint(prep,'warn')+btn('gap',s.split?'Khôi phục dây':'Mở dây '+l[q[3]]+' → '+l[q[2]],'wide pale'):hint(osc?'Dùng DUAL, lấy gốc GND rồi chuyển DC. Hai kẹp cùng mốc cho phép trên mạch.':'Đo song song. Đen ở COM, đỏ ở VΩ. Chọn V DC với giới hạn cao hơn áp dự kiến. Giữ nguyên dấu khi ghi.'))+wire+meter+
@@ -74,23 +74,24 @@ function bindMeter(){
   }
  }
  if($('#gap')){$('#gap').disabled=s.live;$('#gap').onclick=()=>{s.split=!s.split;s.tips=[];s.safe=false;render()}}
- if($('#zero')){$('#zero').onclick=()=>{s.zero=true;monitor()};$('#photoGuide').onclick=scopeGuide}
+ if($('#photoGuide'))$('#photoGuide').onclick=scopeGuide
  $('#power').onclick=()=>{
   if(s.live){detach();return render()}
   if($('#power').disabled)return
-  s.live=true;s.msg='';render();$('#meterView').scrollIntoView({block:'nearest'})
+  s.live=true;s.msg='';render();if(task()[4]==='OSC')MLOsc.show();else $('#meterView').scrollIntoView({block:'nearest'})
  }
  monitor()
 }
 function monitor(){
  const s=state,q=task(),t=part.type,osc=q[4]==='OSC',curr=q[4]==='mA',a=valid(part,param(part,s.d))?param(part,s.d):param(part,defaults(part)),w=compute(part,a,s.i),l=names11(),tips=pinsOf(q)
- const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':curr&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?(!s.zero?'Chọn GND và lấy gốc.':s.couple==='GND'?'Chọn DC để xem cả hai kênh hoặc DC / AC để tách gợn ở CH2.':''):s.port!==(curr?'mA':'VΩ')?'Chọn cổng '+(curr?'mA':'VΩ')+'.':s.range!==(curr?'mA DC':'V DC')?'Chọn '+(curr?'mA DC':'V DC')+'.':''
+ if(osc){MLOsc.bench($('#meterView'),{vert:2,onchange:monitor});MLOsc.read(s)}
+ const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':curr&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?MLOsc.problem([0,1])||(!s.live&&!s.zero?'Gạt CH1, CH2 về GND rồi chỉnh POSITION cho hai vệt nằm ở vạch giữa.':!['DC','DC / AC'].includes(s.couple)?'Gạt CH1 sang DC. CH2 để DC, hoặc AC khi muốn phóng to phần gợn.':''):s.port!==(curr?'mA':'VΩ')?'Chọn cổng '+(curr?'mA':'VΩ')+'.':s.range!==(curr?'mA DC':'V DC')?'Chọn '+(curr?'mA DC':'V DC')+'.':''
  $('#need').innerHTML=hint(s.live?'Đang đọc số mô phỏng.':next||(!s.safe?'Xác nhận trước khi đo.':'Sẵn sàng đo.'))
  $('#power').disabled=!s.live&&(!!next||!s.safe)
  const el=$('#meterView'),z=q[0],k='r'+s.i+'_'+z,u=q[4]||'V'
  if(osc){
-  $('#zero').disabled=s.live||s.couple!=='GND'
   scopeMeter(el,part,s,a,w)
+  MLOsc.finish(el,s,next)
  }else{
   const value=fmt(w[z]/units[u],6)
   el.innerHTML='<div class="display"><small>'+q[1]+' · '+(s.live?'Mô phỏng':'Chờ đo')+'</small><output>'+(s.live?value+' '+u:'—')+'</output></div>'
@@ -126,6 +127,7 @@ function scopeMeter(el,p,s,a,w){
  const base=ac?(w.dc??(w.hi+w.lo)/2):0,dc=Number.isFinite(base)?base:0
  const y=[w.fn[0],x=>w.fn[1](x)-dc]
  const names=labels(p)
+ MLOsc.feed([0,1].map(j=>({fn:w.fn[j],T:w.T||.02})),s.live)
  let trigger=0
  if(s.live){
   const fn=y[s.src==='CH1'?0:1],values=Array.from({length:650},(_,j)=>fn(j*w.T/650)),mid=(Math.min(...values)+Math.max(...values))/2

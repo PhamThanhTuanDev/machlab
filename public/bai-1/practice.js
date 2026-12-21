@@ -218,12 +218,11 @@ function generatorLab(){
  const port=(id,name)=>'<button id="'+id+'" type="button" class="btn" aria-pressed="false">'+name+'</button>'
  const opts=(id,label,values,v,u)=>stationSelect(id,label,values.map(x=>[x,fmt(x)+' '+u]),v)
  const left='<div id="connections"></div><div class="stationSwitch">'+port('attachGround','1. Kẹp GND')+port('attachSignal','2. Đặt đầu dò')+port('enableOut','3. Bật OUT')+'</div><p id="genHelp" class="hint" aria-live="polite"></p><div class="capopts">'+
- stationSelect('genSource','Nguồn tín hiệu',[['sin','Máy phát sin'],['square','CAL của OSC']],'sin')+
- stationSelect('couple','CH1 · đầu vào',['GND','DC','AC'],'GND')+'</div><div id="genConfig" class="capopts">'+
+ stationSelect('genSource','Nguồn tín hiệu',[['sin','Máy phát sin'],['square','CAL của OSC']],'sin')+'</div><div id="genConfig" class="capopts">'+
  opts('genV','Biên độ đỉnh–đỉnh',[1,2,4,6,8,10],8,'Vpp')+opts('genF','Tần số',[100,250,500,1000,2000,5000],1000,'Hz')+'</div>'+
  '<p class="hint" id="genTarget"></p>'
- const right='<div id="genScreen"></div><div class="capopts">'+opts('vertScale','Volt / div',[.05,.1,.2,.5,1,2,5],2,'V')+opts('timeScale','Time / div',[.02,.05,.1,.2,.5,1,2,5],.2,'ms')+'</div><div id="genFeedback"></div><div class="stationSwitch"><button class="btn pale" id="fitGen">Chọn thang vừa lưới</button><a class="link" href="#lab/osc">Tập đếm ô →</a></div>'
- $('#work').innerHTML='<div class="bench">'+panel('Máy phát và dây đo',left,'bolt')+panel('Máy hiện sóng · CH1',right,'wave')+'</div><div id="genEq"></div>'+warn('Mẫu lý tưởng, đầu dò ×1, không có điện áp lệch DC. Hình chỉ dùng ngõ ra thấp áp và điểm chung được phép của bộ thí nghiệm. GND ở công tắc CH1 dùng để đặt đường 0. Kẹp mass là dây nối riêng. Xác nhận đúng mốc với giảng viên trước khi nối trên máy thật.')
+ const right='<div id="genFeedback"></div><div class="stationSwitch"><a class="link" href="#lab/osc">Tập đếm ô →</a></div><div id="genEq"></div>'
+ $('#work').innerHTML='<div id="oscHost"></div><div class="bench">'+panel('Máy phát và dây đo',left,'bolt')+panel('Đọc và tính',right,'wave')+'</div>'+warn('Mẫu lý tưởng, đầu dò ×1, không có điện áp lệch DC. Hình chỉ dùng ngõ ra thấp áp và điểm chung được phép của bộ thí nghiệm. GND ở công tắc CH1 dùng để đặt đường 0. Kẹp mass là dây nối riêng. Xác nhận đúng mốc với giảng viên trước khi nối trên máy thật.')
  let earth=false,tip=false,out=false
  const el=id=>document.getElementById(id)
  const cal=()=>el('genSource').value==='square'
@@ -242,8 +241,8 @@ function generatorLab(){
   return svg(580,208,g,'Kẹp mass '+(earth?'đã nối GND':'đang rời')+'. Đầu dò '+(tip?'đã nối':'đang rời'))
  }
  function update(){
-  const c=cal(),V=c?2:+el('genV').value,f=c?1000:+el('genF').value,T=1/f,sv=+el('vertScale').value,st=+el('timeScale').value/1e3
-  const x=T/st,y=V/sv,ready=earth&&tip&&(c||out),ref=el('couple').value==='GND'
+  const c=cal(),V=c?2:+el('genV').value,f=c?1000:+el('genF').value,T=1/f,look=MLOsc.reading(),sv=look.scale,st=look.time/1e3,probe=look.gain
+  const x=T/st,y=V/sv/probe,ready=earth&&tip&&(c||out),ref=look.a==='GND'
   el('genConfig').hidden=c;el('enableOut').hidden=c
   el('enableOut').disabled=!earth||!tip
   el('attachGround').disabled=tip||out;el('attachSignal').disabled=!earth||out;el('genSource').disabled=out
@@ -254,23 +253,20 @@ function generatorLab(){
   el('genTarget').textContent=c?'Tín hiệu CAL trên máy theo giáo trình là sóng vuông 2 Vpp, 1 kHz. Chọn GND để lấy tâm, sau đó chuyển sang AC.':'Hình 1-30 yêu cầu 4 sin(2000πt) V. Chọn 8 Vpp, 1 kHz, offset 0 V. Sau khi lấy đường 0 hãy chuyển CH1 sang DC.'
   el('connections').innerHTML=wireImage(c,ready)
   el('genHelp').textContent=!earth?'Kẹp dây mass của đầu dò vào GND của nguồn tín hiệu.':!tip?'Đặt mũi đầu dò vào '+(c?'vòng CAL.':'điểm tín hiệu OUT.') :!ready?'Đã nối hai dây. Bật ngõ ra của máy phát.':ref?'Đường sáng ở giữa là mốc 0 V. Chuyển CH1 sang '+(c?'AC.':'DC.'):'Đếm độ cao từ đáy tới đỉnh và khoảng ngang giữa hai đỉnh liên tiếp.'
-  const o={x,y,sv,st,V,T,f,probe:1}
-  let view=drawScope(o,c?'square':'sin',true)
-  if(!ready||ref)view=drawScope({...o,T:null,V:null},'sin',true).replace('Chờ đủ kích thước và thang đo',ref?'GND  ·  Mốc 0 V':'Chưa có tín hiệu').replace('</svg>',(ref?line(50,178,530,178,'#69ecca',3):'')+'</svg>')
-  el('genScreen').innerHTML=view
+  const o={x,y,sv,st,V,T,f,probe}
+  MLOsc.feed([{fn:c?t=>t*f%1<.5?V/2:-V/2:t=>V/2*Math.sin(2*Math.PI*f*t),T},null],ready)
+  const bad=MLOsc.problem([0],{lock:ready&&!ref}),read=ready&&!ref&&!bad
+  MLOsc.guide(!ready?el('genHelp').textContent:bad||(ref&&!look.zeros[0]?'Vặn POSITION CH1 cho đường sáng nằm đúng vạch giữa.':el('genHelp').textContent),earth&&tip?null:{label:earth?'2. Đặt đầu dò':'1. Kẹp GND',run:()=>el(earth?'attachSignal':'attachGround').click()})
   const guide=[y>8?'Vệt vượt chiều cao. Tăng V/div.':y<1?'Vệt thấp. Giảm V/div.':'',x>10?'Chưa đủ một chu kỳ. Tăng Time/div.':x<.25?'Quá nhiều chu kỳ. Giảm Time/div.':'',!c&&(V!==8||f!==1000)?'Tín hiệu khác yêu cầu Hình 1-30.':''].filter(Boolean)
-  el('genFeedback').innerHTML=ready&&!ref?warn(guide.join(' ')||'Vệt nằm trong lưới 10 × 8 ô. '+(c?'So với chuẩn CAL.':'Đúng thông số Hình 1-30.')):''
-  el('genEq').innerHTML=ready&&!ref?panel('Số ô theo thang đang chọn',eq('Số ô dọc',chain('Nᵧ',frac('Vₚₚ','Sᵥ'),frac(fmt(V),fmt(sv)),fmt(y)+' ô'))+eq('Số ô ngang',chain('Nₓ',frac('1','f × Sₜ'),frac('1',fmt(f)+' × '+fmt(st,8)),fmt(x)+' ô'))+(x<=10&&x>=.25&&y<=8?scopeEq(o):''),'graph'):''
-  if(ready&&!ref&&x<=10&&x>=.25&&y<=8)copyWave1(el('genEq'),o,c?'cal':'osc')
+  el('genFeedback').innerHTML=bad&&ready?warn(bad):read?warn(guide.join(' ')||'Vệt nằm trong lưới 10 × 8 ô. '+(c?'So với chuẩn CAL.':'Đúng thông số Hình 1-30.')):'<p class="hint">Nối dây xong, chỉnh máy cho hình đứng yên thì phần tính hiện ở đây.</p>'
+  el('genEq').innerHTML=read?('<h3>Số ô theo thang đang chọn</h3>'+eq('Số ô dọc',chain('Nᵧ',frac('Vₚₚ','Sᵥ × k'),frac(fmt(V),fmt(sv)+' × '+probe),fmt(y)+' ô'))+eq('Số ô ngang',chain('Nₓ',frac('1','f × Sₜ'),frac('1',fmt(f)+' × '+fmt(st,8)),fmt(x)+' ô'))+(x<=10&&x>=.25&&y<=8?scopeEq(o):'')):''
+  if(read&&x<=10&&x>=.25&&y<=8)copyWave1(el('genEq'),o,c?'cal':'osc')
  }
  el('attachGround').onclick=()=>{earth=!earth;update()}
  el('attachSignal').onclick=()=>{tip=!tip;update()}
  el('enableOut').onclick=()=>{out=!out;update()}
- el('genSource').onchange=()=>{earth=tip=out=false;el('couple').value='GND';update()}
- el('fitGen').onclick=()=>{
-  const choose=(id,target)=>{const e=el(id);e.value=[...e.options].map(o=>+o.value).find(v=>v>=target)??e.options[e.length-1].value}
-  choose('vertScale',(cal()?2:+el('genV').value)/5);choose('timeScale',200/(cal()?1000:+el('genF').value));update()
- }
- for(const k of ['genV','genF','timeScale','vertScale','couple'])el(k).onchange=update
+ el('genSource').onchange=()=>{earth=tip=out=false;MLOsc.rezero();update()}
+ for(const k of ['genV','genF'])el(k).onchange=update
+ MLOsc.mount(el('oscHost'),{vert:0,src:0,onchange:update,oncal:()=>{if(!out){el('genSource').value='square';el('genSource').onchange()}}})
  update()
 }

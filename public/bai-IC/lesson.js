@@ -80,11 +80,12 @@ function trialPlot(p,a,s){
  $('#step').onclick=()=>advance(s.i===p.mod?1:s.i+1)
 }
 function scopeMeter(el,p,s,a,w){
- const k=s.scale*s.gain
- const trace=(fn,l,c)=>graph(s.live?fn:s.couple==='GND'?()=>0:null,k,s.time,0,l,c)
+ const trace=(fn,l,c,k)=>graph(s.live?fn:s.couple==='GND'?()=>0:null,k,s.time,0,l,c)
  const phase=t=>t%w.T
  const vf=t=>phase(t)<w.th?a.u-(a.u-w.bot)*Math.exp(-phase(t)/((a.ra+a.rb)*a.c)):w.top*Math.exp(-(phase(t)-w.th)/(a.rb*a.c))
- el.innerHTML='<div class="box scopeGraph">'+trace(vf,'CH1 · C','#ffcd5f')+trace(t=>phase(t)<w.th?w.hi:w.lo,'CH2 · OUT','#6aece0')+
+ const out=t=>phase(t)<w.th?w.hi:w.lo
+ MLOsc.feed([vf,out].map(fn=>({fn,T:w.T})),s.live)
+ el.innerHTML='<div class="box scopeGraph">'+trace(vf,'CH1 · C','#ffcd5f',s.scale*s.gain)+trace(out,'CH2 · OUT','#6aece0',s.ch2*s.gain)+
  (s.live?hint(summary(p,a,s.i))+eq('Đếm phần cao','t<sub>H</sub>','N<sub>H</sub> × Time/div',fmt(w.th*1000/s.time)+' × '+fmt(s.time),fmtU(w.th,'ms'))+
  eq('Đếm phần thấp','t<sub>L</sub>','N<sub>L</sub> × Time/div',fmt(w.tl*1000/s.time)+' × '+fmt(s.time),fmtU(w.tl,'ms')):'')+'</div>'
  if(!s.live)return

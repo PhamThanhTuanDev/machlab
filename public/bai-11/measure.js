@@ -66,7 +66,7 @@ function samples11(p,a,which,manual){
 function setup(){
  const s=state,t=part.type,q=task(),osc=q[4]==='OSC',current=['ib','ic'].includes(q[0]),ohm=t==='lamp',l=names11()
  const mode=osc?'Máy hiện sóng · hai kênh':current?'DMM · đo dòng':ohm?'DMM · điện trở':'DMM · đo áp'
- const meter=osc?'<div class="form">'+select('couple','CH1 và CH2',['GND','DC','AC'],s.couple)+select('scale','Volt / div · V',[.1,.2,.5,1,2,5,10],s.scale)+select('time','Time / div · ms',[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500],s.time)+select('gain','Hai đầu dò',probeOptions,s.gain)+'</div><div class="actions">'+btn('zero','Lấy gốc 0 V')+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':'<div class="form">'+select('port','Đen COM · đỏ ở',[['','Chọn cổng'],'VΩ','mA'],s.port)+select('range','Chức năng',[['','Chọn thang'],'V DC','mA DC','Ω'],s.range)+'</div>'
+ const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng bên dưới. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':'<div class="form">'+select('port','Đen COM · đỏ ở',[['','Chọn cổng'],'VΩ','mA'],s.port)+select('range','Chức năng',[['','Chọn thang'],'V DC','mA DC','Ω'],s.range)+'</div>'
  const prep=current?'Ngắt nguồn và mở đúng một dây. Cắm DMM nối tiếp qua khe hở. Đỏ phía cấp dòng, đen phía transistor. Dùng đầu vào có cầu chì, chọn thang đủ lớn theo máy. Tắt nguồn, phục hồi dây và trả que đỏ về VΩ sau khi đo.':ohm?'Tắt nguồn, chờ tụ xả, tách quang trở khỏi các nhánh khác. Đo Ω khi chiếu sáng rồi che tối.':''
  const wire=pinsOf(q).map((k,j)=>'<p class="probe '+(j<s.tips.length?'done':'')+'">'+(osc?['Mass CH1','Mũi CH1','Mass CH2','Mũi CH2'][j]:['Đen COM',current?'Đỏ mA':'Đỏ VΩ'][j])+'<b>'+l[k]+'</b></p>').join('')
  return box(mode,select('mode','Lượt đo',plan(part,s).map(v=>[v[0],v[1]]),q[0])+(prep?hint(prep,'warn')+btn('gap',s.split?'Khôi phục dây':ohm?'Tách QT để đo Ω':'Mở dây '+l[q[3]]+' → '+l[q[2]],'wide pale'):hint(osc?'Dùng DUAL, lấy gốc GND rồi chuyển DC. Hai kẹp mass cùng GND.':'Đo song song. Đọc cả dấu. VBE và VCE lấy chân E của chính transistor đó làm mốc.'))+wire+meter+
@@ -84,24 +84,25 @@ function bindMeter(){
   }
  }
  if($('#gap')){$('#gap').disabled=s.live;$('#gap').onclick=()=>{s.split=!s.split;s.tips=[];s.safe=false;render()}}
- if($('#zero')){$('#zero').onclick=()=>{s.zero=true;monitor()};$('#photoGuide').onclick=scopeGuide}
+ if($('#photoGuide'))$('#photoGuide').onclick=scopeGuide
  $('#power').onclick=()=>{
   if(s.live){detach();return render()}
-  s.live=true;s.msg='';render();$('#meterView').scrollIntoView({block:'nearest'})
+  s.live=true;s.msg='';render();if(task()[4]==='OSC')MLOsc.show();else $('#meterView').scrollIntoView({block:'nearest'})
  }
  monitor()
 }
 function monitor(){
  const s=state,q=task(),t=part.type,osc=q[4]==='OSC',curr=['ib','ic'].includes(q[0]),ohm=t==='lamp',a=param(part,s.d),w=compute(part,a,s.i),l=names11(),tips=pinsOf(q)
- const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':(curr||ohm)&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?(!s.zero?'Chọn GND và lấy gốc.':s.couple!=='DC'?'Chuyển cả hai kênh sang DC.':''):s.port!==(curr?'mA':'VΩ')?'Chọn cổng '+(curr?'mA':'VΩ')+'.':s.range!==(curr?'mA DC':ohm?'Ω':'V DC')?'Chọn '+(curr?'mA DC':ohm?'Ω':'V DC')+'.':''
+ if(osc){MLOsc.bench($('#meterView'),{vert:2,onchange:monitor});MLOsc.read(s)}
+ const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':(curr||ohm)&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?MLOsc.problem([0,1])||(!s.live&&!s.zero?'Gạt CH1, CH2 về GND rồi chỉnh POSITION cho hai vệt nằm ở vạch giữa.':s.couple!=='DC'?'Gạt CH1 và CH2 sang DC.':''):s.port!==(curr?'mA':'VΩ')?'Chọn cổng '+(curr?'mA':'VΩ')+'.':s.range!==(curr?'mA DC':ohm?'Ω':'V DC')?'Chọn '+(curr?'mA DC':ohm?'Ω':'V DC')+'.':''
  $('#need').innerHTML=hint(s.live?'Đang đọc số mô phỏng.':next||(!s.safe?'Xác nhận trước khi đo.':'Sẵn sàng đo.'))
  $('#power').disabled=!s.live&&(!!next||!s.safe)
  const el=$('#meterView'),z=q[0],k='r'+s.i+'_'+z,u=q[4]||'V'
  if(osc){
-  $('#zero').disabled=s.live||s.couple!=='GND'
   const ttl=t==='ttl',fn=samples11(part,a,s.i)
   const period=ttl?1/a.f:w.T,v=s.scale*s.gain
-  el.innerHTML='<div class="box scopeGraph">'+graph(s.live?fn[0]:s.couple==='GND'?()=>0:null,v,s.time,0,'CH1 · '+(s.i?'B':'A')+' · '+s.couple,'#ffcd5f')+graph(s.live?fn[1]:s.couple==='GND'?()=>0:null,v,s.time,0,'CH2 · '+(ttl?'OUT':s.i?'Vo₁':'Vo₂')+' · '+s.couple,'#72e5ec')+
+  MLOsc.feed(fn.map(fn=>({fn,T:period})),s.live)
+  el.innerHTML='<div class="box scopeGraph">'+graph(s.live?fn[0]:s.couple==='GND'?()=>0:null,v,s.time,0,'CH1 · '+(s.i?'B':'A')+' · '+s.couple,'#ffcd5f')+graph(s.live?fn[1]:s.couple==='GND'?()=>0:null,s.ch2*s.gain,s.time,0,'CH2 · '+(ttl?'OUT':s.i?'Vo₁':'Vo₂')+' · '+s.couple,'#72e5ec')+
   (s.live?eq('Một chu kỳ từ cạnh lên đến cạnh lên','T','N × Time/div',fmt(period*1000/s.time,5)+' × '+fmt(s.time),fmt(period*1000,5)+' ms')+
    hint(ttl?'Mẫu chuyển mức giả định. VOH = 3,55 V, VOL = 0,2 V, VIH = 1,6 V, VIL = 1,1 V. Đối chiếu bằng máy thật.':'Mỗi nhánh đảo trạng thái sau khoảng '+fmt(w.T*500,5)+' ms. Đếm N ô theo chiều ngang. '+(w.T*1000>s.time*10?'Tăng Time/div để đủ chu kỳ.':'')):'')+'</div>'
   if(s.live)recordControl(el,()=>{
@@ -111,6 +112,7 @@ function monitor(){
    else for(const k of ['top','bot','hi','lo'])vals[prefix+k+'U']='V'
    return transfer(vals)
   })
+  MLOsc.finish(el,s,next)
  }else{
   const unit=u,reading=w[z]/units[unit]
   el.innerHTML='<div class="display"><small>'+q[1]+' · '+(s.live?'Mô phỏng':'Chờ đo')+'</small><output>'+(s.live?fmt(reading,5)+' '+unit:'—')+'</output>'+
