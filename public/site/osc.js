@@ -12,30 +12,36 @@ const knob=(x,y,n,h,o={})=>({k:'knob',x,y,r:27,n,h,min:-1,max:1,a0:-135,a1:135,d
 const slide=(x,ys,opts,n,h,def)=>({k:'slide',x,ys,opts,n,h,def})
 const varKnob=(x,y,n,h,o)=>knob(x,y,n,h,{min:0,max:1,a0:-150,a1:150,def:1,cal:true,...o})
 const C={
- power:{k:'push',x:118,y:222,n:'POWER',h:'Nhấn để bật hoặc tắt máy. Đèn ON sáng, chờ một lát để vệt hiện lên.',on:'Bật',off:'Tắt',def:false},
- int:knob(56,90,'INTENSITY','Độ sáng của vệt. Vặn vừa đủ thấy, nhất là khi trên màn chỉ còn một chấm.',{def:.3}),
- foc:knob(171,90,'FOCUS','Độ nét của vệt. Chỉnh tới khi vệt mảnh nhất.'),
- rot:knob(119,124,'TRACE ROTATION','Vít xoay vệt. Đưa kênh về GND rồi chỉnh cho đường sáng song song với lưới.',{r:11,screw:true}),
- lev:knob(287,90,'TRIG LEVEL','Mức kích. Mức nằm ngoài tín hiệu thì hình trôi. Kéo núm để bắt cạnh xuống.',{pull:'SLOPE (−)'}),
- coup:slide(369,[50,77,104,130],['AUTO','NORM','TV-V','TV-H'],'COUPLING','AUTO luôn có vệt. NORM chỉ hiện vệt khi bắt được tín hiệu. TV-V và TV-H dành cho tín hiệu hình, không dùng trong các bài này.',0),
- src:slide(443,[50,77,104,130],['CH1','CH2','LINE','EXT'],'SOURCE','Nguồn kích. Chọn đúng kênh đang có tín hiệu thì hình đứng yên. LINE lấy theo điện lưới 50 Hz. EXT cần tín hiệu ở EXT TRIG, mô phỏng này không cấp.',0),
- hold:knob(528,90,'HOLD OFF','Thời gian chờ giữa hai lần quét. Bình thường để ở MIN. Kéo núm chọn CHOP để vẽ hai kênh cùng lúc khi quét chậm.',{min:0,max:1,a0:-120,a1:120,pull:'CHOP'}),
- xy:{k:'push',x:636,y:90,n:'X-Y',h:'Nhấn vào để CH1 làm trục ngang, CH2 làm trục dọc. Theo nhãn trên máy, để SOURCE ở CH1 và VERT MODE ở CH2. Nhấn lần nữa để quay về quét theo thời gian.',on:'X-Y',off:'Quét theo thời gian',def:false},
- hpos:knob(753,90,'POSITION ◄►','Dời vệt sang trái hoặc phải. Kéo núm để phóng ngang 10 lần.',{pull:'X10 MAG',div:5}),
- pos1:knob(241,222,'POSITION CH1','Dời vệt CH1 lên hoặc xuống. Gạt GND rồi đưa vệt về vạch giữa để lấy mốc 0 V. Kéo núm chọn ALT TRIG, mỗi kênh tự kích.',{pull:'ALT TRIG',div:5}),
- pos2:knob(370,222,'POSITION CH2','Dời vệt CH2 lên hoặc xuống. Kéo núm để đảo dấu CH2 (INV).',{pull:'INV',div:5}),
- vswp:varKnob(514,217,'VAR SWEEP','Tinh chỉnh thời gian quét. Để ở CAL’D thì TIME/DIV mới đúng số ghi trên mặt máy.'),
- time:{k:'dial',x:687,y:369,r:45,n:'TIME/DIV',h:'Thời gian ứng với một ô ngang. Chu kỳ T = số ô ngang × TIME/DIV.',vals:TIME,a0:-172.17,step:15.652,def:12,txt:tText},
- v1:{k:'dial',x:176,y:378,r:39,n:'VOLT/DIV CH1',h:'Số vôn ứng với một ô dọc của CH1. Điện áp = số ô dọc × VOLT/DIV × hệ số đầu dò.',vals:VOLT,a0:-133,step:29.55,def:2,txt:vText},
- v2:{k:'dial',x:431,y:378,r:39,n:'VOLT/DIV CH2',h:'Số vôn ứng với một ô dọc của CH2. Điện áp = số ô dọc × VOLT/DIV × hệ số đầu dò.',vals:VOLT,a0:-133,step:29.55,def:2,txt:vText},
- var1:varKnob(176,378,'VAR CH1','Tinh chỉnh độ cao CH1. Vặn hết về CAL’D trước khi đọc vôn. Kéo núm thì hình cao gấp 5.',{r:21,red:true,pull:'X5 MAG'}),
- var2:varKnob(431,378,'VAR CH2','Tinh chỉnh độ cao CH2. Vặn hết về CAL’D trước khi đọc vôn. Kéo núm thì hình cao gấp 5.',{r:21,red:true,pull:'X5 MAG'}),
- in1:slide(46,[353,378,404],['AC','GND','DC'],'Ngõ vào CH1','GND cho đường 0 V để lấy mốc. DC hiện toàn bộ tín hiệu. AC bỏ phần một chiều.',1),
- in2:slide(561,[353,378,404],['AC','GND','DC'],'Ngõ vào CH2','GND cho đường 0 V để lấy mốc. DC hiện toàn bộ tín hiệu. AC bỏ phần một chiều.',1),
- vert:slide(302,[338,364,391,418],['CH1','CH2','DUAL','ADD'],'VERT MODE','Chọn kênh hiện trên màn. DUAL hiện cả hai kênh. ADD cộng hai kênh, kéo INV ở CH2 thì thành trừ.',0),
- bnc1:{k:'bnc',x:66,y:507,n:'Cổng CH1',h:'Nhấn để cắm hoặc rút cáp đầu dò CH1.',on:'Đã cắm cáp',off:'Chưa cắm',def:true},
- bnc2:{k:'bnc',x:543,y:507,n:'Cổng CH2',h:'Nhấn để cắm hoặc rút cáp đầu dò CH2.',on:'Đã cắm cáp',off:'Chưa cắm',def:true}
+ power:{k:'push',x:118,y:256,n:'POWER',h:'Nhấn để bật hoặc tắt máy. Đèn ON sáng, chờ một lát để vệt hiện lên.',on:'Bật',off:'Tắt',def:false},
+ int:knob(56,102,'INTENSITY','Độ sáng của vệt. Vặn vừa đủ thấy, nhất là khi trên màn chỉ còn một chấm.',{def:.3}),
+ foc:knob(171,102,'FOCUS','Độ nét của vệt. Chỉnh tới khi vệt mảnh nhất.'),
+ rot:knob(119,138,'TRACE ROTATION','Vít xoay vệt. Đưa kênh về GND rồi chỉnh cho đường sáng song song với lưới.',{r:11,screw:true}),
+ lev:knob(275,106,'TRIG LEVEL','Mức kích. Mức nằm ngoài tín hiệu thì hình trôi. Kéo núm để bắt cạnh xuống.',{pull:'SLOPE (−)'}),
+ coup:slide(369,[62,89,116,143],['AUTO','NORM','TV-V','TV-H'],'COUPLING','AUTO luôn có vệt. NORM chỉ hiện vệt khi bắt được tín hiệu. TV-V và TV-H dành cho tín hiệu hình, không dùng trong các bài này.',0),
+ src:slide(443,[62,89,116,143],['CH1','CH2','LINE','EXT'],'SOURCE','Nguồn kích. Chọn đúng kênh đang có tín hiệu thì hình đứng yên. LINE lấy theo điện lưới 50 Hz. EXT cần tín hiệu ở EXT TRIG, mô phỏng này không cấp.',0),
+ hold:knob(535,102,'HOLD OFF','Thời gian chờ giữa hai lần quét. Bình thường để ở MIN. Kéo núm chọn CHOP để vẽ hai kênh cùng lúc khi quét chậm.',{min:0,max:1,a0:-120,a1:120,pull:'CHOP'}),
+ xy:{k:'push',x:636,y:104,n:'X-Y',h:'Nhấn vào để CH1 làm trục ngang, CH2 làm trục dọc. Theo nhãn trên máy, để SOURCE ở CH1 và VERT MODE ở CH2. Nhấn lần nữa để quay về quét theo thời gian.',on:'X-Y',off:'Quét theo thời gian',def:false},
+ hpos:knob(753,102,'POSITION ◄►','Dời vệt sang trái hoặc phải. Kéo núm để phóng ngang 10 lần.',{pull:'X10 MAG',div:5}),
+ pos1:knob(241,262,'POSITION CH1','Dời vệt CH1 lên hoặc xuống. Gạt GND rồi đưa vệt về vạch giữa để lấy mốc 0 V. Kéo núm chọn ALT TRIG, mỗi kênh tự kích.',{pull:'ALT TRIG',div:5}),
+ pos2:knob(370,262,'POSITION CH2','Dời vệt CH2 lên hoặc xuống. Kéo núm để đảo dấu CH2 (INV).',{pull:'INV',div:5}),
+ vswp:varKnob(514,262,'VAR SWEEP','Tinh chỉnh thời gian quét. Để ở CAL’D thì TIME/DIV mới đúng số ghi trên mặt máy.'),
+ time:{k:'dial',x:687,y:398,r:45,n:'TIME/DIV',h:'Thời gian ứng với một ô ngang. Chu kỳ T = số ô ngang × TIME/DIV.',vals:TIME,a0:-172.17,step:15.652,def:12,txt:tText},
+ v1:{k:'dial',x:176,y:438,r:39,n:'VOLT/DIV CH1',h:'Số vôn ứng với một ô dọc của CH1. Điện áp = số ô dọc × VOLT/DIV × hệ số đầu dò.',vals:VOLT,a0:-133,step:29.55,def:2,txt:vText},
+ v2:{k:'dial',x:431,y:438,r:39,n:'VOLT/DIV CH2',h:'Số vôn ứng với một ô dọc của CH2. Điện áp = số ô dọc × VOLT/DIV × hệ số đầu dò.',vals:VOLT,a0:-133,step:29.55,def:2,txt:vText},
+ var1:varKnob(176,438,'VAR CH1','Tinh chỉnh độ cao CH1. Vặn hết về CAL’D trước khi đọc vôn. Kéo núm thì hình cao gấp 5.',{r:21,red:true,pull:'X5 MAG'}),
+ var2:varKnob(431,438,'VAR CH2','Tinh chỉnh độ cao CH2. Vặn hết về CAL’D trước khi đọc vôn. Kéo núm thì hình cao gấp 5.',{r:21,red:true,pull:'X5 MAG'}),
+ in1:slide(31,[408,436,464],['AC','GND','DC'],'Ngõ vào CH1','GND cho đường 0 V để lấy mốc. DC hiện toàn bộ tín hiệu. AC bỏ phần một chiều.',1),
+ in2:slide(570,[408,436,464],['AC','GND','DC'],'Ngõ vào CH2','GND cho đường 0 V để lấy mốc. DC hiện toàn bộ tín hiệu. AC bỏ phần một chiều.',1),
+ vert:slide(308,[400,427,454,481],['CH1','CH2','DUAL','ADD'],'VERT MODE','Chọn kênh hiện trên màn. DUAL hiện cả hai kênh. ADD cộng hai kênh, kéo INV ở CH2 thì thành trừ.',0),
+ bnc1:{k:'bnc',x:66,y:566,n:'Cổng CH1',h:'Nhấn để cắm hoặc rút cáp đầu dò CH1.',on:'Đã cắm cáp',off:'Chưa cắm',def:true},
+ bnc2:{k:'bnc',x:543,y:566,n:'Cổng CH2',h:'Nhấn để cắm hoặc rút cáp đầu dò CH2.',on:'Đã cắm cáp',off:'Chưa cắm',def:true}
 }
+// Nghĩa tiếng Việt in trong ngoặc cạnh chữ tiếng Anh trên mặt máy.
+const VI={power:'nguồn',int:'độ sáng',foc:'độ nét',rot:'xoay vệt',lev:'mức kích',coup:'kiểu kích',src:'nguồn kích',hold:'thời gian chờ',xy:'vẽ Y theo X',hpos:'vị trí ngang',pos1:'vị trí dọc kênh 1',pos2:'vị trí dọc kênh 2',vswp:'tinh chỉnh quét',time:'thời gian mỗi ô',v1:'vôn mỗi ô kênh 1',v2:'vôn mỗi ô kênh 2',var1:'tinh chỉnh kênh 1',var2:'tinh chỉnh kênh 2',vert:'chế độ dọc',bnc1:'ngõ vào kênh 1',bnc2:'ngõ vào kênh 2'}
+const INPUT=['xoay chiều','mốc 0 V','một chiều']
+const VO={coup:['tự động','thường','ảnh dọc','ảnh ngang'],src:['kênh 1','kênh 2','lưới','ngoài'],in1:INPUT,in2:INPUT,vert:['kênh 1','kênh 2','cả hai','cộng']}
+const PULLVI={lev:'kích cạnh xuống',hold:'vẽ xen kẽ',hpos:'phóng ngang ×10',pos1:'kích từng kênh',pos2:'đảo dấu',var1:'phóng cao ×5',var2:'phóng cao ×5'}
+const full=k=>C[k].n+(VI[k]?' ('+VI[k]+')':'')
 const S={probe:1,color:false,pull:{}}
 for(const k in C)S[k]=C[k].def
 let cfg={},el=null,cv,ctx,sel='power',sig=[null,null],live=false,seen=[false,false],warm=0,raf=0,last=0,clock=0,slip=0,mark=null,due=0,flatOpen=false,act=null
@@ -101,7 +107,7 @@ function problem(list,o={}){
  }
  if(list.includes(1)&&S.pull.pos2&&!o.inv)return 'Ấn POSITION CH2 vào để tắt INV.'
  if(S.pull.hpos)return 'Ấn POSITION ◄► vào để tắt X10 MAG.'
- if(!o.xy&&S.vswp<.995)return 'Vặn VAR SWEEP hết về CAL’D.'
+ if(!o.xy&&S.vswp<.995)return 'Vặn VAR SWEEP hết về CAL’D (chuẩn).'
  if(o.lock&&!list.every(steady))return 'Hình chưa đứng yên. Chọn SOURCE theo kênh có tín hiệu, để COUPLING ở AUTO và chỉnh TRIG LEVEL.'
  return ''
 }
@@ -130,33 +136,36 @@ const numbers=(c,r,label)=>c.vals.map((v,i)=>{
 const socket=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="21" fill="url(#oscMetal)" stroke="#6d6f6c"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="#24282a"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#d8d3c2"/><circle cx="'+x+'" cy="'+y+'" r="2.4" fill="#3b3426"/>'
 function face(){
  const frame=d=>'<path class="fr" d="'+d+'"/>'
- const head=(x,y,w,t,tw)=>'<path fill="#20272c" d="M'+x+' '+y+'h'+((w-tw)/2)+'v13h-'+((w-tw)/2)+'zM'+(x+(w+tw)/2)+' '+y+'h'+((w-tw)/2)+'v13h-'+((w-tw)/2)+'z"/>'+T(x+w/2,y+12,t,'class="t"')
+ // Hai dòng: chữ trên máy thật và nghĩa trong ngoặc.
+ const two=(x,y,en,vi,o='',gap=11)=>T(x,y,en,o)+T(x,y+gap,'('+vi+')','class="vi"')
+ const mix=(en,vi)=>en+' <tspan class="vi">('+vi+')</tspan>'
+ const head=(x,y,w,t,vi,tw)=>'<path fill="#20272c" d="M'+x+' '+y+'h'+((w-tw)/2)+'v13h-'+((w-tw)/2)+'zM'+(x+(w+tw)/2)+' '+y+'h'+((w-tw)/2)+'v13h-'+((w-tw)/2)+'z"/>'+T(x+w/2,y+12,mix(t,vi),'class="t"')
  const slot=c=>'<rect x="'+(c.x-5)+'" y="'+(c.ys[0]-7)+'" width="10" height="'+(c.ys.at(-1)-c.ys[0]+14)+'" rx="5" fill="#101417"/>'
- const labs=(c,x,o)=>c.opts.map((s,i)=>T(x,c.ys[i]+3.8,s,'class="num" data-at="'+i+'" '+o)).join('')
+ const labs=(k,x,o)=>C[k].opts.map((s,i)=>T(x,C[k].ys[i]+1,s+'<tspan class="vi" x="'+x+'" dy="10.5">('+VO[k][i]+')</tspan>','class="num" data-at="'+i+'" '+o)).join('')
  const g=(id,s)=>'<g class="scale" data-for="'+id+'">'+s+'</g>'
  const tick=(c,a,r0,r1)=>'M'+polar(c.x,c.y,r0,a)+'L'+polar(c.x,c.y,r1,a)
- const volt=(c,id)=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="65" class="ring"/>'+g(id,numbers(c,54,v=>short(v<.0999?v*1000:v)))+T(c.x-63,c.y-46,'V')+T(c.x+64,c.y-46,'mV')+'<path class="ring" d="'+tick(c,29.5,42,65)+'"/>'+
-  '<path d="'+arc(c.x,c.y,71,104,146)+'" stroke="#c8203c" fill="none" stroke-width="1.6"/>'+T(c.x+62,431,'CAL’D','class="red" transform="rotate(-45 '+(c.x+62)+' 431)"')+T(c.x-1,457,'PULL X5MAG','class="red"')+T(c.x,311,'VOLT/DIV','class="b"')
+ const volt=(c,id)=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="65" class="ring"/>'+g(id,numbers(c,54,v=>short(v<.0999?v*1000:v)))+T(c.x-61,c.y-49,'V')+T(c.x+62,c.y-49,'mV')+'<path class="ring" d="'+tick(c,29.5,42,65)+'"/>'+
+  '<path d="'+arc(c.x,c.y,70,104,142)+'" stroke="#c8203c" fill="none" stroke-width="1.6"/>'+'<g transform="translate('+(c.x+49)+' '+(c.y+68)+') rotate(-45)">'+T(0,0,'CAL’D','class="red"')+T(0,10,'(chuẩn)','class="vi"')+'</g>'+two(c.x-10,c.y+78,'PULL X5MAG','kéo: cao ×5','class="red"',10.5)+T(c.x,360,mix('VOLT/DIV','vôn mỗi ô'),'class="b"')
  const td=C.time
- return '<rect x="1" y="1" width="829" height="566" rx="12" fill="url(#oscPlate)" stroke="#bdbcb0" stroke-width="2"/>'+
- frame('M13 18H215V152H13Z')+head(13,18,202,'CRT',46)+T(58,55,'INTENSITY','class="b"')+T(171,55,'FOCUS','class="b"')+T(119,147,'TRACE ROTATION')+
- frame('M223 18H806V152H223Z')+T(287,40,'TRIG','class="b"')+T(287,53,'LEVEL','class="b"')+T(287,133,'PULL')+T(287,146,'(−) SLOPE')+
- '<path class="ring" d="'+arc(287,90,33,60,135)+arc(287,90,34,225,315)+'"/>'+T(319,67,'+','class="t"')+T(246,95,'−','class="t"')+
- T(369,33,'COUPLING','class="b"')+slot(C.coup)+g('coup',labs(C.coup,351,E))+T(443,33,'SOURCE','class="b"')+slot(C.src)+g('src',labs(C.src,425,E))+badge(478,50,27,25,'X-Y','ALT')+
- T(532,53,'HOLD OFF','class="b"')+T(489,113,'MIN')+T(532,134,'PULL CHOP')+badge(636,56,30,15,'X-Y')+T(753,41,'◄ ►','class="b"')+T(753,55,'POSITION','class="b"')+T(753,134,'PULL X 10MAG')+
- frame('M13 156H178V268H13Z')+head(13,156,165,'POWER',62)+T(46,196,'ON','class="b"')+'<circle cx="46" cy="222" r="11" fill="#7b7469"/><circle id="oscLed" cx="46" cy="222" r="9"/><path d="M74 219h16M78 219v-5h8v5M148 219h16M152 219v-12h8v12" stroke="#20272c" stroke-width="1.6" fill="none"/>'+T(82,233,'1')+T(156,233,'0')+
- frame('M182 156H434V268H182Z')+head(182,156,252,'VERTICAL',84)+T(241,185,'POSITION','class="b"')+T(370,185,'POSITION','class="b"')+T(201,216,'▲')+T(201,238,'▼')+T(330,216,'▲')+T(330,238,'▼')+badge(241,259,86,14,'PULL ALT TRIG')+'<path d="M305 174V262" stroke="#20272c" stroke-width="5"/>'+T(370,263,'PULL INV')+
- frame('M440 156H806V553H590V276H440Z')+badge(625,155,104,16,'HORIZONTAL')+T(514,183,'VAR SWEEP','class="b"')+T(557,244,'CAL’D','transform="rotate(-62 557 244)"')+T(700,212,'TIME BASE','class="t"')+T(687,268,'TIME/DIV','class="t"')+
- '<circle cx="687" cy="369" r="77" class="ring"/><path class="ring" d="'+tick(td,38.5,50,77)+tick(td,-101.7,50,77)+tick(td,180,50,77)+'"/>'+g('time',numbers(td,63,short))+T(617,302,'mS')+T(762,311,'µS')+T(624,440,'S')+
- frame('M13 276H586V553H13Z')+T(141,294,'CH1','class="t"')+badge(169,289,17,17,'X')+T(400,294,'CH2','class="t"')+badge(428,289,17,17,'Y')+
- T(44,312,'VAR','class="red"')+'<path class="ring" d="M61 308H89M97 308h32M479 308h34M521 308h25"/><circle cx="93" cy="308" r="4" class="ring"/><circle cx="517" cy="308" r="4" class="ring"/>'+T(565,312,'VAR','class="red"')+
+ return '<rect x="1" y="1" width="829" height="623" rx="12" fill="url(#oscPlate)" stroke="#bdbcb0" stroke-width="2"/>'+
+ frame('M13 18H215V180H13Z')+head(13,18,202,'CRT','màn hình',106)+two(58,52,'INTENSITY','độ sáng','class="b"')+two(171,52,'FOCUS','độ nét','class="b"')+two(119,162,'TRACE ROTATION','xoay vệt')+
+ frame('M223 18H806V180H223Z')+two(275,46,'TRIG LEVEL','mức kích','class="b"')+two(272,166,'PULL (−) SLOPE','kéo: cạnh xuống','',10.5)+
+ '<path class="ring" d="'+arc(275,106,33,60,135)+arc(275,106,33,225,315)+'"/>'+T(299,82,'+','class="t"')+T(234,111,'−','class="t"')+
+ two(365,33,'COUPLING','kiểu kích','class="b"')+slot(C.coup)+g('coup',labs('coup',351,E))+two(443,33,'SOURCE','nguồn kích','class="b"')+slot(C.src)+g('src',labs('src',425,E))+badge(478,65,27,25,'X-Y','ALT')+
+ two(538,46,'HOLD OFF','thời gian chờ','class="b"')+two(484,137,'MIN','ít nhất')+two(543,150,'PULL CHOP','kéo: vẽ xen kẽ')+badge(636,64,30,15,'X-Y')+T(636,138,'(vẽ Y theo X)','class="vi"')+two(753,46,'◄ ► POSITION','vị trí ngang','class="b"')+two(753,150,'PULL X 10MAG','kéo: ngang ×10')+
+ frame('M13 186H178V316H13Z')+head(13,186,165,'POWER','nguồn',112)+two(46,222,'ON','bật','class="b"')+'<circle cx="46" cy="256" r="11" fill="#7b7469"/><circle id="oscLed" cx="46" cy="256" r="9"/><path d="M74 253h16M78 253v-5h8v5M148 253h16M152 253v-12h8v12" stroke="#20272c" stroke-width="1.6" fill="none"/>'+two(82,267,'1','bật')+two(156,267,'0','tắt')+
+ frame('M182 186H434V316H182Z')+head(182,186,252,'VERTICAL','chiều dọc',152)+two(241,216,'POSITION','vị trí dọc','class="b"')+two(370,216,'POSITION','vị trí dọc','class="b"')+T(201,256,'▲')+T(201,278,'▼')+T(330,256,'▲')+T(330,278,'▼')+badge(241,298,86,13,'PULL ALT TRIG')+T(241,313,'(kéo: kích từng kênh)','class="vi"')+'<path d="M305 206V310" stroke="#20272c" stroke-width="5"/>'+two(370,303,'PULL INV','kéo: đảo dấu','',10)+
+ frame('M440 186H806V610H590V322H440Z')+'<rect x="541" y="177" width="168" height="16" fill="#20272c"/>'+T(625,189,'HORIZONTAL (chiều ngang)','class="inv"')+two(514,216,'VAR SWEEP','tinh chỉnh quét','class="b"')+two(565,297,'CAL’D','chuẩn')+two(700,226,'TIME BASE','gốc thời gian','class="t"',12)+T(687,294,mix('TIME/DIV','thời gian mỗi ô'),'class="t"')+
+ '<circle cx="687" cy="398" r="77" class="ring"/><path class="ring" d="'+tick(td,38.5,50,77)+tick(td,-101.7,50,77)+tick(td,180,50,77)+'"/>'+g('time',numbers(td,63,short))+two(619,324,'mS','mili giây')+two(771,328,'µS','micro giây')+two(615,467,'S','giây')+
+ frame('M13 322H586V610H13Z')+T(128,341,mix('CH1','kênh 1'),'class="t"')+badge(182,336,17,17,'X')+T(383,341,mix('CH2','kênh 2'),'class="t"')+badge(437,336,17,17,'Y')+
+ two(44,360,'VAR','tinh chỉnh','class="red"')+'<path class="ring" d="M61 356H84M92 356h18M498 356h18M524 356h15"/><circle cx="88" cy="356" r="4" class="ring"/><circle cx="520" cy="356" r="4" class="ring"/>'+two(556,360,'VAR','tinh chỉnh','class="red"')+
  volt(C.v1,'v1')+volt(C.v2,'v2')+
- slot(C.in1)+g('in1',labs(C.in1,64,ST))+slot(C.in2)+g('in2',labs(C.in2,543,E))+
- '<rect x="255" y="301" width="91" height="130" class="ring"/><rect x="255" y="301" width="91" height="16" fill="#20272c"/>'+T(300.5,313,'VERT MODE','class="inv"')+slot(C.vert)+g('vert',labs(C.vert,287,E))+badge(332,364,25,13,'X-Y')+
- '<rect x="178" y="466" width="232" height="82" class="fr"/><path fill="#20272c" d="M178 466h232v6H178z"/>'+T(224,485,'GND','class="b"')+'<circle cx="224" cy="509" r="18" fill="url(#oscDark)"/><circle cx="224" cy="509" r="7" fill="#c9b690"/><circle cx="224" cy="509" r="4" fill="#111"/><path d="M224 529v7M217 536h14M220 539.5h8M222 543h4" stroke="#20272c" stroke-width="1.5"/>'+
- '<g id="oscCal"><circle cx="374" cy="509" r="24" fill="transparent"/>'+T(374,485,'CAL','class="b"')+'<circle cx="374" cy="509" r="12" fill="#15191c"/><path d="M374 499v20" stroke="#d5d3c7" stroke-width="4"/>'+T(374,540,'2V p-p')+'</g>'+
- T(66,477,'1MΩ 25PF')+T(114,546,'⚠ 400V MAX')+T(530,477,'1MΩ 25PF')+T(487,546,'⚠ 400V MAX')+
- '<path class="fr" d="M645 553V458H735V553"/>'+T(690,473,'EXT TRIG','class="b"')+socket(690,507)+T(690,546,'⚠ 300V MAX')+T(774,540,'CE','class="t"')
+ slot(C.in1)+g('in1',labs('in1',48,ST))+slot(C.in2)+g('in2',labs('in2',554,E))+
+ '<rect x="248" y="361" width="101" height="139" class="ring"/><rect x="248" y="361" width="101" height="26" fill="#20272c"/>'+T(298.5,372,'VERT MODE','class="inv"')+T(298.5,383,'(chế độ dọc)','class="inv"')+slot(C.vert)+g('vert',labs('vert',292,E))+badge(335,428,23,13,'X-Y')+
+ '<rect x="205" y="534" width="215" height="72" class="fr"/><path fill="#20272c" d="M205 534h215v5H205z"/>'+T(250,551,mix('GND','nối mát'),'class="b"')+'<circle cx="250" cy="572" r="16" fill="url(#oscDark)"/><circle cx="250" cy="572" r="7" fill="#c9b690"/><circle cx="250" cy="572" r="4" fill="#111"/><path d="M250 589v5M243 594h14M246 597.5h8M248 601h4" stroke="#20272c" stroke-width="1.5"/>'+
+ '<g id="oscCal"><circle cx="365" cy="570" r="24" fill="transparent"/>'+T(365,551,mix('CAL','sóng chuẩn'),'class="b"')+'<circle cx="365" cy="569" r="12" fill="#15191c"/><path d="M365 559v20" stroke="#d5d3c7" stroke-width="4"/>'+two(365,592,'2V p-p','đỉnh–đỉnh','',10)+'</g>'+
+ T(66,538,'1MΩ 25PF')+two(135,592,'⚠ 400V MAX','tối đa 400 V','',10.5)+T(535,538,'1MΩ 25PF')+two(478,592,'⚠ 400V MAX','tối đa 400 V','',10.5)+
+ '<path class="fr" d="M637 610V494H743V610"/>'+two(690,509,'EXT TRIG','kích ngoài','class="b"')+socket(690,552)+two(690,590,'⚠ 300V MAX','tối đa 300 V')+T(774,600,'CE','class="t"')
 }
 function ribs(r,n,w,c){let d='';for(let i=0;i<n;i++)d+='M'+polar(0,0,r*.8,i*360/n)+'L'+polar(0,0,r,i*360/n);return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
 function body(id,c){
@@ -180,10 +189,10 @@ const isOn=k=>typeof S[k]==='boolean'
 function valueText(k){
  const c=C[k]
  if(c.k==='dial')return c.txt(c.vals[S[k]])+'/ô'
- if(c.k==='slide')return c.opts[S[k]]
+ if(c.k==='slide')return c.opts[S[k]]+' ('+VO[k][S[k]]+')'
  if(isOn(k))return S[k]?c.on:c.off
  const s=c.cal?S[k]>.995?'CAL’D':'Lệch CAL’D':k==='hold'&&S[k]<.01?'MIN':c.div?f(Math.round(S[k]*50)/10,3)+' ô':k==='lev'?f(Math.round(S[k]*40)/10,3)+' ô so với giữa sóng':f(Math.round(S[k]*100),3)+'%'
- return s+(S.pull[k]?' · đang kéo '+c.pull:'')
+ return s+(S.pull[k]?' · đang kéo '+c.pull+' ('+PULLVI[k]+')':'')
 }
 function paint(){
  for(const g of el.querySelectorAll('.ctl')){
@@ -356,9 +365,9 @@ function build(){
  const button=(d,t='')=>'<button type="button" data-do="'+d+'">'+t+'</button>'
  const role=c=>typeof c.def==='boolean'?'button"':'slider" aria-valuemin="'+(c.k==='knob'?c.min*100:0)+'" aria-valuemax="'+(c.k==='knob'?c.max*100:(c.vals||c.opts).length-1)+'"'
  el.innerHTML='<div class="osc-tools"><strong>Máy hiện sóng</strong><div class="osc-state"></div></div><div class="osc-guide" aria-live="polite" hidden><span></span>'+button('act')+'</div>'+
- '<div class="osc-case"><div class="osc-crt"><div class="osc-brand">PINTEK</div><canvas role="img" aria-label="Màn hình 10 × 8 ô"></canvas></div><div class="osc-pan"><svg class="osc-face" viewBox="0 0 831 568" xmlns="'+NS+'"><defs>'+grad('oscCream','#faf8ea','#dcd8c5','#a9a590')+grad('oscRed','#d2324e','#98132b','#5d0717')+grad('oscMetal','#f3f2ec','#aeb0ac','#646764')+grad('oscDark','#4b5054','#1a1d20','#060708')+'<linearGradient id="oscPlate" x2=".3" y2="1"><stop stop-color="#f6f6f0"/><stop offset="1" stop-color="#e3e4df"/></linearGradient></defs>'+face()+
- Object.entries(C).map(([k,c])=>'<g class="ctl '+c.k+'" data-ctl="'+k+'" tabindex="0" role="'+role(c)+' aria-label="'+c.n+'" transform="translate('+c.x+' '+(c.k==='slide'?0:c.y)+')"><g class="lift">'+body(k,c)+'</g></g>').join('')+'</svg></div></div>'+
- '<div class="osc-bar"><div class="osc-now"><select class="osc-pick" aria-label="Chọn núm hoặc công tắc">'+Object.entries(C).map(([k,c])=>'<option value="'+k+'">'+c.n+'</option>').join('')+'</select><output class="osc-val"></output>'+button('less')+button('more')+button('toggle')+button('home')+'</div><p class="osc-help"></p></div>'+
+ '<div class="osc-case"><div class="osc-crt"><div class="osc-brand">PINTEK</div><canvas role="img" aria-label="Màn hình 10 × 8 ô"></canvas></div><div class="osc-pan"><svg class="osc-face" viewBox="0 0 831 625" xmlns="'+NS+'"><defs>'+grad('oscCream','#faf8ea','#dcd8c5','#a9a590')+grad('oscRed','#d2324e','#98132b','#5d0717')+grad('oscMetal','#f3f2ec','#aeb0ac','#646764')+grad('oscDark','#4b5054','#1a1d20','#060708')+'<linearGradient id="oscPlate" x2=".3" y2="1"><stop stop-color="#f6f6f0"/><stop offset="1" stop-color="#e3e4df"/></linearGradient></defs>'+face()+
+ Object.entries(C).map(([k,c])=>'<g class="ctl '+c.k+'" data-ctl="'+k+'" tabindex="0" role="'+role(c)+' aria-label="'+full(k)+'" transform="translate('+c.x+' '+(c.k==='slide'?0:c.y)+')"><g class="lift">'+body(k,c)+'</g></g>').join('')+'</svg></div></div>'+
+ '<div class="osc-bar"><div class="osc-now"><select class="osc-pick" aria-label="Chọn núm hoặc công tắc">'+Object.entries(C).map(([k,c])=>'<option value="'+k+'">'+full(k)+'</option>').join('')+'</select><output class="osc-val"></output>'+button('less')+button('more')+button('toggle')+button('home')+'</div><p class="osc-help"></p></div>'+
  '<div class="osc-actions">'+button('preset','Đặt máy về chuẩn')+button('fit','Chọn thang giúp')+button('probe')+button('color','Tô màu hai kênh')+'</div>'+
  '<p class="osc-tip">Kéo vòng quanh núm để vặn, bấm vào số để tới nấc đó. Kéo cần gạt lên xuống. Bấm một cái vào núm có chữ PULL để kéo ra hoặc ấn vào.<span class="osc-swipe"> Vuốt ngang phần nền để xem hết mặt máy.</span></p>'
  cv=el.querySelector('canvas');ctx=cv.getContext('2d')
