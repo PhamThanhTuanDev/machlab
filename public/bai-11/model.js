@@ -35,7 +35,7 @@ const spec=[
 const groups=['Bão hòa BJT','Cổng logic','Đa hài','Đèn tự động']
 const parts=spec.map(([type,pdf,fig,name],idx)=>({type,pdf,fig,name,idx,g:idx<2||type==='rb'?0:idx<8?1:idx<10?2:3,pg:pdf+(pdf<41?62:65)}))
 const gates=['nand','nor','or','and']
-const vr=[0,20,40,80,160,200],rbs=[50,1e5,1e6,1.5e6],loads=[2,1,.5]
+const vr=[0,20,40,80,160,200],rbs=[5e4,1e5,1e6,1.5e6],loads=[2,1,.5]
 function rows(p){
  switch(p.type){
  case 'sat':return vr.map(v=>v+' kΩ')
@@ -57,7 +57,7 @@ const keys=p=>({
 })[p.type].split(' ')
 function defaults(p){
  const d={}
- for(const k of keys(p)){d[k]=String(k==='beta'&&p.type==='rb'?120:k==='r'&&p.idx===1?1000:k==='c'&&p.idx===9?1:defs[k][2]);d[k+'U']=defs[k][1]}
+ for(const k of keys(p)){d[k]=String(k==='beta'&&p.type==='rb'?300:k==='r'&&p.idx===1?1000:k==='c'&&p.idx===9?1:defs[k][2]);d[k+'U']=defs[k][1]}
  return d
 }
 const val=(d,k)=>{const v=num(d[k],true);return v===null?null:v*(units[d[k+'U']]||1)}

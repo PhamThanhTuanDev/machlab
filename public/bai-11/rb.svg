@@ -5,7 +5,7 @@
 <g fill="none" stroke-width="2.6" stroke="#1818e8"><path d="M350 316h40M390 286v60M390 302l30-24v-42M390 330l30 24v48"/></g>
 <path d="M420 354l-15-4 8-11z" fill="#1818e8"/><g fill="#e02020"><circle cx="420" cy="96" r="5"/><circle cx="168" cy="96" r="5"/></g>
 <text x="386" y="32">VCC</text><text x="470" y="68">5 V</text><text x="440" y="150">R3</text><text x="440" y="180">330 Ω</text>
-<text x="196" y="186">RB</text><text x="196" y="215" font-size="20">50 Ω, 100 kΩ,</text><text x="196" y="241" font-size="20">1 MΩ, 1,5 MΩ</text>
+<text x="196" y="186">RB</text><text x="196" y="215" font-size="20">50 kΩ, 100 kΩ,</text><text x="196" y="241" font-size="20">1 MΩ, 1,5 MΩ</text>
 <text x="446" y="310" fill="#1818e8">Q1</text><text x="446" y="340" fill="#1818e8">2SC1815</text>
 <text x="322" y="306" font-size="20">B</text><text x="396" y="262" font-size="20">C</text><text x="396" y="386" font-size="20">E</text>
 </svg>

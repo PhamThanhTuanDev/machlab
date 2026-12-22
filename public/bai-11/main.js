@@ -13,9 +13,9 @@ function route(){
  $('#source').innerHTML='<a target="_blank" href="index.html#tai-lieu/'+part.pdf+'">Trang '+part.pg+' · Tra giáo trình ↗</a> '+safetyLinks+' <a href="index.html#bai-hoc">Lộ trình</a>'
  render();window.scrollTo(0,0)
 }
-function figure(p){return '<figure class="scheme"><img alt="Hình '+p.fig+(p.type==='rb'?' thay bằng một điện trở RB':'')+'" src="bai-11/'+p.type+(p.type==='rb'?'.svg?v=2':'.png')+'"><figcaption>Hình '+p.fig+(p.type==='rb'?' · bản sửa, chỉ còn RB':'')+' · trang '+(p.idx===1?98:p.pg)+'</figcaption></figure>'}
+function figure(p){return '<figure class="scheme"><img alt="Hình '+p.fig+(p.type==='rb'?' thay bằng một điện trở RB':'')+'" src="bai-11/'+p.type+(p.type==='rb'?'.svg?v=3':'.png')+'"><figcaption>Hình '+p.fig+(p.type==='rb'?' · bản sửa, chỉ còn RB':'')+' · trang '+(p.idx===1?98:p.pg)+'</figcaption></figure>'}
 function special(p){
- return (p.type==='rb'?hint('<b>RB = 50 Ω chỉ để tính và xem mô phỏng.</b> Nối 50 Ω thẳng từ 5 V vào chân B cho IB khoảng 86 mA, vượt mức tối đa 50 mA của 2SC1815. Điện trở 1/4 W cũng quá tải vì phải chịu khoảng 0,37 W. Khi lắp thật, hỏi thầy trước. Dùng 470 Ω vẫn thấy bão hòa, với IB khoảng 9 mA.','warn')+hint('Mạch giữ R3 = 330 Ω. β = 120 là giá trị giả định. β của 2SC1815 khác nhau theo từng con, nên hãy tính lại từ IB và IC đo được.'):
+ return (p.type==='rb'?hint('<b>Cột đầu là RB = 50 kΩ, không phải 50 Ω.</b> Nối 50 Ω thẳng từ 5 V vào chân B cho IB khoảng 86 mA, vượt mức tối đa 50 mA của 2SC1815 nên có thể hỏng. Không có sẵn 50 kΩ thì chỉnh biến trở 200 kΩ rồi đo lại bằng DMM trước khi lắp.','warn')+hint('Mạch giữ R3 = 330 Ω. β = 300 là giá trị giả định theo lớp. β của 2SC1815 khác nhau theo từng con, nên hãy tính lại từ IB và IC đo được.'):
  p.type==='sat'?hint('Hình 11-1 ghi 3,3 kΩ. Phần thực hành yêu cầu đổi điện trở nối tiếp VR thành 470 Ω rồi 1 kΩ. Hàng VR3 + R2 được hiểu là tổng điện trở vào base. Đối chiếu giá trị bo lớp.'):
  p.type==='ttl'?hint('Đề ghi sin 1 kHz, biên độ 5 V. Mô phỏng dùng 5 Vpp, lệch DC +2,5 V để minh họa 0–5 V. Trước khi nối máy phát thật, hỏi thầy về biên độ, offset và giới hạn của mạch. Hai kiểu tải đều giữ A ở 0 V.','warn'):
  p.type==='osc'?hint('Giáo trình không ghi VCC tại Hình 11-14. Mẫu dùng 5 V. Tụ 100 µF để nhìn LED đổi trạng thái, 1 µF để đo máy. Hai LED trên bo là đèn chỉ thị có mạch đệm.'):
