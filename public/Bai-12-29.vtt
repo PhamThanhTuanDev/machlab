@@ -117,237 +117,285 @@ Dây hai nối đầu ra của nó tới chân K của Zener và đầu trên t�
 Dây ba nối chân A và đầu dưới tải về mass.
 
 30
-00:02:06.900 --> 00:02:11.305
-Đặt đồng hồ ở thang vôn một chiều hai mươi vôn, que đen ở mass chung.
+00:02:06.900 --> 00:02:10.268
+Cắm que đen vào C O M, que đỏ vào V ôm.
 
 31
-00:02:11.305 --> 00:02:16.473
-Đồng hồ một đo áp vào ở chốt nguồn, đồng hồ hai đặt que đỏ ở nút ra.
+00:02:10.268 --> 00:02:12.247
+Vặn núm nguồn chỉnh về thấp nhất.
 
 32
-00:02:16.473 --> 00:02:21.520
-Nếu chỉ có một máy, giữ que đen ở mass rồi chuyển que đỏ giữa hai nút.
+00:02:12.247 --> 00:02:16.705
+Que đen cả hai máy ở mass, que đỏ lần lượt đo áp vào và áp ra.
 
 33
-00:02:24.140 --> 00:02:26.427
-Bật nguồn và tăng dần từ ba vôn.
+00:02:16.705 --> 00:02:19.505
+Chọn nấc vôn một chiều, máy tự chọn khoảng đo.
 
 34
-00:02:26.427 --> 00:02:32.285
-Ở ba vôn, mô phỏng cho áp ra hai phẩy bảy ba vôn, dòng Zener chỉ một na nô ampe.
+00:02:19.505 --> 00:02:24.150
+Nếu chỉ có một máy, giữ que đen ở mass và lần lượt chuyển que đỏ.
 
 35
-00:02:32.285 --> 00:02:35.861
-Lên bốn vôn, áp ra tăng theo lên ba phẩy sáu tư vôn.
+00:02:26.780 --> 00:02:30.669
+Bật nguồn, nhìn đồng hồ một để chỉnh nguồn tới ba vôn.
 
 36
-00:02:35.861 --> 00:02:38.980
-Mạch vẫn là cầu phân áp vì Zener chưa dẫn.
+00:02:30.669 --> 00:02:32.657
+Đọc áp ra trên đồng hồ hai.
 
 37
-00:02:41.620 --> 00:02:45.986
-Tiếp tục tăng từng vôn từ năm đến mười ba vôn rồi vẽ đồ thị.
+00:02:32.657 --> 00:02:36.409
+Tắt nguồn, chuyển dây vào chốt năm vôn cố định, rồi bật lại.
 
 38
-00:02:45.986 --> 00:02:49.424
-Từ năm vôn trở đi, đường cong bẻ ngang rất rõ.
+00:02:36.409 --> 00:02:41.330
+Hai mốc này có áp ra xấp xỉ áp vào nhân mười phần mười một.
 
 39
-00:02:49.424 --> 00:02:56.060
-Nguồn vào tăng thêm tám vôn, nhưng áp ra chỉ nhích từ bốn phẩy mười lên bốn phẩy hai bảy vôn.
+00:02:44.060 --> 00:02:47.576
+Tắt nguồn, chuyển về chốt chỉnh được để lấy chín vôn.
 
 40
-00:02:58.900 --> 00:03:05.775
-Chọn ngưỡng ổn định là năm vôn, vì từ đây mỗi vôn vào làm áp ra đổi tối đa không phẩy không năm vôn.
+00:02:47.576 --> 00:02:50.102
+Sau đó dùng chốt mười hai vôn cố định.
 
 41
-00:03:05.775 --> 00:03:10.180
-Sao áp ra quanh bốn phẩy hai chứ không phải bốn phẩy bảy?
+00:02:50.102 --> 00:02:52.298
+Nhớ tắt nguồn trước khi đổi chốt.
 
 42
-00:03:10.180 --> 00:03:14.620
-Bốn phẩy bảy đo tại năm mươi ba mi li ampe như tập mười tám.
+00:02:52.298 --> 00:02:55.104
+Mỗi lần ghi cả áp vào lẫn áp ra.
 
 43
-00:03:17.660 --> 00:03:20.950
-Nhìn hai đường dòng điện từ năm đến mười ba vôn.
+00:02:55.104 --> 00:02:59.270
+Ở hai mốc cao, áp ra dự kiến quanh bốn phẩy bảy vôn.
 
 44
-00:03:20.950 --> 00:03:27.158
-Áp ra và tải giữ gần nguyên, nên dòng tải đứng yên quanh không phẩy bốn hai mi li ampe.
+00:03:02.100 --> 00:03:07.382
+Theo lý thuyết, Zener bắt đầu dẫn khi áp vào đạt khoảng năm phẩy mười bảy vôn.
 
 45
-00:03:27.158 --> 00:03:33.240
-Ngược lại, dòng Zener tăng thẳng lên tám phẩy ba mi li ampe để xả hết phần dòng dư.
+00:03:07.382 --> 00:03:11.421
+Ổn áp là khi tăng áp vào mà áp ra đổi rất ít.
 
 46
-00:03:36.060 --> 00:03:39.760
-Tính mẫu tại tám vôn, khi áp ra là bốn phẩy hai vôn.
+00:03:11.421 --> 00:03:14.599
+Bảng chỉ khoanh được vùng từ trên năm đến chín vôn.
 
 47
-00:03:39.760 --> 00:03:45.412
-Dòng tổng bằng tám trừ bốn phẩy hai chia một ki lô ôm, ra ba phẩy tám mi li ampe.
+00:03:14.599 --> 00:03:20.070
+Dò giữa hai mốc nếu cần, rồi ghi ngưỡng quan sát được trên bộ thí nghiệm.
 
 48
-00:03:45.412 --> 00:03:47.444
-Dòng tải ra không phẩy bốn hai.
+00:03:23.100 --> 00:03:27.591
+Bạn có thể kiểm tra mức một chiều bằng Pintek ở áp vào chín vôn.
 
 49
-00:03:47.444 --> 00:03:50.550
-Trừ đi còn ba phẩy ba tám mi li ampe.
+00:03:27.591 --> 00:03:31.367
+Tắt nguồn mạch rồi kẹp mass ở chốt mass của bộ thí nghiệm.
 
 50
-00:03:53.580 --> 00:03:58.930
-Sang phần hai, giáo trình đặt nguồn vào bằng ngưỡng ổn định cộng ba vôn, tức tám vôn.
+00:03:31.367 --> 00:03:35.880
+Đặt đầu dò nhân một ở nút ra và chọn hiển thị kênh một.
 
 51
-00:03:58.930 --> 00:04:02.120
-Nhớ tắt nguồn trước mỗi lần thay điện trở tải.
+00:03:38.500 --> 00:03:40.555
+Gạt kênh một về GND.
 
 52
-00:04:02.120 --> 00:04:09.090
-Mình thử lần lượt mười ki lô ôm, bốn phẩy bảy ki lô ôm, một ki lô ôm rồi một trăm ôm.
+00:03:40.555 --> 00:03:44.078
+Vặn núm vị trí đưa vạch không xuống hai ô dưới tâm.
 
 53
-00:04:11.700 --> 00:04:13.851
-Xem bảng mô phỏng tại tám vôn.
+00:03:44.078 --> 00:03:47.014
+Để núm tinh chỉnh ở vị trí chuẩn, đẩy vào.
 
 54
-00:04:13.851 --> 00:04:19.825
-Tải mười và bốn phẩy bảy ki lô ôm giữ áp ra bốn phẩy hai và bốn phẩy mười chín vôn.
+00:03:47.014 --> 00:03:51.090
+Chọn hai vôn mỗi ô, bật nguồn mạch rồi gạt sang DC.
 
 55
-00:04:19.825 --> 00:04:23.308
-Xuống một ki lô ôm, áp tụt còn ba phẩy chín chín.
+00:03:53.700 --> 00:03:56.381
+Vệt nằm ngang vì áp ra là một chiều.
 
 56
-00:04:23.308 --> 00:04:27.340
-Tới một trăm ôm, áp rơi còn không phẩy bảy hai bảy vôn.
+00:03:56.381 --> 00:03:59.916
+Từ mốc không đến vệt sáng khoảng hai phẩy ba lăm ô.
 
 57
-00:04:30.340 --> 00:04:35.630
-Khi còn ổn áp, tổng dòng qua một ki lô ôm giữ quanh ba phẩy tám mi li ampe.
+00:03:59.916 --> 00:04:03.373
+Nhân hai vôn mỗi ô, ra khoảng bốn phẩy bảy vôn.
 
 58
-00:04:35.630 --> 00:04:40.234
-Tải nhỏ hơn hút nhiều dòng hơn, nên Zener tự giảm dòng đúng phần đó.
+00:04:03.373 --> 00:04:06.770
+Đối chiếu với đồng hồ rồi ghi số bạn đo được.
 
 59
-00:04:40.234 --> 00:04:45.680
-Xuống một ki lô ôm, dòng Zener chỉ còn vài chục mi crô ampe, sắp cạn.
+00:04:09.580 --> 00:04:16.078
+Ở chín vôn, lấy áp vào trừ áp ra rồi chia một ki lô ôm, được bốn phẩy ba mi li ampe.
 
 60
-00:04:48.500 --> 00:04:53.884
-Với tải một trăm ôm, dòng Zener tụt về một na nô ampe, coi như ngắt hẳn.
+00:04:16.078 --> 00:04:22.162
+Dòng tải khoảng không phẩy bốn bảy mi li ampe, còn lại ba phẩy tám ba mi li ampe qua Zener.
 
 61
-00:04:53.884 --> 00:04:58.172
-Mạch thành cầu phân áp giữa một ki lô ôm và một trăm ôm.
+00:04:22.162 --> 00:04:25.200
+Lên mười hai vôn, chủ yếu dòng Zener tăng.
 
 62
-00:04:58.172 --> 00:05:04.360
-Tám nhân một trăm chia một nghìn một trăm, đúng không phẩy bảy hai bảy vôn, khớp mô phỏng.
+00:04:28.220 --> 00:04:31.239
+Đặt áp vào bằng ngưỡng ổn áp cộng ba vôn.
 
 63
-00:05:07.180 --> 00:05:09.200
-Tính giới hạn tải tại tám vôn.
+00:04:31.239 --> 00:04:34.682
+Nếu ngưỡng là sáu phẩy năm thì đặt chín phẩy năm vôn.
 
 64
-00:05:09.200 --> 00:05:14.941
-Để giữ bốn phẩy hai vôn, điện trở một ki lô ôm cấp tối đa ba phẩy tám mi li ampe.
+00:04:34.682 --> 00:04:38.787
+Thử mười, bốn phẩy bảy, một ki lô ôm rồi một trăm ôm.
 
 65
-00:05:14.941 --> 00:05:19.930
-Chia bốn phẩy hai cho ba phẩy tám mi li ampe, được một phẩy một ki lô ôm.
+00:04:38.787 --> 00:04:41.160
+Nhớ tắt nguồn mỗi lần đổi tải.
 
 66
-00:05:19.930 --> 00:05:22.130
-Nhỏ hơn mức đó sẽ tụt áp.
+00:04:43.780 --> 00:04:50.988
+Ở áp vào chín phẩy năm vôn, tải mười và bốn phẩy bảy ki lô ôm dự kiến giữ áp ra gần bốn phẩy bảy vôn.
 
 67
-00:05:25.140 --> 00:05:28.052
-Kiểm tra công suất để chắc linh kiện không nóng.
+00:04:50.988 --> 00:04:53.258
+Một ki lô ôm đã sát giới hạn.
 
 68
-00:05:28.052 --> 00:05:33.143
-Tại mười ba vôn, lấy bốn phẩy hai bảy nhân tám phẩy ba mi li ampe.
+00:04:53.258 --> 00:04:57.700
+Tải một trăm ôm làm áp ra tụt còn khoảng không phẩy tám sáu vôn.
 
 69
-00:05:33.143 --> 00:05:40.560
-Công suất trên Zener là ba mươi lăm phẩy bốn mi li oát, rất nhỏ so với một oát, kể cả khi tháo tải.
+00:05:00.740 --> 00:05:05.467
+Khi áp ra gần như giữ nguyên, dòng qua điện trở hạn dòng cũng ít đổi.
 
 70
-00:05:43.580 --> 00:05:46.885
-Điện trở hạn dòng cũng tỏa nhiệt khi gánh áp thừa.
+00:05:05.467 --> 00:05:10.674
+Giảm điện trở tải làm nhánh tải hút thêm dòng, nên nhánh Zener nhận ít đi.
 
 71
-00:05:46.885 --> 00:05:51.102
-Tại mười ba vôn, hiệu áp trên nó là tám phẩy bảy ba vôn.
+00:05:10.674 --> 00:05:14.970
+Nếu dòng Zener quá nhỏ để ghim áp, áp ra bắt đầu tụt.
 
 72
-00:05:51.102 --> 00:05:58.740
-Bình phương rồi chia một nghìn ôm, được bảy mươi sáu phẩy hai mi li oát, rất nhỏ so với một phần tư oát.
+00:05:17.780 --> 00:05:20.916
+Với tải một trăm ôm, Zener gần như ngắt.
 
 73
-00:06:01.740 --> 00:06:03.906
-Giáo trình có hai bảng cần điền.
+00:05:20.916 --> 00:05:25.130
+Mạch thành cầu phân áp giữa một ki lô ôm và một trăm ôm.
 
 74
-00:06:03.906 --> 00:06:09.939
-Bảng một quét nguồn từ ba đến mười ba vôn với tải mười ki lô ôm, ghi ngưỡng bạn chọn.
+00:05:25.130 --> 00:05:29.284
+Lấy chín phẩy năm nhân một trăm rồi chia một nghìn một trăm.
 
 75
-00:06:09.939 --> 00:06:12.672
-Bảng hai giữ tám vôn rồi đổi bốn tải.
+00:05:29.284 --> 00:05:32.100
+Kết quả khoảng không phẩy tám sáu vôn.
 
 76
-00:06:12.672 --> 00:06:16.880
-Bảng trên màn là mô phỏng, vào lớp bạn ghi số đo thật.
+00:05:34.900 --> 00:05:40.058
+Ở chín phẩy năm vôn, điện trở hạn dòng cấp khoảng bốn phẩy tám mi li ampe.
 
 77
-00:06:20.100 --> 00:06:26.274
-Nếu cấp tám vôn mà đồng hồ chỉ hiện khoảng không phẩy bảy vôn, đừng vội nghĩ Zener hỏng.
+00:05:40.058 --> 00:05:44.062
+Dành một mi li ampe cho Zener thì tải còn ba phẩy tám.
 
 78
-00:06:26.274 --> 00:06:32.279
-Có thể bạn đã cắm ngược, để vạch đen xuống mass nên Zener dẫn thuận như diode thường.
+00:05:44.062 --> 00:05:49.420
+Chia bốn phẩy bảy vôn cho dòng đó được khoảng một phẩy hai bốn ki lô ôm.
 
 79
-00:06:32.279 --> 00:06:36.160
-Tắt nguồn, xoay vạch đen lên nút ra rồi đo lại.
+00:05:52.420 --> 00:05:57.467
+Tại mốc mười hai vôn, Zener nhận khoảng sáu phẩy tám ba mi li ampe.
 
 80
-00:06:38.980 --> 00:06:40.558
-Nhớ ba lỗi hay gặp.
+00:05:57.467 --> 00:06:02.534
+Nhân với bốn phẩy bảy vôn, được khoảng ba mươi hai phẩy một mi li oát.
 
 81
-00:06:40.558 --> 00:06:44.975
-Một, cắm ngược Zener làm áp ra tụt còn khoảng không phẩy bảy vôn.
+00:06:02.534 --> 00:06:06.780
+Bạn đối chiếu kết quả với định mức của linh kiện đang dùng.
 
 82
-00:06:44.975 --> 00:06:49.807
-Hai, quên điện trở hạn dòng sẽ làm dòng tăng vọt và hỏng Zener ngay.
+00:06:09.780 --> 00:06:15.300
+Tại mười hai vôn, hiệu áp trên điện trở hạn dòng khoảng bảy phẩy ba vôn.
 
 83
-00:06:49.807 --> 00:06:54.700
-Ba, chọn tải nhỏ hơn giới hạn khiến Zener hết dòng và mất ổn áp.
+00:06:15.300 --> 00:06:20.380
+Bình phương rồi chia một nghìn ôm, được khoảng năm mươi ba phẩy ba mi li oát.
 
 84
-00:06:57.540 --> 00:06:59.656
-Bạn thử trả lời ba câu nhé.
+00:06:20.380 --> 00:06:24.120
+So kết quả với định mức của điện trở bạn dùng.
 
 85
-00:06:59.656 --> 00:07:02.623
-Đầu có vạch đen của Zener nối về đâu?
+00:06:27.140 --> 00:06:32.091
+Bảng chính có ba, năm, chín và mười hai vôn, với tải mười ki lô ôm.
 
 86
-00:07:02.623 --> 00:07:06.385
-Khi tăng áp vào trong vùng ổn áp, dòng nào tăng mạnh?
+00:06:32.091 --> 00:06:34.914
+Ghi áp vào và áp ra đo được rồi tính dòng.
 
 87
-00:07:06.385 --> 00:07:09.117
-Vì sao tải một trăm ôm làm mất ổn áp?
+00:06:34.914 --> 00:06:37.160
+Bảng đổi tải giữ áp vào cố định.
 
 88
-00:07:09.117 --> 00:07:13.670
+00:06:37.160 --> 00:06:41.400
+Mỗi tải ghi áp ra, rồi chia cho điện trở tải để tính dòng.
+
+89
+00:06:44.620 --> 00:06:51.030
+Nếu cấp chín vôn mà đồng hồ hiện khoảng không phẩy bảy vôn, hãy kiểm tra vạch trên thân Zener.
+
+90
+00:06:51.030 --> 00:06:53.384
+Vạch ở mass thì Zener dẫn thuận.
+
+91
+00:06:53.384 --> 00:06:57.770
+Tắt nguồn, xoay vạch lên nút ra, bật nguồn rồi đo lại.
+
+92
+00:07:00.580 --> 00:07:02.179
+Nhớ ba lỗi hay gặp.
+
+93
+00:07:02.179 --> 00:07:06.676
+Một, cắm ngược Zener làm áp ra tụt còn khoảng không phẩy bảy vôn.
+
+94
+00:07:06.676 --> 00:07:11.413
+Hai, quên điện trở hạn dòng có thể làm dòng tăng vọt và hỏng Zener.
+
+95
+00:07:11.413 --> 00:07:16.510
+Ba, chọn điện trở tải quá nhỏ khiến Zener thiếu dòng để giữ áp ra.
+
+96
+00:07:19.340 --> 00:07:21.456
+Bạn thử trả lời ba câu nhé.
+
+97
+00:07:21.456 --> 00:07:24.423
+Đầu có vạch đen của Zener nối về đâu?
+
+98
+00:07:24.423 --> 00:07:28.185
+Khi tăng áp vào trong vùng ổn áp, dòng nào tăng mạnh?
+
+99
+00:07:28.185 --> 00:07:30.917
+Vì sao tải một trăm ôm làm mất ổn áp?
+
+100
+00:07:30.917 --> 00:07:35.470
 Tập sau, mình thêm transistor nối tiếp để gánh được tải một trăm ôm.

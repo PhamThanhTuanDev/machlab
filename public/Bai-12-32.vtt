@@ -1,285 +1,409 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:04.352
-Hai tập trước, ta ghép Zener với transistor để giữ điện áp.
+00:00:00.460 --> 00:00:06.640
+Nếu cấp đúng năm vôn vào một con IC ổn áp năm vôn, bạn đo được bao nhiêu ở ngõ ra?
 
 2
-00:00:04.352 --> 00:00:08.164
-Hôm nay, tất cả nằm gọn trong một con IC ba chân.
+00:00:06.640 --> 00:00:13.080
+Mình sẽ thử bốn mức trên bảy tám không năm, đo tiếp mạch áp âm, rồi tự lắp bảy tám mười hai.
 
 3
-00:00:08.164 --> 00:00:13.560
-Mình đo bảy tám không năm, bảy chín không năm, rồi xem bảy tám mười hai.
-
-4
-00:00:15.380 --> 00:00:16.938
+00:00:14.900 --> 00:00:16.458
 Cách đọc tên rất dễ.
 
-5
-00:00:16.938 --> 00:00:20.282
+4
+00:00:16.458 --> 00:00:19.802
 Bảy tám là ra áp dương, bảy chín là ra áp âm.
 
-6
-00:00:20.282 --> 00:00:22.064
+5
+00:00:19.802 --> 00:00:21.584
 Hai số cuối là điện áp.
 
-7
-00:00:22.064 --> 00:00:24.457
+6
+00:00:21.584 --> 00:00:23.977
 Vậy bảy tám không năm ra cộng năm vôn.
 
-8
-00:00:24.457 --> 00:00:27.270
+7
+00:00:23.977 --> 00:00:26.790
 Bảy chín mười hai ra âm mười hai vôn.
 
-9
-00:00:29.500 --> 00:00:32.658
+8
+00:00:29.020 --> 00:00:32.178
 Quay mặt có chữ về phía mình, chân hướng xuống.
 
-10
-00:00:32.658 --> 00:00:38.778
+9
+00:00:32.178 --> 00:00:38.298
 Bảy tám không năm, từ trái sang phải: một là ngõ vào, hai là mass, ba là ngõ ra.
 
-11
-00:00:38.778 --> 00:00:41.760
+10
+00:00:38.298 --> 00:00:41.280
 Miếng kim loại phía sau nối chung với mass.
 
+11
+00:00:43.700 --> 00:00:45.506
+Bảy chín không năm khác hẳn.
+
 12
-00:00:44.180 --> 00:00:49.440
-Bảy chín không năm khác hẳn: một là mass, hai là ngõ vào, ba là ngõ ra.
+00:00:45.506 --> 00:00:49.000
+Một là mass, hai là ngõ vào, ba là ngõ ra.
 
 13
-00:00:49.440 --> 00:00:53.726
+00:00:49.000 --> 00:00:53.344
 Lưng kim loại nối với ngõ vào, mang áp âm, nên đừng để chạm mass.
 
 14
-00:00:53.726 --> 00:00:57.240
-Cắm theo thói quen của bảy tám không năm là hỏng.
+00:00:53.344 --> 00:00:56.460
+Bạn rà lại thứ tự chân trước khi cấp nguồn.
 
 15
-00:00:59.860 --> 00:01:01.923
+00:00:59.100 --> 00:01:01.163
 Nhìn hình mười hai gạch mười.
 
 16
-00:01:01.923 --> 00:01:05.998
+00:01:01.163 --> 00:01:05.238
 Nguồn vào chân một, chân hai xuống mass, ngõ ra ở chân ba.
 
 17
-00:01:05.998 --> 00:01:14.090
+00:01:05.238 --> 00:01:13.330
 Hai tụ một trăm lẻ bốn, tức không phẩy một mi crô pha ra, đặt sát chân để IC không bị dao động và chống nhiễu.
 
 18
-00:01:16.700 --> 00:01:21.427
-Tắt nguồn, lắp xong thì dùng thang thông mạch soát chân hai đã nối mass chưa.
+00:01:15.940 --> 00:01:21.189
+Trên đồng hồ của lớp, cắm dây đen vào cổng COM và dây đỏ vào cổng vôn ôm.
 
 19
-00:01:21.427 --> 00:01:25.564
-Nếu chân mass hở, ngõ ra có thể vọt lên gần bằng ngõ vào.
+00:01:21.189 --> 00:01:24.854
+Xoay qua nấc vôn xoay chiều để tới nấc vôn một chiều.
 
 20
-00:01:25.564 --> 00:01:29.960
-Sau đó que đen ở mass, que đỏ đo ngõ vào rồi ngõ ra.
+00:01:24.854 --> 00:01:26.580
+Máy tự chọn dải đo.
 
 21
-00:01:32.580 --> 00:01:35.737
-Giữ tải mười ki lô ôm, tăng ngõ vào theo bảng.
+00:01:26.580 --> 00:01:30.760
+Bạn giữ nguyên chế độ tự động và nhìn đơn vị trên màn hình.
 
 22
-00:01:35.737 --> 00:01:38.606
-Ở hai và ba vôn, ngõ ra gần bằng không.
+00:01:32.980 --> 00:01:36.891
+Tắt nguồn, xả tụ rồi rà xem chân hai đã nối mass chưa.
 
 23
-00:01:38.606 --> 00:01:40.755
-Ở sáu vôn, được bốn phẩy sáu.
+00:01:36.891 --> 00:01:41.364
+Đưa núm nguồn dương về nhỏ nhất rồi bật nguồn thấp áp của bộ thí nghiệm.
 
 24
-00:01:40.755 --> 00:01:43.504
-Từ bảy vôn trở lên, ngõ ra đúng năm vôn.
+00:01:41.364 --> 00:01:45.274
+Giữ đen ở mass, chạm đỏ vào ngõ vào và chỉnh nguồn.
 
 25
-00:01:43.504 --> 00:01:46.040
-Vậy ngõ vào tối thiểu là bảy vôn.
+00:01:45.274 --> 00:01:47.680
+Sau đó chuyển đỏ sang ngõ ra.
 
 26
-00:01:49.060 --> 00:01:53.152
-Bên trong IC cũng có một transistor nối tiếp như tập ba mươi.
+00:01:50.300 --> 00:01:52.019
+Giữ tải mười ki lô ôm.
 
 27
-00:01:53.152 --> 00:01:57.420
-Nó cần khoảng hai vôn giữa ngõ vào và ngõ ra để làm việc.
+00:01:52.019 --> 00:01:55.676
+Bạn chỉnh ngõ vào lần lượt năm, sáu, bảy và chín vôn.
 
 28
-00:01:57.420 --> 00:02:01.296
-Người ta gọi là áp rơi tối thiểu, tiếng Anh là dropout.
+00:01:55.676 --> 00:01:58.214
+Mỗi lần đọc cả ngõ vào lẫn ngõ ra.
 
 29
-00:02:01.296 --> 00:02:03.870
-Vậy năm cộng hai bằng bảy vôn.
+00:01:58.214 --> 00:02:01.778
+Trong mô phỏng, hai mức đầu chưa đủ năm vôn ở ngõ ra.
 
 30
-00:02:06.700 --> 00:02:09.700
-Giữ ngõ vào tám vôn, tức bảy cộng một, rồi thay tải.
+00:02:01.778 --> 00:02:04.310
+Hai mức sau đều giữ được năm vôn.
 
 31
-00:02:09.700 --> 00:02:15.113
-Cả bốn mức, từ mười ki lô ôm đến một trăm ôm, ngõ ra đều năm vôn.
+00:02:07.340 --> 00:02:11.432
+Bên trong IC cũng có một transistor nối tiếp như tập ba mươi.
 
 32
-00:02:15.113 --> 00:02:19.000
-Dòng tải đi từ không phẩy năm lên năm mươi mi li ampe.
+00:02:11.432 --> 00:02:15.700
+Nó cần khoảng hai vôn giữa ngõ vào và ngõ ra để làm việc.
 
 33
-00:02:21.820 --> 00:02:23.896
-Tính tay cho tải một trăm ôm.
+00:02:15.700 --> 00:02:19.576
+Người ta gọi là áp rơi tối thiểu, tiếng Anh là dropout.
 
 34
-00:02:23.896 --> 00:02:27.355
-Năm vôn chia một trăm ôm bằng năm mươi mi li ampe.
+00:02:19.576 --> 00:02:22.150
+Vậy năm cộng hai bằng bảy vôn.
 
 35
-00:02:27.355 --> 00:02:33.090
-IC gánh ba vôn dư, nhân năm mươi mi li ampe, tỏa một trăm năm mươi mi li oát.
+00:02:24.980 --> 00:02:26.836
+Giữ ngõ vào khoảng tám vôn.
 
 36
-00:02:33.090 --> 00:02:35.130
-Mức này chưa cần tản nhiệt.
+00:02:26.836 --> 00:02:33.119
+Đo ngõ ra với tải mười ki lô ôm, bốn phẩy bảy ki lô ôm, một ki lô ôm rồi một trăm ôm.
 
 37
-00:02:37.940 --> 00:02:45.408
-Nhưng nếu ngõ vào mười hai vôn và tải lấy nửa ampe, nhiệt tỏa là bảy nhân không phẩy năm, bằng ba phẩy năm oát.
+00:02:33.119 --> 00:02:35.341
+Tắt nguồn và xả tụ mỗi lần thay.
 
 38
-00:02:45.408 --> 00:02:47.262
-Lúc này phải gắn tản nhiệt.
+00:02:35.341 --> 00:02:37.985
+Trong mô phỏng, cả bốn đều cho năm vôn.
 
 39
-00:02:47.262 --> 00:02:52.110
-Áp dư càng lớn, IC càng nóng, nên đừng cấp ngõ vào quá cao.
+00:02:37.985 --> 00:02:40.790
+Dòng tải mình tính từ điện áp đo được.
 
 40
-00:02:54.940 --> 00:02:58.257
-Bây giờ sang áp âm, hình mười hai gạch mười một.
+00:02:43.620 --> 00:02:45.684
+Tính tay cho tải một trăm ôm.
 
 41
-00:02:58.257 --> 00:03:01.535
-Cực dương của nguồn nối mass, cực âm vào chân hai.
+00:02:45.684 --> 00:02:49.383
+Năm vôn chia một trăm ôm bằng năm mươi mi li ampe.
 
 42
-00:03:01.535 --> 00:03:03.933
-Ngõ ra âm năm vôn so với mass.
+00:02:49.383 --> 00:02:55.416
+IC gánh ba vôn dư, nhân năm mươi mi li ampe, tỏa khoảng một trăm năm mươi mi li oát.
 
 43
-00:03:03.933 --> 00:03:07.790
-Dòng tải đi từ mass lên ngõ ra, ngược với mạch trước.
+00:02:55.416 --> 00:03:00.690
+Điện trở tải tỏa một phần tư oát, nên đo nhanh với loại một phần tư oát.
 
 44
-00:03:10.620 --> 00:03:13.900
-Que đen vẫn đặt ở mass, que đỏ ở ngõ ra.
+00:03:03.700 --> 00:03:11.168
+Nhưng nếu ngõ vào mười hai vôn và tải lấy nửa ampe, nhiệt tỏa là bảy nhân không phẩy năm, bằng ba phẩy năm oát.
 
 45
-00:03:13.900 --> 00:03:17.478
-Đồng hồ hiện dấu trừ, đó là đúng chứ không phải lỗi.
+00:03:11.168 --> 00:03:13.022
+Lúc này phải gắn tản nhiệt.
 
 46
-00:03:17.478 --> 00:03:22.210
-Nếu dùng đồng hồ kim, phải đổi hai que, vì kim không quay ngược được.
+00:03:13.022 --> 00:03:17.870
+Áp dư càng lớn, IC càng nóng, nên đừng cấp ngõ vào quá cao.
 
 47
-00:03:24.820 --> 00:03:27.542
-Quét ngõ vào từ âm hai đến âm chín vôn.
+00:03:20.700 --> 00:03:24.017
+Bây giờ sang áp âm, hình mười hai gạch mười một.
 
 48
-00:03:27.542 --> 00:03:33.428
-Ngõ ra chạy theo, nhỏ hơn hai vôn về độ lớn, rồi đứng ở âm năm vôn kể từ âm bảy.
+00:03:24.017 --> 00:03:27.295
+Cực dương của nguồn nối mass, cực âm vào chân hai.
 
 49
-00:03:33.428 --> 00:03:36.570
-Quy luật giống bảy tám không năm, chỉ đổi dấu.
+00:03:27.295 --> 00:03:29.693
+Ngõ ra âm năm vôn so với mass.
 
 50
-00:03:39.580 --> 00:03:41.918
-Thay tải ở ngõ vào âm tám vôn.
+00:03:29.693 --> 00:03:33.550
+Dòng tải đi từ mass lên ngõ ra, ngược với mạch trước.
 
 51
-00:03:41.918 --> 00:03:44.640
-Ngõ ra vẫn âm năm vôn ở cả bốn mức.
+00:03:36.380 --> 00:03:39.522
+Que đen vẫn đặt ở mass, que đỏ ở ngõ ra.
 
 52
-00:03:44.640 --> 00:03:51.530
-Độ lớn dòng tải giống hệt mạch dương: không phẩy năm, một phẩy không sáu, năm và năm mươi mi li ampe.
+00:03:39.522 --> 00:03:42.664
+Đồng hồ hiện dấu trừ vì ngõ ra thấp hơn mass.
 
 53
-00:03:54.140 --> 00:03:56.295
-Áp dụng cho bảy tám mười hai.
+00:03:42.664 --> 00:03:44.663
+Giữ thứ tự hai que như vậy.
 
 54
-00:03:56.295 --> 00:04:00.030
-Lấy mười hai cộng hai, ngõ vào phải từ mười bốn vôn.
+00:03:44.663 --> 00:03:50.350
+Khi cần chỉnh nguồn âm, chuyển que đỏ sang ngõ vào, rồi chuyển lại ngõ ra để ghi số.
 
 55
-00:04:00.030 --> 00:04:03.825
-Mô phỏng cấp mười sáu vôn, ngõ ra đúng mười hai vôn.
+00:03:52.980 --> 00:04:00.187
+Với bảy chín không năm, giữ tải mười ki lô ôm và chỉnh ngõ vào sang âm năm, âm sáu, âm bảy rồi âm chín vôn.
 
 56
-00:04:03.825 --> 00:04:07.640
-Cấp mười hai vôn vào thì không thể ra mười hai vôn.
+00:04:00.187 --> 00:04:03.019
+Mỗi lần chỉ đo hai điện áp, vào và ra.
 
 57
-00:04:10.260 --> 00:04:14.236
-Khi ngõ vào lấy từ cầu diode và tụ lọc, nó còn gợn.
+00:04:03.019 --> 00:04:07.100
+Ở hai mức cuối, mô phỏng cho ngõ ra đứng ở âm năm vôn.
 
 58
-00:04:14.236 --> 00:04:17.223
-Phải nhìn đáy gợn, không nhìn giá trị trung bình.
+00:04:10.100 --> 00:04:15.920
+Bộ thí nghiệm không có sẵn mạch bảy tám mười hai ở khối này, nên mình lắp trên testboard.
 
 59
-00:04:17.223 --> 00:04:22.630
-Đáy tụt dưới bảy vôn thì ngõ ra cũng bị khuyết theo, lúc đó cần tăng tụ.
+00:04:15.920 --> 00:04:20.200
+Nhìn mặt có chữ, thứ tự chân giống bảy tám không năm.
 
 60
-00:04:25.460 --> 00:04:31.818
-So với mạch rời, IC ít linh kiện, áp ra chính xác, lại có sẵn bảo vệ quá dòng và quá nhiệt.
+00:04:20.200 --> 00:04:22.720
+Cắm ba chân vào ba cột khác nhau.
 
 61
-00:04:31.818 --> 00:04:33.681
-Điểm yếu là áp ra cố định.
+00:04:22.720 --> 00:04:26.360
+Năm lỗ trong mỗi nhóm của một cột đã nối chung.
 
 62
-00:04:33.681 --> 00:04:37.280
-Muốn chỉnh được, tập sau ta dùng LM ba một bảy.
+00:04:28.980 --> 00:04:29.960
+Để nguồn tắt.
 
 63
-00:04:39.700 --> 00:04:40.900
-Ba lỗi hay gặp.
+00:04:29.960 --> 00:04:34.395
+Chọn một thanh dài làm đường nguồn dương và một thanh khác làm mass.
 
 64
-00:04:40.900 --> 00:04:45.194
-Ngõ ra thấp hơn năm vôn, đo lại ngõ vào có đủ bảy vôn không.
+00:04:34.395 --> 00:04:36.823
+Từ cột chân một, nối sang thanh dương.
 
 65
-00:04:45.194 --> 00:04:48.238
-Ngõ ra gần bằng ngõ vào, chân mass đang hở.
+00:04:36.823 --> 00:04:39.491
+Từ cột chân hai, nối sang thanh mass.
 
 66
-00:04:48.238 --> 00:04:52.620
-Ngõ ra bằng không mà IC nóng, tắt nguồn ngay và tìm chỗ chập.
+00:04:39.491 --> 00:04:44.210
+Chân ba là ngõ ra, bạn để trống để gắn tải ở bước sau.
 
 67
-00:04:55.420 --> 00:04:57.160
-Bạn thử trả lời ba câu.
+00:04:46.740 --> 00:04:50.203
+Nối một tụ một trăm lẻ bốn từ cột chân một về mass.
 
 68
-00:04:57.160 --> 00:05:01.800
-Chân hai của bảy tám không năm và bảy chín không năm khác nhau thế nào?
+00:04:50.203 --> 00:04:54.166
+Nối tụ còn lại và tải mười ki lô ôm từ cột chân ba về mass.
 
 69
-00:05:01.800 --> 00:05:05.230
-Ngõ vào sáu vôn thì bảy tám không năm có ổn áp không?
+00:04:54.166 --> 00:04:56.864
+Khi bật nguồn, giữ que đen ở thanh mass.
 
 70
-00:05:05.230 --> 00:05:07.680
-Vì sao phải xét đáy của gợn?
+00:04:56.864 --> 00:05:01.120
+Dùng que đỏ đọc ngõ vào ở chân một và ngõ ra ở chân ba.
 
 71
-00:05:07.680 --> 00:05:09.890
+00:05:03.740 --> 00:05:05.895
+Áp dụng cho bảy tám mười hai.
+
+72
+00:05:05.895 --> 00:05:09.630
+Lấy mười hai cộng hai, ngõ vào phải từ mười bốn vôn.
+
+73
+00:05:09.630 --> 00:05:13.425
+Mô phỏng cấp mười sáu vôn, ngõ ra đúng mười hai vôn.
+
+74
+00:05:13.425 --> 00:05:17.240
+Cấp mười hai vôn vào thì không thể ra mười hai vôn.
+
+75
+00:05:20.060 --> 00:05:22.707
+Nguồn sau cầu diode và tụ lọc còn gợn.
+
+76
+00:05:22.707 --> 00:05:26.395
+Để nhìn chỗ điện áp tụt, mình dùng máy hiện sóng của lớp.
+
+77
+00:05:26.395 --> 00:05:29.227
+Kẹp cả hai dây mass vào cùng mốc của mạch.
+
+78
+00:05:29.227 --> 00:05:34.010
+Đặt đầu dò kênh một ở ngõ vào và đầu dò kênh hai ở ngõ ra.
+
+79
+00:05:36.620 --> 00:05:38.233
+Đặt đầu dò ở một lần.
+
+80
+00:05:38.233 --> 00:05:44.685
+Gạt về GND và dùng núm vị trí để đưa hai vệt về cùng vạch không vôn, rồi trả về DC.
+
+81
+00:05:44.685 --> 00:05:47.373
+Chọn hai vôn mỗi ô dọc cho cả hai kênh.
+
+82
+00:05:47.373 --> 00:05:50.590
+Núm thời gian đặt hai mi li giây mỗi ô ngang.
+
+83
+00:05:53.220 --> 00:05:57.939
+Đếm từ vạch không vôn lên đáy của vệt trên, được khoảng ba phẩy một ô.
+
+84
+00:05:57.939 --> 00:06:02.838
+Nhân với hai vôn mỗi ô, ta có sáu phẩy hai vôn, thấp hơn bảy vôn.
+
+85
+00:06:02.838 --> 00:06:05.347
+Ở chỗ ấy vệt dưới bị khuyết theo.
+
+86
+00:06:05.347 --> 00:06:08.360
+Khi nguồn có gợn, bạn kiểm tra đáy trước.
+
+87
+00:06:11.380 --> 00:06:17.738
+So với mạch rời, IC ít linh kiện, áp ra chính xác, lại có sẵn bảo vệ quá dòng và quá nhiệt.
+
+88
+00:06:17.738 --> 00:06:19.601
+Điểm yếu là áp ra cố định.
+
+89
+00:06:19.601 --> 00:06:23.200
+Muốn chỉnh được, tập sau ta dùng LM ba một bảy.
+
+90
+00:06:25.620 --> 00:06:29.329
+Ngõ ra thấp, bạn đo lại ngõ vào xem đã đủ áp chưa.
+
+91
+00:06:29.329 --> 00:06:33.913
+Nếu số gần bằng ngõ vào, tắt nguồn rồi rà chân mass có bị hở không.
+
+92
+00:06:33.913 --> 00:06:37.317
+Nếu ngõ ra bằng không và IC nóng, tắt nguồn ngay.
+
+93
+00:06:37.317 --> 00:06:41.000
+Xả tụ rồi kiểm tra xem ngõ ra có bị chập không.
+
+94
+00:06:43.820 --> 00:06:49.069
+Trong báo cáo, ghi tên IC, tải đã dùng và từng cặp điện áp thật bạn đo.
+
+95
+00:06:49.069 --> 00:06:51.150
+Giữ cả dấu trừ cho mạch âm.
+
+96
+00:06:51.150 --> 00:06:54.901
+Đánh dấu mức đầu tiên mà ngõ ra giữ gần mức danh định.
+
+97
+00:06:54.901 --> 00:06:58.660
+Với bảng đổi tải của mạch dương, ghi dòng ở cột tính.
+
+98
+00:07:01.460 --> 00:07:03.200
+Bạn thử trả lời ba câu.
+
+99
+00:07:03.200 --> 00:07:07.840
+Chân hai của bảy tám không năm và bảy chín không năm khác nhau thế nào?
+
+100
+00:07:07.840 --> 00:07:11.270
+Ngõ vào sáu vôn thì bảy tám không năm có ổn áp không?
+
+101
+00:07:11.270 --> 00:07:13.720
+Vì sao phải xét đáy của gợn?
+
+102
+00:07:13.720 --> 00:07:15.930
 Hẹn gặp ở LM ba một bảy.
