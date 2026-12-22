@@ -1,0 +1,417 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:09.329
+Cầm tờ đề sáu trên tay, bạn sẽ lắp mạch tự động bật đèn khi trời tối bằng quang trở, hai transistor C một tám một năm và relay.
+
+2
+00:00:09.329 --> 00:00:15.732
+Tập này theo đúng bản lớp đã đổi, dùng nguồn điều khiển năm vôn và tải mười hai vôn thấp áp.
+
+3
+00:00:15.732 --> 00:00:19.070
+Mình đi cùng bạn từ đọc đề đến vấn đáp.
+
+4
+00:00:20.900 --> 00:00:26.387
+Đề gồm ba điểm vấn đáp về điện trở, nhất là quang trở, và bảy điểm thực hành.
+
+5
+00:00:26.387 --> 00:00:32.179
+Phần thực hành chấm một điểm sơ đồ, một điểm đo điện áp và năm điểm mạch hoạt động.
+
+6
+00:00:32.179 --> 00:00:38.840
+Với sáu mươi phút, bạn vẽ sơ đồ và tính nhanh trong mười phút đầu để dư giờ lắp và chỉnh.
+
+7
+00:00:41.460 --> 00:00:43.173
+Ta vẽ sơ đồ ba khối.
+
+8
+00:00:43.173 --> 00:00:48.448
+Khối một có R bốn một trăm ki lô ôm trên quang trở, cấp năm vôn, bỏ tụ C mười.
+
+9
+00:00:48.448 --> 00:00:52.111
+Khối hai gồm T một, T hai và hai trở mười ki lô ôm.
+
+10
+00:00:52.111 --> 00:00:57.040
+Khối ba là cuộn relay mười hai vôn, diode song song và đèn qua COM, NO.
+
+11
+00:00:59.660 --> 00:01:07.208
+Giáo trình cũ ghi nguồn mười hai vôn, biến trở mười ki lô ôm và có tụ C mười, nhưng trên lớp ta theo bản đổi.
+
+12
+00:01:07.208 --> 00:01:13.045
+Để lấy trọn một điểm sơ đồ, hãy ghi đủ giá trị và tên C một tám một năm.
+
+13
+00:01:13.045 --> 00:01:17.920
+Nhớ quay cực K của diode lên dương mười hai vôn và nối chung mass hai nguồn.
+
+14
+00:01:20.740 --> 00:01:28.204
+Cực E của T một nối thẳng vào cực B của T hai, nên dòng từ nút A xuống mass phải vượt hai mối B E nối tiếp.
+
+15
+00:01:28.204 --> 00:01:31.404
+Do đó ngưỡng bật là một phẩy bốn vôn.
+
+16
+00:01:31.404 --> 00:01:36.243
+Trời sáng, quang trở ba mươi ki lô ôm, cầu phân áp cho một phẩy mười lăm vôn.
+
+17
+00:01:36.243 --> 00:01:38.350
+Nhỏ hơn ngưỡng nên đèn tắt.
+
+18
+00:01:41.380 --> 00:01:45.382
+Khi che kín, quang trở tăng lên ba trăm ba mươi ki lô ôm.
+
+19
+00:01:45.382 --> 00:01:54.166
+Thay vào công thức cầu phân áp, ta được ba phẩy tám tư vôn, vượt xa ngưỡng một phẩy bốn vôn nên hai transistor dẫn và đèn bật.
+
+20
+00:01:54.166 --> 00:02:00.210
+Lưu ý khi đã nối transistor, hai mối B E ghim nút A còn khoảng một phẩy năm vôn.
+
+21
+00:02:03.420 --> 00:02:09.107
+Với cuộn relay bốn trăm ôm ở nguồn mười hai vôn, dòng hút khoảng ba mươi mi li ampe.
+
+22
+00:02:09.107 --> 00:02:15.153
+Mức này nhỏ hơn nhiều giới hạn một trăm năm mươi mi li ampe của C một tám một năm.
+
+23
+00:02:15.153 --> 00:02:20.740
+Qua hai tầng, T một chỉ lấy ba mi crô ampe nên không làm lệch cầu phân áp.
+
+24
+00:02:23.940 --> 00:02:29.751
+Bạn nhận quang trở, hai transistor C một tám một năm và diode bảo vệ ở khối mười hai.
+
+25
+00:02:29.751 --> 00:02:34.924
+Chọn thêm một trở một trăm ki lô ôm và hai trở mười ki lô ôm.
+
+26
+00:02:34.924 --> 00:02:37.422
+Khối relay mười hai vôn nằm giữa bộ thí nghiệm.
+
+27
+00:02:37.422 --> 00:02:41.020
+Nhìn mặt chữ, ba chân transistor là E, C, B.
+
+28
+00:02:43.420 --> 00:02:48.067
+Tắt nguồn, cắm đen COM, đỏ V ôm rồi xoay D E hai bốn một về nấc ôm.
+
+29
+00:02:48.067 --> 00:02:51.536
+Không chạm tay cả hai que khi đo trở lớn.
+
+30
+00:02:51.536 --> 00:02:55.538
+Mô phỏng đo R bốn chín mươi chín phẩy sáu ki lô ôm, đạt chuẩn.
+
+31
+00:02:55.538 --> 00:03:01.270
+Quang trở lúc sáng ba mươi phẩy hai ki lô ôm, che kín lên ba trăm hai tám ki lô ôm.
+
+32
+00:03:03.900 --> 00:03:10.540
+Tiếp theo, đo cuộn dây relay ở nấc ôm, mô phỏng hiện ba trăm chín tám ôm để chắc cuộn không đứt.
+
+33
+00:03:10.540 --> 00:03:13.800
+Sau đó bấm nút vàng SELECT hai lần sang thông mạch.
+
+34
+00:03:13.800 --> 00:03:17.400
+Khi relay nghỉ, COM với NC thông nhau và kêu bíp.
+
+35
+00:03:17.400 --> 00:03:22.160
+COM với NO hiện OL là hở, đúng cặp để mắc mạch đèn.
+
+36
+00:03:24.780 --> 00:03:28.827
+Bấm nút vàng SELECT một lần ở nấc ôm để vào chế độ diode.
+
+37
+00:03:28.827 --> 00:03:37.500
+Với C một tám một năm, đặt que đỏ chân B, chạm đen sang E và C đều quanh không phẩy bảy vôn, đảo que hiện OL là tốt.
+
+38
+00:03:37.500 --> 00:03:44.120
+Thử luôn diode bảo vệ, chiều thuận hiện không phẩy năm tám lăm vôn, ghi nhớ đầu có vạch là cực K.
+
+39
+00:03:46.940 --> 00:03:49.393
+Tắt nguồn rồi lắp tầng điều khiển năm vôn.
+
+40
+00:03:49.393 --> 00:03:52.907
+Dây một nối năm vôn qua R bốn và quang trở xuống mass.
+
+41
+00:03:52.907 --> 00:03:55.050
+Dây hai nối nút A vào B một.
+
+42
+00:03:55.050 --> 00:03:58.023
+Dây ba nối năm vôn qua R hai vào C một.
+
+43
+00:03:58.023 --> 00:04:01.538
+Dây bốn nối E một với B hai và R một về mass.
+
+44
+00:04:01.538 --> 00:04:03.690
+Dây năm đưa E hai xuống mass.
+
+45
+00:04:06.300 --> 00:04:09.100
+Tiếp theo lắp tầng relay khi nguồn vẫn tắt.
+
+46
+00:04:09.100 --> 00:04:14.008
+Nối dương mười hai vôn qua cuộn dây về C hai và nối chung mass hai nguồn.
+
+47
+00:04:14.008 --> 00:04:18.743
+Gắn diode song song cuộn dây, vạch K quay lên dương mười hai vôn.
+
+48
+00:04:18.743 --> 00:04:23.980
+Cuối cùng nối đèn thấp áp mười hai vôn qua tiếp điểm COM và NO.
+
+49
+00:04:26.580 --> 00:04:28.828
+Trước khi bật nguồn, rà bốn điểm.
+
+50
+00:04:28.828 --> 00:04:32.947
+Một, đường dương không chạm mass, nhưng mass hai nguồn đã nối chung.
+
+51
+00:04:32.947 --> 00:04:37.483
+Hai, vạch K diode quay lên dương mười hai vôn, kẻo hỏng T hai.
+
+52
+00:04:37.483 --> 00:04:40.905
+Ba, tải dùng đèn thấp áp hoặc LED mười hai vôn.
+
+53
+00:04:40.905 --> 00:04:44.030
+Bốn, đồng hồ cắm đúng COM và V ôm.
+
+54
+00:04:46.660 --> 00:04:52.211
+Mạch chỉ đổi mức tĩnh nên đo bằng D E hai bốn một, không cần máy hiện sóng.
+
+55
+00:04:52.211 --> 00:04:55.170
+Xoay núm sang vôn một chiều, máy tự chọn thang.
+
+56
+00:04:55.170 --> 00:04:58.209
+Kiểm tra cầu phân áp trước khi nối T một.
+
+57
+00:04:58.209 --> 00:05:03.940
+Mô phỏng lúc sáng một phẩy mười lăm vôn, che kín ba phẩy tám hai vôn là đạt.
+
+58
+00:05:06.540 --> 00:05:10.287
+Trước khi ghép kín cả mạch, hãy thử riêng relay và đèn.
+
+59
+00:05:10.287 --> 00:05:16.345
+Cấp thẳng mười hai vôn vào hai chân cuộn dây, bạn phải nghe tiếng tách rõ khi tiếp điểm hút.
+
+60
+00:05:16.345 --> 00:05:22.863
+Kế tiếp, thử bóng đèn mười hai vôn hoặc LED kèm trở một ki lô ôm với nguồn thấp áp.
+
+61
+00:05:22.863 --> 00:05:25.320
+Cả hai chạy tốt mới nối lại.
+
+62
+00:05:27.940 --> 00:05:31.739
+Ghép đủ ba khối rồi cấp nguồn năm vôn và mười hai vôn.
+
+63
+00:05:31.739 --> 00:05:38.363
+Lúc có ánh sáng phòng, đặt que đen ở mass, chạm đỏ vào nút A, mô phỏng đọc một phẩy mười hai vôn.
+
+64
+00:05:38.363 --> 00:05:41.343
+Mức này dưới ngưỡng nên T hai ngưng dẫn.
+
+65
+00:05:41.343 --> 00:05:47.080
+Chuyển đỏ sang cực C hai thấy mười hai vôn, cuộn relay không có áp, đèn tắt.
+
+66
+00:05:49.700 --> 00:05:55.616
+Bây giờ lấy tay che kín quang trở, nghe tiếng tách là relay đã hút và đèn bật sáng.
+
+67
+00:05:55.616 --> 00:06:03.615
+Đo nút A lúc này, mô phỏng hiện một phẩy bốn tám vôn chứ không phải ba phẩy tám tư vôn, vì hai mối B E đã ghim lại.
+
+68
+00:06:03.615 --> 00:06:07.960
+Chuyển sang C hai, áp tụt còn một trăm tám mươi mi li vôn.
+
+69
+00:06:10.780 --> 00:06:13.285
+Chú ý que đen khi đo từng mối nối.
+
+70
+00:06:13.285 --> 00:06:19.532
+Đo V B E một phải đặt đen tại E một, không ở mass, mô phỏng ra không phẩy bảy hai vôn.
+
+71
+00:06:19.532 --> 00:06:24.751
+Đưa đen về mass đo V B E hai được không phẩy bảy sáu vôn, cộng lại đúng V A.
+
+72
+00:06:24.751 --> 00:06:27.750
+Cuộn relay đo được mười một phẩy tám hai vôn.
+
+73
+00:06:30.780 --> 00:06:36.707
+Với một trăm ki lô ôm, lúc sáng chỉ cách ngưỡng không phẩy hai lăm vôn nên dễ bật nhầm.
+
+74
+00:06:36.707 --> 00:06:42.335
+Lấy trung bình nhân của ba mươi và ba trăm ba mươi, được chín chín phẩy năm ki lô ôm.
+
+75
+00:06:42.335 --> 00:06:50.600
+Tính ra R bốn hai trăm năm sáu ki lô ôm, chọn hai trăm hai mươi ki lô ôm để sáng còn không phẩy sáu vôn.
+
+76
+00:06:53.820 --> 00:06:57.879
+Nếu đèn sáng suốt, hãy tăng R bốn hoặc xoay biến trở lên.
+
+77
+00:06:57.879 --> 00:07:02.522
+Đèn không bao giờ sáng thì giảm R bốn hoặc kiểm nguồn mười hai vôn.
+
+78
+00:07:02.522 --> 00:07:10.156
+Relay kêu lạch cạch ở ngưỡng là do ánh đèn rọi ngược vào quang trở, cần xoay đèn đi hoặc thêm tụ C mười.
+
+79
+00:07:10.156 --> 00:07:13.750
+Với điện trở, sai số dưới năm phần trăm là đạt.
+
+80
+00:07:16.780 --> 00:07:20.292
+Mẫu bảng nộp bài đề sáu gồm hai trạng thái sáng và tối.
+
+81
+00:07:20.292 --> 00:07:22.343
+Bạn kiểm nhanh bằng hai tổng áp.
+
+82
+00:07:22.343 --> 00:07:26.066
+Một là V B E một cộng V B E hai bằng V A.
+
+83
+00:07:26.066 --> 00:07:29.748
+Hai là V C E hai cộng áp cuộn relay bằng mười hai vôn.
+
+84
+00:07:29.748 --> 00:07:33.250
+Số trên màn là mô phỏng, vào lớp bạn ghi số thật.
+
+85
+00:07:36.460 --> 00:07:40.669
+Mạch không chạy, đừng tháo tung dây mà nghe tiếng tách của relay trước.
+
+86
+00:07:40.669 --> 00:07:50.029
+Che tối không nghe tách thì đo V A xem có lên gần một phẩy năm vôn không, rồi đo V C E hai, nguồn mười hai vôn và chiều diode.
+
+87
+00:07:50.029 --> 00:07:55.360
+Nghe tách rõ mà đèn vẫn tắt thì kiểm tra cặp COM, NO và nguồn đèn.
+
+88
+00:07:58.180 --> 00:08:00.686
+Vấn đáp đề sáu tập trung vào điện trở.
+
+89
+00:08:00.686 --> 00:08:07.223
+Với bốn vòng màu, hai vòng đầu là chữ số, vòng ba là số mũ của mười, vòng bốn là sai số.
+
+90
+00:08:07.223 --> 00:08:10.864
+Công suất bằng I bình nhân R, chọn định mức gấp đôi.
+
+91
+00:08:10.864 --> 00:08:15.360
+Khi đo nhớ tắt nguồn, tháo một đầu và không chạm tay cả hai que.
+
+92
+00:08:18.380 --> 00:08:21.518
+Câu hai, quang trở đổi thế nào theo ánh sáng?
+
+93
+00:08:21.518 --> 00:08:26.950
+Trời sáng điện trở giảm còn vài ki lô ôm, trời tối tăng lên hàng trăm ki lô ôm.
+
+94
+00:08:26.950 --> 00:08:34.233
+Nhiệt điện trở N T C thì nóng giảm trở, còn biến trở luôn có tổng hai nhánh bằng trị danh định.
+
+95
+00:08:34.233 --> 00:08:38.690
+Muốn đèn bật khi trời sáng, chỉ cần đổi chỗ quang trở và R bốn.
+
+96
+00:08:41.700 --> 00:08:44.087
+Câu ba, hỏi ngay trên mạch vừa lắp.
+
+97
+00:08:44.087 --> 00:08:48.682
+T một là tầng đệm lấy dòng cực nhỏ để không lệch cầu phân áp.
+
+98
+00:08:48.682 --> 00:08:52.698
+T hai là khóa đóng cắt cuộn relay, cả hai chạy chế độ ngắt dẫn.
+
+99
+00:08:52.698 --> 00:09:00.160
+Khi T hai ngắt, cuộn dây sinh xung ngược rất cao, nên diode mắc song song để dập xung bảo vệ T hai.
+
+100
+00:09:03.180 --> 00:09:05.895
+Trước khi thi, bạn tự trả lời ba câu.
+
+101
+00:09:05.895 --> 00:09:11.721
+Một, vì sao lúc tối đo V A chỉ khoảng một phẩy năm vôn dù tính ba phẩy tám tư?
+
+102
+00:09:11.721 --> 00:09:14.912
+Hai, diode song song cuộn relay quay cực K về đâu?
+
+103
+00:09:14.912 --> 00:09:17.615
+Ba, muốn trời sáng bật đèn thì đổi chỗ gì?
+
+104
+00:09:17.615 --> 00:09:20.450
+Đáp gọn là bạn sẵn sàng cho đề sáu.
