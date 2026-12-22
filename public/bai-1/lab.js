@@ -19,7 +19,7 @@ function displayBand(a){
  const n=a.ids.length,xpos=n===4?[154,217,280,409]:[148,204,260,316,418]
  return svg(560,155,'<defs><linearGradient id="resbody" x2="0" y2="1"><stop stop-color="#9b7d59"/><stop offset=".25" stop-color="#fff0c5"/><stop offset=".65" stop-color="#efcd92"/><stop offset="1" stop-color="#ae895f"/></linearGradient><linearGradient id="shine" x2="0" y2="1"><stop stop-color="#080e16" stop-opacity=".28"/><stop offset=".22" stop-color="white" stop-opacity=".24"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#080e16" stop-opacity=".3"/></linearGradient><clipPath id="bodymask"><path d="M98 67 Q98 20 130 20H165 Q194 29 217 29H330 Q363 29 393 20 H430 Q462 20 462 67T430 114 H393 Q364 105 330 105 H217 Q194 105 165 114 H130 Q98 114 98 67Z"/></clipPath></defs>'+line(20,67,540,67,'#91a1ab',8)+'<g clip-path="url(#bodymask)"><rect x="98" y="20" width="364" height="94" fill="url(#resbody)"/>'+a.ids.map((k,j)=>'<rect x="'+(xpos[j]-10)+'" y="19" width="20" height="96" fill="'+palette[k]+'"/>').join('')+'<rect x="98" y="20" width="364" height="94" fill="url(#shine)"/></g>'+a.ids.map((k,j)=>textSVG(xpos[j],143,j===n-1?'±'+fmt(a.t)+'%':j===n-2?'×'+fmt(a.k):k)).join(''),a.ids.map(v=>colorWords[v]).join(' · '))
 }
-Object.assign(sim,{kitA:'0',kitB:'0',kitRange:'2',mauA:'0',mauB:'0',mauRange:'200',bn:'4',b0:'1',b1:'0',b2:'4',b3:'10',b4:'1',vrA:'1',vrB:'3',vrRange:'20',vrR:'9,8',pos:'25',wy:'',wv:'1',wx:'',wt:'0,2',wave:'square',divU:'12',divr:'100',divs:'100',divd:'10',diva:'200'})
+Object.assign(sim,{kitA:'0',kitB:'0',mauA:'0',mauB:'0',bn:'4',b0:'1',b1:'0',b2:'4',b3:'10',b4:'1',vrA:'1',vrB:'3',vrR:'9,8',pos:'25',wy:'',wv:'1',wx:'',wt:'0,2',wave:'square',divU:'12',divr:'100',divs:'100',divd:'10',diva:'200'})
 function setBands(d,p,n){
  const values=n===4?[1,0,4,10]:[2,2,0,1,1]
  d[p+'n']=String(n);values.forEach((v,i)=>d[p+i]=String(v))
@@ -36,7 +36,7 @@ function labPage(id){
 }
 function panel(title,body,icon='lab'){return box('<h2>'+ic(icon,21)+title+'</h2>',body,'panel')}
 const modeText={
- kit:['Đặt que lên bo thực hành','R301 ghi 1 kΩ. Đen vào COM, đỏ vào VΩ. Chọn thang Ω. Mỗi cụm 2 × 2 là một điểm điện, hãy thử cả trường hợp đặt hai que cùng cụm.'],
+ kit:['Đặt que lên bo thực hành','R301 ghi 1 kΩ. Đen vào COM, đỏ vào VΩ, vặn núm sang Ω. Mỗi cụm 2 × 2 là một điểm điện, hãy thử cả trường hợp đặt hai que cùng cụm.'],
  mau:['Đọc các vòng từ trái sang phải','Ghép hai hoặc ba chữ số đầu. Vòng áp cuối là hệ số nhân, vòng cuối là dung sai. Khi khó xác định chiều, đo lại để đối chiếu.'],
  vr:['Biến trở ba chân','Giữ thân cố định. Đo hai biên trước, rồi thử hai cặp có chân 2. Kéo núm chậm và quan sát số thay đổi.'],
  osc:['Sóng trên lưới 10 × 8 ô','Đầu dò CH1 vào CAL, kẹp mốc vào GND dành cho CAL trên cùng máy. GND để lấy đường 0, sau đó chuyển chế độ theo bài. Đếm số ô dọc đỉnh–đỉnh và số ô ngang mỗi chu kỳ.'],
@@ -51,17 +51,16 @@ function leads(k){
  const ar=pr.map((x,j)=>[j,x])
  return '<div class="fields probes">'+selectField(sim,k+'A','Que đen · COM',ar)+selectField(sim,k+'B','Que đỏ · VΩ',ar)+'</div>'+pairButtons(k)
 }
-function dial(k){
- return '<section class="device"><div class="row"><strong>Đồng hồ số</strong><label>Thang <select aria-label="Thang đo" data-k="'+k+'Range">'+opt([['2','2 kΩ'],['20','20 kΩ'],['200','200 kΩ'],['2000','2 MΩ'],['auto','Tự động']],sim[k+'Range'])+'</select></label></div><div class="lcd" aria-live="polite" id="lcd"></div><p id="tip"></p></section>'
+function dial(){
+ return '<div id="dmmHost"></div>'
 }
 function dialUpdate(k,ohm){
- const a=+sim[k+'A'],b=+sim[k+'B'],open=!a||!b,range=sim[k+'Range'],v=a===b?0:ohm
- const scale=range==='auto'?([2,20,200,2000].find(r=>v<r*1000)??Infinity):+range
- const div=scale>=2000?1e6:1000,prec=scale===20?2:scale===200?1:3
- const over=scale!==Infinity&&+(v/div).toFixed(prec)>=scale*1000/div
- const value=open||over?'OL':scale===Infinity?fmt(v/1e6): (v/div).toFixed(prec)
- $('#lcd').innerHTML=value+'<span>'+(div===1000?'kΩ':'MΩ')+'</span>'
- $('#tip').textContent=open?'Hở que. Đặt mỗi que vào một điểm.':over?'Quá thang. Nhấc que và chọn thang lớn hơn.':a===b?'Hai que cùng một điểm điện. Hãy đổi một que.':k==='vr'?('Cặp '+Math.min(a,b)+'–'+Math.max(a,b)+(a+b===4?' · Toàn dải gần như không đổi.':' · Thử xoay núm.')):'Đã tiếp xúc cả hai chân. Đọc số kèm đơn vị.'
+ const a=+sim[k+'A'],b=+sim[k+'B'],open=!a||!b||ohm==null,v=a===b?0:ohm
+ MLDmm.mount($('#dmmHost'),{need:'ohm',onchange:labUpdate}).feed({r:v},!open)
+ const wrong=MLDmm.problem('ohm'),r=MLDmm.reading()
+ MLDmm.guide(wrong||(open?'Hở que. Đặt mỗi que vào một điểm.':a===b?'Hai que cùng một điểm điện. Hãy đổi một que.':k==='vr'?('Cặp '+Math.min(a,b)+'–'+Math.max(a,b)+(a+b===4?' · Toàn dải gần như không đổi.':' · Thử xoay núm.')):'Đã tiếp xúc cả hai chân. Đọc số kèm đơn vị.'))
+ // Chỉ ghi được khi máy đặt đúng và hai que ở hai điểm khác nhau.
+ return !open&&!wrong&&a!==b&&!r.ol?r:null
 }
 function drawLab(){
  if(stationRows.some(row=>row[0]===simID))return stationLab(simID)
@@ -70,23 +69,23 @@ function drawLab(){
  let left='',right='',after=''
  const sub='<p class="hint">'+hint+'</p>'
  if(k==='kit'){
-  left='<div class="kit"><img id="board" alt="Hai đầu đo của R301 trên bộ thực hành"><button aria-label="Đặt que vào cụm trên" data-terminal="1"></button><button aria-label="Đặt que vào cụm dưới" data-terminal="2"></button></div>'+sub+leads(k)
-  right=dial(k)+'<div id="result"></div>'
+  left='<div class="kit"><img id="board" alt="Hai đầu đo của R301 trên bộ thực hành"><button aria-label="Đặt que vào cụm trên" data-terminal="1"></button><button aria-label="Đặt que vào cụm dưới" data-terminal="2"></button></div>'+sub+leads(k)+'<div id="result"></div>'
+  right=dial()
  }else if(k==='mau'){
-  left='<div class="actions">'+[4,5].map(n=>'<button data-count="'+n+'" class="btn '+(sim.bn==n?'primary':'')+'">'+n+' vòng</button>').join('')+'</div><div id="bandDrawing"></div>'+bandsUI(+sim.bn,'b',sim)+sub+'<div id="bandValue"></div>'
-  right=dial(k)+leads(k)+'<div id="result"></div>'
+  left='<div class="actions">'+[4,5].map(n=>'<button data-count="'+n+'" class="btn '+(sim.bn==n?'primary':'')+'">'+n+' vòng</button>').join('')+'</div><div id="bandDrawing"></div>'+bandsUI(+sim.bn,'b',sim)+sub+'<div id="bandValue"></div>'+leads(k)+'<div id="result"></div>'
+  right=dial()
  }else if(k==='vr'){
-  left='<div class="pot"><img id="knob" alt="Núm biến trở"><img id="pins" alt="Các đầu que trên chân 1, 2, 3"></div><label class="knoblabel">Vị trí con chạy <b id="percent"></b><input type="range" aria-label="Góc xoay" data-k="pos" min="0" max="100" value="'+sim.pos+'"></label>'+sub+leads(k)
-  right=dial(k)+ctrl(sim,'vrR','Điện trở toàn dải R₁₃','kΩ','R')+'<div id="result"></div>'
+  left='<div class="pot"><img id="knob" alt="Núm biến trở"><img id="pins" alt="Các đầu que trên chân 1, 2, 3"></div><label class="knoblabel">Vị trí con chạy <b id="percent"></b><input type="range" aria-label="Góc xoay" data-k="pos" min="0" max="100" value="'+sim.pos+'"></label>'+sub+leads(k)+ctrl(sim,'vrR','Điện trở toàn dải R₁₃','kΩ','R')+'<div id="result"></div>'
+  right=dial()
   after=panel('Quan hệ giữa ba cặp chân','<div class="grid2" id="vgraph"></div><p class="hint">Mẫu tuyến tính. x là vị trí con chạy, Rₑ là phần dư ở mỗi đầu. Với toàn dải 9,80 kΩ, hai đầu có phần dư minh họa 0,02 kΩ như tập 03. Mẫu khác dùng mô hình lý tưởng.</p>','graph')
  }else if(k==='osc'){
   left='<div class="stationSwitch"><button type="button" class="btn '+(sim.wave==='square'?'primary':'pale')+'" data-signal="cal">CAL 2 Vpp</button><button type="button" class="btn '+(sim.wave==='sin'?'primary':'pale')+'" data-signal="sin">Hình 1-30</button><a href="#lab/phat" class="link">Nối máy phát →</a></div><p class="hint" id="oscHelp"></p><div id="oscDrawing"></div>'
   right='<div id="oscForm">'+scopeForm(sim,'w')+'</div><div id="oscCheck"></div><div class="stationSwitch"><button type="button" class="btn pale" id="oscCount">Đếm ô giúp tôi</button></div><div id="result"></div>'
  }else{
-  left='<div id="divDrawing"></div>'+sub+divInputs(sim,'div')
-  right='<div id="result"></div>'
+  left='<div id="divDrawing"></div>'+sub+divInputs(sim,'div')+'<div id="result"></div>'
+  right=dial()
  }
- $('#work').innerHTML=(k==='osc'?'<div id="oscHost"></div>':'')+'<div class="bench">'+panel(k==='osc'?'Nối đầu dò CH1 vào':name,left)+panel(k==='osc'?'Đọc và tính':k==='chia'?'Điện áp trên R₂':'Kết quả đo thử',right,'meter')+'</div>'+after+(k==='kit'||k==='vr'||k==='mau'?warn('Chỉ đo Ω khi đã tách nguồn, xác nhận hết điện và loại bỏ các nhánh song song. Giữ phần nhựa của que, nhấc hai que trước khi đổi thang trên máy thật.'):'')
+ $('#work').innerHTML=(k==='osc'?'<div id="oscHost"></div>':'')+'<div class="bench">'+panel(k==='osc'?'Nối đầu dò CH1 vào':name,left)+panel(k==='osc'?'Đọc và tính':k==='chia'?'Đo điện áp trên R₂':'Đồng hồ đo',right,'meter')+'</div>'+after+(k==='kit'||k==='vr'||k==='mau'?warn('Chỉ đo Ω khi đã tách nguồn, xác nhận hết điện và loại bỏ các nhánh song song. Giữ phần nhựa của que, nhấc hai que trước khi đổi thang trên máy thật.'):'')
  labUpdate()
 }
 // Tín hiệu đang nối vào CH1 và cách chép vị trí núm sang phần tính.
@@ -112,23 +111,24 @@ function oscBench(){
 }
 function labUpdate(){
  const k=simID,el=$('#result')
+ let got=null
  el.querySelector('.saveReading')?.remove()
  if(k==='kit'){
   $('#board').src=media+'kit'+sim.kitA+sim.kitB+'.webp'
-  dialUpdate(k,987)
-  el.innerHTML=(+sim.kitA&&+sim.kitB&&sim.kitA!==sim.kitB)?compareR({n:1000,m:987,err:1.3,tol:5,lo:950,hi:1050}):warn('Chọn cụm trên rồi cụm dưới ngay trên ảnh, hoặc đặt từng que bằng danh sách.')
+  got=dialUpdate(k,987)
+  el.innerHTML=got?compareR({n:1000,m:987,err:1.3,tol:5,lo:950,hi:1050}):warn('Chọn cụm trên rồi cụm dưới ngay trên ảnh, hoặc đặt từng que bằng danh sách.')
  }else if(k==='mau'){
   const v=decodeBand(+sim.bn,'b',sim)
   $('#bandDrawing').innerHTML=displayBand(v)
   $('#bandValue').innerHTML=bandForm(v)
   const comp=v.n===100000?98700:v.n===2200?2210:v.n*(1-v.t/250)
-  dialUpdate(k,comp)
-  el.innerHTML=(sim.mauA!==sim.mauB&&+sim.mauA&&+sim.mauB&&$('#lcd').textContent.indexOf('OL')<0)?compareR({n:v.n,m:comp,tol:v.t,err:errorPct(comp,v.n),lo:v.n*(1-v.t/100),hi:v.n*(1+v.t/100)}):warn('Giá trị đo thử được tạo để luyện tính sai số. Điện trở thật có thể cho số khác.')
+  got=dialUpdate(k,comp)
+  el.innerHTML=got?compareR({n:v.n,m:got.value,tol:v.t,err:errorPct(got.value,v.n),lo:v.n*(1-v.t/100),hi:v.n*(1+v.t/100)}):warn('Giá trị đo thử được tạo để luyện tính sai số. Điện trở thật có thể cho số khác.')
  }else if(k==='vr'){
   const x=+sim.pos,r=qty(sim,'vrR'),min=r===9800?20:0,a=min+(r-2*min)*x/100,b=r-a,ls=+sim.vrA+ +sim.vrB
   $('#knob').src=media+'shots/k'+x+'.webp';$('#pins').src=media+'shots/p'+sim.vrA+sim.vrB+'.webp';$('#percent').textContent=x+'%'
-  if(!r){$('#lcd').textContent='—';$('#tip').textContent='Nhập R₁₃ lớn hơn 0.';el.innerHTML='';$('#vgraph').innerHTML='';return}
-  dialUpdate(k,ls===4?r:ls===3?a:b)
+  if(!r){dialUpdate(k,null);MLDmm.guide('Nhập R₁₃ lớn hơn 0.');el.innerHTML='';$('#vgraph').innerHTML='';return}
+  got=dialUpdate(k,ls===4?r:ls===3?a:b)
   el.innerHTML=potDiagram(a,b)+eq('Tổng hai phần · Ω','R₁₂ + R₂₃ = '+fmt(a)+' + '+fmt(b)+' = <b>'+fmt(r)+' Ω</b>')
   $('#vgraph').innerHTML=potGraph(r,x,a,b)+'<div>'+eq('Đầu 1 đến con chạy','R₁₂ = '+(min?'Rₑ + (R₁₃ − 2Rₑ) × x':'R₁₃ × x')+' = '+(min?'20 + ':'')+fmt(r-2*min)+' × '+x+'% = '+fmt(a)+' Ω')+eq('Phần còn lại','R₂₃ = R₁₃ − R₁₂ = '+fmt(r)+' − '+fmt(a)+' = '+fmt(b)+' Ω')+'</div>'
  }else if(k==='osc'){
@@ -140,10 +140,12 @@ function labUpdate(){
   $('#oscCheck').innerHTML=!o.V||!o.T?'<p class="hint">Thang và hệ số đầu dò lấy theo núm trên máy. Đếm ô trên màn hình rồi nhập vào đây.</p>':near(o.V,t.V)&&near(o.T,t.T)?'<p class="hint">Đúng. Số đếm khớp tín hiệu '+fmt(t.V)+' Vpp, '+fmt(1/t.T)+' Hz.</p>':warn((near(o.V,t.V)?'':'Chiều cao chưa khớp, đếm lại từ đáy tới đỉnh. ')+(near(o.T,t.T)?'':'Độ rộng chưa khớp, đếm lại một chu kỳ trọn vẹn. ')+'Kiểm tra cả VAR, PULL và hệ số đầu dò.')
  }else{
   const o=divider(sim,'div');$('#divDrawing').innerHTML=divFig(o)
+  const wrong=MLDmm.mount($('#dmmHost'),{need:'vdc',onchange:labUpdate}).feed({v:o.dmm},Number.isFinite(o.dmm)).problem('vdc')
+  MLDmm.guide(wrong||'Hai que đang đặt trên R₂. Số trên màn đã gồm ảnh hưởng của trở vào đồng hồ.')
   el.innerHTML=divEq(o)+deviation('Sai số dự kiến · DMM','U',o.dmm,o.theory)+deviation('Sai số dự kiến · VOM','U',o.ana,o.theory)
  }
- if(['kit','mau','vr'].includes(k)&&+sim[k+'A']&&+sim[k+'B']&&sim[k+'A']!==sim[k+'B']&&!$('#lcd').textContent.includes('OL')){
-  const value=$('#lcd').firstChild.textContent.trim().replace('.',','),u=$('#lcd span').textContent
+ if(got){
+  const u=got.unit,value=MLDmm.as(u)
   if(k==='vr'){
    const pair=+sim.vrA+ +sim.vrB,x=+sim.pos
    if(pair!==4&&x%25)return el.insertAdjacentHTML('beforeend',warn('Đặt núm ở 0, 25, 50, 75 hoặc 100% để ghi đúng hàng.'))
@@ -158,7 +160,7 @@ function labUpdate(){
   if(o.V&&o.T)copyWave1(el,o,sim.wave==='square'?'cal':'osc')
  }else if(k==='chia'){
   const o=divider(sim,'div')
-  if(Number.isFinite(o.dmm)&&Number.isFinite(o.ana))offer1(el,'chia',()=>({...Object.fromEntries(Object.entries(sim).filter(([k])=>k.startsWith('div')).map(([k,v])=>['dv'+k.slice(3),String(v)])),dvm1:fmt(o.dmm,6),dvm1U:'V',dvm2:fmt(o.ana,6),dvm2U:'V'}))
+  if(Number.isFinite(o.dmm)&&Number.isFinite(o.ana))offer1(el,'chia',()=>({...Object.fromEntries(Object.entries(sim).filter(([k])=>k.startsWith('div')).map(([k,v])=>['dv'+k.slice(3),String(v)])),dvm1:MLDmm.problem('vdc')?fmt(o.dmm,6):MLDmm.as('V'),dvm1U:'V',dvm2:fmt(o.ana,6),dvm2U:'V'}))
  }
 }
 function simEdit(el){
@@ -173,7 +175,7 @@ function simClick(el){
  Object.assign(sim,{wave:a.signal==='cal'?'square':'sin',wy:'',wx:''})
  drawLab();return
  }
- if(a.count){setBands(sim,'b',+a.count);sim.mauA=sim.mauB='0';sim.mauRange=+a.count===4?'200':'20'}
+ if(a.count){setBands(sim,'b',+a.count);sim.mauA=sim.mauB='0'}
  else if(a.pair){sim[k+'A']=a.pair[0];sim[k+'B']=a.pair[1]}
  else if(a.terminal){if(sim.kitA==='0'||sim.kitB!=='0'){sim.kitA=a.terminal;sim.kitB='0'}else sim.kitB=a.terminal}
  else return

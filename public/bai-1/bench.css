@@ -14,7 +14,6 @@
 .stationSwitch .blackActive,.stationSwitch #blackTip:hover{background:#223445;color:white}
 .stationSwitch .redActive,.stationSwitch #redTip:hover{background:#bc333f;color:white}
 #powerBtn:disabled,#remember:disabled{cursor:not-allowed;opacity:.5}
-#benchMsg{font-size:14px;min-height:44px;line-height:1.55;margin:0;color:#e1f4ff}
 #tryLog td,#tryLog th{min-width:70px;padding:9px 12px}#tryLog th:first-child{min-width:96px}
 #guideBox{margin-top:22px}
 #angPhase,#vset{width:100%;accent-color:#00816a;cursor:pointer;padding:0}

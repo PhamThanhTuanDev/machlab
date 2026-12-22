@@ -71,7 +71,7 @@ function samples11(p,a,which,manual){
 function setup(){
  const s=state,t=part.type,q=task(),osc=q[4]==='OSC',current=['ib','ic'].includes(q[0]),ohm=t==='lamp',l=names11()
  const mode=osc?'Máy hiện sóng · hai kênh':current?'DMM · đo dòng':ohm?'DMM · điện trở':'DMM · đo áp'
- const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng bên dưới. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':'<div class="form">'+select('port','Đen COM · đỏ ở',[['','Chọn cổng'],'VΩ','mA'],s.port)+select('range','Chức năng',[['','Chọn thang'],'V DC','mA DC','Ω'],s.range)+'</div>'
+ const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng bên dưới. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':hint('Cắm dây, vặn núm và bấm nút ngay trên đồng hồ DER EE DE-241 bên dưới.')
  const prep=current?'Ngắt nguồn và mở đúng một dây. Cắm DMM nối tiếp qua khe hở. Đỏ phía cấp dòng, đen phía transistor. Dùng đầu vào có cầu chì, chọn thang đủ lớn theo máy. Tắt nguồn, phục hồi dây và trả que đỏ về VΩ sau khi đo.':ohm?'Tắt nguồn, chờ tụ xả, tách quang trở khỏi các nhánh khác. Đo Ω khi chiếu sáng rồi che tối.':''
  const wire=pinsOf(q).map((k,j)=>'<p class="probe '+(j<s.tips.length?'done':'')+'">'+(osc?['Mass CH1','Mũi CH1','Mass CH2','Mũi CH2'][j]:['Đen COM',current?'Đỏ mA':'Đỏ VΩ'][j])+'<b>'+l[k]+'</b></p>').join('')
  return box(mode,select('mode','Lượt đo',plan(part,s).map(v=>[v[0],v[1]]),q[0])+(prep?hint(prep,'warn')+btn('gap',s.split?'Khôi phục dây':ohm?'Tách QT để đo Ω':'Mở dây '+l[q[3]]+' → '+l[q[2]],'wide pale'):hint(osc?'Dùng DUAL, lấy gốc GND rồi chuyển DC. Hai kẹp mass cùng GND.':'Đo song song. Đọc cả dấu. VBE và VCE lấy chân E của chính transistor đó làm mốc.'))+wire+meter+
@@ -79,7 +79,7 @@ function setup(){
 }
 function bindMeter(){
  const s=state
- for(const el of all('#mode,#port,#range,#couple,#scale,#time,#gain,#safe')){
+ for(const el of all('#mode,#couple,#scale,#time,#gain,#safe')){
   const key=el.id
   if(!['scale','time','gain'].includes(key))el.disabled=s.live
   el.onchange=()=>{
@@ -92,15 +92,16 @@ function bindMeter(){
  if($('#photoGuide'))$('#photoGuide').onclick=scopeGuide
  $('#power').onclick=()=>{
   if(s.live){detach();return render()}
-  s.live=true;s.msg='';render();if(task()[4]==='OSC')MLOsc.show();else $('#meterView').scrollIntoView({block:'nearest'})
+  s.live=true;s.msg='';render();if(task()[4]==='OSC')MLOsc.show();else MLDmm.show()
  }
  monitor()
 }
 function monitor(){
- const s=state,q=task(),t=part.type,osc=q[4]==='OSC',curr=['ib','ic'].includes(q[0]),ohm=t==='lamp',a=param(part,s.d),w=compute(part,a,s.i),l=names11(),tips=pinsOf(q)
+ const s=state,q=task(),t=part.type,osc=q[4]==='OSC',curr=['ib','ic'].includes(q[0]),ohm=t==='lamp',a=param(part,s.d),w=compute(part,a,s.i),l=names11(),tips=pinsOf(q),need=curr?'adc':ohm?'ohm':'vdc'
  if(osc){MLOsc.bench($('#meterView'),{vert:2,onchange:monitor});MLOsc.read(s)}
- const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':(curr||ohm)&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?MLOsc.problem([0,1])||(!s.live&&!s.zero?'Gạt CH1, CH2 về GND rồi chỉnh POSITION cho hai vệt nằm ở vạch giữa.':s.couple!=='DC'?'Gạt CH1 và CH2 sang DC.':''):s.port!==(curr?'mA':'VΩ')?'Chọn cổng '+(curr?'mA':'VΩ')+'.':s.range!==(curr?'mA DC':ohm?'Ω':'V DC')?'Chọn '+(curr?'mA DC':ohm?'Ω':'V DC')+'.':''
- $('#need').innerHTML=hint(s.live?'Đang đọc số mô phỏng.':next||(!s.safe?'Xác nhận trước khi đo.':'Sẵn sàng đo.'))
+ else MLDmm.bench($('#meterView'),{need,onchange:monitor}).feed({[curr?'i':ohm?'r':'v']:w[q[0]]},s.live)
+ const next=!ready()?'Cần nối đủ dây và kiểm tra thông số.':(curr||ohm)&&!s.split?'Tách nhánh đo trước khi đặt que.':s.tips.length<tips.length?'Chọn cọc '+l[tips[s.tips.length]]+' trên bo.':osc?MLOsc.problem([0,1])||(!s.live&&!s.zero?'Gạt CH1, CH2 về GND rồi chỉnh POSITION cho hai vệt nằm ở vạch giữa.':s.couple!=='DC'?'Gạt CH1 và CH2 sang DC.':''):MLDmm.problem(need)
+ $('#need').innerHTML=hint(s.live?(!osc&&next)||'Đang đọc số mô phỏng.':next||(!s.safe?'Xác nhận trước khi đo.':'Sẵn sàng đo.'))
  $('#power').disabled=!s.live&&(!!next||!s.safe)
  const el=$('#meterView'),z=q[0],k='r'+s.i+'_'+z,u=q[4]||'V'
  if(osc){
@@ -119,13 +120,13 @@ function monitor(){
   })
   MLOsc.finish(el,s,next)
  }else{
-  const unit=u,reading=w[z]/units[unit]
-  el.innerHTML='<div class="display"><small>'+q[1]+' · '+(s.live?'Mô phỏng':'Chờ đo')+'</small><output>'+(s.live?fmt(reading,5)+' '+unit:'—')+'</output>'+
+  const unit=u,value=MLDmm.as(unit)
+  el.innerHTML='<div class="dmm-what">'+(s.live&&!next?q[1]+' · số ghi vào báo cáo là <b>'+value+' '+unit+'</b><br>':'')+
   (s.live?(w.q?'Q1 · '+w.q+(w.led==null?'':' · '):'')+(w.led==null?'':ohm?'Trạng thái dự kiến khi cấp lại nguồn · '+(w.led?'đèn sáng':'đèn tắt'):'LED '+(w.led?'sáng':'tắt')):'')+'</div>'
   if(s.live){
    if(gates.includes(t))el.insertAdjacentHTML('beforeend',hint('Mô hình khóa lý tưởng. Các điện áp chỉ để luyện đọc. Vị trí giữa hai khóa nối tiếp có thể trôi mức khi hở.'))
    recordControl(el,()=>{
-    let fields={[k]:fmt(reading,5),[k+'U']:unit}
+    let fields={[k]:value,[k+'U']:unit}
     if(ohm){fields['r'+s.i+'_vr']=fmt(a.pot/1000);fields['r'+s.i+'_vrU']='kΩ'}
     if(w.q)fields['r'+s.i+'_q']=w.q
     if(w.led!=null&&!ohm)fields['r'+s.i+'_led']=w.led?'Sáng':'Tắt'
@@ -133,6 +134,7 @@ function monitor(){
     return transfer(fields)
    })
   }
+  MLDmm.finish(el,s,next,s.safe,ohm?'Đọc số và đơn vị trên màn rồi ghi kết quả.':undefined)
  }
 }
 function transfer(fields){

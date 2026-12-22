@@ -23,7 +23,7 @@ const bridgePairs=[[0,2],[1,2],[3,0],[3,1]]
 const sixPairs=[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]]
 const jNames=['1 → 2','2 → 1','1 → 3','3 → 1','2 → 3','3 → 2']
 const loads=[5,-5,12,-12,6,-6,3,6,9,12,18,24]
-const meterMode=['Chọn thang','Ω','Diode','V DC','V AC','mA DC']
+const meterNeed={'V DC':'vdc','V AC':'vac','mA DC':'adc','Ω':'ohm','Diode':'diode'}
 function labMenu(k){
  const g=k==='osc'?6:stationRows.find(x=>x[0]===k)?.[6]
  const top=benches.filter(row=>row.length<6).map(([id,t,icon])=>id==='osc'?['osc','Máy phát & OSC',icon,g===6]:[id,t,icon,id===k])
@@ -132,15 +132,13 @@ function stationLab(k){
  if(k==='jfet')controls=stationSelect('jSample','Mẫu giả định',[['n','Kênh N'],['p','Kênh P']],'n')
  if(['diode','led','zener','cuon'].includes(k))controls+=stationSelect('fault','Tình huống thử',[['ok','Mẫu bình thường'],['ol','Hở mạch'],...(k==='cuon'?[]:[['short','Chập hai chân']]),...(k==='led'?[['weak','DMM không đủ áp thử']]:[])],'ok')
  const btn=(id,l,c='')=>`<button id="${id}" class="btn ${c}">${l}</button>`
- const left=`<p class="benchGuide">${help}</p><div id="deckWrap"></div><div class="stationSwitch">${btn('blackTip','1. Que đen')+btn('redTip','2. Que đỏ')+btn('swapTips','Đảo que')+btn('liftTips','Nhấc que')}</div><p id="tipHint" class="hint"></p><div class="benchControls">${controls}</div>`
- const right=`<div class="capLCD"><div><span>DMM · Mô phỏng</span><span id="liveMode"></span></div><output id="benchRead">—</output><p id="benchMsg" aria-live="polite"></p></div>
- <div class="capopts">${stationSelect('portLead','Đen ở COM, đỏ ở…',[['','Chọn cổng'],['v','VΩ / diode'],['ma','mA (có cầu chì)']],'')+stationSelect('benchRange','Chức năng DMM',meterMode,meterMode[0])}</div>
- <div id="pinChoices" class="capopts"></div>
- ${power?'<div class="stationSwitch">'+btn('powerBtn','Bật nguồn thử','primary')+btn('stopMeter','Kết thúc đo')+'</div>':'<label class="safeCheck"><input type="checkbox" id="isolated">Đã ngắt nguồn, kiểm tra hết điện và cách ly linh kiện</label>'}
+ const left=`<p class="benchGuide">${help}</p><div id="deckWrap"></div><div class="stationSwitch">${btn('blackTip','1. Que đen')+btn('redTip','2. Que đỏ')+btn('swapTips','Đảo que')+btn('liftTips','Nhấc que')}</div><p id="tipHint" class="hint"></p><div class="benchControls">${controls}</div>
  <div class="stationSwitch">${btn('remember','Ghi vào nháp thử','pale')+btn('newTry','Làm lại')}</div><div id="tryLog"></div>`
+ const right=`${power?'<div class="stationSwitch">'+btn('powerBtn','Bật nguồn thử','primary')+btn('stopMeter','Kết thúc đo')+'</div>':'<label class="safeCheck"><input type="checkbox" id="isolated">Đã ngắt nguồn, kiểm tra hết điện và cách ly linh kiện</label>'}
+ <div id="pinChoices" class="capopts"></div><div id="dmmHost"></div>`
  $('#work').innerHTML='<div class="bench">'+panel(title,left,'meter')+panel('Đặt que và đọc số',right,'meter')+'</div><div id="guideBox"></div>'+
  warn(power?'Mô phỏng nguồn thấp áp có giới hạn dòng. Chỉ dùng bộ thí nghiệm được giao. Tắt nguồn trước khi đổi dây hoặc chuyển chế độ. Tuyệt đối không mắc thang dòng song song nguồn.':'Điện áp thử và điện trở mẫu chỉ để luyện. Kiểm tra ký hiệu, sơ đồ chân và hướng dẫn đúng máy. Không đo Ω hoặc thử diode trên mạch còn điện.')
- const get=id=>$('#'+id),v=id=>get(id)?.value,redPort=get('portLead'),range=get('benchRange')
+ const get=id=>$('#'+id),v=id=>get(id)?.value
  function release(){z.r=z.b=-1;focus='b'}
  function sockets(){
  const options=[[-1,'Đang nhấc'],...z.names.map((x,j)=>[j,x])]
@@ -151,15 +149,37 @@ function stationLab(k){
   if(on)return
   z[who]=id;focus=who==='b'?'r':'b';refresh()
  }
+ // Những gì hai que đang chạm trên mẫu, chưa xét tới núm và lỗ cắm của đồng hồ.
+ function contact(valid){
+  const {b,r,u}=z,fwd=r===0&&b===1,key=[r,b].sort().join('')
+  if(b<0||r<0||!power&&!get('isolated').checked)return null
+  if(b===r)return {r:0,vf:0,v:0}
+  if(measuring){
+   if(!valid)return null
+   if(k==='dong')return z.broken&&b+r===1?{i:(fwd?1:-1)*u/z.res}:null
+   const node=[u,z.broken?0:u,0];return {v:node[r]-node[b]}
+  }
+  if(k==='nguon')return z.ac?{ac:Math.abs(u),f:50}:{v:fwd?u:-u}
+  if(k==='cuon')return {r:v('fault')==='ol'?null:1.8}
+  if(k==='relay')return {r:({'01':392,'23':.3})[key]??null}
+  if(k==='bienap')return {r:({'01':36,'23':2.4})[key]??null}
+  if(k==='jfet')return {r:b!==1&&r!==1?318:(v('jSample')==='n'?r:b)===1?4700:null}
+  if(k==='bjt')return {vf:(z.pnp?{'02':.655,'12':.621}:{'10':.668,'12':.632})[''+r+b]??null}
+  if(k==='cau'){const j=bridgePairs.findIndex(([a,c])=>r===a&&b===c);return {vf:j<0?r===3&&b===2?1.24:null:[.62,.612,.63,.623][j]}}
+  const state=v('fault')
+  return state==='short'?{vf:.002,r:.3}:{vf:!fwd||state!=='ok'?null:k==='diode'?.628:k==='led'?1.86:.697}
+ }
  function read(){
   let msg='',value='',canStart=false
-  const b=z.b,r=z.r,mode=z.ac?'V AC':m
-  const needs=port==='ma'?'mA có cầu chì':'VΩ'
-  const forward=r===0&&b===1,rev=r===1&&b===0,pair=''+r+b
+  const b=z.b,r=z.r,need=meterNeed[z.ac?'V AC':m]
+  const forward=r===0&&b===1,rev=r===1&&b===0
   const valid=measuring&&z.u!=null&&z.res!=null&&z.u>=1&&z.u<=12&&z.res>=1000&&z.res<=100000
+  MLDmm.mount(get('dmmHost'),{need,onchange:refresh}).feed(contact(valid),power?on:true)
+  const wrong=MLDmm.problem(need),dmm=MLDmm.reading()
+  const unit={vdc:'V',vac:'V',diode:'V',adc:'mA'}[need]||dmm.unit
+  const got=dmm.ol?'OL':dmm.value==null?'':MLDmm.as(unit)+' '+unit
   if(!power&&!get('isolated').checked)msg='Xác nhận an toàn trước khi đo.'
-  else if(redPort.value!==port)msg='Đen ở COM, đỏ ở '+needs+'.'+(redPort.value==='ma'?' Không được đo áp qua cổng dòng.':'')
-  else if(range.value!==mode)msg='Chọn '+mode+' trên DMM. Kiểm tra giới hạn thang của máy thật.'
+  else if(wrong)msg=wrong
   else if(measuring&&!valid)msg='Chọn nguồn trong khoảng 1–12 V và R từ 1 đến 100 kΩ.'
   else if(k==='dong'&&!z.broken)msg='Tắt nguồn và mở cầu A–B để chèn máy nối tiếp.'
   else if(k==='ap'&&z.broken)msg='Đóng cầu A–B để mạch có dòng qua tải.'
@@ -169,29 +189,23 @@ function stationLab(k){
   else if(k==='ap'&&!(b+r===3))msg='Đặt hai que vào hai đầu B và C của điện trở.'
   else if(power&&!on){canStart=true;msg='Đã nối đúng. Bật nguồn thử để xem số đo.'}
   else if(power){
-   const current=k==='dong',neg=k==='ap'?r===2:rev
-   const num=current?z.u/z.res*1000:z.u
-   value=fmt((z.ac||!neg?1:-1)*num,4)+(current?' mA':' V')
+   value=got
    msg=z.ac?'Điện áp hiệu dụng AC. Đổi que không đổi dấu.':(parseN(value.split(' ')[0],true)<0?'Dấu âm báo chiều đo ngược mốc dương.':'Đọc cả dấu và đơn vị.')+' Tắt nguồn trước khi đổi que.'
   }else if(k==='cuon'||k==='relay'||k==='bienap'){
-   const key=[r,b].sort().join('')
-   const x=k==='cuon'?(v('fault')==='ol'?null:1.8):k==='relay'?({'01':392,'23':.3})[key]:({'01':36,'23':2.4})[key]
-   value=x==null?'OL':fmt(x)+' Ω';msg=x==null?'Không thấy đường dẫn ở cặp này. Đối chiếu sơ đồ và tiếp xúc.':'Có đường dẫn. Giá trị Ω không cho biết độ tự cảm hay chập vòng.'
+   value=got;msg=value==='OL'?'Không thấy đường dẫn ở cặp này. Đối chiếu sơ đồ và tiếp xúc.':'Có đường dẫn. Giá trị Ω không cho biết độ tự cảm hay chập vòng.'
   }else if(k==='jfet'){
-   const ds=b!==1&&r!==1,cond=(v('jSample')==='n'?r:b)===1
-   value=ds?'318 Ω':cond?'4,7 kΩ':'OL'
+   value=got
    msg='Mẫu giả định thang Ω với đỏ dương và đủ áp thử. So sánh hai chiều, tra lại tài liệu linh kiện.'
   }else if(k==='bjt'){
-   const t=(z.pnp?{'02':.655,'12':.621}:{'10':.668,'12':.632})[pair]
-   value=t?fmt(t)+' V':'OL';msg='Ghi thứ tự đỏ → đen. Thu thập đủ sáu chiều để tìm B.'
+   value=got;msg='Ghi thứ tự đỏ → đen. Thu thập đủ sáu chiều để tìm B.'
   }else if(k==='cau'){
    const j=bridgePairs.findIndex(([a,c])=>(r===a&&b===c)||(r===c&&b===a))
    if(j===-1)msg='Chọn hai chân của cùng một nhánh theo bảng bên dưới.'
-   else{value=r===bridgePairs[j][0]?fmt([.62,.612,.63,.623][j])+' V':'OL';msg='Nhánh '+(j+1)+' · '+(value==='OL'?'chiều ngược':'chiều thuận')+'. Ghi lại rồi thử chiều còn lại.'}
+   else{value=got;msg='Nhánh '+(j+1)+' · '+(value==='OL'?'chiều ngược':'chiều thuận')+'. Ghi lại rồi thử chiều còn lại.'}
   }else{
    const state=v('fault')
    z.glow=k==='led'&&forward&&state==='ok'
-   value=state==='short'?'0,002 V':!forward||state!=='ok'?'OL':k==='diode'?'0,628 V':k==='led'?'1,86 V':'0,697 V'
+   value=got
    msg=state==='weak'?'DMM mẫu không đủ áp thử LED. OL không chứng minh LED đã hỏng.':state==='short'?'Gần 0 V. Thử chiều ngược và kiểm tra hai que không chạm nhau.':value==='OL'?'Chưa thấy dẫn ở chiều này. Đo thêm chiều ngược.':(k==='zener'?'Đây là sụt áp thuận, không phải Vz.':'Ghi lại sụt áp. Đảo que và so sánh.')
   }
   return {value,msg,canStart}
@@ -228,8 +242,6 @@ function stationLab(k){
   if(k==='bjt')z.pnp=v('bjtSample')==='p'
   if(k==='cuon')z.band=[+v('bandA'),+v('bandB'),+v('bandC')<0?9-v('bandC'):+v('bandC'),v('bandD')==='5'?10:11].map(j=>palette[j])
   const out=read()
-  get('benchRead').textContent=out.value||'—';get('benchMsg').textContent=out.msg
-  get('liveMode').textContent=(power?(on?'ON · ':'OFF · '):'')+(range.selectedIndex?range.value:'')
   get('deckWrap').innerHTML=benchBoard(k,z)
   get('tryLog').innerHTML=recordTable()
   get('guideBox').innerHTML=panel('Cách đọc kết quả',summary(),'graph')
@@ -257,7 +269,7 @@ function stationLab(k){
    }else if(['led','diode','zener'].includes(k))offer1(dest,{led:7,diode:5,zener:8}[k],s=>item(s+(i===0?'f':'r'),'V'))
   }
   get('remember').onclick=()=>{log[z.r+'-'+z.b]=out.value;refresh()}
-  for(const id of ['blackTip','redTip','swapTips','liftTips','tipR','tipB','portLead','benchRange','newTry'])get(id).disabled=on
+  for(const id of ['blackTip','redTip','swapTips','liftTips','tipR','tipB','newTry'])get(id).disabled=on
   get('tipR').value=z.r;get('tipB').value=z.b
   get('blackTip').classList.toggle('blackActive',focus==='b')
   get('redTip').classList.toggle('redActive',focus==='r')
@@ -266,6 +278,7 @@ function stationLab(k){
    get('powerBtn').disabled=!on&&!out.canStart;get('powerBtn').textContent=on?'Tắt nguồn thử':'Bật nguồn thử'
    $$('.benchControls input,.benchControls select').forEach(el=>el.disabled=on&&el.id!=='vset')
   }
+  MLDmm.guide(out.msg,power&&(on||out.canStart)?{label:get('powerBtn').textContent,run:()=>get('powerBtn').click()}:null)
  }
  function setPoint(e){const pin=e.target.closest('[data-pin]');if(pin)set(focus,+pin.dataset.pin)}
  get('deckWrap').onclick=setPoint
@@ -276,9 +289,8 @@ function stationLab(k){
  get('newTry').onclick=()=>stationLab(k)
  if(power){
   get('powerBtn').onclick=()=>{on=!on;refresh()}
-  get('stopMeter').onclick=()=>{on=false;release();redPort.value='v';range.selectedIndex=0;refresh();get('benchMsg').textContent='Đã tắt nguồn, nhấc que và trả dây đỏ về VΩ.'}
+  get('stopMeter').onclick=()=>{on=false;release();MLDmm.set({dial:0,sub:0,man:null,ref:null,hold:null,hz:0,red:'v'});refresh();MLDmm.guide('Đã tắt nguồn, nhấc que, vặn núm về OFF và trả dây đỏ về lỗ VΩ.')}
  }else get('isolated').onchange=()=>{if(!get('isolated').checked)release();refresh()}
- redPort.onchange=range.onchange=refresh
  $$('.benchControls select,.benchControls input').forEach(el=>{
   el[el.tagName==='SELECT'||el.type==='checkbox'?'onchange':'oninput']=()=>{
    if(el.dataset.k)writeInput(el,db)

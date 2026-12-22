@@ -96,12 +96,12 @@ function capLab(){
  '<div class="cvstage"><img id="backupCap" alt="Mẫu tụ mô phỏng" hidden><canvas id="cap3d" width="1056" height="696" aria-label="Tụ điện 3D, kéo ngang để xoay"></canvas><span id="viewBadge">Mẫu 3D</span><div id="signs" hidden><b>+</b><b>−</b></div></div>'+
  '<div class="rotateCap"><button class="tool" id="front" title="Nhìn chính diện" aria-label="Nhìn chính diện">'+ic('repeat')+'</button><input type="range" aria-label="Góc nhìn" id="angle" value="8" min="-180" max="180"><output id="angLabel">8°</output></div>'+
  '<p class="hint" id="pole"></p><div class="actions">'+jump(3,3,'Xem cách tìm cực')+jump(3,15,'Xem ổ Cx')+jump(3,19,'Xem đặt que')+'</div>','cap')+
- panel('Đồng hồ đo điện dung','<div class="capLCD"><div><span>DMM</span><span id="ch"></span></div><output id="capLCD">—</output><p aria-live="polite" id="capTip"></p></div>'+
+ panel('Đồng hồ đo điện dung','<div class="capLCD" id="cxMeter"><div><span>Máy có ổ Cx</span><span id="ch"></span></div><output id="capLCD">—</output><p aria-live="polite" id="capTip"></p></div>'+
  '<div class="capSafes"><label><input id="disconnect" type="checkbox">1. Đã ngắt nguồn, xác nhận mất điện và cách ly tụ</label><label><input id="emptyCap" type="checkbox" disabled>2. Đã xả an toàn và kiểm tra lại điện áp gần 0 V</label></div>'+
- '<div class="capopts"><label class="field"><span>Thang điện dung</span><select id="capRange">'+opt([['off','Chưa chọn'],['.02','20 nF'],['.2','200 nF'],['20','20 µF'],['200','200 µF']],'off')+'</select></label><label class="field" id="portField"><span>Cổng đen / đỏ</span><select id="capPort">'+opt([['','Chọn cổng'],['a','COM / 10 A'],['v','COM / V chỉ đo áp'],['c','COM / C (đo tụ)']],'')+'</select></label></div>'+
- '<div id="contacts" class="capopts"></div><div class="actions capactions"><button class="btn" id="unplug">Nhấc que</button><button class="btn pale" id="capReset">Làm lại</button></div>','meter')+'</div>'+
+ '<div class="capopts" id="cxRange"><label class="field"><span>Thang điện dung</span><select id="capRange">'+opt([['off','Chưa chọn'],['.02','20 nF'],['.2','200 nF'],['20','20 µF'],['200','200 µF']],'off')+'</select></label></div>'+
+ '<div id="contacts" class="capopts"></div><div class="actions capactions"><button class="btn" id="unplug">Nhấc que</button><button class="btn pale" id="capReset">Làm lại</button></div><div id="dmmHost"></div>','meter')+'</div>'+
  '<div id="capCalc"></div>'+warn('Chỉ tập trên tụ nhỏ thuộc bộ thí nghiệm áp thấp. Nhờ giảng viên hướng dẫn xả bằng điện trở phù hợp, sau đó xác nhận lại điện áp. Không chập hai chân, không thao tác trên nguồn điện lưới. Số mô phỏng không điền vào bảng.')
- const canvas=$('#cap3d'),dial=$('#angle'),backup=$('#backupCap'),sel=$('#specimen'),connect=$('#connector'),off=$('#disconnect'),safe=$('#emptyCap'),scale=$('#capRange'),ports=$('#capPort')
+ const canvas=$('#cap3d'),dial=$('#angle'),backup=$('#backupCap'),sel=$('#specimen'),connect=$('#connector'),off=$('#disconnect'),safe=$('#emptyCap'),scale=$('#capRange')
  let viewer,af,anim=[6,6],flip=false,closed=false,pid
  releaseCap=()=>{closed=true;cancelAnimationFrame(af);viewer?.destroy();releaseCap=null}
  const name=()=>sel.value,slot=()=>connect.value==='slot'
@@ -121,12 +121,12 @@ function capLab(){
  }
  function initContacts(){
   const options=[['','Đang nhấc'],['L','Chân trái'],['R','Chân phải']]
-  $('#contacts').innerHTML=slot()?'<label class="field"><span>Khớp hai chân vào ổ</span><select id="insert">'+opt([['','Chưa cắm'],['ok','Trái vào +, phải vào −'],['wrong','Trái vào −, phải vào +']],'')+'</select></label>':['Đen · COM','Đỏ · C'].map((text,i)=>'<label class="field"><span>'+text+'</span><select id="'+(i?'redLead':'blackLead')+'">'+opt(options,'')+'</select></label>').join('')
-  $('#portField').hidden=slot();$('#unplug').textContent=slot()?'Rút tụ':'Nhấc cả hai que'
+  $('#contacts').innerHTML=slot()?'<label class="field"><span>Khớp hai chân vào ổ</span><select id="insert">'+opt([['','Chưa cắm'],['ok','Trái vào +, phải vào −'],['wrong','Trái vào −, phải vào +']],'')+'</select></label>':['Que đen · COM','Que đỏ · VΩ⊣⊢'].map((text,i)=>'<label class="field"><span>'+text+'</span><select id="'+(i?'redLead':'blackLead')+'">'+opt(options,'')+'</select></label>').join('')
+  $('#cxMeter').hidden=$('#cxRange').hidden=!slot();$('#dmmHost').hidden=slot();$('#unplug').textContent=slot()?'Rút tụ':'Nhấc cả hai que'
   $$('#contacts select').forEach(el=>el.onchange=update)
  }
  function reset(){
-  off.checked=safe.checked=false;ports.value='';scale.value='off';dial.value=8;initContacts();update()
+  off.checked=safe.checked=false;scale.value='off';dial.value=8;initContacts();update()
  }
  function update(){
   const can=name()==='can',item=cases[name()],cx=slot()
@@ -134,25 +134,28 @@ function capLab(){
   safe.disabled=!off.checked
   const ready=off.checked&&safe.checked
   const inserted=cx&&$('#insert').value,b=cx?inserted&&'R':$('#blackLead').value,r=cx?inserted&&'L':$('#redLead').value
-  const occupied=!!(b||r),allowed=ready&&scale.value!=='off'&&(cx||ports.value==='c')
-  scale.disabled=ports.disabled=occupied
+  const occupied=!!(b||r),allowed=ready&&(!cx||scale.value!=='off')
+  scale.disabled=occupied
   $$('#contacts select').forEach(el=>el.disabled=!allowed)
-  $('#ch').textContent=cx?'Ổ Cx   /   +   −':'C   /   COM'
+  $('#ch').textContent='Ổ Cx   /   +   −'
   $('#pole').textContent=(can?'Tụ nhôm phân cực. Xoay tìm sọc dấu trừ. Ở góc chính diện, chân phải âm và chân trái dương.':'Tụ gốm không phân cực. Có thể đổi chỗ hai que.')+' Tên trái và phải luôn tính từ góc chính diện.'
   let msg='',reading='—',success=false,showB=false,showR=false
+  const back=can&&(b==='L'||r==='R')
+  if(!cx)MLDmm.mount($('#dmmHost'),{need:'cap',onchange:update}).feed(ready&&b&&r&&!back?b===r?{r:0,c:0}:{c:item[3]*1e-6}:null)
+  const wrong=cx?'':MLDmm.problem('cap')
   if(!off.checked)msg='Bắt đầu bằng cách ngắt nguồn và cách ly tụ.'
   else if(!safe.checked)msg='Xả theo hướng dẫn của thầy và kiểm tra bằng thang V DC.'
-  else if(scale.value==='off')msg='Chọn thang cao hơn điện dung ghi trên tụ.'
-  else if(!allowed)msg=!ports.value?'Chọn cổng cho cả hai dây.':'Cổng này không đo được tụ trên máy mẫu. Chọn COM và C.'
+  else if(cx&&scale.value==='off')msg='Chọn thang cao hơn điện dung ghi trên tụ.'
+  else if(wrong)msg=wrong
   else if(!occupied)msg=cx?'Đối chiếu hai dấu trên ổ Cx rồi cắm tụ.':'Đặt mỗi que vào một chân riêng.'
   else if(can&&(inserted==='wrong'||b==='L'||r==='R'))msg='Ngược cực. Mô phỏng đã chặn. Rút ra và đặt đen vào âm, đỏ vào dương.'
   else if(b&&b===r)msg='Hai que đang cùng một chân. Hãy đặt vào hai chân khác nhau.'
   else{
    showB=!!b;showR=!!r
    if(!b||!r)msg='Đã chạm một chân. Đặt que còn lại vào chân kia.'
-   else if(item[3]>=Number(scale.value)){reading='OL';msg='Quá thang. Nhấc que hoặc rút tụ rồi chọn thang lớn hơn.'}
+   else if(cx&&item[3]>=Number(scale.value)){reading='OL';msg='Quá thang. Nhấc que hoặc rút tụ rồi chọn thang lớn hơn.'}
    else{
-    reading=scale.value<1?fmt(item[3]*1000,3)+' nF':fmt(item[3],6)+' µF'
+    if(cx)reading=scale.value<1?fmt(item[3]*1000,3)+' nF':fmt(item[3],6)+' µF'
     msg='Số đo mô phỏng. Rút tụ hoặc nhấc hai que trước khi đổi thang.'
     success=true
    }
@@ -163,11 +166,12 @@ function capLab(){
   if(cx && !can && !inserted)msg=allowed?'Tụ gốm không phân cực, có thể cắm theo cả hai chiều.':msg
   move(showB,showR,b==='L'||r==='R')
   $('#capTip').textContent=msg;$('#capLCD').textContent=reading
+  if(!cx)MLDmm.guide(msg)
   const calc=can?eq('Trị số đọc trên vỏ','C₀ = 100 µF · U<sub>định mức</sub> = 16 V'):codeForm(10,Number(item[1][2]),item[2]*1e6)
   $('#capCalc').innerHTML=panel('Đọc và đối chiếu',calc+(success?deviation('Hai số cùng đơn vị µF','C',item[3],item[2])+tolerancesEq('C',item[2],item[4],'µF')+'<p class="hint">'+(can?'Dung sai ±20% chỉ là giả thiết của ví dụ. ':'Chữ K cho biết dung sai ±10%. ')+'Đo được điện dung trong khoảng chưa đủ kết luận tụ tốt.</p>':'')+jump(3,25,'Xem cách điền Bảng 1-3'),'graph')
   if(success)offer1($('#capCalc'),3,s=>({[s+'n']:fmt(item[2],8),[s+'nU']:'µF',[s+'m']:fmt(item[3],8),[s+'mU']:'µF',[s+'mark']:item[1]}))
  }
- off.onchange=safe.onchange=ports.onchange=scale.onchange=update
+ off.onchange=safe.onchange=scale.onchange=update
  sel.onchange=connect.onchange=reset
  $('#unplug').onclick=()=>{initContacts();update()};$('#capReset').onclick=reset
  dial.oninput=paint;$('#front').onclick=()=>{dial.value=0;paint()}
