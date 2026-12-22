@@ -33,237 +33,253 @@ R hai, hai phẩy hai ki lô ôm, vẫn nối từ chân sáu về chân hai.
 Nguồn vẫn là cộng trừ mười hai vôn.
 
 9
-00:00:30.940 --> 00:00:36.028
+00:00:30.940 --> 00:00:36.020
 Giống tập trước, trang giáo trình có mạch này bị thiếu trong bản mình có.
 
 10
-00:00:36.028 --> 00:00:38.802
-Mình dùng mạch chuẩn và số mô phỏng.
+00:00:36.020 --> 00:00:40.743
+Mình dùng mạch đảo chuẩn, với hai điện trở giống bài trên lớp.
 
 11
-00:00:38.802 --> 00:00:44.090
-Nếu trên lớp điện trở khác, bạn chỉ việc thay số vào cùng công thức.
+00:00:40.743 --> 00:00:46.440
+Nếu phiếu của bạn ghi trị số khác, bạn chỉ việc thay số vào cùng công thức.
 
 12
-00:00:46.300 --> 00:00:48.817
+00:00:48.660 --> 00:00:51.177
 Chân ba nối mass nên bằng không vôn.
 
 13
-00:00:48.817 --> 00:00:52.632
+00:00:51.177 --> 00:00:54.992
 Có hồi tiếp âm, chân hai bám theo, cũng gần không vôn.
 
 14
-00:00:52.632 --> 00:00:55.557
+00:00:54.992 --> 00:00:57.917
 Nhưng không có dây nào nối chân hai xuống mass.
 
 15
-00:00:55.557 --> 00:00:58.254
+00:00:57.917 --> 00:01:00.614
 Vì vậy người ta gọi là đất ảo.
 
 16
-00:00:58.254 --> 00:01:01.660
+00:01:00.614 --> 00:01:04.020
 Đừng nối thật xuống mass nhé, mạch sẽ hết chạy.
 
 17
-00:01:04.460 --> 00:01:10.313
+00:01:06.820 --> 00:01:12.673
 Một đầu R một là ngõ vào, đầu kia là không vôn, nên dòng bằng V i chia R một.
 
 18
-00:01:10.313 --> 00:01:15.600
+00:01:12.673 --> 00:01:17.960
 Tới chân hai, dòng không chui vào op amp được, nên đi tiếp qua R hai đến ngõ ra.
 
 19
-00:01:15.600 --> 00:01:17.860
+00:01:17.960 --> 00:01:20.220
 Hai điện trở có cùng một dòng.
 
 20
-00:01:20.700 --> 00:01:25.480
+00:01:23.060 --> 00:01:27.840
 Xuất phát từ không vôn ở chân hai, dòng chạy qua R hai làm điện áp giảm.
 
 21
-00:01:25.480 --> 00:01:28.011
+00:01:27.840 --> 00:01:30.371
 Nên ngõ ra bằng trừ I nhân R hai.
 
 22
-00:01:28.011 --> 00:01:31.386
+00:01:30.371 --> 00:01:33.746
 Thay I vào, hệ số bằng trừ R hai chia R một.
 
 23
-00:01:31.386 --> 00:01:35.020
+00:01:33.746 --> 00:01:37.380
 Dấu trừ nghĩa là đảo pha, không phải là làm nhỏ đi.
 
 24
-00:01:38.260 --> 00:01:42.358
+00:01:40.620 --> 00:01:44.718
 Thay số: trừ hai phẩy hai chia một, bằng trừ hai phẩy hai.
 
 25
-00:01:42.358 --> 00:01:48.873
+00:01:44.718 --> 00:01:51.233
 Để ý: cùng hai điện trở này, mạch không đảo cho ba phẩy hai, còn mạch đảo cho hai phẩy hai.
 
 26
-00:01:48.873 --> 00:01:51.630
+00:01:51.233 --> 00:01:53.990
 Mạch đảo không có số một cộng thêm.
 
 27
-00:01:54.460 --> 00:01:59.435
-Máy phát đặt năm trăm mi li vôn, sao đo chỉ được bốn trăm bảy mươi sáu?
+00:01:56.820 --> 00:01:59.614
+Trên lớp, phần này cũng đo một chiều trước.
 
 28
-00:01:59.435 --> 00:02:02.069
-Vì mạch đảo có kéo dòng qua R một.
+00:01:59.614 --> 00:02:05.003
+Đưa ba vôn vào đầu R một, đồng hồ để nấc vôn một chiều, que đen ở mass.
 
 29
-00:02:02.069 --> 00:02:09.060
-Trở trong năm mươi ôm của máy phát và một ki lô ôm tạo thành cầu chia, còn bốn trăm bảy mươi sáu.
+00:02:05.003 --> 00:02:09.151
+Chuyển que đỏ sang ngõ ra, màn hiện âm sáu phẩy sáu vôn.
 
 30
-00:02:12.260 --> 00:02:14.209
-Đây là khác biệt quan trọng.
+00:02:09.151 --> 00:02:13.110
+Dấu trừ cho biết mạch đảo, không phải bạn cắm ngược que.
 
 31
-00:02:14.209 --> 00:02:17.458
-Mạch không đảo gần như không kéo dòng của nguồn.
+00:02:16.140 --> 00:02:21.115
+Máy phát đặt năm trăm mi li vôn, sao đo chỉ được bốn trăm bảy mươi sáu?
 
 32
-00:02:17.458 --> 00:02:21.581
-Mạch đảo thì nguồn thấy đúng R một, tức một ki lô ôm.
+00:02:21.115 --> 00:02:24.029
+Vì mạch đảo có kéo dòng qua R một.
 
 33
-00:02:21.581 --> 00:02:25.840
-Nếu nguồn tín hiệu yếu, hãy chèn mạch đệm ở phía trước.
+00:02:24.029 --> 00:02:30.740
+Trở trong năm mươi ôm của máy phát và một ki lô ôm tạo thành cầu chia, còn bốn trăm bảy mươi sáu.
 
 34
-00:02:28.460 --> 00:02:31.969
-Dự đoán ngõ ra bằng số đo thật của ngõ vào.
+00:02:33.940 --> 00:02:35.880
+Đây là khác biệt quan trọng.
 
 35
-00:02:31.969 --> 00:02:41.160
-Hai phẩy hai nhân bốn trăm bảy mươi sáu, được khoảng một nghìn không trăm bốn bảy mi li vôn, tức một phẩy không năm vôn đỉnh đỉnh.
+00:02:35.880 --> 00:02:39.015
+Mạch không đảo gần như không kéo dòng của nguồn.
 
 36
-00:02:43.780 --> 00:02:45.020
-Tắt nguồn rồi lắp.
+00:02:39.015 --> 00:02:43.259
+Mạch đảo thì nguồn thấy đúng R một, tức một ki lô ôm.
 
 37
-00:02:45.020 --> 00:02:47.801
-Nối cộng mười hai, trừ mười hai và mass.
+00:02:43.259 --> 00:02:47.460
+Nếu nguồn tín hiệu yếu, hãy chèn mạch đệm ở phía trước.
 
 38
-00:02:47.801 --> 00:02:49.347
-Nối chân ba xuống mass.
+00:02:50.060 --> 00:02:53.580
+Dự đoán ngõ ra bằng số đo thật của ngõ vào.
 
 39
-00:02:49.347 --> 00:02:51.772
-Tiếp theo là R hai, R một.
+00:02:53.580 --> 00:03:02.800
+Hai phẩy hai nhân bốn trăm bảy mươi sáu, được khoảng một nghìn không trăm bốn bảy mi li vôn, tức một phẩy không năm vôn đỉnh đỉnh.
 
 40
-00:02:51.772 --> 00:02:53.568
-Sau cùng mới đến máy phát.
+00:03:05.420 --> 00:03:06.660
+Tắt nguồn rồi lắp.
 
 41
-00:02:53.568 --> 00:02:57.030
-Trước khi bật, soát lại chân ba đã xuống mass chưa.
+00:03:06.660 --> 00:03:09.444
+Nối cộng mười hai, trừ mười hai và mass.
 
 42
-00:02:59.660 --> 00:03:05.014
-Kênh một đo ngõ vào, kênh hai đo ngõ ra, cùng hai trăm mi li vôn một ô.
+00:03:09.444 --> 00:03:10.991
+Nối chân ba xuống mass.
 
 43
-00:03:05.014 --> 00:03:07.996
-Đỉnh của ngõ vào nằm đúng chỗ đáy của ngõ ra.
+00:03:10.991 --> 00:03:13.358
+Tiếp theo là R hai, R một.
 
 44
-00:03:07.996 --> 00:03:12.280
-Mô phỏng đọc độ lệch pha một trăm bảy mươi chín phẩy tám độ.
+00:03:13.358 --> 00:03:15.075
+Sau cùng mới đến máy phát.
 
 45
-00:03:15.300 --> 00:03:17.572
-Không có ô đọc pha thì đếm ô.
+00:03:15.075 --> 00:03:18.680
+Trước khi bật, soát lại chân ba đã xuống mass chưa.
 
 46
-00:03:17.572 --> 00:03:19.276
-Một chu kỳ dài năm ô.
+00:03:21.300 --> 00:03:26.613
+Kênh một đo ngõ vào, kênh hai đo ngõ ra, cùng hai trăm mi li vôn một ô.
 
 47
-00:03:19.276 --> 00:03:23.252
-Từ đỉnh ngõ vào đến đỉnh ngõ ra gần nhất là hai ô rưỡi.
+00:03:26.613 --> 00:03:29.730
+Đỉnh của ngõ vào nằm đúng chỗ đáy của ngõ ra.
 
 48
-00:03:23.252 --> 00:03:28.340
-Lấy hai phẩy năm chia năm, nhân ba trăm sáu mươi, được một trăm tám mươi độ.
+00:03:29.730 --> 00:03:34.060
+Mô phỏng đọc độ lệch pha một trăm bảy mươi chín phẩy tám độ.
 
 49
-00:03:31.340 --> 00:03:36.474
-Lấy một phẩy không năm chia không phẩy bốn bảy sáu, được hai phẩy hai mốt.
+00:03:37.100 --> 00:03:39.379
+Không có ô đọc pha thì đếm ô.
 
 50
-00:03:36.474 --> 00:03:42.130
-Biên độ thì không có dấu, nên phải tự thêm dấu trừ khi thấy hai sóng ngược pha.
+00:03:39.379 --> 00:03:41.088
+Một chu kỳ dài năm ô.
 
 51
-00:03:42.130 --> 00:03:46.040
-Kết quả trừ hai phẩy hai mốt, khớp với công thức.
+00:03:41.088 --> 00:03:45.077
+Từ đỉnh ngõ vào đến đỉnh ngõ ra gần nhất là hai ô rưỡi.
 
 52
-00:03:48.860 --> 00:03:51.414
-Ngõ ra chỉ tới khoảng mười một vôn.
+00:03:45.077 --> 00:03:50.180
+Lấy hai phẩy năm chia năm, nhân ba trăm sáu mươi, được một trăm tám mươi độ.
 
 53
-00:03:51.414 --> 00:03:55.685
-Chia cho hai phẩy hai, đỉnh ngõ vào tối đa là năm vôn.
+00:03:53.220 --> 00:03:58.315
+Lấy một phẩy không năm chia không phẩy bốn bảy sáu, được hai phẩy hai mốt.
 
 54
-00:03:55.685 --> 00:04:02.210
-Nếu sóng chỉ bẹt một phía, xem lại offset của máy phát, vì tín hiệu đang lệch khỏi mốc không.
+00:03:58.315 --> 00:04:04.047
+Biên độ thì không có dấu, nên phải tự thêm dấu trừ khi thấy hai sóng ngược pha.
 
 55
-00:04:05.020 --> 00:04:06.571
-Đặt hai mạch cạnh nhau.
+00:04:04.047 --> 00:04:07.810
+Kết quả trừ hai phẩy hai mốt, khớp với công thức.
 
 56
-00:04:06.571 --> 00:04:10.938
-Không đảo: hệ số ba phẩy hai, cùng pha, hầu như không kéo dòng.
+00:04:10.620 --> 00:04:13.180
+Ngõ ra chỉ tới khoảng mười một vôn.
 
 57
-00:04:10.938 --> 00:04:15.545
-Đảo: hệ số trừ hai phẩy hai, ngược pha, kéo dòng qua R một.
+00:04:13.180 --> 00:04:17.480
+Chia cho hai phẩy hai, đỉnh ngõ vào tối đa là năm vôn.
 
 58
-00:04:15.545 --> 00:04:19.060
-Muốn hệ số nhỏ hơn một thì chỉ mạch đảo làm được.
+00:04:17.480 --> 00:04:24.000
+Nếu sóng chỉ bẹt một phía, xem lại offset của máy phát, vì tín hiệu đang lệch khỏi mốc không.
 
 59
-00:04:22.060 --> 00:04:23.260
-Ba lỗi hay gặp.
+00:04:26.820 --> 00:04:28.364
+Đặt hai mạch cạnh nhau.
 
 60
-00:04:23.260 --> 00:04:26.094
-Ngõ ra kẹt sát nguồn, R hai đang hở.
+00:04:28.364 --> 00:04:32.833
+Không đảo: hệ số ba phẩy hai, cùng pha, hầu như không kéo dòng.
 
 61
-00:04:26.094 --> 00:04:29.287
-Ngõ ra lệch hẳn một phía, chân ba chưa nối mass.
+00:04:32.833 --> 00:04:37.381
+Đảo: hệ số trừ hai phẩy hai, ngược pha, kéo dòng qua R một.
 
 62
-00:04:29.287 --> 00:04:33.201
-Ngõ ra không có sóng, R một hở hoặc chân hai chạm mass.
+00:04:37.381 --> 00:04:40.800
+Muốn hệ số nhỏ hơn một thì chỉ mạch đảo làm được.
 
 63
-00:04:33.201 --> 00:04:35.870
-Đo chân hai trước, phải gần không vôn.
+00:04:43.820 --> 00:04:45.020
+Ba lỗi hay gặp.
 
 64
-00:04:38.900 --> 00:04:40.560
-Bạn thử trả lời ba câu.
+00:04:45.020 --> 00:04:47.769
+Ngõ ra kẹt sát nguồn, R hai đang hở.
 
 65
-00:04:40.560 --> 00:04:42.827
-Đất ảo khác mass thật ở điểm nào?
+00:04:47.769 --> 00:04:51.036
+Ngõ ra lệch hẳn một phía, chân ba chưa nối mass.
 
 66
-00:04:42.827 --> 00:04:47.867
-Muốn hệ số trừ mười với R một là một ki lô ôm thì R hai bao nhiêu?
+00:04:51.036 --> 00:04:54.945
+Ngõ ra không có sóng, R một hở hoặc chân hai chạm mass.
 
 67
-00:04:47.867 --> 00:04:51.460
+00:04:54.945 --> 00:04:57.610
+Đo chân hai trước, phải gần không vôn.
+
+68
+00:05:00.620 --> 00:05:02.297
+Bạn thử trả lời ba câu.
+
+69
+00:05:02.297 --> 00:05:04.520
+Đất ảo khác mass thật ở điểm nào?
+
+70
+00:05:04.520 --> 00:05:09.392
+Muốn hệ số trừ mười với R một là một ki lô ôm thì R hai bao nhiêu?
+
+71
+00:05:09.392 --> 00:05:13.160
 Vì sao ngõ vào đo được nhỏ hơn mức đặt trên máy phát?

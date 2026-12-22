@@ -13,257 +13,273 @@ Vừa gắn tải một ki lô ôm vào, áp tụt còn không phẩy bốn hai.
 Hôm nay ta chữa chuyện đó bằng mạch đệm, rồi làm mạch khuếch đại không đảo.
 
 4
-00:00:15.900 --> 00:00:17.280
+00:00:15.900 --> 00:00:17.240
 Nói trước một điều.
 
 5
-00:00:17.280 --> 00:00:21.446
+00:00:17.240 --> 00:00:21.020
 Bản giáo trình mình có bị thiếu các trang chứa hai mạch này.
 
 6
-00:00:21.446 --> 00:00:25.687
-Vì vậy mình dùng mạch chuẩn của op amp, kèm số mô phỏng.
+00:00:21.020 --> 00:00:28.550
+Vì vậy mình dùng mạch chuẩn của op amp, với một ki lô ôm và hai phẩy hai ki lô ôm giống bài trên lớp.
 
 7
-00:00:25.687 --> 00:00:30.840
-Vào lớp, bạn đối chiếu lại trị số điện trở trong giáo trình đầy đủ.
+00:00:28.550 --> 00:00:31.220
+Số đo trong tập là số mô phỏng.
 
 8
-00:00:33.060 --> 00:00:34.821
+00:00:33.460 --> 00:00:35.221
 Chỉ cần nhớ hai quy tắc.
 
 9
-00:00:34.821 --> 00:00:37.463
+00:00:35.221 --> 00:00:37.863
 Một, hai ngõ vào gần như không lấy dòng.
 
 10
-00:00:37.463 --> 00:00:43.334
+00:00:37.863 --> 00:00:43.734
 Hai, khi ngõ ra nối về chân hai, op amp tự chỉnh để áp chân hai bằng áp chân ba.
 
 11
-00:00:43.334 --> 00:00:46.530
+00:00:43.734 --> 00:00:46.930
 Chỉ đúng khi ngõ ra chưa chạm mức bão hòa.
 
 12
-00:00:49.340 --> 00:00:55.209
+00:00:49.740 --> 00:00:55.609
 Mạch đệm đơn giản nhất: nối thẳng chân sáu về chân hai, đưa tín hiệu vào chân ba.
 
 13
-00:00:55.209 --> 00:01:00.020
+00:00:55.609 --> 00:01:00.420
 Nguồn cộng mười hai vôn vào chân bảy, trừ mười hai vôn vào chân bốn.
 
 14
-00:01:00.020 --> 00:01:03.620
+00:01:00.420 --> 00:01:04.020
 Điểm giữa của nguồn nối mass chung với máy phát.
 
 15
-00:01:06.220 --> 00:01:07.774
+00:01:06.620 --> 00:01:08.174
 Áp dụng quy tắc hai.
 
 16
-00:01:07.774 --> 00:01:11.062
+00:01:08.174 --> 00:01:11.462
 Áp chân hai bằng áp chân ba, tức bằng ngõ vào.
 
 17
-00:01:11.062 --> 00:01:13.194
+00:01:11.462 --> 00:01:13.594
 Mà chân hai chính là ngõ ra.
 
 18
-00:01:13.194 --> 00:01:16.720
+00:01:13.594 --> 00:01:17.120
 Vậy ngõ ra bằng ngõ vào, hệ số khuếch đại bằng một.
 
 19
-00:01:16.720 --> 00:01:19.630
+00:01:17.120 --> 00:01:20.030
 Không khuếch đại áp thì dùng để làm gì?
 
 20
-00:01:22.260 --> 00:01:23.520
+00:01:22.660 --> 00:01:23.920
 Quay lại cầu chia.
 
 21
-00:01:23.520 --> 00:01:26.664
+00:01:23.920 --> 00:01:27.064
 Nguồn năm vôn, hai điện trở mười ki lô ôm.
 
 22
-00:01:26.664 --> 00:01:30.988
+00:01:27.064 --> 00:01:31.388
 Gắn tải một ki lô ôm, nhánh dưới còn chín trăm lẻ chín ôm.
 
 23
-00:01:30.988 --> 00:01:35.300
+00:01:31.388 --> 00:01:35.700
 Thay vào công thức cầu chia, được không phẩy bốn một bảy vôn.
 
 24
-00:01:38.300 --> 00:01:39.900
+00:01:38.700 --> 00:01:40.300
 Chèn mạch đệm vào giữa.
 
 25
-00:01:39.900 --> 00:01:44.040
+00:01:40.300 --> 00:01:44.440
 Chân ba không kéo dòng nên cầu chia vẫn là hai phẩy năm vôn.
 
 26
-00:01:44.040 --> 00:01:46.100
+00:01:44.440 --> 00:01:46.500
 Ngõ ra chép lại đúng số đó.
 
 27
-00:01:46.100 --> 00:01:52.960
+00:01:46.500 --> 00:01:53.360
 Tải cần hai phẩy năm mi li ampe, và dòng này lấy từ nguồn của op amp, không lấy từ cầu chia.
 
 28
-00:01:55.780 --> 00:02:01.934
+00:01:56.180 --> 00:02:02.334
 Đưa sóng sin một ki lô héc, biên độ đỉnh đỉnh bốn trăm chín mươi chín mi li vôn vào.
 
 29
-00:02:01.934 --> 00:02:05.241
+00:02:02.334 --> 00:02:05.641
 Ngõ ra cũng bốn trăm chín mươi chín, cùng pha.
 
 30
-00:02:05.241 --> 00:02:10.700
+00:02:05.641 --> 00:02:11.100
 Hai kênh để cùng thang và cùng mốc không, hai hình sẽ chồng khít lên nhau.
 
 31
-00:02:13.540 --> 00:02:16.920
+00:02:13.940 --> 00:02:17.320
 Từ mạch đệm, thêm hai điện trở là thành mạch khuếch đại.
 
 32
-00:02:16.920 --> 00:02:21.370
+00:02:17.320 --> 00:02:21.770
 R hai, hai phẩy hai ki lô ôm, đi từ chân sáu về chân hai.
 
 33
-00:02:21.370 --> 00:02:24.560
+00:02:21.770 --> 00:02:24.960
 R một, một ki lô ôm, từ chân hai xuống mass.
 
 34
-00:02:24.560 --> 00:02:26.560
+00:02:24.960 --> 00:02:26.960
 Tín hiệu vẫn vào chân ba.
 
 35
-00:02:29.180 --> 00:02:32.725
+00:02:29.580 --> 00:02:33.125
 Chân hai bằng ngõ vào, nên áp trên R một bằng V i.
 
 36
-00:02:32.725 --> 00:02:35.421
+00:02:33.125 --> 00:02:35.821
 Dòng qua R một là V i chia R một.
 
 37
-00:02:35.421 --> 00:02:39.026
+00:02:35.821 --> 00:02:39.426
 Chân hai không lấy dòng, nên dòng đó cũng chảy qua R hai.
 
 38
-00:02:39.026 --> 00:02:43.190
+00:02:39.426 --> 00:02:43.590
 Cộng hai áp lại, ta được hệ số một cộng R hai chia R một.
 
 39
-00:02:46.420 --> 00:02:50.243
+00:02:46.820 --> 00:02:50.643
 Thay số: một cộng hai phẩy hai, bằng ba phẩy hai.
 
 40
-00:02:50.243 --> 00:02:59.440
+00:02:50.643 --> 00:02:59.840
 Vào bốn trăm chín mươi chín mi li vôn đỉnh đỉnh, ngõ ra dự đoán là ba phẩy hai nhân số đó, khoảng một phẩy sáu không vôn đỉnh đỉnh.
 
 41
-00:03:02.260 --> 00:03:03.660
-Khi lắp, tắt nguồn.
+00:03:02.660 --> 00:03:05.127
+Trên lớp, phần này đo một chiều trước.
 
 42
-00:03:03.660 --> 00:03:07.752
-Nối ba dây nguồn trước: cộng mười hai, trừ mười hai và mass.
+00:03:05.127 --> 00:03:10.537
+Lấy ba vôn từ nguồn chỉnh được đưa vào chân ba, đồng hồ để nấc vôn một chiều.
 
 43
-00:03:07.752 --> 00:03:10.391
-Tiếp theo là R hai và R một.
+00:03:10.537 --> 00:03:13.064
+Ngõ ra phải khoảng chín phẩy sáu vôn.
 
 44
-00:03:10.391 --> 00:03:12.066
-Cuối cùng mới đến máy phát.
+00:03:13.064 --> 00:03:19.880
+Đừng đặt năm vôn, vì tính ra mười sáu vôn, vượt cả nguồn, ngõ ra sẽ kẹt ở mức bão hòa.
 
 45
-00:03:12.066 --> 00:03:16.580
-Thiếu dây mass chung thì đo gì cũng sai, nên soát dây này trước.
+00:03:22.900 --> 00:03:24.260
+Khi lắp, tắt nguồn.
 
 46
-00:03:19.220 --> 00:03:24.689
-Kênh một đo ngõ vào, kênh hai đo ngõ ra, cùng thang không phẩy hai vôn một ô.
+00:03:24.260 --> 00:03:28.524
+Nối ba dây nguồn trước: cộng mười hai, trừ mười hai và mass.
 
 47
-00:03:24.689 --> 00:03:28.030
-Kênh một cao hai ô rưỡi, kênh hai cao tám ô.
+00:03:28.524 --> 00:03:31.040
+Tiếp theo là R hai và R một.
 
 48
-00:03:28.030 --> 00:03:32.240
-Hai hình cùng lên cùng xuống, vì thế mới gọi là không đảo.
+00:03:31.040 --> 00:03:32.812
+Cuối cùng mới đến máy phát.
 
 49
-00:03:35.260 --> 00:03:39.065
-Lấy ngõ ra chia ngõ vào, nhớ đổi về cùng đơn vị.
+00:03:32.812 --> 00:03:37.200
+Thiếu dây mass chung thì đo gì cũng sai, nên soát dây này trước.
 
 50
-00:03:39.065 --> 00:03:43.480
-Một phẩy sáu không chia không phẩy bốn chín chín, được ba phẩy hai mốt.
+00:03:39.820 --> 00:03:45.214
+Kênh một đo ngõ vào, kênh hai đo ngõ ra, cùng thang không phẩy hai vôn một ô.
 
 51
-00:03:43.480 --> 00:03:49.470
-So với ba phẩy hai tính theo điện trở, lệch chưa tới một phần trăm. Rất khớp.
+00:03:45.214 --> 00:03:48.555
+Kênh một cao hai ô rưỡi, kênh hai cao tám ô.
 
 52
-00:03:52.300 --> 00:03:56.129
-Ngõ ra không thể vượt nguồn, chỉ tới khoảng mười một vôn.
+00:03:48.555 --> 00:03:52.760
+Hai hình cùng lên cùng xuống, vì thế mới gọi là không đảo.
 
 53
-00:03:56.129 --> 00:04:00.915
-Chia cho ba phẩy hai, đỉnh ngõ vào tối đa là ba phẩy bốn vôn.
+00:03:55.780 --> 00:03:59.495
+Lấy ngõ ra chia ngõ vào, nhớ đổi về cùng đơn vị.
 
 54
-00:04:00.915 --> 00:04:03.467
-Tăng thêm nữa, ngọn sóng bị cắt phẳng.
+00:03:59.495 --> 00:04:04.088
+Một phẩy sáu không chia không phẩy bốn chín chín, được ba phẩy hai mốt.
 
 55
-00:04:03.467 --> 00:04:06.280
-Thấy đầu bẹt thì giảm biên độ vào.
+00:04:04.088 --> 00:04:10.100
+So với ba phẩy hai tính theo điện trở, lệch chưa tới một phần trăm. Rất khớp.
 
 56
-00:04:09.100 --> 00:04:11.182
-Giữ R một là một ki lô ôm.
+00:04:12.900 --> 00:04:16.707
+Ngõ ra không thể vượt nguồn, chỉ tới khoảng mười một vôn.
 
 57
-00:04:11.182 --> 00:04:17.007
-R hai bằng một ki lô ôm thì hệ số là hai, bằng mười ki lô ôm thì hệ số là mười một.
+00:04:16.707 --> 00:04:21.465
+Chia cho ba phẩy hai, đỉnh ngõ vào tối đa là ba phẩy bốn vôn.
 
 58
-00:04:17.007 --> 00:04:21.330
-R hai bằng không, hệ số bằng một, quay về đúng mạch đệm lúc đầu.
+00:04:21.465 --> 00:04:24.202
+Tăng thêm nữa, ngọn sóng bị cắt phẳng.
 
 59
-00:04:24.140 --> 00:04:25.340
-Ba lỗi hay gặp.
+00:04:24.202 --> 00:04:26.800
+Thấy đầu bẹt thì giảm biên độ vào.
 
 60
-00:04:25.340 --> 00:04:30.257
-Ngõ ra kẹt sát nguồn, dây hồi tiếp đang hở hoặc nhầm chân hai với chân ba.
+00:04:29.620 --> 00:04:31.703
+Giữ R một là một ki lô ôm.
 
 61
-00:04:30.257 --> 00:04:33.188
-Ngõ ra bằng đúng ngõ vào, R một bị hở.
+00:04:31.703 --> 00:04:37.533
+R hai bằng một ki lô ôm thì hệ số là hai, bằng mười ki lô ôm thì hệ số là mười một.
 
 62
-00:04:33.188 --> 00:04:35.334
-Không có gì cả, soát nguồn âm.
+00:04:37.533 --> 00:04:41.860
+R hai bằng không, hệ số bằng một, quay về đúng mạch đệm lúc đầu.
 
 63
-00:04:35.334 --> 00:04:38.270
-Đo chân hai và ba, phải gần bằng nhau.
+00:04:44.660 --> 00:04:45.820
+Ba lỗi hay gặp.
 
 64
-00:04:41.300 --> 00:04:42.991
-Bạn thử trả lời ba câu.
+00:04:45.820 --> 00:04:50.599
+Ngõ ra kẹt sát nguồn, dây hồi tiếp đang hở hoặc nhầm chân hai với chân ba.
 
 65
-00:04:42.991 --> 00:04:46.133
-Mạch đệm có hệ số bằng một, vậy nó giúp được gì?
+00:04:50.599 --> 00:04:53.703
+Ngõ ra bằng đúng ngõ vào, R một bị hở.
 
 66
-00:04:46.133 --> 00:04:50.698
-R một là một ki lô ôm, muốn hệ số bằng năm thì R hai bao nhiêu?
+00:04:53.703 --> 00:04:55.769
+Không có gì cả, soát nguồn âm.
 
 67
-00:04:50.698 --> 00:04:54.180
+00:04:55.769 --> 00:04:58.660
+Đo chân hai và ba, phải gần bằng nhau.
+
+68
+00:05:01.660 --> 00:05:03.314
+Bạn thử trả lời ba câu.
+
+69
+00:05:03.314 --> 00:05:06.501
+Mạch đệm có hệ số bằng một, vậy nó giúp được gì?
+
+70
+00:05:06.501 --> 00:05:11.053
+R một là một ki lô ôm, muốn hệ số bằng năm thì R hai bao nhiêu?
+
+71
+00:05:11.053 --> 00:05:14.560
 Vì sao sóng ra bị cắt ngọn? Hẹn gặp ở mạch đảo.
