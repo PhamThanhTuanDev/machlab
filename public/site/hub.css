@@ -342,3 +342,34 @@ body :is(.eq,.equ,.ml-math)>div{max-width:100%;min-width:0}
 .ml-chapters span,.ml-episodes span{flex:1;min-width:0}.ml-watch time{color:var(--ml-dim);font-size:12.5px;font-variant-numeric:tabular-nums}.ml-episodes{margin:0 -10px}.ml-episodes b{color:var(--ml-teal)}
 .ml-home :is(.ml-chapters button,.ml-episodes a):hover{background:#f1f7f7}.ml-home :is(.ml-chapters button,.ml-episodes a)[aria-current]{background:#def3ed;font-weight:640}
 @media screen and (max-width:980px){.ml-watch{grid-template-columns:minmax(0,1fr)}.ml-chapters>div{max-height:300px}}
+/* Màn hình rộng (từ 1500px, gồm 4K): dùng gần hết bề ngang thay vì cột 1280px ở giữa. */
+@media screen and (min-width:1500px){
+ .ml-shell,body[data-course] .bar>.wrap,body[data-course] main.wrap{width:94%;max-width:none}
+ .ml-home .ml-grid:not(.ml-two){grid-template-columns:repeat(4,minmax(0,1fr))}
+ body[data-course] .layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ body[data-course] .layout>div:not(.leftcol):last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+ body[data-course] .layout>div:not(.leftcol):last-child>*{margin:0!important}
+ body[data-course] #board{width:100%;aspect-ratio:auto;height:clamp(430px,calc(100vh - 560px),1100px)}
+ body[data-course] .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media screen and (min-width:1700px){
+ .ml-home .ml-set .ml-grid:not(.ml-two){grid-template-columns:repeat(5,minmax(0,1fr))}
+ /* Bo mạch, khung lượt đo và đồng hồ nằm trên cùng một hàng. */
+ #work:has(>.layout+.dmm){display:grid;grid-template-columns:minmax(0,1.62fr) minmax(710px,1fr);gap:0 22px;align-items:start}
+ #work:has(>.layout+.dmm)>*{grid-column:1/-1}
+ #work:has(>.layout+.dmm)>.layout{grid-column:1;grid-template-columns:minmax(0,1.88fr) minmax(320px,1fr)}
+ #work:has(>.layout+.dmm)>.dmm{grid-column:2;margin:0}
+}
+@media screen and (min-width:2000px){
+ /* Máy hiện sóng cần rộng để đọc chữ, nên cột bên kia xếp dọc. */
+ :is(#work,#lab,div,section):has(>.layout+.osc){display:grid;grid-template-columns:minmax(0,1fr) minmax(1180px,1.55fr);gap:0 22px;align-items:start}
+ :has(>.layout+.osc)>*{grid-column:1/-1}
+ body[data-course] :has(>.layout+.osc)>.layout{grid-column:1;grid-template-columns:minmax(0,1fr)}
+ :has(>.layout+.osc)>.osc{grid-column:2;margin:0}
+ body[data-course] :has(>.layout+.osc) #board{height:380px}
+ :is(#work,div,section):has(>#oscHost+:is(.layout,.bench)){display:grid;grid-template-columns:minmax(1180px,1.55fr) minmax(0,1fr);gap:0 22px;align-items:start}
+ :has(>#oscHost+:is(.layout,.bench))>*{grid-column:1/-1}
+ :has(>#oscHost+:is(.layout,.bench))>#oscHost{grid-column:1}
+ body[data-course] :has(>#oscHost)>#oscHost+:is(.layout,.bench){grid-column:2;grid-template-columns:minmax(0,1fr);margin-top:0}
+ #oscHost>.osc{margin-top:0}
+}

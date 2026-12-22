@@ -71,7 +71,7 @@ function samples11(p,a,which,manual){
 function setup(){
  const s=state,t=part.type,q=task(),osc=q[4]==='OSC',current=['ib','ic'].includes(q[0]),ohm=t==='lamp',l=names11()
  const mode=osc?'Máy hiện sóng · hai kênh':current?'DMM · đo dòng':ohm?'DMM · điện trở':'DMM · đo áp'
- const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng bên dưới. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':hint('Cắm dây, vặn núm và bấm nút ngay trên đồng hồ DER EE DE-241 bên dưới.')
+ const meter=osc?hint('Vặn núm và gạt công tắc ngay trên máy hiện sóng. Đường 0 phải nằm ở vạch giữa trước khi bật nguồn.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','pale')+'</div>':hint('Cắm dây, vặn núm và bấm nút ngay trên đồng hồ DER EE DE-241.')
  const prep=current?'Ngắt nguồn và mở đúng một dây. Cắm DMM nối tiếp qua khe hở. Đỏ phía cấp dòng, đen phía transistor. Dùng đầu vào có cầu chì, chọn thang đủ lớn theo máy. Tắt nguồn, phục hồi dây và trả que đỏ về VΩ sau khi đo.':ohm?'Tắt nguồn, chờ tụ xả, tách quang trở khỏi các nhánh khác. Đo Ω khi chiếu sáng rồi che tối.':''
  const wire=pinsOf(q).map((k,j)=>'<p class="probe '+(j<s.tips.length?'done':'')+'">'+(osc?['Mass CH1','Mũi CH1','Mass CH2','Mũi CH2'][j]:['Đen COM',current?'Đỏ mA':'Đỏ VΩ'][j])+'<b>'+l[k]+'</b></p>').join('')
  return box(mode,select('mode','Lượt đo',plan(part,s).map(v=>[v[0],v[1]]),q[0])+(prep?hint(prep,'warn')+btn('gap',s.split?'Khôi phục dây':ohm?'Tách QT để đo Ω':'Mở dây '+l[q[3]]+' → '+l[q[2]],'wide pale'):hint(osc?'Dùng DUAL, lấy gốc GND rồi chuyển DC. Hai kẹp mass cùng GND.':'Đo song song. Đọc cả dấu. VBE và VCE lấy chân E của chính transistor đó làm mốc.'))+wire+meter+

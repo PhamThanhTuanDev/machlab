@@ -35,8 +35,8 @@ function instruments(){
  $('#work').innerHTML='<div class="layout"><div>'+boardUI()+'<div id="meterView"></div></div><div>'+
  box('Lượt đo '+(dm?'DMM':chFor(p,k))+'<span class="counter">Mô phỏng</span>','<div class="actions two">'+btn('dm','Đồng hồ DMM',dm?'pale':'')+btn('osc','Máy hiện sóng',dm?'':'pale')+'</div>'+
  select('sig','Đại lượng',signalList(p).map(b=>[b,(dm?'':chFor(p,b)+' · ')+desc[b]]),k)+
- '<div id="rounds"></div><div id="probeHint"></div><div id="settings">'+(dm?hint('Cắm dây, vặn núm và bấm nút ngay trên đồng hồ DER EE DE-241 bên dưới.'):
- hint('Cắm cáp, gạt công tắc và vặn núm ngay trên máy hiện sóng bên dưới.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','text')+'</div>')+'</div><label class="check confirm"><input type="checkbox" id="iso" '+(s.iso?'checked':'')+'>Tôi hiểu mốc đo và điều kiện cách ly của nguồn thử.</label>'+btn('power','Bật nguồn thử','main wide'))+
+ '<div id="rounds"></div><div id="probeHint"></div><div id="settings">'+(dm?hint('Cắm dây, vặn núm và bấm nút ngay trên đồng hồ DER EE DE-241.'):
+ hint('Cắm cáp, gạt công tắc và vặn núm ngay trên máy hiện sóng.')+'<div class="actions">'+btn('photoGuide','Ảnh máy lớp','text')+'</div>')+'</div><label class="check confirm"><input type="checkbox" id="iso" '+(s.iso?'checked':'')+'>Tôi hiểu mốc đo và điều kiện cách ly của nguồn thử.</label>'+btn('power','Bật nguồn thử','main wide'))+
  box('Điểm cần nhớ',guideMeasure(p)+hint(caution(p),'warn')+'<p>'+(dm?'Mắc DMM song song. Giữ dây đỏ ở VΩ cho cả hai lượt đo áp. Chỉ dùng số AC đầu ra để tính độ gợn khi máy hỗ trợ True RMS đo riêng thành phần AC và đủ dải tần.':'Dùng quét theo thời gian, tắt X–Y. Đưa kênh về GND, lấy gốc rồi chọn đúng chế độ. DC cho toàn bộ tín hiệu, AC bỏ mức trung bình. Chọn VAR ở CAL và điều chỉnh trigger để vệt ổn định.')+'</p>')+'</div></div>'+hint(safe,'warn')
  function detach(){s.live=false;s.tips=[];s.iso=false;s.msg='';s.zero=false;MLOsc.plug(false);MLOsc.rezero()}
  $('#restart').onclick=()=>{detach();instruments()}
