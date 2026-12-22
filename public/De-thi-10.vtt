@@ -1,0 +1,449 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:05.575
+Nhận đề mười trong phòng thi, bạn sẽ lắp bộ đếm mốt ích dùng bảy bốn chín mươi.
+
+2
+00:00:05.575 --> 00:00:09.052
+Giá trị ích bằng số cuối mã số sinh viên cộng một.
+
+3
+00:00:09.052 --> 00:00:12.775
+Mình lấy ví dụ mã số tận cùng năm nên ích bằng sáu.
+
+4
+00:00:12.775 --> 00:00:18.190
+Ta đi trọn từ sơ đồ, tính toán, đo bằng D E hai bốn một tới vấn đáp.
+
+5
+00:00:20.020 --> 00:00:24.447
+Đề chấm ba điểm vấn đáp về op amp và bảy điểm thực hành.
+
+6
+00:00:24.447 --> 00:00:30.347
+Phần thực hành gồm sơ đồ một điểm, tính toán một điểm, năm điểm cho bảng đo và hiệu chỉnh.
+
+7
+00:00:30.347 --> 00:00:37.190
+Trong sáu mươi phút, bạn làm gọn sơ đồ và phép tính trong mười phút đầu để dư giờ lắp và đo.
+
+8
+00:00:39.820 --> 00:00:43.720
+Bảy bốn chín mươi có tầng A chia hai và tầng B chia năm.
+
+9
+00:00:43.720 --> 00:00:48.654
+Nối Q A chân mười hai sang C K B chân một để đếm từ không đến chín.
+
+10
+00:00:48.654 --> 00:00:52.853
+Hai chân xóa R không một và R không hai đã AND sẵn bên trong.
+
+11
+00:00:52.853 --> 00:00:55.680
+Chạm ích là mạch tự xóa ngay về không.
+
+12
+00:00:58.300 --> 00:01:01.165
+Bạn tra bảng theo số cuối mã số sinh viên.
+
+13
+00:01:01.165 --> 00:01:07.454
+Nếu ích chỉ có một bít một như bốn hay tám, nối chung bít đó vào cả hai chân xóa.
+
+14
+00:01:07.454 --> 00:01:10.667
+Có hai bít một như sáu thì nối thẳng hai chân xóa.
+
+15
+00:01:10.667 --> 00:01:15.050
+Riêng bảy cần thêm cổng AND bảy bốn không tám, còn mười nối mass.
+
+16
+00:01:18.060 --> 00:01:20.032
+Dựng sơ đồ mốt sáu bốn bước.
+
+17
+00:01:20.032 --> 00:01:23.214
+Vẽ bảy bốn chín mươi với chân năm năm vôn, chân mười mass.
+
+18
+00:01:23.214 --> 00:01:27.759
+Đưa xung vào chân mười bốn, nối Q A mười hai về chân một.
+
+19
+00:01:27.759 --> 00:01:31.864
+Kéo chân sáu, bảy xuống mass, nối Q B về hai, Q C về ba.
+
+20
+00:01:31.864 --> 00:01:34.660
+Đưa bốn ngõ ra sang bảy bốn bốn bảy.
+
+21
+00:01:37.260 --> 00:01:40.017
+Khi vẽ sơ đồ, tránh bốn lỗi hay mất điểm.
+
+22
+00:01:40.017 --> 00:01:45.744
+Một, ghi nhầm nguồn chân mười bốn và bảy theo thói quen; bảy bốn chín mươi dùng chân năm và mười.
+
+23
+00:01:45.744 --> 00:01:48.407
+Hai, quên dây Q A về C K B.
+
+24
+00:01:48.407 --> 00:01:50.123
+Ba, bỏ hở hai chân R chín.
+
+25
+00:01:50.123 --> 00:01:53.120
+Bốn, ghi ngược thứ tự Q A đến Q D.
+
+26
+00:01:55.940 --> 00:01:59.035
+Với ví dụ mã số tận cùng năm, ích bằng sáu.
+
+27
+00:01:59.035 --> 00:02:03.697
+Đổi sáu sang nhị phân theo trọng số tám, bốn, hai, một được không một một không.
+
+28
+00:02:03.697 --> 00:02:09.223
+Hai bít bằng một là Q B và Q C, nên hàm xóa bằng Q B nhân Q C.
+
+29
+00:02:09.223 --> 00:02:13.080
+Các số không đến năm chưa đủ hai bít nên không xóa nhầm.
+
+30
+00:02:16.100 --> 00:02:22.614
+Tính xung từ IC năm năm năm với hai trở bốn bảy ki lô ôm và tụ mười mi crô pha ra.
+
+31
+00:02:22.614 --> 00:02:28.135
+Lấy một phẩy bốn bốn chia một phẩy bốn mốt được một phẩy không hai héc.
+
+32
+00:02:28.135 --> 00:02:33.840
+Mạch mốt sáu chia tần cho sáu còn không phẩy mười bảy héc, tức năm phẩy chín giây một vòng.
+
+33
+00:02:37.060 --> 00:02:42.085
+Trên khối IC số cạnh LED bảy đoạn, nhận đúng mã bảy bốn chín mươi.
+
+34
+00:02:42.085 --> 00:02:46.575
+Đặt khấc khuyết bên trái rồi đếm ngược chiều kim đồng hồ từ chân một.
+
+35
+00:02:46.575 --> 00:02:52.408
+Nhớ thật kỹ: chân năm là cộng năm vôn, chân mười là mass, đối diện giữa thân chip.
+
+36
+00:02:52.408 --> 00:02:55.220
+Cắm theo thói quen dễ hỏng IC.
+
+37
+00:02:57.820 --> 00:03:00.628
+Trước khi lắp, đo rời linh kiện lúc tắt nguồn.
+
+38
+00:03:00.628 --> 00:03:04.841
+Cắm đen COM, đỏ V ôm, xoay D E hai bốn một sang nấc ôm.
+
+39
+00:03:04.841 --> 00:03:10.177
+Mô phỏng đọc bốn sáu phẩy tám ki lô ôm và ba trăm hai chín ôm, đạt sai số.
+
+40
+00:03:10.177 --> 00:03:14.650
+Xả tụ rồi sang nấc tụ, mô phỏng đo tụ mười được mười phẩy hai.
+
+41
+00:03:17.460 --> 00:03:22.598
+Xoay D E hai bốn một sang vôn một chiều để kiểm nguồn bảy bốn chín mươi.
+
+42
+00:03:22.598 --> 00:03:27.736
+Chạm đen chân mười, đỏ chân năm, mô phỏng báo bốn phẩy chín chín vôn là đạt.
+
+43
+00:03:27.736 --> 00:03:31.223
+Không đưa mười hai vôn hay áp âm vào IC số.
+
+44
+00:03:31.223 --> 00:03:35.250
+Nếu ích bằng bảy, lấy thêm cổng AND bảy bốn không tám.
+
+45
+00:03:38.060 --> 00:03:40.198
+Tắt nguồn rồi lắp năm dây nền.
+
+46
+00:03:40.198 --> 00:03:44.252
+Dây một cấp năm vôn vào chân năm, dây hai nối mass chân mười.
+
+47
+00:03:44.252 --> 00:03:49.192
+Dây ba nối Q A chân mười hai sang C K B chân một để ghép hai tầng.
+
+48
+00:03:49.192 --> 00:03:54.620
+Dây bốn và năm kéo chân sáu, bảy xuống mass để mạch không tự nhảy lên chín.
+
+49
+00:03:57.460 --> 00:03:59.831
+Nguồn vẫn tắt khi lắp nhóm dây thứ hai.
+
+50
+00:03:59.831 --> 00:04:02.583
+Dây sáu nối Q B chân chín về chân hai.
+
+51
+00:04:02.583 --> 00:04:06.500
+Dây bảy nối Q C chân tám về chân ba để xóa ở sáu.
+
+52
+00:04:06.500 --> 00:04:09.033
+Dây tám đưa xung vào C K A chân mười bốn.
+
+53
+00:04:09.033 --> 00:04:12.870
+Bốn dây cuối nối Q A đến Q D sang bảy bốn bốn bảy.
+
+54
+00:04:15.700 --> 00:04:18.418
+Khoan bật nguồn, ta rà bốn mục an toàn.
+
+55
+00:04:18.418 --> 00:04:22.504
+Một, chân năm ở năm vôn, chân mười ở mass, không chập nhau.
+
+56
+00:04:22.504 --> 00:04:25.364
+Hai, dây nối mười hai sang một đã cắm chặt.
+
+57
+00:04:25.364 --> 00:04:28.564
+Ba, hai chân R chín về mass, không bỏ hở.
+
+58
+00:04:28.564 --> 00:04:32.570
+Bốn, xung vào từ không đến năm vôn và đồng hồ đúng cổng.
+
+59
+00:04:35.180 --> 00:04:38.269
+Bật nguồn năm vôn rồi kiểm tra xung vào trước.
+
+60
+00:04:38.269 --> 00:04:43.824
+Xoay D E hai bốn một sang nấc héc, chạm đỏ ngõ ra năm năm năm và đen mass.
+
+61
+00:04:43.824 --> 00:04:47.598
+Mô phỏng báo một phẩy không hai héc, rất dễ quan sát.
+
+62
+00:04:47.598 --> 00:04:53.310
+Bảy bốn chín mươi đếm cạnh xuống, số chỉ tăng khi xung rơi từ năm vôn về không.
+
+63
+00:04:56.140 --> 00:05:02.269
+Xoay D E hai bốn một về vôn một chiều, giữ đen ở mass và chạm đỏ Q A chân mười hai.
+
+64
+00:05:02.269 --> 00:05:07.753
+Lúc số không, máy tự về thang mi li vôn, mô phỏng báo một trăm tám mươi mi li vôn.
+
+65
+00:05:07.753 --> 00:05:12.540
+Sau một xung, mô phỏng báo ba phẩy bốn hai vôn, đúng chuẩn mức một.
+
+66
+00:05:15.380 --> 00:05:19.571
+Cho mạch chạy theo xung một héc và nhìn bốn bít cùng LED bảy đoạn.
+
+67
+00:05:19.571 --> 00:05:22.895
+Số tăng đều từ không, một, hai, ba, bốn tới năm.
+
+68
+00:05:22.895 --> 00:05:28.733
+Đúng xung thứ sáu, cả Q B và Q C vừa lên một là mạch xóa ngay về không.
+
+69
+00:05:28.733 --> 00:05:31.960
+Trạng thái sáu thoáng qua vài chục na nô giây.
+
+70
+00:05:34.780 --> 00:05:39.094
+Dừng xung ở số năm, giữ đen ở mass rồi đo lần lượt bốn ngõ ra.
+
+71
+00:05:39.094 --> 00:05:44.662
+Mô phỏng đọc Q D một trăm bảy tám mi li vôn là không, Q C ba phẩy bốn một vôn là một.
+
+72
+00:05:44.662 --> 00:05:49.990
+Q B một trăm tám hai mi li vôn là không, Q A ba phẩy bốn hai vôn là một.
+
+73
+00:05:53.020 --> 00:05:56.061
+Tụ hóa dễ lệch hai mươi phần trăm làm xung chậm.
+
+74
+00:05:56.061 --> 00:06:01.169
+Ví dụ đo được không phẩy tám tám héc, sai số mười ba phẩy bảy phần trăm.
+
+75
+00:06:01.169 --> 00:06:07.572
+Tắt nguồn, thay R hai bằng ba ba ki lô ôm nối tiếp biến trở, chỉnh về ba bảy ki lô ôm.
+
+76
+00:06:07.572 --> 00:06:10.160
+Đo lại đạt một phẩy không ba héc.
+
+77
+00:06:13.180 --> 00:06:14.892
+Hai hiệu chỉnh rất hay gặp.
+
+78
+00:06:14.892 --> 00:06:22.025
+Nhấn nút một lần mà nhảy nhiều số là do nút dội, hãy đổi sang xung năm năm năm hoặc qua bảy bốn mười bốn.
+
+79
+00:06:22.025 --> 00:06:24.228
+Riêng ích bằng bảy có ba bít một.
+
+80
+00:06:24.228 --> 00:06:30.560
+Ta dùng cổng AND bảy bốn không tám gộp Q A, Q B vào chân hai, Q C vào chân ba.
+
+81
+00:06:33.580 --> 00:06:39.789
+Bảng nộp bài gồm cột xung, bốn bít theo thứ tự Q D, Q C, Q B, Q A và số hiện.
+
+82
+00:06:39.789 --> 00:06:42.694
+Với ích bằng sáu, ghi đủ từ không đến năm.
+
+83
+00:06:42.694 --> 00:06:46.176
+Hàng xung sáu ghi rõ không một một không xóa ngay về không.
+
+84
+00:06:46.176 --> 00:06:49.440
+Vào lớp, bạn thay đúng ích theo mã số của mình.
+
+85
+00:06:52.660 --> 00:06:55.251
+Mạch đếm sai, bạn rà nhanh năm lỗi.
+
+86
+00:06:55.251 --> 00:06:58.349
+Chỉ đếm không rồi một là quên dây mười hai sang một.
+
+87
+00:06:58.349 --> 00:07:00.821
+Luôn đứng ở không là R không đang hở.
+
+88
+00:07:00.821 --> 00:07:05.887
+Hiện ngay chín là R chín đang hở, vì chân hở T T L tính là mức một.
+
+89
+00:07:05.887 --> 00:07:08.680
+Xóa sai lúc thì kiểm thứ tự Q A.
+
+90
+00:07:11.500 --> 00:07:14.094
+Đề mười vấn đáp chủ đề op amp.
+
+91
+00:07:14.094 --> 00:07:17.706
+Câu một: op amp là gì và hai luật vàng ra sao?
+
+92
+00:07:17.706 --> 00:07:23.971
+Op amp khuếch đại hiệu hai ngõ vào rất lớn, nguồn mười hai vôn bão hòa quanh mười phẩy năm vôn.
+
+93
+00:07:23.971 --> 00:07:28.520
+Khi có hồi tiếp âm, hai ngõ vào bằng nhau và dòng vào bằng không.
+
+94
+00:07:31.540 --> 00:07:34.741
+Câu hai: công thức cơ bản và hai kiểu hồi tiếp.
+
+95
+00:07:34.741 --> 00:07:38.916
+Khuếch đại đảo có độ lợi âm R ép chia R một, ngược pha.
+
+96
+00:07:38.916 --> 00:07:43.788
+Không đảo bằng một cộng R ép chia R một, cùng pha, mạch đệm bằng một.
+
+97
+00:07:43.788 --> 00:07:48.800
+Hồi tiếp âm giúp khuếch đại ổn định, hồi tiếp dương tạo bão hòa và trễ.
+
+98
+00:07:51.820 --> 00:07:55.347
+Câu ba: op amp giúp gì cho bảy bốn chín mươi?
+
+99
+00:07:55.347 --> 00:08:00.158
+Ta lắp Schmitt trigger để đổi sóng sin thành xung vuông sạch, chống nhiễu tốt.
+
+100
+00:08:00.158 --> 00:08:06.571
+Với mười và một trăm ki lô ôm, hai ngưỡng là cộng trừ không phẩy chín năm lăm vôn.
+
+101
+00:08:06.571 --> 00:08:11.000
+Trước khi vào IC số, nhớ chuyển mức về không đến năm vôn.
+
+102
+00:08:14.020 --> 00:08:17.113
+Câu bốn gồm ba ý nhanh về bảy bốn chín mươi.
+
+103
+00:08:17.113 --> 00:08:18.931
+Một, chip đếm ở cạnh nào?
+
+104
+00:08:18.931 --> 00:08:19.991
+Ở cạnh xuống.
+
+105
+00:08:19.991 --> 00:08:22.606
+Hai, vì sao mốt sáu không cần cổng AND?
+
+106
+00:08:22.606 --> 00:08:24.953
+Vì hai chân xóa đã AND sẵn bên trong.
+
+107
+00:08:24.953 --> 00:08:30.410
+Ba, đếm mốt mười hai thì ghép hai chip, nối Q D đơn vị sang C K A chục.
+
+108
+00:08:33.420 --> 00:08:37.402
+Khép lại tập cuối của loạt giải đề, bạn tự đáp ba câu.
+
+109
+00:08:37.402 --> 00:08:40.996
+Một, nguồn và mass của bảy bốn chín mươi ở chân nào?
+
+110
+00:08:40.996 --> 00:08:45.426
+Hai, vì sao ích bằng bảy phải thêm cổng AND bảy bốn không tám?
+
+111
+00:08:45.426 --> 00:08:48.813
+Ba, bật lên hiện ngay số chín thì soát chân nào?
+
+112
+00:08:48.813 --> 00:08:50.920
+Chúc bạn thi đạt điểm cao.

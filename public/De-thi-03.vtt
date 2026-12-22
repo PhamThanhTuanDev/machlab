@@ -1,0 +1,525 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:07.372
+Bạn cấp mười hai vôn vào L M ba một bảy, vặn biến trở hết cỡ mà ngõ ra vẫn chỉ khoảng mười vôn.
+
+2
+00:00:07.372 --> 00:00:09.876
+IC không hỏng, nó thiếu áp vào.
+
+3
+00:00:09.876 --> 00:00:15.120
+Đề ba yêu cầu nguồn mười hai vôn, nên trước tiên phải lo cho ngõ vào đủ cao.
+
+4
+00:00:16.940 --> 00:00:20.464
+Đề ba yêu cầu thiết kế mạch ổn áp mười hai vôn.
+
+5
+00:00:20.464 --> 00:00:25.283
+Sơ đồ một điểm, tính toán một điểm, đo điện áp và hiệu chỉnh năm điểm.
+
+6
+00:00:25.283 --> 00:00:31.590
+Ba điểm vấn đáp hỏi về tụ điện, nên trong lúc lắp mình để ý kỹ hai loại tụ trong mạch.
+
+7
+00:00:33.420 --> 00:00:35.954
+Mười lăm phút đầu để vẽ và tính.
+
+8
+00:00:35.954 --> 00:00:38.720
+Mười lăm phút sau kiểm linh kiện rồi lắp.
+
+9
+00:00:38.720 --> 00:00:43.397
+Hai mươi lăm phút dành cho đo, chỉnh và xem gợn trên máy hiện sóng.
+
+10
+00:00:43.397 --> 00:00:47.710
+Năm phút cuối soát bảng, đơn vị và ôn lại phần tụ điện.
+
+11
+00:00:49.540 --> 00:00:50.980
+Vẽ phần nguồn trước.
+
+12
+00:00:50.980 --> 00:00:57.002
+Hai chốt mười hai vôn và không vôn xoay chiều vào hai chân có dấu ngã của cầu diode.
+
+13
+00:00:57.002 --> 00:01:02.239
+Chân cộng của cầu nối cực dương tụ một nghìn mi crô pha ra, chân trừ nối cực âm.
+
+14
+00:01:02.239 --> 00:01:05.370
+Đường trừ này là GND của cả mạch.
+
+15
+00:01:07.180 --> 00:01:11.288
+Trên bộ không có bảy tám mười hai rời, nên mình dùng L M ba một bảy.
+
+16
+00:01:11.288 --> 00:01:13.744
+Chân ba là V I, nhận điện áp sau tụ.
+
+17
+00:01:13.744 --> 00:01:16.662
+Chân hai là V O, chân một là A D J.
+
+18
+00:01:16.662 --> 00:01:20.730
+Điện trở R một hai trăm hai mươi ôm nối từ V O về A D J.
+
+19
+00:01:22.540 --> 00:01:28.991
+Từ A D J, vẽ điện trở một phẩy tám ki lô ôm nối tiếp biến trở rồi về GND, cả nhánh gọi là R hai.
+
+20
+00:01:28.991 --> 00:01:33.356
+Thêm một tụ một không bốn ở V I và một tụ ở V O, đều xuống GND.
+
+21
+00:01:33.356 --> 00:01:36.320
+Cuối cùng vẽ tải một ki lô ôm ở ngõ ra.
+
+22
+00:01:38.140 --> 00:01:42.657
+Dùng công thức L M ba một bảy rồi chuyển vế tìm R hai.
+
+23
+00:01:42.657 --> 00:01:47.695
+Mười hai chia một phẩy hai lăm được chín phẩy sáu, trừ một còn tám phẩy sáu.
+
+24
+00:01:47.695 --> 00:01:53.440
+Nhân với hai trăm hai mươi ôm, R hai khoảng một nghìn tám trăm chín mươi hai ôm.
+
+25
+00:01:56.340 --> 00:02:03.030
+Lấy một nghìn tám trăm chín mươi hai trừ một nghìn tám trăm, biến trở chỉ cần đóng góp chín mươi hai ôm.
+
+26
+00:02:03.030 --> 00:02:05.762
+Loại năm trăm ôm sẽ chỉnh êm hơn.
+
+27
+00:02:05.762 --> 00:02:12.100
+Nếu bàn thi chỉ có biến trở mười ki lô ôm trên bộ, bạn xoay thật chậm ở gần đầu.
+
+28
+00:02:14.820 --> 00:02:20.541
+L M ba một bảy cần dư khoảng hai vôn, nên ngõ vào tối thiểu là mười bốn vôn.
+
+29
+00:02:20.541 --> 00:02:24.826
+Mười hai vôn hiệu dụng nhân căn hai được mười sáu phẩy chín bảy.
+
+30
+00:02:24.826 --> 00:02:30.240
+Trừ hai diode còn mười lăm phẩy năm bảy vôn, lớn hơn mười bốn, vậy là đạt.
+
+31
+00:02:33.260 --> 00:02:36.046
+Tụ xả giữa hai đỉnh nên ngõ vào có gợn.
+
+32
+00:02:36.046 --> 00:02:40.110
+Với tải một trăm ôm, dòng là không phẩy mười hai ampe.
+
+33
+00:02:40.110 --> 00:02:44.309
+Chia cho hai lần tần số nhân điện dung, gợn khoảng một phẩy hai vôn.
+
+34
+00:02:44.309 --> 00:02:48.750
+Đáy gợn còn mười bốn phẩy ba bảy, vừa đủ để giữ ổn áp.
+
+35
+00:02:51.780 --> 00:02:57.840
+Ở mười hai vôn, tải một trăm ôm tỏa một phẩy bốn bốn oát, vượt xa loại một phần tư oát.
+
+36
+00:02:57.840 --> 00:03:01.792
+Vì vậy mình đo với tải một ki lô ôm và mười ki lô ôm.
+
+37
+00:03:01.792 --> 00:03:06.780
+Tải một ki lô ôm chỉ tỏa không phẩy một bốn bốn oát, an toàn hơn nhiều.
+
+38
+00:03:09.700 --> 00:03:11.357
+Tín hiệu đi qua ba khối.
+
+39
+00:03:11.357 --> 00:03:13.652
+Khối ba có chốt mười hai vôn xoay chiều.
+
+40
+00:03:13.652 --> 00:03:16.326
+Khối bốn có cầu D bốn không một và tụ lọc.
+
+41
+00:03:16.326 --> 00:03:18.780
+Khối mười ba có IC một ba không ba.
+
+42
+00:03:18.780 --> 00:03:24.230
+Trên vỏ IC, mặt chữ hướng ra, thứ tự chân là A D J, V O, V I.
+
+43
+00:03:26.060 --> 00:03:28.525
+Tắt nguồn và để điện trở rời khỏi mạch.
+
+44
+00:03:28.525 --> 00:03:32.788
+Que đen cắm com, que đỏ vào lỗ vôn ôm, xoay núm về nấc ôm.
+
+45
+00:03:32.788 --> 00:03:37.166
+Đo lần lượt R một, điện trở một phẩy tám ki lô ôm rồi hai tải.
+
+46
+00:03:37.166 --> 00:03:40.680
+Máy tự chọn thang nên chỉ cần đọc số và đơn vị.
+
+47
+00:03:42.500 --> 00:03:44.886
+Đo hai chân biên để biết toàn dải.
+
+48
+00:03:44.886 --> 00:03:48.704
+Chuyển một que sang con chạy, xoay tới gần chín mươi hai ôm.
+
+49
+00:03:48.704 --> 00:03:53.795
+Nối thử với điện trở một phẩy tám ki lô ôm rồi đo hai đầu cả chuỗi.
+
+50
+00:03:53.795 --> 00:03:58.570
+Khi máy hiện một phẩy tám chín hai ki lô ôm là đúng mức tính.
+
+51
+00:04:00.380 --> 00:04:02.992
+Cầm tụ một nghìn mi crô pha ra lên.
+
+52
+00:04:02.992 --> 00:04:08.135
+Vạch trên vỏ chỉ chân âm, và số ba mươi lăm vôn là mức chịu đựng tối đa.
+
+53
+00:04:08.135 --> 00:04:15.150
+Còn tụ một không bốn không phân cực, đặt vào nấc đo điện dung sẽ đọc khoảng một trăm na nô pha ra.
+
+54
+00:04:16.980 --> 00:04:17.900
+Tắt nguồn.
+
+55
+00:04:17.900 --> 00:04:22.767
+Dây một từ chốt mười hai vôn xoay chiều vào một chân xoay chiều của cầu.
+
+56
+00:04:22.767 --> 00:04:26.625
+Dây hai từ chốt không vôn vào chân xoay chiều còn lại.
+
+57
+00:04:26.625 --> 00:04:31.448
+Tiếp theo, cắm tụ lọc, cực dương về chân cộng, cực âm về chân trừ.
+
+58
+00:04:31.448 --> 00:04:34.280
+Nhìn lại vạch trên vỏ một lần nữa.
+
+59
+00:04:36.100 --> 00:04:38.257
+Bây giờ nối sang khối mười ba.
+
+60
+00:04:38.257 --> 00:04:41.830
+Dây bốn đưa chân trừ của cầu về đường GND chung.
+
+61
+00:04:41.830 --> 00:04:47.300
+Dây năm đưa chân cộng, cũng là cực dương tụ lọc, tới chốt V I màu xanh dương.
+
+62
+00:04:47.300 --> 00:04:51.740
+Đừng nối GND về chốt không vôn xoay chiều, đó là điểm khác.
+
+63
+00:04:53.580 --> 00:04:56.833
+Đặt R một giữa chốt V O trắng và A D J đỏ.
+
+64
+00:04:56.833 --> 00:05:01.679
+Từ A D J, nối điện trở một phẩy tám ki lô ôm tới con chạy của biến trở.
+
+65
+00:05:01.679 --> 00:05:03.918
+Chân biên đã chọn đi về GND.
+
+66
+00:05:03.918 --> 00:05:07.120
+Chân biên còn lại để trống, giống như lúc bạn đo.
+
+67
+00:05:08.940 --> 00:05:10.300
+Còn ba linh kiện nữa.
+
+68
+00:05:10.300 --> 00:05:16.954
+Tụ một không bốn thứ nhất từ V I về GND, tụ thứ hai từ V O về GND, đặt càng gần chân IC càng tốt.
+
+69
+00:05:16.954 --> 00:05:20.470
+Sau cùng, tải một ki lô ôm nối từ V O về GND.
+
+70
+00:05:22.300 --> 00:05:23.520
+Rà theo dòng điện.
+
+71
+00:05:23.520 --> 00:05:26.975
+Hai dây xoay chiều chỉ chạm hai chân xoay chiều của cầu.
+
+72
+00:05:26.975 --> 00:05:28.900
+Cực dương tụ nằm ở chân cộng.
+
+73
+00:05:28.900 --> 00:05:31.510
+V I và V O không bị đổi chỗ.
+
+74
+00:05:31.510 --> 00:05:34.147
+Nhánh A D J có đường về GND.
+
+75
+00:05:34.147 --> 00:05:38.630
+Đủ bốn ý này, bạn chuyển đồng hồ sang vôn một chiều rồi bật nguồn.
+
+76
+00:05:40.460 --> 00:05:43.625
+Đặt que đen ở GND, que đỏ ở V I.
+
+77
+00:05:43.625 --> 00:05:50.445
+Mô phỏng đọc mười bốn phẩy chín vôn, thấp hơn mức tính vì diode thật rơi nhiều hơn không phẩy bảy khi nạp tụ.
+
+78
+00:05:50.445 --> 00:05:54.760
+Số này vẫn trên mười bốn, nên mình yên tâm đo tiếp ngõ ra.
+
+79
+00:05:56.580 --> 00:05:57.920
+Que đen giữ nguyên.
+
+80
+00:05:57.920 --> 00:06:00.866
+Nhấc que đỏ khỏi V I rồi chạm vào V O.
+
+81
+00:06:00.866 --> 00:06:03.991
+Đồng hồ mô phỏng hiện mười hai phẩy không chín vôn.
+
+82
+00:06:03.991 --> 00:06:10.580
+Phần dư nhỏ này đến từ dòng chân A D J chảy qua R hai mà công thức gần đúng đã bỏ qua.
+
+83
+00:06:12.380 --> 00:06:18.032
+Lệch không phẩy không chín vôn trên mười hai, sai số khoảng không phẩy bảy lăm phần trăm.
+
+84
+00:06:18.032 --> 00:06:22.682
+Vì ngõ ra đang cao, mình giảm nhẹ phần dùng của biến trở.
+
+85
+00:06:22.682 --> 00:06:29.450
+Xoay thật chậm, khi đồng hồ hiện mười hai phẩy không không thì dừng và ghi số sau chỉnh.
+
+86
+00:06:32.380 --> 00:06:36.064
+Tắt nguồn rồi thay tải một ki lô ôm bằng mười ki lô ôm.
+
+87
+00:06:36.064 --> 00:06:40.496
+Dòng tải giảm từ mười hai xuống một phẩy hai mi li ampe.
+
+88
+00:06:40.496 --> 00:06:44.028
+Bật lại, đo V O lần nữa mà không đụng tới biến trở.
+
+89
+00:06:44.028 --> 00:06:48.100
+Ngõ ra vẫn quanh mười hai vôn, nghĩa là mạch đang ổn áp.
+
+90
+00:06:49.940 --> 00:06:51.796
+Trả lại tải một ki lô ôm.
+
+91
+00:06:51.796 --> 00:06:57.245
+Để so gợn trước và sau IC, gắn đầu dò kênh một ở V I, kênh hai ở V O.
+
+92
+00:06:57.245 --> 00:06:59.487
+Hai kẹp mass cùng về GND sau cầu.
+
+93
+00:06:59.487 --> 00:07:03.990
+Đừng kẹp vào chốt không vôn xoay chiều, vì sẽ nối tắt một diode của cầu.
+
+94
+00:07:05.820 --> 00:07:11.726
+Gợn nhỏ nằm trên mức một chiều lớn, nên gạt cả hai kênh sang AC để bỏ phần một chiều.
+
+95
+00:07:11.726 --> 00:07:14.538
+Kênh một chọn năm mươi mi li vôn mỗi ô.
+
+96
+00:07:14.538 --> 00:07:17.069
+Kênh hai chọn năm mi li vôn mỗi ô.
+
+97
+00:07:17.069 --> 00:07:19.860
+Thời gian đặt hai mi li giây mỗi ô.
+
+98
+00:07:21.660 --> 00:07:27.144
+Vệt trên cao gần ba ô, nhân năm mươi mi li vôn được khoảng một trăm bốn mươi bảy.
+
+99
+00:07:27.144 --> 00:07:31.243
+Vệt dưới chỉ khoảng một phần tư ô, tức hơn một mi li vôn.
+
+100
+00:07:31.243 --> 00:07:35.343
+Tụ lọc giảm gợn trước, IC làm sạch tiếp hơn một trăm lần.
+
+101
+00:07:35.343 --> 00:07:37.440
+Vẽ cả hai vệt vào bài.
+
+102
+00:07:40.340 --> 00:07:44.578
+Lập bảng có điện áp vào, ngõ ra với hai tải và gợn hai phía.
+
+103
+00:07:44.578 --> 00:07:48.109
+Tắt nguồn, xả tụ, tách một đầu R hai rồi đo lại.
+
+104
+00:07:48.109 --> 00:07:52.489
+Trong ví dụ, R hai sau chỉnh là một phẩy tám bảy sáu ki lô ôm.
+
+105
+00:07:52.489 --> 00:07:56.140
+Cột mô phỏng chỉ để tham khảo, bạn điền số của mình.
+
+106
+00:07:58.980 --> 00:08:00.709
+Quay lại câu hỏi đầu tập.
+
+107
+00:08:00.709 --> 00:08:06.332
+Khi ngõ vào còn dưới mười bốn vôn, ngõ ra chỉ đi theo và thấp hơn khoảng hai vôn.
+
+108
+00:08:06.332 --> 00:08:08.122
+Cấp mười hai thì được mười.
+
+109
+00:08:08.122 --> 00:08:11.306
+Từ mười bốn vôn trở lên, ngõ ra mới nằm yên.
+
+110
+00:08:11.306 --> 00:08:13.690
+Gặp lỗi này, đo V I trước.
+
+111
+00:08:16.500 --> 00:08:20.145
+Nếu V I thấp, soát hai dây xoay chiều, cầu và tụ lọc.
+
+112
+00:08:20.145 --> 00:08:24.429
+Nếu V O lên sát V I mà vặn không đổi, nhánh R hai đang hở.
+
+113
+00:08:24.429 --> 00:08:29.045
+Nếu V O chỉ khoảng một phẩy hai lăm vôn, chân A D J đang chạm GND.
+
+114
+00:08:29.045 --> 00:08:31.760
+Luôn tắt nguồn và xả tụ trước khi sửa.
+
+115
+00:08:33.580 --> 00:08:36.152
+Giám thị hỏi hai tụ khác nhau chỗ nào.
+
+116
+00:08:36.152 --> 00:08:39.847
+Tụ một nghìn mi crô pha ra lọc phẳng điện áp sau cầu.
+
+117
+00:08:39.847 --> 00:08:45.011
+Tụ một không bốn đặt sát IC, chặn nhiễu tần số cao và chống tự dao động.
+
+118
+00:08:45.011 --> 00:08:50.700
+Mã một không bốn là mười nhân mười mũ bốn pi cô pha ra, tức một trăm na nô.
+
+119
+00:08:52.540 --> 00:08:54.380
+Chọn điện áp tụ thế nào?
+
+120
+00:08:54.380 --> 00:09:00.327
+Phải lớn hơn đỉnh mười lăm phẩy năm bảy vôn, nên lấy từ hai mươi lăm vôn trở lên.
+
+121
+00:09:00.327 --> 00:09:01.307
+Lắp ngược thì sao?
+
+122
+00:09:01.307 --> 00:09:04.620
+Dòng rò tăng, tụ nóng, phồng và có thể nổ.
+
+123
+00:09:04.620 --> 00:09:07.520
+Cực dương luôn nằm phía điện áp cao hơn.
+
+124
+00:09:09.340 --> 00:09:14.048
+Nếu tháo tụ lọc, điện áp vào tụt gần về không một trăm lần mỗi giây.
+
+125
+00:09:14.048 --> 00:09:19.344
+Lúc đó IC không đủ áp để giữ mười hai vôn, nên ngõ ra lõm xuống theo.
+
+126
+00:09:19.344 --> 00:09:24.900
+Đồng hồ chỉ cho số trung bình, còn máy hiện sóng cho bạn thấy rõ các chỗ lõm.
+
+127
+00:09:27.620 --> 00:09:29.522
+Trước khi nộp, thử ba câu.
+
+128
+00:09:29.522 --> 00:09:32.847
+Vì sao cấp mười hai vôn thì không ra được mười hai?
+
+129
+00:09:32.847 --> 00:09:35.150
+Vạch trên vỏ tụ hóa chỉ chân nào?
+
+130
+00:09:35.150 --> 00:09:37.354
+Kẹp mass máy hiện sóng đặt ở đâu?
+
+131
+00:09:37.354 --> 00:09:42.400
+Trả lời trôi chảy là bạn nắm chắc đề ba rồi. Hẹn gặp ở đề bốn.

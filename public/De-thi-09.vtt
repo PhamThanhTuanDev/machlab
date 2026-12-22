@@ -1,0 +1,445 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:04.881
+Bạn đưa một sóng sin nhỏ vào mạch và muốn sóng ra lớn gấp chín.
+
+2
+00:00:04.881 --> 00:00:09.199
+Đề còn yêu cầu sóng ra đi lên cùng lúc sóng vào đi lên.
+
+3
+00:00:09.199 --> 00:00:14.040
+Mình sẽ chọn điện trở, lắp mạch và kiểm bằng hai kênh máy hiện sóng.
+
+4
+00:00:15.860 --> 00:00:19.772
+Đề chín yêu cầu thiết kế mạch khuếch đại độ lợi dương chín.
+
+5
+00:00:19.772 --> 00:00:22.924
+Một điểm cho sơ đồ, một điểm cho tính toán.
+
+6
+00:00:22.924 --> 00:00:26.342
+Vẽ sóng sin vào, ra và hiệu chỉnh được năm điểm.
+
+7
+00:00:26.342 --> 00:00:29.940
+Ba điểm còn lại là vấn đáp linh kiện ổn áp.
+
+8
+00:00:31.740 --> 00:00:37.333
+Mình dành mười lăm phút đầu để vẽ và tính, rồi mười lăm phút để đo linh kiện và lắp.
+
+9
+00:00:37.333 --> 00:00:41.672
+Hai mươi lăm phút tiếp theo để đặt máy, đọc sóng và chỉnh.
+
+10
+00:00:41.672 --> 00:00:45.980
+Năm phút cuối, bạn soát lại bảng, hình, đơn vị rồi nộp.
+
+11
+00:00:47.820 --> 00:00:49.891
+Bắt đầu bằng tam giác khuếch đại.
+
+12
+00:00:49.891 --> 00:00:53.360
+Độ lợi dương lớn hơn một nên mình chọn mạch không đảo.
+
+13
+00:00:53.360 --> 00:00:56.103
+Dấu cộng ở chân ba là ngõ không đảo.
+
+14
+00:00:56.103 --> 00:01:00.800
+Bạn nối thẳng máy phát vào chân ba và ghi V i ở đầu vào.
+
+15
+00:01:02.620 --> 00:01:05.024
+Kéo dây từ chân sáu ra điểm V o.
+
+16
+00:01:05.024 --> 00:01:11.736
+Từ đó, quay về chân hai qua sáu mươi tám ki lô ôm nối tiếp biến trở hai mươi ki lô ôm, gọi là R F.
+
+17
+00:01:11.736 --> 00:01:14.600
+Từ chân hai, vẽ thêm R một về phía mốc.
+
+18
+00:01:16.420 --> 00:01:21.288
+Nối đầu dưới của R một và chân về máy phát vào cùng mốc GND.
+
+19
+00:01:21.288 --> 00:01:25.584
+Ghi dương mười hai vôn ở chân bảy, âm mười hai vôn ở chân bốn.
+
+20
+00:01:25.584 --> 00:01:29.280
+Nhìn đủ ba chấm nút và hai dây nguồn trước khi chốt.
+
+21
+00:01:31.100 --> 00:01:36.181
+Trong vùng tuyến tính, hồi tiếp âm giữ chân hai gần bằng chân ba, tức bằng V i.
+
+22
+00:01:36.181 --> 00:01:41.945
+Dòng vào IC rất nhỏ nên R một và R F tạo cầu phân áp từ V o xuống GND.
+
+23
+00:01:41.945 --> 00:01:44.850
+Chia ra được một cộng R F chia R một.
+
+24
+00:01:47.860 --> 00:01:50.101
+Chọn R một là mười ki lô ôm.
+
+25
+00:01:50.101 --> 00:01:54.257
+Lấy chín trừ một được tám, nhân mười ra R F cần tám mươi ki lô ôm.
+
+26
+00:01:54.257 --> 00:02:02.150
+Mình ghép sáu mươi tám ki lô ôm nối tiếp biến trở hai mươi ki lô ôm, chỉnh phần dùng tới mười hai ki lô ôm.
+
+27
+00:02:05.180 --> 00:02:10.479
+Với nguồn đôi mười hai vôn, mô hình bão hòa ở âm và dương mười phẩy năm vôn.
+
+28
+00:02:10.479 --> 00:02:16.552
+Lấy hai mươi mốt chia chín, biên độ vào tối đa là hai phẩy ba ba vôn đỉnh đỉnh.
+
+29
+00:02:16.552 --> 00:02:22.220
+Băng thông khoảng một trăm mười một ki lô héc, nên đo ở một ki lô héc rất an toàn.
+
+30
+00:02:25.260 --> 00:02:29.093
+Đặt sin một ki lô héc, mức dịch một chiều bằng không.
+
+31
+00:02:29.093 --> 00:02:33.188
+Chọn nửa vôn đỉnh đỉnh ở ngõ vào, thấp hơn nhiều ngưỡng xén.
+
+32
+00:02:33.188 --> 00:02:39.720
+Lấy chín nhân không phẩy năm, dự kiến ngõ ra bốn phẩy năm vôn đỉnh đỉnh và cùng pha.
+
+33
+00:02:42.540 --> 00:02:46.597
+Theo Bài mười ba, chọn một IC khuếch đại ở khối mười bốn.
+
+34
+00:02:46.597 --> 00:02:50.364
+Tìm đúng chốt U trừ, U cộng và U o của con đó.
+
+35
+00:02:50.364 --> 00:02:52.392
+Hai chân nguồn nối sẵn trên bo.
+
+36
+00:02:52.392 --> 00:02:55.840
+Nếu bộ thí nghiệm khác bố trí, bạn dò theo nhãn.
+
+37
+00:02:57.660 --> 00:02:59.395
+Để bộ thí nghiệm tắt nguồn.
+
+38
+00:02:59.395 --> 00:03:03.443
+Cắm đen vào com, đỏ vào lỗ vôn ôm rồi xoay tới nấc ôm.
+
+39
+00:03:03.443 --> 00:03:06.125
+Khi hai que còn hở, màn hiện OL.
+
+40
+00:03:06.125 --> 00:03:11.510
+Chạm hai đầu điện trở rời, máy tự chọn thang và mô phỏng hiện mười ki lô ôm.
+
+41
+00:03:13.340 --> 00:03:19.191
+Nhấc que khỏi R một rồi chạm hai đầu điện trở cố định của nhánh hồi tiếp khi còn rời.
+
+42
+00:03:19.191 --> 00:03:22.702
+Số mô phỏng ổn định ở sáu mươi tám ki lô ôm.
+
+43
+00:03:22.702 --> 00:03:27.350
+Nếu số đọc lệch xa trị số ghi trên thân, bạn kiểm lại linh kiện.
+
+44
+00:03:29.180 --> 00:03:33.043
+Đo con chạy và một chân biên biến trở hai mươi ki lô ôm.
+
+45
+00:03:33.043 --> 00:03:36.900
+Xoay tới mười hai ki lô ôm, bỏ trống chân biên còn lại.
+
+46
+00:03:36.900 --> 00:03:43.450
+Ghép nối tiếp với sáu mươi tám ki lô ôm và chỉnh cho tổng hai đầu đạt tám mươi ki lô ôm.
+
+47
+00:03:46.260 --> 00:03:48.170
+Giữ nguồn tắt khi nối dây.
+
+48
+00:03:48.170 --> 00:03:52.740
+Dây thứ nhất nối U trừ qua điện trở mười ki lô ôm về GND.
+
+49
+00:03:52.740 --> 00:03:56.684
+Khác mạch đảo, ở đây chính ngõ đảo đi về mốc qua R một.
+
+50
+00:03:56.684 --> 00:03:59.480
+Kiểm kỹ chốt để tránh nhầm sang U cộng.
+
+51
+00:04:01.300 --> 00:04:03.050
+Giữ ngõ ra máy phát tắt.
+
+52
+00:04:03.050 --> 00:04:05.626
+Nối mass máy phát về GND chung.
+
+53
+00:04:05.626 --> 00:04:09.952
+Dây thứ hai đưa tín hiệu V i thẳng vào U cộng ở chân ba.
+
+54
+00:04:09.952 --> 00:04:14.250
+Ngõ này không qua điện trở nối tiếp nên trở kháng vào rất lớn.
+
+55
+00:04:16.060 --> 00:04:19.574
+Lấy nhánh hồi tiếp tám mươi ki lô ôm vừa chỉnh khi rời.
+
+56
+00:04:19.574 --> 00:04:22.732
+Nối một đầu vào U o, đầu kia vào U trừ.
+
+57
+00:04:22.732 --> 00:04:26.068
+U trừ giờ là nút chung của R một và R F.
+
+58
+00:04:26.068 --> 00:04:28.830
+Giữ trống chân biên chưa dùng của biến trở.
+
+59
+00:04:30.660 --> 00:04:32.943
+Lần dây tín hiệu vào tới chân ba.
+
+60
+00:04:32.943 --> 00:04:39.074
+Lần từ chân hai qua R một về GND, rồi từ chân sáu qua R F về chân hai.
+
+61
+00:04:39.074 --> 00:04:44.330
+Kiểm mass máy phát chung mốc và xem hai chốt nguồn có chập không. Rà xong mới bật.
+
+62
+00:04:46.140 --> 00:04:49.225
+Xoay đồng hồ sang vôn một chiều rồi bật nguồn.
+
+63
+00:04:49.225 --> 00:04:56.011
+Đặt que đen ở GND, chạm que đỏ ở điểm cấp chân bảy, mô phỏng hiện dương mười hai vôn.
+
+64
+00:04:56.011 --> 00:05:00.590
+Chuyển que đỏ sang điểm cấp chân bốn, lần này phải thấy dấu âm.
+
+65
+00:05:02.420 --> 00:05:05.709
+Tắt ngõ ra trước khi rút dây tín hiệu khỏi mạch.
+
+66
+00:05:05.709 --> 00:05:08.719
+Dùng kênh một của Pintek xem riêng máy phát.
+
+67
+00:05:08.719 --> 00:05:13.265
+Gạt sang GND, lấy mốc giữa bằng position rồi chuyển DC.
+
+68
+00:05:13.265 --> 00:05:17.990
+Bật ngõ ra, chỉnh tới hai phẩy năm ô đứng và năm ô ngang.
+
+69
+00:05:19.820 --> 00:05:22.699
+Tắt nguồn và ngõ ra máy phát trước khi nối lại.
+
+70
+00:05:22.699 --> 00:05:24.742
+Cắm dây máy phát về V i.
+
+71
+00:05:24.742 --> 00:05:27.063
+Kẹp hai mass của Pintek vào GND.
+
+72
+00:05:27.063 --> 00:05:30.580
+Chạm đầu dò kênh một ở V i, kênh hai ở U o.
+
+73
+00:05:30.580 --> 00:05:33.530
+Dùng đầu dò nhân một, giữ đảo kênh hai tắt.
+
+74
+00:05:35.340 --> 00:05:37.552
+Bật nguồn và ngõ ra máy phát.
+
+75
+00:05:37.552 --> 00:05:44.348
+Gạt cả hai kênh qua GND, đưa hai đường không vôn về giữa bằng position rồi gạt DC.
+
+76
+00:05:44.348 --> 00:05:46.660
+Chọn dual và kích theo kênh một.
+
+77
+00:05:46.660 --> 00:05:51.180
+Đặt thang đứng và thời gian như hình, giữ núm tinh chỉnh chuẩn.
+
+78
+00:05:52.980 --> 00:05:55.975
+Đọc chiều cao từ đáy lên đỉnh của từng vệt.
+
+79
+00:05:55.975 --> 00:06:01.721
+Kênh một cao hai phẩy năm ô, nhân không phẩy hai vôn mỗi ô được nửa vôn đỉnh đỉnh.
+
+80
+00:06:01.721 --> 00:06:07.200
+Kênh hai cao bốn phẩy năm ô, nhân một vôn mỗi ô được bốn phẩy năm vôn.
+
+81
+00:06:10.220 --> 00:06:13.529
+Đếm năm ô giữa hai đỉnh liên tiếp của cùng kênh.
+
+82
+00:06:13.529 --> 00:06:18.850
+Nhân không phẩy hai mi li giây mỗi ô được chu kỳ một mi li giây.
+
+83
+00:06:18.850 --> 00:06:24.092
+Đỉnh dương kênh hai trùng cột với đỉnh dương kênh một, tức cùng pha không độ.
+
+84
+00:06:24.092 --> 00:06:26.610
+Chép hai sóng chung trục thời gian.
+
+85
+00:06:29.620 --> 00:06:35.916
+Tăng tín hiệu vào lên ba vôn đỉnh đỉnh, vượt ngưỡng hai phẩy ba ba vôn, và nới thang đứng.
+
+86
+00:06:35.916 --> 00:06:43.295
+Tuyến tính cần hai mươi bảy vôn đỉnh đỉnh, nhưng mô phỏng cho thấy hai đỉnh sóng ra bị bẹt ở mức bão hòa.
+
+87
+00:06:43.295 --> 00:06:45.730
+Ghi nhận rồi hạ về nửa vôn.
+
+88
+00:06:48.740 --> 00:06:51.681
+Hai vệt cùng pha nên độ lợi mang dấu dương.
+
+89
+00:06:51.681 --> 00:06:53.759
+Số chuẩn cho độ lợi dương chín.
+
+90
+00:06:53.759 --> 00:06:59.581
+Giả sử R F đang ở tám mươi lăm ki lô ôm, ngõ ra lên bốn phẩy bảy lăm vôn.
+
+91
+00:06:59.581 --> 00:07:03.410
+Độ lợi thành chín phẩy năm, lệch năm phẩy sáu phần trăm.
+
+92
+00:07:06.420 --> 00:07:10.781
+Công thức không đảo có cộng một nên phải trừ một ở tử và mẫu.
+
+93
+00:07:10.781 --> 00:07:15.681
+Lấy tám mươi lăm nhân tám chia tám phẩy năm, ra tám mươi ki lô ôm.
+
+94
+00:07:15.681 --> 00:07:21.020
+Tắt nguồn, ngắt máy phát, tách nhánh chỉnh về tám mươi ki lô ôm rồi đo lại.
+
+95
+00:07:24.060 --> 00:07:28.534
+Chép cột lý thuyết và thay cột mô phỏng bằng số đo của chính bạn.
+
+96
+00:07:28.534 --> 00:07:34.778
+Ghi hai điện áp đỉnh đỉnh, độ lợi dương, độ lệch pha không độ, sai số và ngưỡng xén.
+
+97
+00:07:34.778 --> 00:07:39.790
+Dưới hình, ghi đủ hai thang đứng, thang thời gian và mốc không vôn.
+
+98
+00:07:43.020 --> 00:07:46.724
+Nếu mạch chưa chạy, kiểm nguồn đôi và GND trước.
+
+99
+00:07:46.724 --> 00:07:53.831
+Thấy sóng ra bằng sóng vào, độ lợi bằng một, nhiều khả năng R một hở khỏi GND nên thành mạch đệm.
+
+100
+00:07:53.831 --> 00:07:59.020
+Còn thấy ngược pha thì kiểm chân hai, chân ba và nút đảo kênh hai.
+
+101
+00:08:00.820 --> 00:08:03.658
+Vấn đáp đề chín hỏi về linh kiện ổn áp.
+
+102
+00:08:03.658 --> 00:08:09.333
+IC khuếch đại cần nguồn đôi mười hai vôn từ bảy tám mười hai và bảy chín mười hai.
+
+103
+00:08:09.333 --> 00:08:12.455
+Áp vào phải cao hơn áp ra ít nhất hai vôn.
+
+104
+00:08:12.455 --> 00:08:16.120
+Nguồn gợn sẽ lọt vào ngõ ra và đổi mức bão hòa.
+
+105
+00:08:17.940 --> 00:08:23.970
+Diode Zener chạy phân cực ngược, cực K về dương qua điện trở hạn dòng để giữ áp V z.
+
+106
+00:08:23.970 --> 00:08:29.631
+L M ba một bảy chỉnh áp ra nhờ giữ một phẩy hai lăm vôn giữa ngõ ra và chân chỉnh.
+
+107
+00:08:29.631 --> 00:08:33.940
+Đề chín chọn mạch không đảo vì cần độ lợi dương cùng pha.
+
+108
+00:08:35.740 --> 00:08:37.301
+Bạn thử trả lời ba câu.
+
+109
+00:08:37.301 --> 00:08:41.264
+Với R một mười ki lô ôm, R F cần bao nhiêu cho độ lợi chín?
+
+110
+00:08:41.264 --> 00:08:44.707
+Vì sao V o bằng V i khi R một hở GND?
+
+111
+00:08:44.707 --> 00:08:49.010
+Bảy tám mười hai cần áp vào ít nhất mấy vôn? Đề sau là mạch đếm.
