@@ -1,0 +1,457 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:06.726
+Cầm tờ đề bốn trên tay, bạn sẽ thiết kế một cổng NAND bằng hai transistor C một tám một năm.
+
+2
+00:00:06.726 --> 00:00:12.097
+Mình sẽ cùng bạn đo điện áp đủ bốn tổ hợp ngõ vào rồi hiệu chỉnh cho đạt.
+
+3
+00:00:12.097 --> 00:00:17.430
+Tập này đi theo đúng trình tự phòng thi từ lúc đọc đề đến lúc vấn đáp.
+
+4
+00:00:19.260 --> 00:00:24.126
+Đề gồm bảy điểm thực hành và ba điểm vấn đáp về transistor lưỡng cực.
+
+5
+00:00:24.126 --> 00:00:32.560
+Trong phần thực hành, vẽ sơ đồ một điểm, tính toán một điểm, còn năm điểm là bảng trạng thái, đo điện áp và hiệu chỉnh.
+
+6
+00:00:32.560 --> 00:00:38.010
+Với sáu mươi phút, bạn làm gọn sơ đồ và phép tính trong mười phút đầu.
+
+7
+00:00:40.620 --> 00:00:42.547
+Ta vẽ sơ đồ từ trên xuống.
+
+8
+00:00:42.547 --> 00:00:46.312
+Nguồn năm vôn qua ba trăm ba mươi ôm vào cực C của Q một.
+
+9
+00:00:46.312 --> 00:00:49.705
+E của Q một nối C của Q hai, rồi E hai xuống mass.
+
+10
+00:00:49.705 --> 00:00:51.572
+LED nối từ nút Y xuống mass.
+
+11
+00:00:51.572 --> 00:00:55.770
+Ngõ A và B qua hai điện trở mười ki lô ôm vào hai cực B.
+
+12
+00:00:58.380 --> 00:01:05.186
+Để lấy trọn một điểm sơ đồ, hãy ghi đủ nguồn năm vôn, ba trăm ba mươi ôm và hai điện trở mười ki lô ôm.
+
+13
+00:01:05.186 --> 00:01:08.515
+Ghi rõ tên C một tám một năm cho cả hai transistor.
+
+14
+00:01:08.515 --> 00:01:14.810
+Chú ý mũi tên cực E hướng ra ngoài, anode LED nằm ở nút Y và có đủ ký hiệu mass.
+
+15
+00:01:17.620 --> 00:01:19.080
+Sang phần tính toán.
+
+16
+00:01:19.080 --> 00:01:22.670
+Khi ngõ ra bằng một, dòng qua R C chạy hết vào LED.
+
+17
+00:01:22.670 --> 00:01:29.780
+Lấy nguồn năm vôn trừ một phẩy tám vôn của LED, chia ba trăm ba mươi ôm, được chín phẩy bảy mi li ampe.
+
+18
+00:01:29.780 --> 00:01:35.110
+LED đỏ chịu hai mươi mi li ampe, nên mức này vừa sáng rõ vừa an toàn.
+
+19
+00:01:38.140 --> 00:01:41.929
+Hai con bão hòa, tổng áp C E cỡ không phẩy bốn vôn.
+
+20
+00:01:41.929 --> 00:01:47.593
+Dòng cực C bằng bốn phẩy sáu chia ba trăm ba mươi, ra mười ba phẩy chín mi li ampe.
+
+21
+00:01:47.593 --> 00:01:52.251
+Với mười ki lô ôm, dòng vào B hai là không phẩy bốn ba mi li ampe.
+
+22
+00:01:52.251 --> 00:01:56.180
+B một cao hơn nên nhận không phẩy bốn hai mi li ampe.
+
+23
+00:01:59.380 --> 00:02:01.452
+Bước bốn, kiểm tra bão hòa.
+
+24
+00:02:01.452 --> 00:02:05.187
+Lấy mười ba phẩy chín chia không phẩy bốn hai, được ba mươi ba.
+
+25
+00:02:05.187 --> 00:02:09.707
+C một tám một năm có bê ta từ bảy mươi trở lên, dư hơn hai lần.
+
+26
+00:02:09.707 --> 00:02:16.160
+Nếu bê ta bằng một trăm, R B tối đa ba mươi ki lô ôm, nên mười ki lô ôm rất an toàn.
+
+27
+00:02:19.380 --> 00:02:22.726
+Bây giờ bạn nhận linh kiện ở khối mười hai trên bộ thí nghiệm.
+
+28
+00:02:22.726 --> 00:02:29.664
+Ta cần hai transistor C một tám một năm, công tắc S W không và S W một, ba điện trở và một LED.
+
+29
+00:02:29.664 --> 00:02:35.220
+Nhìn mặt chữ C một tám một năm, ba chân trái sang phải là E, C, B.
+
+30
+00:02:37.620 --> 00:02:42.446
+Trước khi lắp, luôn đo từng điện trở bằng đồng hồ số D E hai bốn một.
+
+31
+00:02:42.446 --> 00:02:46.136
+Cắm đen vào COM, đỏ vào V ôm, xoay núm sang nấc ôm.
+
+32
+00:02:46.136 --> 00:02:48.691
+Máy tự chọn thang, đo rời khi nguồn tắt.
+
+33
+00:02:48.691 --> 00:02:54.060
+Mô phỏng đọc ba trăm hai tám ôm và chín phẩy chín sáu ki lô ôm, đều đạt.
+
+34
+00:02:56.660 --> 00:03:00.995
+Giữ núm ở nấc ôm, bấm nút vàng SELECT một lần sang chế độ diode.
+
+35
+00:03:00.995 --> 00:03:06.898
+Đặt que đỏ ở chân B, chạm đen sang E và C đều hiện khoảng không phẩy bảy vôn.
+
+36
+00:03:06.898 --> 00:03:09.923
+Đảo que hiện OL là transistor NPN tốt.
+
+37
+00:03:09.923 --> 00:03:13.440
+Tiện tay chạm đỏ anode, đen cathode để thử LED.
+
+38
+00:03:16.260 --> 00:03:18.827
+Tắt nguồn bộ thí nghiệm trước khi cắm dây.
+
+39
+00:03:18.827 --> 00:03:21.034
+Ta lắp bốn dây nhánh chính trước.
+
+40
+00:03:21.034 --> 00:03:24.239
+Dây một, từ năm vôn đến điện trở ba trăm ba mươi ôm.
+
+41
+00:03:24.239 --> 00:03:28.065
+Dây hai, từ đầu kia vào cực C của Q một.
+
+42
+00:03:28.065 --> 00:03:30.043
+Dây ba, nối E một sang C hai.
+
+43
+00:03:30.043 --> 00:03:32.450
+Dây bốn, nối E hai xuống mass.
+
+44
+00:03:35.060 --> 00:03:37.242
+Tiếp theo là LED và hai ngõ vào.
+
+45
+00:03:37.242 --> 00:03:40.896
+Nối cực C một vào anode LED, rồi cathode LED xuống mass.
+
+46
+00:03:40.896 --> 00:03:44.608
+Nối công tắc S W không qua mười ki lô ôm vào cực B một.
+
+47
+00:03:44.608 --> 00:03:48.960
+Tương tự, nối S W một qua mười ki lô ôm vào cực B hai.
+
+48
+00:03:51.580 --> 00:03:54.109
+Trước khi bật nguồn, dừng lại rà bốn điểm.
+
+49
+00:03:54.109 --> 00:03:56.939
+Một, đường năm vôn và mass không nối tắt nhau.
+
+50
+00:03:56.939 --> 00:04:00.611
+Hai, E một nối đúng C hai, và E hai đã về mass.
+
+51
+00:04:00.611 --> 00:04:04.224
+Ba, cực dương của LED nằm đúng ở C một, không cắm ngược.
+
+52
+00:04:04.224 --> 00:04:08.980
+Bốn, đồng hồ đã cắm dây đen vào COM và dây đỏ vào lỗ V ôm.
+
+53
+00:04:11.580 --> 00:04:16.756
+Đề này chỉ có mức tĩnh nên đo bằng D E hai bốn một, không cần máy hiện sóng.
+
+54
+00:04:16.756 --> 00:04:19.817
+Xoay núm sang vôn một chiều, máy tự chọn thang.
+
+55
+00:04:19.817 --> 00:04:23.883
+Bật nguồn, đặt đen ở mass, đo S W không và S W một.
+
+56
+00:04:23.883 --> 00:04:27.290
+Gạt xuống phải ra không vôn, gạt lên ra năm vôn.
+
+57
+00:04:29.900 --> 00:04:34.002
+Bắt đầu tổ hợp đầu tiên, gạt cả A và B xuống không vôn.
+
+58
+00:04:34.002 --> 00:04:38.037
+Hai cực B đều bằng không nên cả Q một và Q hai ngưng dẫn.
+
+59
+00:04:38.037 --> 00:04:41.572
+Toàn bộ dòng qua R C chạy vào LED làm đèn sáng.
+
+60
+00:04:41.572 --> 00:04:46.552
+Que đen ở mass, chạm que đỏ vào nút Y, đồng hồ mô phỏng hiện một phẩy tám hai vôn.
+
+61
+00:04:46.552 --> 00:04:48.450
+Ta ghi ngõ ra mức một.
+
+62
+00:04:50.860 --> 00:04:54.866
+Tổ hợp thứ hai, giữ A bằng không và gạt B lên năm vôn.
+
+63
+00:04:54.866 --> 00:04:59.731
+Q hai có dòng cực B nên bão hòa, kéo cực E một xuống gần không vôn.
+
+64
+00:04:59.731 --> 00:05:04.595
+Nhưng Q một ở trên vẫn ngưng dẫn nên không có dòng cực C chạy xuống mass.
+
+65
+00:05:04.595 --> 00:05:09.720
+Dòng vẫn đi qua LED làm đèn sáng, nút Y vẫn quanh một phẩy tám hai vôn.
+
+66
+00:05:12.340 --> 00:05:14.732
+Tổ hợp một không rất hay bị ghi sai.
+
+67
+00:05:14.732 --> 00:05:21.152
+Khi A năm vôn, B không vôn, Q hai tắt làm cực E một hở, nên dòng cực C của Q một bằng không.
+
+68
+00:05:21.152 --> 00:05:24.455
+Vì vậy phải ghi Q một ngưng dẫn, LED vẫn sáng.
+
+69
+00:05:24.455 --> 00:05:29.080
+Áp V B E một lúc này nhỏ và lạ, bạn ghi đúng số đo và giải thích.
+
+70
+00:05:32.100 --> 00:05:35.727
+Tổ hợp cuối, gạt cả A và B lên năm vôn.
+
+71
+00:05:35.727 --> 00:05:40.097
+Cả Q một và Q hai cùng bão hòa, mở thông đường từ Y xuống mass.
+
+72
+00:05:40.097 --> 00:05:44.848
+Nút Y tụt xuống hai trăm sáu mươi mi li vôn, tức không phẩy hai sáu vôn.
+
+73
+00:05:44.848 --> 00:05:49.760
+Áp này thấp hơn ngưỡng mở LED nên đèn tắt hẳn, là tổ hợp duy nhất ra không.
+
+74
+00:05:52.380 --> 00:05:55.271
+Cực E của Q một nối C hai chứ không nối mass.
+
+75
+00:05:55.271 --> 00:06:00.109
+Vì vậy khi đo V B E một hay V C E một, que đen phải chạm đúng E một.
+
+76
+00:06:00.109 --> 00:06:06.112
+Ở mức một một, mô phỏng đọc V B E một không phẩy bảy hai vôn, V C E một không phẩy một bốn vôn.
+
+77
+00:06:06.112 --> 00:06:08.540
+Cộng V C E hai sẽ khớp áp Y.
+
+78
+00:06:11.540 --> 00:06:16.494
+Nếu mức một một mà nút Y còn trên một phẩy năm vôn, mạch chưa bão hòa sâu.
+
+79
+00:06:16.494 --> 00:06:18.822
+Tắt nguồn, soát chân E, C, B trước.
+
+80
+00:06:18.822 --> 00:06:22.825
+Nếu đúng, thay R B bằng bốn phẩy bảy ki lô ôm.
+
+81
+00:06:22.825 --> 00:06:29.690
+Dòng cực B tăng lên không phẩy tám chín mi li ampe, kéo áp Y dưới không phẩy bốn vôn để đèn tắt hẳn.
+
+82
+00:06:32.700 --> 00:06:37.831
+Nếu ở mức một mà LED sáng mờ, hãy giảm R C xuống hai trăm hai mươi ôm.
+
+83
+00:06:37.831 --> 00:06:42.070
+Dòng LED tăng lên mười bốn phẩy năm mi li ampe, sáng rõ hơn.
+
+84
+00:06:42.070 --> 00:06:46.169
+Không giảm R C dưới một trăm năm mươi ôm kẻo quá dòng LED.
+
+85
+00:06:46.169 --> 00:06:51.700
+Với điện trở, sai số bằng độ lệch chia giá trị ghi, dưới năm phần trăm là đạt.
+
+86
+00:06:54.700 --> 00:06:57.601
+Đây là mẫu bảng nộp bài cho đủ bốn tổ hợp.
+
+87
+00:06:57.601 --> 00:07:02.638
+Mỗi hàng ghi áp Y, các áp V B E, V C E, trạng thái transistor và LED.
+
+88
+00:07:02.638 --> 00:07:07.977
+Nhớ ghi Q một ngưng dẫn ở hàng một không, rồi kết luận Y bằng đảo của A nhân B.
+
+89
+00:07:07.977 --> 00:07:11.760
+Số trên màn là mô phỏng, vào lớp bạn ghi số đo thật.
+
+90
+00:07:14.980 --> 00:07:18.068
+Mạch không chạy, đừng rút hết dây mà dò bốn bước.
+
+91
+00:07:18.068 --> 00:07:21.997
+Một, đo nguồn năm vôn và công tắc S W không, S W một.
+
+92
+00:07:21.997 --> 00:07:24.523
+Hai, đo nút Y xem kẹt cao hay thấp.
+
+93
+00:07:24.523 --> 00:07:28.172
+Ba, đèn luôn sáng thì soát E một nối C hai và mass.
+
+94
+00:07:28.172 --> 00:07:31.520
+Bốn, đèn luôn tắt thì soát chiều LED và cực B.
+
+95
+00:07:34.340 --> 00:07:37.556
+Phần vấn đáp câu một: transistor có mấy vùng làm việc?
+
+96
+00:07:37.556 --> 00:07:40.449
+Ngưng dẫn là khóa mở, dòng cực C bằng không.
+
+97
+00:07:40.449 --> 00:07:45.671
+Khuếch đại có IC bằng bê ta nhân I B, áp C E trên không phẩy ba vôn.
+
+98
+00:07:45.671 --> 00:07:49.414
+Bão hòa là khóa đóng, áp C E dưới không phẩy ba vôn.
+
+99
+00:07:49.414 --> 00:07:52.730
+Phân biệt bằng V C E, không bằng V B E.
+
+100
+00:07:55.740 --> 00:07:57.699
+Câu hai, tìm chân transistor thế nào?
+
+101
+00:07:57.699 --> 00:08:03.536
+Đo chế độ diode sáu lần, chỉ hai lần hiện quanh không phẩy bảy vôn, chân chung là B.
+
+102
+00:08:03.536 --> 00:08:08.353
+Đỏ ở B là NPN, đen ở B là PNP, số nhỉnh hơn là B E.
+
+103
+00:08:08.353 --> 00:08:14.890
+Giới hạn C một tám một năm: năm mươi vôn, một trăm năm mươi mi li ampe, không phẩy bốn oát.
+
+104
+00:08:17.900 --> 00:08:19.843
+Câu ba, hỏi ngay trên mạch này.
+
+105
+00:08:19.843 --> 00:08:22.046
+Vì sao LED sáng khi transistor tắt?
+
+106
+00:08:22.046 --> 00:08:26.041
+Vì LED song song C E, nên dòng qua R C dồn hết vào LED.
+
+107
+00:08:26.041 --> 00:08:27.781
+Muốn thành cổng AND thì sao?
+
+108
+00:08:27.781 --> 00:08:32.158
+Bỏ LED ở NAND, nối C một qua mười ki lô ôm vào B ba làm tầng đảo.
+
+109
+00:08:32.158 --> 00:08:34.570
+Gắn R C và LED ở Q ba.
+
+110
+00:08:37.580 --> 00:08:40.038
+Trước khi thi, bạn tự trả lời ba câu.
+
+111
+00:08:40.038 --> 00:08:43.976
+Một, ở tổ hợp một không, ghi Q một trạng thái nào và vì sao?
+
+112
+00:08:43.976 --> 00:08:47.054
+Hai, đo V B E một thì que đen đặt ở đâu?
+
+113
+00:08:47.054 --> 00:08:50.412
+Ba, khi LED mờ, không giảm R C dưới bao nhiêu ôm?
+
+114
+00:08:50.412 --> 00:08:53.830
+Trả lời gọn cả ba là bạn sẵn sàng cho đề bốn.

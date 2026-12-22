@@ -61,325 +61,333 @@ Thứ ta đo là điện trở của sợi dây đồng quấn bên trong.
 Giáo trình cũng hướng dẫn đo tương tự như đo điện trở.
 
 16
-00:01:08.340 --> 00:01:12.885
+00:01:08.340 --> 00:01:12.703
 Tắt nguồn bộ thí nghiệm và rút các dây đang nối với linh kiện cần đo.
 
 17
-00:01:12.885 --> 00:01:16.444
-Dây đen cắm cổng COM, dây đỏ cắm cổng vôn ôm.
+00:01:12.703 --> 00:01:15.830
+Dây đen cắm lỗ COM, dây đỏ cắm lỗ vôn ôm.
 
 18
-00:01:16.444 --> 00:01:22.950
-Xoay núm sang thang ôm nhỏ nhất, ví dụ hai trăm ôm, vì điện trở cuộn dây thường rất nhỏ.
+00:01:15.830 --> 00:01:18.226
+Xoay núm tới nấc ôm.
 
 19
-00:01:24.780 --> 00:01:28.569
-Trước khi đo điện trở nhỏ, cho hai mũi que chạm vào nhau.
+00:01:18.226 --> 00:01:19.913
+Chưa chạm gì, máy hiện OL.
 
 20
-00:01:28.569 --> 00:01:32.558
-Máy không hiện đúng số không mà còn khoảng không phẩy ba ôm.
+00:01:19.913 --> 00:01:23.360
+Máy tự chọn thang nên điện trở nhỏ vẫn đọc được.
 
 21
-00:01:32.558 --> 00:01:35.409
-Đó là điện trở của chính hai sợi dây đo.
+00:01:25.180 --> 00:01:28.969
+Trước khi đo điện trở nhỏ, cho hai mũi que chạm vào nhau.
 
 22
-00:01:35.409 --> 00:01:39.100
-Nhớ con số này, lát nữa ta sẽ trừ nó ra.
+00:01:28.969 --> 00:01:32.958
+Máy không hiện đúng số không mà còn khoảng không phẩy ba ôm.
 
 23
-00:01:41.540 --> 00:01:44.198
-Đặt mỗi que vào một chân của cuộn cảm.
+00:01:32.958 --> 00:01:35.809
+Đó là điện trở của chính hai sợi dây đo.
 
 24
-00:01:44.198 --> 00:01:49.035
-Cuộn dây không có cực khi đo điện trở, nên que nào bên nào cũng được.
+00:01:35.809 --> 00:01:39.500
+Nhớ con số này, lát nữa ta sẽ trừ nó ra.
 
 25
-00:01:49.035 --> 00:01:51.733
-Máy hiện ba phẩy hai ôm rồi đứng yên.
+00:01:41.940 --> 00:01:44.598
+Đặt mỗi que vào một chân của cuộn cảm.
 
 26
-00:01:51.733 --> 00:01:56.190
-Có số nhỏ và ổn định nghĩa là sợi dây bên trong còn liền.
+00:01:44.598 --> 00:01:49.435
+Cuộn dây không có cực khi đo điện trở, nên que nào bên nào cũng được.
 
 27
-00:01:58.820 --> 00:02:03.411
-Điện trở thật của cuộn dây bằng số đo được trừ đi điện trở hai que.
+00:01:49.435 --> 00:01:52.133
+Máy hiện ba phẩy hai ôm rồi đứng yên.
 
 28
-00:02:03.411 --> 00:02:07.169
-Ba phẩy hai trừ không phẩy ba, còn hai phẩy chín ôm.
+00:01:52.133 --> 00:01:56.590
+Có số nhỏ và ổn định nghĩa là sợi dây bên trong còn liền.
 
 29
-00:02:07.169 --> 00:02:12.200
-Với cuộn dây vài trăm ôm, phần trừ này quá nhỏ nên có thể bỏ qua.
+00:01:59.220 --> 00:02:03.811
+Điện trở thật của cuộn dây bằng số đo được trừ đi điện trở hai que.
 
 30
-00:02:15.220 --> 00:02:19.526
-Nếu máy hiện OL, dòng điện thử không đi qua được cuộn dây.
+00:02:03.811 --> 00:02:07.569
+Ba phẩy hai trừ không phẩy ba, còn hai phẩy chín ôm.
 
 31
-00:02:19.526 --> 00:02:20.766
-Khoan kết luận vội.
+00:02:07.569 --> 00:02:12.600
+Với cuộn dây vài trăm ôm, phần trừ này quá nhỏ nên có thể bỏ qua.
 
 32
-00:02:20.766 --> 00:02:24.567
-Cạo sạch chân, chạm que lại cho chắc, thử thang lớn hơn.
+00:02:15.620 --> 00:02:19.978
+Nếu máy hiện OL, dòng điện thử không đi qua được cuộn dây.
 
 33
-00:02:24.567 --> 00:02:30.550
-Nếu vẫn là OL thì dây bên trong đã đứt, đánh dấu vào cột cuộn dây bị hư.
+00:02:19.978 --> 00:02:21.358
+Khoan kết luận vội.
 
 34
-00:02:32.980 --> 00:02:34.748
-Phép đo này có giới hạn.
+00:02:21.358 --> 00:02:23.992
+Cạo sạch chân rồi chạm que lại cho chắc.
 
 35
-00:02:34.748 --> 00:02:40.917
-Nếu vài vòng dây cạnh nhau bị chập, điện trở chỉ giảm chút xíu, khó nhận ra bằng đồng hồ số.
+00:02:23.992 --> 00:02:29.870
+Nếu vẫn là OL thì dây bên trong đã đứt, đánh dấu vào cột cuộn dây bị hư.
 
 36
-00:02:40.917 --> 00:02:44.353
-Vì vậy có số nhỏ mới chỉ nói rằng dây không đứt.
+00:02:32.300 --> 00:02:34.068
+Phép đo này có giới hạn.
 
 37
-00:02:44.353 --> 00:02:47.680
-Muốn chắc hơn, cần máy đo hệ số tự cảm.
+00:02:34.068 --> 00:02:40.237
+Nếu vài vòng dây cạnh nhau bị chập, điện trở chỉ giảm chút xíu, khó nhận ra bằng đồng hồ số.
 
 38
-00:02:49.500 --> 00:02:50.620
-Sang biến áp.
+00:02:40.237 --> 00:02:43.673
+Vì vậy có số nhỏ mới chỉ nói rằng dây không đứt.
 
 39
-00:02:50.620 --> 00:02:57.017
-Phần này chỉ làm với biến áp rời do giảng viên giao, không nối vào ổ điện hay vào mạch nào.
+00:02:43.673 --> 00:02:47.000
+Muốn chắc hơn, cần máy đo hệ số tự cảm.
 
 40
-00:02:57.017 --> 00:03:04.480
-Biến áp nằm trong bộ thí nghiệm có một phía nối điện lưới, bạn không mở ra và không chạm vào phía đó.
+00:02:48.820 --> 00:02:49.940
+Sang biến áp.
 
 41
-00:03:06.900 --> 00:03:10.938
-Trên sơ đồ, bên trái là cuộn sơ cấp với hai đầu dây.
+00:02:49.940 --> 00:02:56.337
+Phần này chỉ làm với biến áp rời do giảng viên giao, không nối vào ổ điện hay vào mạch nào.
 
 42
-00:03:10.938 --> 00:03:15.277
-Bên phải là cuộn thứ cấp có ba đầu, ghi mười hai, không, mười hai.
+00:02:56.337 --> 00:03:03.800
+Biến áp nằm trong bộ thí nghiệm có một phía nối điện lưới, bạn không mở ra và không chạm vào phía đó.
 
 43
-00:03:15.277 --> 00:03:18.071
-Đầu ghi số không nằm giữa cuộn.
+00:03:06.220 --> 00:03:10.258
+Trên sơ đồ, bên trái là cuộn sơ cấp với hai đầu dây.
 
 44
-00:03:18.071 --> 00:03:22.380
-Hai cuộn đặt cạnh nhau trên lõi sắt nhưng không nối dây với nhau.
+00:03:10.258 --> 00:03:14.597
+Bên phải là cuộn thứ cấp có ba đầu, ghi mười hai, không, mười hai.
 
 45
-00:03:24.180 --> 00:03:26.675
-Đặt hai que vào hai đầu sơ cấp.
+00:03:14.597 --> 00:03:17.391
+Đầu ghi số không nằm giữa cuộn.
 
 46
-00:03:26.675 --> 00:03:30.167
-Trong ví dụ này máy hiện bốn mươi tám phẩy ba ôm.
+00:03:17.391 --> 00:03:21.700
+Hai cuộn đặt cạnh nhau trên lõi sắt nhưng không nối dây với nhau.
 
 47
-00:03:30.167 --> 00:03:34.118
-Cuộn này phải chịu điện áp cao nên quấn nhiều vòng bằng dây nhỏ.
+00:03:23.500 --> 00:03:25.995
+Đặt hai que vào hai đầu sơ cấp.
 
 48
-00:03:34.118 --> 00:03:38.210
-Dây dài và nhỏ thì điện trở lớn hơn cuộn thứ cấp.
+00:03:25.995 --> 00:03:29.487
+Trong ví dụ này máy hiện bốn mươi tám phẩy ba ôm.
 
 49
-00:03:40.620 --> 00:03:46.675
-Từ đầu mười hai đến điểm giữa, máy hiện một phẩy hai ôm, trừ que đo còn không phẩy chín.
+00:03:29.487 --> 00:03:33.438
+Cuộn này phải chịu điện áp cao nên quấn nhiều vòng bằng dây nhỏ.
 
 50
-00:03:46.675 --> 00:03:48.413
-Nửa bên kia cũng vậy.
+00:03:33.438 --> 00:03:37.530
+Dây dài và nhỏ thì điện trở lớn hơn cuộn thứ cấp.
 
 51
-00:03:48.413 --> 00:03:55.220
-Đo hai đầu ngoài cùng được hai phẩy một, trừ que còn một phẩy tám ôm, đúng bằng tổng hai nửa.
+00:03:39.940 --> 00:03:45.995
+Từ đầu mười hai đến điểm giữa, máy hiện một phẩy hai ôm, trừ que đo còn không phẩy chín.
 
 52
-00:03:58.260 --> 00:04:00.618
-Lần này ta lại mong thấy OL.
+00:03:45.995 --> 00:03:47.733
+Nửa bên kia cũng vậy.
 
 53
-00:04:00.618 --> 00:04:05.427
-Xoay sang thang ôm lớn nhất, đặt một que ở sơ cấp, que kia ở thứ cấp.
+00:03:47.733 --> 00:03:54.540
+Đo hai đầu ngoài cùng được hai phẩy một, trừ que còn một phẩy tám ôm, đúng bằng tổng hai nửa.
 
 54
-00:04:05.427 --> 00:04:07.886
-Sau đó thử từng cuộn với lõi sắt.
+00:03:57.580 --> 00:03:59.917
+Lần này ta lại mong thấy OL.
 
 55
-00:04:07.886 --> 00:04:12.550
-Nếu có số, lớp cách điện có vấn đề, không dùng và báo giảng viên.
+00:03:59.917 --> 00:04:04.010
+Vẫn ở nấc ôm, đặt một que ở sơ cấp, que kia ở thứ cấp.
 
 56
-00:04:15.180 --> 00:04:17.115
-Rơ le gồm hai phần riêng.
+00:04:04.010 --> 00:04:06.087
+Sau đó thử từng cuộn với lõi sắt.
 
 57
-00:04:17.115 --> 00:04:18.950
-Phần thứ nhất là cuộn dây.
+00:04:06.087 --> 00:04:10.700
+Nếu có số, lớp cách điện có vấn đề, không dùng và báo giảng viên.
 
 58
-00:04:18.950 --> 00:04:22.470
-Khi có dòng, nó thành nam châm và hút lá thép.
+00:04:13.300 --> 00:04:15.235
+Rơ le gồm hai phần riêng.
 
 59
-00:04:22.470 --> 00:04:25.381
-Phần thứ hai là công tắc gắn với lá thép.
+00:04:15.235 --> 00:04:17.070
+Phần thứ nhất là cuộn dây.
 
 60
-00:04:25.381 --> 00:04:29.660
-Lá thép dịch chuyển, công tắc đổi bên, và bạn nghe tiếng tách.
+00:04:17.070 --> 00:04:20.590
+Khi có dòng, nó thành nam châm và hút lá thép.
 
 61
-00:04:31.860 --> 00:04:33.326
-Công tắc có ba chân.
+00:04:20.590 --> 00:04:23.501
+Phần thứ hai là công tắc gắn với lá thép.
 
 62
-00:04:33.326 --> 00:04:34.626
-COM là chân chung.
+00:04:23.501 --> 00:04:27.780
+Lá thép dịch chuyển, công tắc đổi bên, và bạn nghe tiếng tách.
 
 63
-00:04:34.626 --> 00:04:38.622
-NC là thường đóng, tức là nối với COM khi chưa cấp điện.
+00:04:29.980 --> 00:04:31.446
+Công tắc có ba chân.
 
 64
-00:04:38.622 --> 00:04:42.412
-NO là thường hở, chỉ nối với COM khi rơ le hút.
+00:04:31.446 --> 00:04:32.746
+COM là chân chung.
 
 65
-00:04:42.412 --> 00:04:46.190
-Chữ thường ở đây nghĩa là lúc cuộn dây chưa có điện.
+00:04:32.746 --> 00:04:36.742
+NC là thường đóng, tức là nối với COM khi chưa cấp điện.
 
 66
-00:04:48.620 --> 00:04:52.958
-Đặt hai que vào hai chốt của cuộn dây, chọn thang hai ki lô ôm.
+00:04:36.742 --> 00:04:40.532
+NO là thường hở, chỉ nối với COM khi rơ le hút.
 
 67
-00:04:52.958 --> 00:04:56.444
-Máy hiện không phẩy bốn ki lô ôm, tức bốn trăm ôm.
+00:04:40.532 --> 00:04:44.310
+Chữ thường ở đây nghĩa là lúc cuộn dây chưa có điện.
 
 68
-00:04:56.444 --> 00:05:03.740
-Cuộn rơ le quấn rất nhiều vòng dây mảnh, nên thường từ vài chục đến vài trăm ôm. OL là đứt dây.
+00:04:46.740 --> 00:04:50.662
+Đặt hai que vào hai chốt của cuộn dây, vẫn ở nấc ôm.
 
 69
-00:05:06.340 --> 00:05:08.586
-Biết điện trở thì tính được dòng.
+00:04:50.662 --> 00:04:52.472
+Máy hiện khoảng bốn trăm ôm.
 
 70
-00:05:08.586 --> 00:05:11.894
-Rơ le loại mười hai vôn, cuộn bốn trăm ôm.
+00:04:52.472 --> 00:04:59.670
+Cuộn rơ le quấn rất nhiều vòng dây mảnh, nên thường từ vài chục đến vài trăm ôm. OL là đứt dây.
 
 71
-00:05:11.894 --> 00:05:17.328
-Mười hai chia bốn trăm bằng không phẩy không ba ampe, tức ba mươi mi li ampe.
+00:05:02.300 --> 00:05:04.546
+Biết điện trở thì tính được dòng.
 
 72
-00:05:17.328 --> 00:05:22.000
-Con số này sẽ cần khi ta dùng transistor để điều khiển rơ le.
+00:05:04.546 --> 00:05:07.854
+Rơ le loại mười hai vôn, cuộn bốn trăm ôm.
 
 73
-00:05:25.220 --> 00:05:27.104
-Giữ cuộn dây chưa có điện.
+00:05:07.854 --> 00:05:13.288
+Mười hai chia bốn trăm bằng không phẩy không ba ampe, tức ba mươi mi li ampe.
 
 74
-00:05:27.104 --> 00:05:32.128
-Xoay về thang hai trăm ôm, đặt một que ở COM, que kia ở NC.
+00:05:13.288 --> 00:05:17.960
+Con số này sẽ cần khi ta dùng transistor để điều khiển rơ le.
 
 75
-00:05:32.128 --> 00:05:35.936
-Máy hiện không phẩy ba ôm, đúng bằng điện trở hai que.
+00:05:21.180 --> 00:05:23.001
+Giữ cuộn dây chưa có điện.
 
 76
-00:05:35.936 --> 00:05:41.180
-Nghĩa là hai chân này đang nối với nhau, tiếp điểm thường đóng hoạt động tốt.
+00:05:23.001 --> 00:05:27.251
+Vẫn ở nấc ôm, đặt một que ở COM, que kia ở NC.
 
 77
-00:05:43.580 --> 00:05:46.825
-Giữ que ở COM, chuyển que còn lại sang NO.
+00:05:27.251 --> 00:05:30.833
+Máy hiện không phẩy ba ôm, đúng bằng điện trở hai que.
 
 78
-00:05:46.825 --> 00:05:49.955
-Máy hiện OL vì hai chân đang tách rời.
+00:05:30.833 --> 00:05:36.010
+Nghĩa là hai chân này đang nối với nhau, tiếp điểm thường đóng hoạt động tốt.
 
 79
-00:05:49.955 --> 00:05:55.480
-Cùng là OL, nhưng ở cuộn dây là hỏng, còn ở tiếp điểm thường hở thì lại đúng.
+00:05:38.420 --> 00:05:41.665
+Giữ que ở COM, chuyển que còn lại sang NO.
 
 80
-00:05:55.480 --> 00:05:58.000
-Phải biết mình đang đo bộ phận nào.
+00:05:41.665 --> 00:05:44.795
+Máy hiện OL vì hai chân đang tách rời.
 
 81
-00:06:00.620 --> 00:06:07.263
-Nhấc que khỏi cuộn dây, rồi cấp đúng mười hai vôn một chiều cho cuộn, theo cực ghi trên bộ thí nghiệm.
+00:05:44.795 --> 00:05:50.320
+Cùng là OL, nhưng ở cuộn dây là hỏng, còn ở tiếp điểm thường hở thì lại đúng.
 
 82
-00:06:07.263 --> 00:06:09.654
-Các tiếp điểm chỉ nối với đồng hồ.
+00:05:50.320 --> 00:05:52.840
+Phải biết mình đang đo bộ phận nào.
 
 83
-00:06:09.654 --> 00:06:14.498
-Nghe tiếng tách, COM và NO chuyển từ OL thành không phẩy ba ôm.
+00:05:55.460 --> 00:06:02.103
+Nhấc que khỏi cuộn dây, rồi cấp đúng mười hai vôn một chiều cho cuộn, theo cực ghi trên bộ thí nghiệm.
 
 84
-00:06:14.498 --> 00:06:17.430
-Đo lại NC sẽ thấy OL.
+00:06:02.103 --> 00:06:04.494
+Các tiếp điểm chỉ nối với đồng hồ.
 
 85
-00:06:20.460 --> 00:06:25.445
-Lỗi thứ nhất là đo ôm khi mạch còn điện, vừa sai số vừa dễ hỏng máy.
+00:06:04.494 --> 00:06:09.338
+Nghe tiếng tách, COM và NO chuyển từ OL thành không phẩy ba ôm.
 
 86
-00:06:25.445 --> 00:06:29.267
-Lỗi thứ hai là kết luận cuộn hỏng khi que chạm chưa chắc.
+00:06:09.338 --> 00:06:12.270
+Đo lại NC sẽ thấy OL.
 
 87
-00:06:29.267 --> 00:06:32.818
-Lỗi thứ ba là cầm mũi kim loại khi đo biến áp.
+00:06:15.300 --> 00:06:20.285
+Lỗi thứ nhất là đo ôm khi mạch còn điện, vừa sai số vừa dễ hỏng máy.
 
 88
-00:06:32.818 --> 00:06:36.720
-Lúc nhấc que, cuộn dây có thể phóng một xung làm tê tay.
+00:06:20.285 --> 00:06:24.107
+Lỗi thứ hai là kết luận cuộn hỏng khi que chạm chưa chắc.
 
 89
-00:06:39.340 --> 00:06:45.122
-Bảng một gạch bốn của giáo trình có giá trị và hai hàng đánh dấu còn tốt hoặc bị hư.
+00:06:24.107 --> 00:06:27.658
+Lỗi thứ ba là cầm mũi kim loại khi đo biến áp.
 
 90
-00:06:45.122 --> 00:06:48.551
-Mình ghi thêm phần biến áp và rơ le ở dưới.
+00:06:27.658 --> 00:06:31.560
+Lúc nhấc que, cuộn dây có thể phóng một xung làm tê tay.
 
 91
-00:06:48.551 --> 00:06:55.050
-Nhớ ghi rơ le lúc chưa cấp điện hay đã cấp điện, vì hai trạng thái cho kết quả ngược nhau.
+00:06:34.180 --> 00:06:39.962
+Bảng một gạch bốn của giáo trình có giá trị và hai hàng đánh dấu còn tốt hoặc bị hư.
 
 92
-00:06:58.060 --> 00:06:59.787
-Bạn thử trả lời ba câu.
+00:06:39.962 --> 00:06:43.391
+Mình ghi thêm phần biến áp và rơ le ở dưới.
 
 93
-00:06:59.787 --> 00:07:02.089
-Cuộn dây báo OL nghĩa là gì?
+00:06:43.391 --> 00:06:49.890
+Nhớ ghi rơ le lúc chưa cấp điện hay đã cấp điện, vì hai trạng thái cho kết quả ngược nhau.
 
 94
-00:07:02.089 --> 00:07:05.791
-Giữa sơ cấp và thứ cấp, báo OL là tốt hay xấu?
+00:06:52.900 --> 00:06:54.627
+Bạn thử trả lời ba câu.
 
 95
-00:07:05.791 --> 00:07:09.064
-Khi rơ le chưa có điện, COM đang nối với chân nào?
+00:06:54.627 --> 00:06:56.929
+Cuộn dây báo OL nghĩa là gì?
 
 96
-00:07:09.064 --> 00:07:12.710
+00:06:56.929 --> 00:07:00.631
+Giữa sơ cấp và thứ cấp, báo OL là tốt hay xấu?
+
+97
+00:07:00.631 --> 00:07:03.904
+Khi rơ le chưa có điện, COM đang nối với chân nào?
+
+98
+00:07:03.904 --> 00:07:07.550
 Tập sau, mình sẽ xem diode dẫn điện theo chiều nào.

@@ -20,8 +20,9 @@ const titles={
  '12':['Mạch ổn áp','Đổi tải, đo độ ổn định điện áp với Zener, 78xx, 79xx và LM317.','nguồn đối xứng'],
  '13':['Khuếch đại thuật toán','Đo điện áp lệch, khảo sát Schmitt và mạch đèn tự động.','opamp op-amp LM741 TL082'],
  IC:['IC số và bộ đếm','Thử các cổng logic, tạo xung bằng NE555 và đếm xung với 74LS90.','mod x số']}
-const topics=Object.keys(titles),label=k=>k==='IC'?'Phụ lục IC':'Bài '+k
-const desc=k=>label(k)+' · '+titles[k][0],file=k=>'BAI-'+k+'.html'
+const topics=Object.keys(titles),label=k=>k==='IC'?'Phụ lục IC':k==='thi'?'Giải đề thi':'Bài '+k
+const desc=k=>k==='thi'?'Giải đề thi cuối kỳ':label(k)+' · '+titles[k][0],file=k=>k==='thi'?'ON-THI.html':'BAI-'+k+'.html'
+const nth=n=>n>100?'Đề '+(n-100):'Tập '+String(n).padStart(2,'0')
 const lab=(k,i)=>file(k)+(k==='1'?'#lab/'+(i??'kit'):'#lap/'+(i??0))
 const learn=(k,i)=>file(k)+'#lt/'+(i??(k==='1'?'kit':0))
 const rep=(k,i)=>file(k)+(k==='1'?'#baocao/'+(i??1):'#so/'+(i??0))
@@ -34,13 +35,13 @@ function read(k,f){try{return JSON.parse(localStorage.getItem('ml.hub.'+k))??f}c
 function save(k,v){try{localStorage.setItem('ml.hub.'+k,JSON.stringify(v));return true}catch{return false}}
 let marks=read('saved',[]);if(!Array.isArray(marks))marks=[]
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const films=window.MachLabVideos||[]
+const films=window.MachLabVideos||[],rev=v=>v.v&&location.protocol!=='file:'?'?v='+v.v:''
 const videos=book[1].v.map(([title,desc,img,t],i)=>({n:i+1,k:'1',title,desc,img:'bai-1/media/'+img+'.webp',dur:clock(t),url:'BAI-1.html#hoc/'+(i+1)}))
- .concat(films.map(v=>({n:v.n,k:v.k,title:v.t,desc:v.d,img:'site/video/'+String(v.n).padStart(2,'0')+'.webp',dur:clock(v.s),url:'index.html#video/'+v.n})))
+ .concat(films.map(v=>({n:v.n,k:v.k,title:v.t,desc:v.d,img:'site/video/'+String(v.n).padStart(2,'0')+'.webp'+rev(v),dur:clock(v.s),url:'index.html#video/'+v.n})))
 const videosOf=k=>videos.filter(v=>v.k===k)
 const fields=[['Bài 1 · Đo R301 và tín hiệu CAL','Phieu-Bai-1'],['Bài 1 · Vòng màu','Phieu-02'],['Bài 1 · Biến trở','Phieu-03'],['Bài 1 · Tụ điện','Phieu-04'],['Bài 2 · Đặc tuyến diode','Phieu-Bai-2'],['Bài 3 · Chỉnh lưu','Phieu-Bai-3'],['Bài 11 · Transistor','Phieu-Bai-11'],['Bài 12 · Ổn áp','Phieu-Bai-12'],['Bài 12 · Cách kẹp que DMM','Kep-que-Bai-12'],['Bài 13 · Op-amp','Phieu-Bai-13'],['Phụ lục IC số','Phieu-Bai-IC'],['Ôn thi · 10 phiếu thực hành','ON-THI']]
 const catalog=topics.map(k=>[desc(k),course(k),'Bài học',titles[k].slice(1).join(' ')])
- .concat(exams.map(e=>[e.text,e.url,'Ôn cuối kỳ','vấn đáp '+oral[e.i]]),videos.map((e,i)=>[e.title,e.url,'Video '+(i+1),e.desc]))
+ .concat(exams.map(e=>[e.text,e.url,'Ôn cuối kỳ','vấn đáp '+oral[e.i]]),videos.map(e=>[e.title,e.url,'Video · '+nth(e.n),e.desc]))
 for(const k of topics){
  for(const [id,title,code] of book[k].m){
   const title2=title+(code?' · '+code:'')+(k==='12'&&id>=2&&id<=7?(id>=6?' · Song song':' · Nối tiếp'):'')
@@ -108,7 +109,7 @@ function paint(){
  }else if(key==='video'){
   html=films.some(v=>String(v.n)===hash[1])?player(+hash[1]):videoList()
  }else if(key==='on-thi'){
-  html=heading('Ôn thi cuối kỳ','10 đề thực hành. Mỗi đề gồm vấn đáp 3 điểm và thực hành 7 điểm. Các câu hỏi và phương án lắp là gợi ý để luyện.')+'<div class="ml-grid ml-two">'+exams.map(e=>'<article class="ml-row"><span>'+String(e.i+1).padStart(2,'0')+'</span><div><a class="ml-name" href="'+e.url+'">'+e.title+'</a><p>Vấn đáp · '+oral[e.i]+'</p><div class="ml-row-links">'+[['lt','Ôn đề'],['lap','Lắp 3D'],['do','Tập đo'],['so','Báo cáo']].map(([t,n])=>'<a href="ON-THI.html#'+t+'/'+e.i+'">'+n+'</a>').join('')+'</div></article>').join('')+'</div>'
+  html=heading('Ôn thi cuối kỳ','10 đề thực hành. Mỗi đề gồm vấn đáp 3 điểm và thực hành 7 điểm. Các câu hỏi và phương án lắp là gợi ý để luyện.')+'<div class="ml-grid ml-two">'+exams.map(e=>'<article class="ml-row"><span>'+String(e.i+1).padStart(2,'0')+'</span><div><a class="ml-name" href="'+e.url+'">'+e.title+'</a><p>Vấn đáp · '+oral[e.i]+'</p><div class="ml-row-links">'+[['lt','Ôn đề'],['lap','Lắp 3D'],['do','Tập đo'],['so','Báo cáo']].map(([t,n])=>'<a href="ON-THI.html#'+t+'/'+e.i+'">'+n+'</a>').join('')+(films.some(v=>v.n===101+e.i)?'<a href="#video/'+(101+e.i)+'">Video giải</a>':'')+'</div></article>').join('')+'</div>'
  }else if(key==='bao-cao'){
   html=heading('Báo cáo thực hành','Mở đúng bảng để nhập số thật, xem công thức và in kết quả. Dấu * chỉ số mô phỏng.')+'<div class="ml-box ml-private">'+svg('save',22)+'<span>Số đo chỉ lưu trong trình duyệt đang dùng. Trên máy chung, hãy dùng cửa sổ riêng tư và xuất JSON trong mục Dữ liệu trước khi đóng. Bạn có thể nhập lại bản lưu ở máy khác.</span></div><div class="ml-grid ml-two">'+[...topics,'thi'].map(k=>'<div class="ml-box"><h3>'+(k==='thi'?'Ôn thi cuối kỳ':desc(k))+'</h3><div class="ml-row-links">'+(k==='1'?book[k].r:book[k].m).map(([i,t,c])=>'<a href="'+(k==='thi'?'ON-THI.html#so/'+i:rep(k,i))+'">'+(k==='12'&&i>=2&&i<=7?(i>=6?'Song song · ':'Nối tiếp · '):'')+esc(t)+(c?' · '+c:'')+'</a>').join('')+'</div></div>').join('')+'</div>'
  }else html=resources(hash[1])
@@ -119,22 +120,22 @@ function paint(){
  if($('#ml-pdf'))bindPdf(hash[1])
 }
 function videoList(){
- const sets=topics.filter(k=>videosOf(k).length)
+ const sets=[...topics,'thi'].filter(k=>videosOf(k).length)
  return heading('Video hướng dẫn',videos.length+' tập, xếp theo bài trong giáo trình. Mỗi tập có mục lục, phụ đề và liên kết sang mô phỏng.')+
  '<div class="ml-row-links ml-jump">'+sets.map(k=>'<a href="#video/bai-'+k+'">'+label(k)+' · '+videosOf(k).length+' tập</a>').join('')+'</div>'+
- sets.map(k=>'<section id="video-'+k+'" class="ml-set"><div class="ml-section"><h2>'+desc(k)+'</h2></div><div class="ml-grid">'+videosOf(k).map(v=>'<article class="ml-card"><a class="ml-film" href="'+v.url+'" aria-label="Xem tập '+v.n+'"><img src="'+v.img+'" alt="" loading="lazy"><span>'+svg('play',23)+'</span><small>'+v.dur+'</small></a><div class="ml-copy"><b>Tập '+String(v.n).padStart(2,'0')+'</b><a class="ml-name" href="'+v.url+'">'+v.title+'</a><p>'+v.desc+'</p></div></article>').join('')+'</div></section>').join('')
+ sets.map(k=>'<section id="video-'+k+'" class="ml-set"><div class="ml-section"><h2>'+desc(k)+'</h2></div><div class="ml-grid">'+videosOf(k).map(v=>'<article class="ml-card"><a class="ml-film" href="'+v.url+'" aria-label="Xem '+nth(v.n)+'"><img src="'+v.img+'" alt="" loading="lazy"><span>'+svg('play',23)+'</span><small>'+v.dur+'</small></a><div class="ml-copy"><b>'+nth(v.n)+'</b><a class="ml-name" href="'+v.url+'">'+v.title+'</a><p>'+v.desc+'</p></div></article>').join('')+'</div></section>').join('')
 }
 function player(n){
  const v=films.find(a=>a.n===n),all=videosOf(v.k),at=videos.findIndex(a=>a.n===n),prev=videos[at-1],next=videos[at+1]
  const name=(list,i)=>{const a=list.find(b=>String(b[0])===String(i));return a[1]+(a[2]?' · '+a[2]:'')}
  const links=v.m.map(i=>'<a href="'+lab(v.k,i)+'">'+svg('chip',16)+name(book[v.k].m,i)+'</a>').concat(v.r.map(i=>'<a href="'+rep(v.k,i)+'">'+svg('graph',16)+'Báo cáo · '+name(v.k==='1'?book[1].r:book[v.k].m,i)+'</a>'))
  if(n===36||n===37){const e=exams[n===36?8:7];links.push('<a href="'+e.url+'">'+svg('chip',16)+e.text+'</a>')}
- return '<div class="ml-pagehead"><p class="ml-crumb"><a href="#video/bai-'+v.k+'">'+desc(v.k)+'</a> · Tập '+String(n).padStart(2,'0')+'</p><h1>'+v.t+'</h1><p>'+v.d+'</p></div>'+
- '<div class="ml-watch"><div><div class="ml-player"><video id="ml-video" controls playsinline preload="metadata" poster="site/video/'+String(n).padStart(2,'0')+'.webp" aria-label="'+v.t+'" src="'+v.f+'.mp4">'+(location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="'+v.f+'.vtt">')+'</video></div>'+
- '<div class="ml-turn">'+(prev?'<a href="'+prev.url+'">'+svg('left',16)+'Tập '+prev.n+'</a>':'')+(next?'<a href="'+next.url+'">Tập '+next.n+svg('right',16)+'</a>':'')+'</div>'+
+ return '<div class="ml-pagehead"><p class="ml-crumb"><a href="#video/bai-'+v.k+'">'+desc(v.k)+'</a> · '+nth(n)+'</p><h1>'+v.t+'</h1><p>'+v.d+'</p></div>'+
+ '<div class="ml-watch"><div><div class="ml-player"><video id="ml-video" controls playsinline preload="metadata" poster="site/video/'+String(n).padStart(2,'0')+'.webp'+rev(v)+'" aria-label="'+v.t+'" src="'+v.f+'.mp4'+rev(v)+'">'+(location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="'+v.f+'.vtt'+rev(v)+'">')+'</video></div>'+
+ '<div class="ml-turn">'+(prev?'<a href="'+prev.url+'">'+svg('left',16)+nth(prev.n)+'</a>':'')+(next?'<a href="'+next.url+'">'+nth(next.n)+svg('right',16)+'</a>':'')+'</div>'+
  '<section class="ml-box"><h3>Thực hành theo tập</h3><div class="ml-row-links">'+links.join('')+'</div><p>Số đo trong video là số mô phỏng hoặc ví dụ. Khi vào lớp, hãy ghi số đo của chính bạn.'+(n===36||n===37?' Bản giáo trình hiện có thiếu các trang của mạch này, video dùng mạch chuẩn.':'')+'</p></section></div>'+
  '<aside><section class="ml-box ml-chapters"><h3>Mục lục · '+v.c.length+' phần</h3><div>'+v.c.map(([t,h],i)=>'<button data-at="'+i+'"><span>'+h+'</span><time>'+clock(t)+'</time></button>').join('')+'</div></section>'+
- '<section class="ml-box"><h3>'+label(v.k)+' · '+all.length+' tập</h3><div class="ml-episodes">'+all.map(a=>'<a href="'+a.url+'" '+(a.n===n?'aria-current="page"':'')+'><b>'+String(a.n).padStart(2,'0')+'</b><span>'+a.title+'</span><time>'+a.dur+'</time></a>').join('')+'</div></section></aside></div>'
+ '<section class="ml-box"><h3>'+label(v.k)+' · '+all.length+' tập</h3><div class="ml-episodes">'+all.map(a=>'<a href="'+a.url+'" '+(a.n===n?'aria-current="page"':'')+'><b>'+String(a.n>100?a.n-100:a.n).padStart(2,'0')+'</b><span>'+a.title+'</span><time>'+a.dur+'</time></a>').join('')+'</div></section></aside></div>'
 }
 function bindPlayer(n){
  const v=$('#ml-video'),c=films.find(a=>a.n===n).c,buttons=[...document.querySelectorAll('[data-at]')]
@@ -147,7 +148,7 @@ function bindPlayer(n){
  }
  v.ontimeupdate=tick;tick()
  buttons.forEach((b,i)=>b.onclick=()=>{v.currentTime=c[i][0]+.01;v.play().catch(()=>{})})
- document.title='Tập '+n+' · '+films.find(a=>a.n===n).t+' · MạchLab'
+ document.title=nth(n)+' · '+films.find(a=>a.n===n).t+' · MạchLab'
 }
 function showSet(){
  const k=current?'':(location.hash.match(/^#video\/bai-(\w+)$/)||[])[1]
@@ -179,7 +180,7 @@ function lessonNav(){
  const short=exam?'Đề '+(idx+1):label(current)
  const to=(v,back)=>v?'<a title="'+v.text+'" href="'+v.url+'">'+(back?svg('left',16):'')+'<span>'+v.text.split(' · ')[0]+'</span>'+(!back?svg('right',16):'')+'</a>':''
  header(exam?'on-thi':tab==='hoc'?'video':['baocao','so'].includes(tab)?'bao-cao':'bai-hoc')
- $('#ml-step').innerHTML='<div class="ml-shell ml-stepbar"><button class="ml-open">'+svg('grid')+'<span>'+title+'</span>'+svg('down',16)+'</button><div>'+(!exam&&videosOf(current).length?'<a href="index.html#video/bai-'+current+'">'+svg('play',14)+'Video</a>':'')+to(prev,true)+to(next,false)+'</div></div>'
+ $('#ml-step').innerHTML='<div class="ml-shell ml-stepbar"><button class="ml-open">'+svg('grid')+'<span>'+title+'</span>'+svg('down',16)+'</button><div>'+(exam?films.some(v=>v.n===101+idx)?'<a href="index.html#video/'+(101+idx)+'">'+svg('play',14)+'Video giải</a>':'':videosOf(current).length?'<a href="index.html#video/bai-'+current+'">'+svg('play',14)+'Video</a>':'')+to(prev,true)+to(next,false)+'</div></div>'
  $('.ml-open').onclick=()=>find(true)
  $('#ml-end').innerHTML='<div class="ml-shell ml-more"><a href="'+home(exam?'on-thi':'bai-hoc')+'">'+svg('grid')+'Tất cả '+(exam?'đề thi':'bài học')+'</a>'+(next?'<a href="'+next.url+'">'+next.text+svg('right')+'</a>':'')+'</div>'
  const u=(exam?'ON-THI.html':file(current))+(location.hash|| (current==='1'?'#hoc/1':'#lap/0'))

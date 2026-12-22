@@ -1,0 +1,537 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:05.770
+Bạn tính ra một điện trở, lắp đúng sơ đồ, nhưng khi đo thì độ gợn vẫn hụt.
+
+2
+00:00:05.770 --> 00:00:08.130
+Bạn sẽ vặn biến trở theo chiều nào?
+
+3
+00:00:08.130 --> 00:00:13.110
+Mình làm trọn đề một, từ bản vẽ đến bảng nộp, bằng số đo mô phỏng.
+
+4
+00:00:14.940 --> 00:00:17.373
+Đề yêu cầu gợn hai mươi phần trăm.
+
+5
+00:00:17.373 --> 00:00:23.476
+Thực hành gồm một điểm sơ đồ, một điểm tính toán và năm điểm cho dạng sóng với hiệu chỉnh.
+
+6
+00:00:23.476 --> 00:00:26.528
+Ba điểm còn lại là vấn đáp về điện trở.
+
+7
+00:00:26.528 --> 00:00:29.730
+Phần hiệu chỉnh cần có số trước và sau.
+
+8
+00:00:31.540 --> 00:00:34.566
+Mình dành mười lăm phút đầu để vẽ và tính.
+
+9
+00:00:34.566 --> 00:00:38.063
+Mười lăm phút tiếp theo để kiểm linh kiện và lắp.
+
+10
+00:00:38.063 --> 00:00:41.480
+Hai mươi lăm phút cho đo, vẽ sóng và hiệu chỉnh.
+
+11
+00:00:41.480 --> 00:00:46.710
+Năm phút cuối chép bảng, soát đơn vị và chuẩn bị trả lời về điện trở.
+
+12
+00:00:48.540 --> 00:00:53.330
+Trên giấy, vẽ hai chốt sáu vôn xoay chiều và không của khối nguồn số ba.
+
+13
+00:00:53.330 --> 00:00:58.241
+Từ chốt sáu, kéo dây đến chân A của diode một nê bốn không không bảy.
+
+14
+00:00:58.241 --> 00:01:01.275
+Đầu có vạch là K, nối về nút ra dương.
+
+15
+00:01:01.275 --> 00:01:03.770
+Bạn đặt tên nút này ngay khi vẽ.
+
+16
+00:01:05.580 --> 00:01:10.366
+Nối tụ hóa bốn mươi bảy mi crô fara từ nút ra dương xuống chốt không.
+
+17
+00:01:10.366 --> 00:01:12.609
+Vẽ dấu cộng ở bản tụ phía trên.
+
+18
+00:01:12.609 --> 00:01:14.592
+Diode nạp tụ gần đỉnh sóng.
+
+19
+00:01:14.592 --> 00:01:18.797
+Giữa hai đỉnh, tụ cấp dòng cho tải nên điện áp giảm từ từ.
+
+20
+00:01:18.797 --> 00:01:21.160
+Phần nhấp nhô còn lại là gợn.
+
+21
+00:01:22.980 --> 00:01:26.611
+Vẽ điện trở cố định nối tiếp phần dùng của biến trở.
+
+22
+00:01:26.611 --> 00:01:31.108
+Đặt cả nhánh từ nút ra dương xuống chốt không, song song với tụ.
+
+23
+00:01:31.108 --> 00:01:33.981
+Chấm các nút rẽ ở hai đầu mỗi nhánh.
+
+24
+00:01:33.981 --> 00:01:37.620
+Ghi giá trị tổng tải ban đầu bên cạnh nhánh này.
+
+25
+00:01:39.460 --> 00:01:43.645
+Điện áp đỉnh vào bằng giá trị hiệu dụng nhân căn hai.
+
+26
+00:01:43.645 --> 00:01:46.326
+Với sáu vôn, mình được tám phẩy bốn chín vôn.
+
+27
+00:01:46.326 --> 00:01:53.191
+Qua một diode, lấy gần đúng sụt không phẩy bảy vôn, nên đỉnh ra dự kiến là bảy phẩy bảy chín vôn.
+
+28
+00:01:53.191 --> 00:01:56.260
+Khi thi, dùng điện áp vào bạn đo được.
+
+29
+00:01:59.100 --> 00:02:05.108
+Công thức gần đúng lấy một chia cho hai căn ba nhân tần số, điện trở và điện dung.
+
+30
+00:02:05.108 --> 00:02:08.270
+Đảo lại để tìm tích điện trở với điện dung.
+
+31
+00:02:08.270 --> 00:02:15.170
+Thay năm mươi héc và độ gợn không phẩy hai, tích này xấp xỉ không phẩy không hai tám chín giây.
+
+32
+00:02:18.100 --> 00:02:24.348
+Mình chọn tụ bốn mươi bảy mi crô fara rồi chia tích vừa tìm cho điện dung tính bằng fara.
+
+33
+00:02:24.348 --> 00:02:27.492
+Kết quả làm tròn là sáu trăm mười bốn ôm.
+
+34
+00:02:27.492 --> 00:02:34.180
+Dùng điện trở bốn trăm bảy mươi ôm nối tiếp biến trở năm trăm ôm để còn khoảng chỉnh xuống.
+
+35
+00:02:37.020 --> 00:02:42.799
+Từ đỉnh ra, thay vào công thức có tụ để được mức một chiều gần năm phẩy bảy chín vôn.
+
+36
+00:02:42.799 --> 00:02:49.198
+Gợn đỉnh tới đỉnh dự kiến khoảng bốn vôn, dòng tải trung bình khoảng chín phẩy bốn mi li ampe.
+
+37
+00:02:49.198 --> 00:02:55.390
+Tích tần số với R và C chỉ khoảng một phẩy bốn bốn, nên đây là số ước tính.
+
+38
+00:02:58.420 --> 00:02:59.340
+Để nguồn tắt.
+
+39
+00:02:59.340 --> 00:03:04.004
+Trên đồng hồ số, cắm dây đen vào lỗ chung, dây đỏ vào lỗ vôn ôm.
+
+40
+00:03:04.004 --> 00:03:07.237
+Xoay núm tới nấc ôm và để máy tự chọn thang.
+
+41
+00:03:07.237 --> 00:03:09.862
+Chạm hai que vào hai đầu điện trở rời.
+
+42
+00:03:09.862 --> 00:03:11.939
+Mình chọn loại một phần tư oát.
+
+43
+00:03:11.939 --> 00:03:16.020
+Ví dụ mô phỏng hiện không phẩy bốn bảy không ki lô ôm.
+
+44
+00:03:17.860 --> 00:03:21.309
+Đo giữa hai chân biên để kiểm giá trị danh định.
+
+45
+00:03:21.309 --> 00:03:25.630
+Đo chân giữa với một chân biên và vặn thử để thấy điện trở thay đổi.
+
+46
+00:03:25.630 --> 00:03:29.672
+Nối chân giữa với điện trở cố định, chừa chân biên còn lại.
+
+47
+00:03:29.672 --> 00:03:34.660
+Chỉnh theo số đo hai đầu cụm cho tới sáu trăm mười bốn ôm.
+
+48
+00:03:36.500 --> 00:03:40.129
+Tại nấc ôm, bấm nút vàng để chọn chức năng thử diode.
+
+49
+00:03:40.129 --> 00:03:45.424
+Với diode rời, que đỏ ở A và que đen ở K thì máy hiện sụt áp thuận.
+
+50
+00:03:45.424 --> 00:03:46.911
+Nhấc rồi đổi hai que.
+
+51
+00:03:46.911 --> 00:03:48.678
+Chiều ngược hiện OL.
+
+52
+00:03:48.678 --> 00:03:51.930
+Bạn nhận diện lại vạch K trước khi chuyển sang tụ.
+
+53
+00:03:53.740 --> 00:04:00.397
+Tụ còn điện thì xả qua điện trở một ki lô ôm, rồi dùng nấc vôn một chiều xác nhận gần không vôn.
+
+54
+00:04:00.397 --> 00:04:03.321
+Tách tụ khỏi mạch để đo điện dung ở nấc tụ.
+
+55
+00:04:03.321 --> 00:04:06.665
+Que đỏ vào cực dương và que đen vào cực âm.
+
+56
+00:04:06.665 --> 00:04:09.630
+Kiểm tra nhãn bốn mươi bảy mi crô fara.
+
+57
+00:04:11.460 --> 00:04:12.961
+Giữ bộ thí nghiệm tắt.
+
+58
+00:04:12.961 --> 00:04:19.046
+Dây thứ nhất đi từ chốt sáu vôn xoay chiều ở khối ba tới chân A của diode ở khối bốn.
+
+59
+00:04:19.046 --> 00:04:22.169
+Dây thứ hai nối chân K tới nút ra dương.
+
+60
+00:04:22.169 --> 00:04:24.330
+Nhìn vạch sáng trên thân diode.
+
+61
+00:04:26.140 --> 00:04:28.530
+Tìm cực âm theo sọc trên thân tụ.
+
+62
+00:04:28.530 --> 00:04:31.157
+Đặt cực còn lại về phía nút ra dương.
+
+63
+00:04:31.157 --> 00:04:34.397
+Dây thứ ba nối nút ra với cực dương của tụ.
+
+64
+00:04:34.397 --> 00:04:37.103
+Dây thứ tư đưa cực âm về chốt không.
+
+65
+00:04:37.103 --> 00:04:40.030
+Bạn nhìn lại cực tính trước khi tiếp tục.
+
+66
+00:04:41.860 --> 00:04:44.588
+Lấy cụm điện trở và biến trở đã chỉnh.
+
+67
+00:04:44.588 --> 00:04:49.296
+Nối đầu tự do của điện trở lên nút ra dương bằng dây thứ năm.
+
+68
+00:04:49.296 --> 00:04:53.633
+Dây thứ sáu đưa chân biên đã chọn của biến trở về chốt không.
+
+69
+00:04:53.633 --> 00:04:59.160
+Liên kết từ điện trở tới con trượt vẫn giữ nguyên, giống lúc bạn đo tổng tải.
+
+70
+00:05:00.980 --> 00:05:03.779
+Lần từ chốt sáu qua diode tới nút ra.
+
+71
+00:05:03.779 --> 00:05:06.761
+Từ nút ra phải có hai nhánh về chốt không.
+
+72
+00:05:06.761 --> 00:05:10.717
+Kiểm vạch K, sọc âm của tụ và dây nối tiếp trong tải.
+
+73
+00:05:10.717 --> 00:05:14.064
+Nhìn kỹ xem có dây nối thẳng hai chốt nguồn không.
+
+74
+00:05:14.064 --> 00:05:16.150
+Rà xong rồi mới bật nguồn.
+
+75
+00:05:17.980 --> 00:05:19.713
+Đến phép đo điện áp vào.
+
+76
+00:05:19.713 --> 00:05:23.180
+Que đen vẫn ở lỗ chung, que đỏ ở lỗ vôn ôm.
+
+77
+00:05:23.180 --> 00:05:24.380
+Chọn vôn xoay chiều.
+
+78
+00:05:24.380 --> 00:05:28.250
+Đặt que đen ở chốt không và que đỏ ở chốt sáu vôn.
+
+79
+00:05:28.250 --> 00:05:30.332
+Mô phỏng cho sáu vôn hiệu dụng.
+
+80
+00:05:30.332 --> 00:05:33.550
+Vào lớp, chép giá trị đang hiện trên máy của bạn.
+
+81
+00:05:35.380 --> 00:05:38.428
+Nhấc que trước khi xoay núm sang vôn một chiều.
+
+82
+00:05:38.428 --> 00:05:42.351
+Đặt lại que đen ở chốt không, que đỏ ở nút ra dương.
+
+83
+00:05:42.351 --> 00:05:44.200
+Hai que đo ngang qua tải.
+
+84
+00:05:44.200 --> 00:05:46.963
+Màn mô phỏng hiện sáu phẩy không một vôn.
+
+85
+00:05:46.963 --> 00:05:52.100
+Đây là phần một chiều của điện áp ra, sẽ làm mẫu số khi tính gợn.
+
+86
+00:05:53.940 --> 00:05:58.151
+Nhấc que đồng hồ, tắt nguồn mạch rồi gắn đầu dò máy hiện sóng.
+
+87
+00:05:58.151 --> 00:06:00.778
+Cả hai kẹp mass cùng về chốt không.
+
+88
+00:06:00.778 --> 00:06:05.109
+Mũi kênh một ở chốt sáu vôn, mũi kênh hai ở nút ra dương.
+
+89
+00:06:05.109 --> 00:06:09.240
+Dùng đầu dò hệ số một để đọc trực tiếp theo thang trên máy.
+
+90
+00:06:11.060 --> 00:06:15.762
+Về GND, đặt mốc giữa cho kênh một và hạ mốc kênh hai hai ô.
+
+91
+00:06:15.762 --> 00:06:19.082
+Về DC, chọn hiển thị kép và kích theo kênh một.
+
+92
+00:06:19.082 --> 00:06:23.231
+Chọn năm vôn mỗi ô cho kênh một, hai vôn mỗi ô cho kênh hai.
+
+93
+00:06:23.231 --> 00:06:27.640
+Đặt năm mi li giây mỗi ô và giữ tinh chỉnh ở vị trí chuẩn.
+
+94
+00:06:29.460 --> 00:06:31.266
+Bật nguồn và nhìn hai vệt.
+
+95
+00:06:31.266 --> 00:06:36.007
+Kênh một là sóng sin, kênh hai là đường nổi phía trên mốc riêng của nó.
+
+96
+00:06:36.007 --> 00:06:39.736
+Đếm từ mốc kênh hai tới đỉnh, gần ba phẩy tám bảy ô.
+
+97
+00:06:39.736 --> 00:06:41.364
+Nhân hai vôn mỗi ô.
+
+98
+00:06:41.364 --> 00:06:45.790
+Bốn ô ngang giữa hai đỉnh cho chu kỳ hai mươi mi li giây.
+
+99
+00:06:48.500 --> 00:06:49.720
+Hiện riêng kênh hai.
+
+100
+00:06:49.720 --> 00:06:54.596
+Về GND, đưa mốc lên giữa rồi gạt sang AC, một vôn mỗi ô.
+
+101
+00:06:54.596 --> 00:06:58.559
+Đỉnh cao một phẩy bảy ba ô, đáy thấp một phẩy sáu năm ô.
+
+102
+00:06:58.559 --> 00:07:01.146
+Cộng hai khoảng để tính gợn đỉnh tới đỉnh.
+
+103
+00:07:01.146 --> 00:07:05.430
+Lấy đỉnh DC trừ đỉnh AC để kiểm lại mức một chiều.
+
+104
+00:07:08.260 --> 00:07:16.262
+Lấy gợn đỉnh tới đỉnh ba phẩy ba tám vôn, chia cho hai căn ba, được gợn hiệu dụng gần không phẩy chín tám vôn.
+
+105
+00:07:16.262 --> 00:07:19.346
+Chia tiếp cho mức một chiều sáu phẩy không một vôn.
+
+106
+00:07:19.346 --> 00:07:22.232
+Độ gợn là mười sáu phẩy hai phần trăm.
+
+107
+00:07:22.232 --> 00:07:27.630
+Đo bằng nấc vôn xoay chiều sẽ hơi khác, vì gợn không phải hình sin.
+
+108
+00:07:30.660 --> 00:07:34.610
+So với hai mươi phần trăm, sai số gần mười chín phần trăm.
+
+109
+00:07:34.610 --> 00:07:38.860
+Trên mười lăm phần trăm là mất điểm phần này, nên phải chỉnh.
+
+110
+00:07:38.860 --> 00:07:41.690
+Gợn đang thiếu thì giảm điện trở.
+
+111
+00:07:41.690 --> 00:07:48.700
+Nhân sáu trăm mười bốn với mười sáu phẩy hai hai, chia hai mươi, được bốn trăm chín mươi tám ôm.
+
+112
+00:07:48.700 --> 00:07:52.040
+Tắt nguồn, xả tụ, tách một đầu tải rồi chỉnh.
+
+113
+00:07:55.060 --> 00:07:57.292
+Đấu lại tải rồi đo lần hai.
+
+114
+00:07:57.292 --> 00:08:01.815
+Bốn trăm chín mươi tám ôm cho gợn mười chín phẩy năm lăm phần trăm.
+
+115
+00:08:01.815 --> 00:08:07.854
+Sai số hai phẩy hai phần trăm, dưới năm phần trăm là đạt điểm tối đa phần này.
+
+116
+00:08:07.854 --> 00:08:14.770
+Nếu còn giờ, giảm thêm xuống bốn trăm tám mươi lăm ôm, gợn thành hai mươi phẩy không một phần trăm.
+
+117
+00:08:17.700 --> 00:08:20.753
+Đặt cột tính gần đúng cạnh các cột kiểm chứng.
+
+118
+00:08:20.753 --> 00:08:27.589
+Ghi rõ tải ở mỗi lần, số vôn hiệu dụng, đỉnh ra, mức một chiều, gợn đỉnh tới đỉnh và độ gợn.
+
+119
+00:08:27.589 --> 00:08:30.521
+Khoanh sai số so với yêu cầu ở lượt cuối.
+
+120
+00:08:30.521 --> 00:08:34.750
+Kẹp cùng sơ đồ và bản vẽ sóng có thang ngang, thang đứng.
+
+121
+00:08:36.580 --> 00:08:39.368
+Nếu không thấy sóng, kiểm điện áp vào trước.
+
+122
+00:08:39.368 --> 00:08:45.067
+Có áp vào mà mất áp ra thì tắt nguồn, xả tụ rồi rà chiều diode và mối nối.
+
+123
+00:08:45.067 --> 00:08:48.238
+Nếu gợn bất thường, xem nhãn tụ và tổng tải.
+
+124
+00:08:48.238 --> 00:08:54.420
+Cuối cùng kiểm hai kẹp mass, chế độ ghép và các núm tinh chỉnh có ở vị trí chuẩn không.
+
+125
+00:08:56.220 --> 00:09:05.425
+Nếu được hỏi ghép tải thế nào, bạn trả lời: điện trở cố định nối tiếp phần biến trở đang dùng, nên tổng bằng hai giá trị cộng lại.
+
+126
+00:09:05.425 --> 00:09:08.945
+Dùng chân giữa với một chân biên để điều chỉnh.
+
+127
+00:09:08.945 --> 00:09:14.810
+Mình đo hai đầu cả cụm khi nguồn tắt và đã tách một đầu khỏi phần mạch còn lại.
+
+128
+00:09:16.620 --> 00:09:23.627
+Nếu được hỏi vì sao giảm điện trở thì gợn tăng, bạn nói: cùng điện áp, tải nhỏ ôm lấy dòng lớn hơn.
+
+129
+00:09:23.627 --> 00:09:27.538
+Tụ cấp dòng đó giữa hai lần nạp nên điện áp sụt nhanh hơn.
+
+130
+00:09:27.538 --> 00:09:32.520
+Mỗi chu kỳ nguồn chỉ có một lần nạp, vì đây là chỉnh lưu bán kỳ.
+
+131
+00:09:34.340 --> 00:09:37.429
+Bạn thử tự trả lời ba câu trên màn hình.
+
+132
+00:09:37.429 --> 00:09:42.112
+Nếu còn lúng túng về chiều chỉnh, xem lại lúc gợn hụt và tải được giảm.
+
+133
+00:09:42.112 --> 00:09:45.997
+Kiểm tra lần cuối bảng đã có cả số trước và sau chỉnh.
+
+134
+00:09:45.997 --> 00:09:51.040
+Tập kế tiếp, mình dùng linh kiện ổn áp để thiết kế đầu ra sáu vôn.
