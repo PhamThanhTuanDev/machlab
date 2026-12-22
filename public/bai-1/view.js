@@ -1,14 +1,15 @@
 'use strict';
+const vrev={1:'5953a63a',2:'a447555f',3:'df044476',4:'59f2d853'}
 const episodes=[
- ['Đồng hồ số và máy hiện sóng','Đo R301, đọc tín hiệu CAL','board0',583.76,[[0,'Nhận diện điện trở'],[7,'Cắm và kiểm tra que'],[13,'Đo R301 trên kit'],[19,'Đọc vòng màu và tính sai số'],[28,'Nối đầu dò Pintek'],[33,'Chỉnh máy hiện sóng'],[36,'Đọc và vẽ tín hiệu']]],
- ['Điện trở 4 và 5 vòng màu','Đọc màu, đo và tính sai số','bands',483.2,[[0,'Đếm vòng và nhận diện'],[3,'Đọc 4 vòng'],[11,'Đo 100 kΩ'],[18,'Đọc 5 vòng'],[23,'Tăng thang và đo lại'],[29,'Tự kiểm tra']]],
- ['Đo biến trở ba chân','Xác định con chạy, đo ba cặp','pot',517.92,[[0,'Đánh số ba chân'],[4,'Quan sát con chạy'],[7,'Chuẩn bị đồng hồ'],[11,'Đo 1–3'],[15,'Đo 1–2'],[20,'Đo 2–3'],[25,'Kiểm tra biến trở'],[29,'Điền Bảng 1-2']]],
- ['Tụ điện và Bảng 1-3','Đọc mã, xác định cực và đo điện dung','cap',499.84,[[0,'Nhận diện và tìm cực'],[5,'Đọc mã, vòng màu và dung sai'],[10,'An toàn trước khi đo'],[13,'Cách 1 · Ổ Cx'],[16,'Cách 2 · Dùng que DMM'],[20,'Đối chiếu và xử lý quá thang'],[23,'Thử sơ bộ bằng đồng hồ kim'],[25,'Điền Bảng 1-3']]]
+ ['Đồng hồ số và máy hiện sóng','Đo R301, đọc tín hiệu CAL','board0',437.76,[[0,'Nhận diện điện trở'],[3,'Chuẩn bị DE-241'],[8,'Đo R301 trên bộ thí nghiệm'],[10,'Đọc vòng màu và sai số'],[13,'Nối đầu dò Pintek'],[16,'Chỉnh máy hiện sóng'],[19,'Đọc và vẽ tín hiệu'],[22,'Lỗi hay gặp và tự kiểm tra']]],
+ ['Điện trở 4 và 5 vòng màu','Đọc màu, đo và tính sai số','bands',429.40,[[0,'Đếm vòng và nhận diện'],[3,'Đọc 4 vòng'],[8,'Đo 100 kΩ bằng DE-241'],[14,'Đọc 5 vòng'],[18,'Đo 2,2 kΩ'],[20,'Lỗi hay gặp'],[22,'Ghi bảng và tự kiểm tra']]],
+ ['Đo biến trở ba chân','Xác định con chạy, đo ba cặp','pot',436.32,[[0,'Đánh số ba chân'],[3,'Quan sát con chạy'],[5,'Chuẩn bị DE-241'],[9,'Đo 1–3'],[11,'Đo 1–2'],[15,'Đo 2–3'],[18,'Kiểm tra biến trở'],[22,'Điền Bảng 1-2 và tự kiểm tra']]],
+ ['Tụ điện và Bảng 1-3','Đọc mã, xác định cực và đo điện dung','cap',435.60,[[0,'Nhận diện và tìm cực'],[5,'Đọc mã, vòng màu và dung sai'],[10,'An toàn trước khi đo'],[12,'Đo tụ gốm bằng DE-241'],[15,'Đo tụ hóa và tính sai lệch'],[18,'Xử lý OL'],[19,'Thử sơ bộ bằng đồng hồ kim'],[21,'Điền Bảng 1-3 và tự kiểm tra']]]
 ]
 const faq=[
  ['Vì sao phải ngắt nguồn khi đo Ω?','DMM tự đưa dòng thử qua linh kiện. Nguồn ngoài làm sai số đo và có thể làm hỏng máy. Ngắt nguồn, xác nhận hết điện và cách ly linh kiện trước khi đo.'],
  ['Tại sao chạm hai điểm trên bo lại thấy gần 0 Ω?','Các chân trong cùng cụm 2 × 2 của R301 nối chung một điểm. Đặt que sang hai cụm ở hai đầu điện trở, kiểm tra xem còn dây ngoài mắc song song hay không.'],
- ['OL có nghĩa là linh kiện hỏng không?','OL có thể do hở que, tiếp xúc kém hoặc vượt thang. Nhấc que, chọn thang phù hợp rồi kiểm tra dây và điểm đo. Khi đo diode, OL ở chiều ngược có thể hoàn toàn bình thường.'],
+ ['OL có nghĩa là linh kiện hỏng không?','OL có thể do hở que, tiếp xúc kém hoặc vượt thang. Nhấc que, xem màn hình còn chữ AUTO RANGE không, rồi kiểm tra dây và điểm đo. Khi đo diode, OL ở chiều ngược có thể hoàn toàn bình thường.'],
  ['Đặt kẹp đen của đầu dò ở đâu?','Trong bài CAL, kẹp vào GND tương ứng trên máy, đầu dò vào CAL. Với mạch khác, kiểm tra mốc nối đất của máy và sơ đồ với giảng viên trước. Không kẹp mass vào điểm tùy ý.'],
  ['Đọc 4 vòng màu và 5 vòng màu khác nhau thế nào?','Đưa vòng dung sai về cuối, thường có khoảng cách lớn hơn. Lấy hai chữ số với 4 vòng, ba chữ số với 5 vòng. Nhân theo vòng kế cuối rồi đọc dung sai ở vòng cuối.'],
  ['Sai số 1,3% và dung sai 5% khác nhau ở đâu?','Sai số ở đây là phần trăm lệch giữa số đo và giá trị danh định. Dung sai là khoảng được phép theo linh kiện. Cần xét thêm độ chính xác của DMM nếu sát giới hạn.'],
@@ -18,7 +19,7 @@ const faq=[
  ['Đặt máy phát cho Hình 1-30 như thế nào?','Theo trang 24, biên độ đỉnh là 4 V, điện áp đỉnh–đỉnh 8 V, tần số góc 2000π rad/s. Chia cho 2π được 1 kHz, tương đương chu kỳ 1 ms. Dùng sóng sin, offset 0 V và kiểm tra điện áp thực trên tải.'],
  ['Dấu trừ trên tụ nhôm chỉ chân nào?','Với tụ nhôm phân cực trong tập này, chân ở phía sọc có dấu trừ là chân âm. Không áp dụng quy tắc sọc này cho mọi loại tụ.'],
  ['Tụ ghi 104K thì đọc thế nào?',mlMathSymbols('10 × 10⁴ pF = 100 000 pF = 100 nF = 0,1 µF')+'. K chỉ dung sai ±10%.'],
- ['Đo qua hai dây hay cắm vào Cx?','Theo đúng loại máy. Thực hiện trên tụ nhỏ đã cách ly, xả an toàn và kiểm tra điện áp dư. Máy dùng ổ Cx thì cắm theo dấu trên ổ. Chỉ dùng hai dây nếu máy hỗ trợ.'],
+ ['Đo qua hai dây hay cắm vào Cx?','Đồng hồ DER EE DE-241 ở lớp đo tụ qua hai dây: đen vào COM, đỏ vào VΩ, xoay về nấc tụ điện. Máy khác có ổ Cx thì cắm theo dấu trên ổ. Trước khi đo phải tách tụ khỏi mạch, xả qua điện trở và kiểm tra điện áp dư.'],
  ['Giá trị nào ghi vào Bảng 1-3?','Giá trị đọc trên thân tụ hoặc giải từ mã. Số đo DMM dùng để đối chiếu. Đánh một ô tình trạng sau khi đã kiểm tra đủ.'],
  ['Sao cuộn dây đo được Ω mà bảng ghi µH?','Ω là điện trở của dây quấn. µH là độ tự cảm, đọc từ mã hoặc máy đo L. Một số Ω thấp không loại trừ chập vòng.'],
  ['Vì sao không mắc ampe kế ngang hai cực nguồn?','Ở thang dòng, đường qua máy có điện trở nhỏ. Mắc song song có thể gây ngắn mạch. Tắt nguồn, ngắt đường dòng và chèn máy nối tiếp với tải.'],
@@ -65,7 +66,7 @@ function videoPage(i){
  const count=lessons[ep].length,cur=+prefs['e'+ep]||0
  playing=-1;held=-1;clickTime=0
  $('#main').innerHTML=heading('Làm quen thiết bị và linh kiện','<a class="btn primary" href="#lab/'+['kit','mau','vr','tu'][ep]+'">'+ic('lab',18)+'Thử mô phỏng '+ic('arrow',16)+'</a>')+
- '<div class="videos"><div class="leftcol"><section class="player card"><div class="screen"><video playsinline preload="metadata" controls id="vid" aria-label="'+title+'" src="'+stem+'.mp4"></video>'+
+ '<div class="videos"><div class="leftcol"><section class="player card"><div class="screen"><video playsinline preload="metadata" controls id="vid" aria-label="'+title+'" src="'+stem+'.mp4'+(vrev[ep+1]?'?v='+vrev[ep+1]:'')+'"></video>'+
  '<button type="button" id="poster" data-step="0" aria-label="Phát '+title+'" style="background-image:linear-gradient(90deg,#071f2ff5 0%,#092535df 26%,#09243482 51%,#081f3220 88%), url(bai-1/media/'+img+'.webp)"><span class="onposter"><span class="vlabel">TẬP '+pad(ep+1)+'</span><strong>'+(['Đồng hồ số và<br>máy hiện sóng','Điện trở 4 và 5<br>vòng màu','Đo biến trở<br>ba chân','Đọc mã và<br>đo tụ điện'][ep])+'</strong><span class="playrow"><i>'+ic('play',22)+'</i>Phát bài giảng</span></span><span class="dur">'+time(Math.round(duration))+'</span></button></div>'+
  '<div class="transport"><div class="playing"><span class="dot"></span><strong id="current"></strong></div><div class="actions"><button class="tool" aria-label="Bước trước" title="Bước trước" id="back">'+ic('step')+'</button><button class="tool" id="again" title="Lặp lại bước" aria-label="Lặp lại bước">'+ic('repeat')+'</button><button class="tool" id="forward" title="Bước tiếp" aria-label="Bước tiếp">'+ic('step')+'</button><select id="rate" aria-label="Tốc độ">'+opt([['0.75','0,75×'],['1','1×'],['1.25','1,25×'],['1.5','1,5×']],prefs.speed||'1')+'</select></div></div><p class="callout" id="stepNote" hidden></p></section>'+
  '<section class="card detail"><div class="row"><h2>'+ic('list')+'Các bước thực hành</h2><label class="toggle"><input id="pause" type="checkbox" '+(prefs.hold==='yes'?'checked':'')+'>Dừng sau mỗi bước</label></div>'+

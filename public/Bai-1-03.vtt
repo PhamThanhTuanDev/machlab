@@ -1,505 +1,369 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:02.936
+00:00:00.460 --> 00:00:02.854
 Điện trở hôm trước chỉ có hai chân.
 
 2
-00:00:02.936 --> 00:00:07.738
-Hôm nay mình có tới ba chân, mà đồng hồ vẫn chỉ có hai que.
+00:00:02.854 --> 00:00:07.681
+Hôm nay biến trở có tới ba chân, mà đồng hồ vẫn chỉ có hai que.
 
 3
-00:00:07.738 --> 00:00:13.100
-Mình sẽ chỉ bạn cách chọn từng cặp, rồi điền đúng một cột trong bảng thực hành.
+00:00:07.681 --> 00:00:15.980
+Mình sẽ chỉ bạn chọn từng cặp chân, đo bằng đồng hồ số tự chọn thang, rồi đánh giá tốt hỏng và ghi bảng một gạch hai.
 
 4
-00:00:14.860 --> 00:00:16.557
-Đặt biến trở lên bàn.
+00:00:17.780 --> 00:00:20.944
+Đặt biến trở lên bàn, nhìn từ phía núm xoay.
 
 5
-00:00:16.557 --> 00:00:18.255
-Nhìn từ phía núm xoay.
+00:00:20.944 --> 00:00:26.687
+Xoay cả thân sao cho ba tai kim loại hướng sang phải, giống hình một gạch mười ba.
 
 6
-00:00:18.255 --> 00:00:25.084
-Mình xoay cả linh kiện sao cho ba chân kim loại cùng hướng sang phải, giống hình trong giáo trình.
+00:00:26.687 --> 00:00:31.383
+Trên cùng là chân một, ở giữa là chân hai, dưới cùng là chân ba.
 
 7
-00:00:25.084 --> 00:00:27.680
-Lúc này mình chưa vặn núm nhé.
+00:00:31.383 --> 00:00:34.160
+Bạn nhớ giữ nguyên hướng nhìn nhé.
 
 8
-00:00:29.460 --> 00:00:32.639
-Trên mẫu này, chân trên cùng gọi là chân một.
+00:00:35.980 --> 00:00:40.056
+Trên bộ thí nghiệm, biến trở được hàn sẵn và nối ra các chốt.
 
 9
-00:00:32.639 --> 00:00:34.547
-Chân ở giữa là chân hai.
+00:00:40.056 --> 00:00:45.268
+Bạn tìm đúng mã in trên bo, như V R một ba không một ở khối mười ba.
 
 10
-00:00:34.547 --> 00:00:36.535
-Chân dưới cùng là chân ba.
+00:00:45.268 --> 00:00:48.328
+Xem sơ đồ nối chốt, đừng đoán theo vị trí.
 
 11
-00:00:36.535 --> 00:00:39.872
-Đầu que đo sẽ chạm vào từng tai kim loại này.
+00:00:48.328 --> 00:00:50.940
+Tránh hai núm chỉnh áp ở khối nguồn.
 
 12
-00:00:39.872 --> 00:00:42.120
-Bạn nhớ giữ nguyên hướng nhìn.
+00:00:53.140 --> 00:00:56.259
+Mình mở nắp mô hình để nhìn vào trong.
 
 13
-00:00:45.340 --> 00:00:49.177
-Trên bộ thí nghiệm, bạn tìm đúng mã biến trở được giao.
+00:00:56.259 --> 00:00:59.605
+Dải điện trở hình vòng cung nối chân một với chân ba.
 
 14
-00:00:49.177 --> 00:00:54.497
-Nếu các chân được đưa ra thành các chốt, hãy xem sơ đồ nối tới từng chốt.
+00:00:59.605 --> 00:01:02.915
+Chân hai nối tiếp điểm di động gọi là con chạy.
 
 15
-00:00:54.497 --> 00:00:56.732
-Đừng đoán chỉ dựa vào vị trí.
+00:01:02.915 --> 00:01:07.412
+Khi xoay núm, phần màu xanh dài ra thì phần màu cam ngắn lại.
 
 16
-00:00:56.732 --> 00:00:59.840
-Tránh các núm chỉnh điện áp ở khối nguồn.
+00:01:07.412 --> 00:01:10.120
+Tổng chiều dài dải vẫn giữ nguyên.
 
 17
-00:01:01.620 --> 00:01:04.753
-Mình mở nắp mô hình để bạn nhìn vào trong.
+00:01:11.940 --> 00:01:16.721
+Trong giáo trình, R một hai là điện trở đo giữa chân một và chân hai.
 
 18
-00:01:04.753 --> 00:01:07.686
-Hãy tưởng tượng một con đường hình vòng cung.
+00:01:16.721 --> 00:01:19.606
+Tương tự cho R hai ba và R một ba.
 
 19
-00:01:07.686 --> 00:01:10.759
-Hai đầu đường nối với chân một và chân ba.
+00:01:19.606 --> 00:01:25.950
+Tại cùng một vị trí núm, hai phần cộng lại luôn xấp xỉ điện trở toàn dải giữa hai chân biên.
 
 20
-00:01:10.759 --> 00:01:15.290
-Chân hai nối với một tiếp điểm di động, gọi là con chạy.
+00:01:28.580 --> 00:01:31.616
+Trước khi chạm que, nhớ quy tắc an toàn.
 
 21
-00:01:18.060 --> 00:01:20.374
-Bạn nhìn chấm trắng di chuyển nhé.
+00:01:31.616 --> 00:01:34.556
+Tuyệt đối không đo ôm khi mạch đang có điện.
 
 22
-00:01:20.374 --> 00:01:23.958
-Phần màu xanh từ đầu một đến con chạy dài dần.
+00:01:34.556 --> 00:01:41.012
+Trên bộ thí nghiệm, tắt nguồn và rút hết dây khỏi chốt biến trở để tách nhánh song song.
 
 23
-00:01:23.958 --> 00:01:26.172
-Phần màu cam còn lại ngắn dần.
+00:01:41.012 --> 00:01:45.040
+Tay chỉ cầm phần nhựa, không chạm cả hai mũi kim loại.
 
 24
-00:01:26.172 --> 00:01:27.890
-Tổng chiều dài vẫn vậy.
+00:01:47.260 --> 00:01:49.279
+Lấy đồng hồ số của lớp ra.
 
 25
-00:01:27.890 --> 00:01:32.410
-Với mẫu tuyến tính này, đoạn càng dài thì điện trở càng lớn.
+00:01:49.279 --> 00:01:51.029
+Cắm dây đen vào lỗ COM.
 
 26
-00:01:34.180 --> 00:01:40.825
-Nếu thấy chữ R có số một và hai viết nhỏ bên dưới, bạn hiểu là đo giữa chân một và chân hai.
+00:01:51.029 --> 00:01:54.469
+Cắm dây đỏ vào lỗ V ôm ở ngoài cùng bên phải.
 
 27
-00:01:40.825 --> 00:01:42.811
-Tương tự cho hai cặp còn lại.
+00:01:54.469 --> 00:01:58.506
+Hai lỗ đo dòng bên trái để trống vì bài này không đo dòng.
 
 28
-00:01:42.811 --> 00:01:46.720
-Hai phần cộng lại sẽ xấp xỉ điện trở của toàn dải.
+00:01:58.506 --> 00:02:01.650
+Nhớ đẩy chắc đầu phích nhựa vào hết bên trong.
 
 29
-00:01:49.940 --> 00:01:53.541
-Mình dùng biến trở rời, đặt cố định trên bàn khô.
+00:02:03.460 --> 00:02:07.932
+Xoay núm từ vị trí tắt qua hai nấc đo áp, sang ký hiệu ôm.
 
 30
-00:01:53.541 --> 00:02:02.053
-Nếu dùng bộ thí nghiệm, phải ngắt nguồn, xác nhận hết điện và tách các đường mắc song song theo hướng dẫn của lớp.
+00:02:07.932 --> 00:02:12.949
+Màn hình hiện AUTO RANGE vì máy tự chọn thang, bạn không cần chọn thang tay.
 
 31
-00:02:02.053 --> 00:02:05.260
-Tuyệt đối không đo ôm trên mạch đang có điện.
+00:02:12.949 --> 00:02:15.704
+Hai que còn hở nên máy báo OL.
 
 32
-00:02:08.020 --> 00:02:09.753
-Bạn lấy đồng hồ số ra.
+00:02:15.704 --> 00:02:20.250
+Đừng bấm nút vàng SELECT, vì nút đó đổi sang diode và thông mạch.
 
 33
-00:02:09.753 --> 00:02:12.016
-Cắm đầu dây đen vào lỗ ghi COM.
+00:02:22.060 --> 00:02:23.990
+Thử dây trước khi đo linh kiện.
 
 34
-00:02:12.016 --> 00:02:16.277
-Cắm đầu dây đỏ vào lỗ có ký hiệu ôm, thường nằm cạnh chữ V.
+00:02:23.990 --> 00:02:27.136
+Khi hai que tách rời, màn hình báo OL.
 
 35
-00:02:16.277 --> 00:02:18.270
-Cổng đo dòng điện để trống.
+00:02:27.136 --> 00:02:32.251
+Chạm hai mũi kim loại vào nhau, số tụt xuống gần không ôm, như không phẩy hai ôm.
 
 36
-00:02:21.020 --> 00:02:24.632
-Trên thân mẫu này ghi 10K, tức 10 kΩ.
+00:02:32.251 --> 00:02:37.250
+Nếu vẫn báo OL, kiểm tra dây và lỗ cắm, rồi tách que ra.
 
 37
-00:02:24.632 --> 00:02:30.506
-Mình xoay núm của đồng hồ sang thang 20 kΩ, vừa cao hơn giá trị cần đo.
-
-38
-00:02:30.506 --> 00:02:34.080
-Nếu máy tự chọn thang, chỉ cần chọn đo điện trở.
-
-39
-00:02:35.860 --> 00:02:38.584
-Khi hai que tách rời, máy này báo hở.
-
-40
-00:02:38.584 --> 00:02:42.372
-Chạm hai đầu kim loại vào nhau, số chỉ phải về gần 0.
-
-41
-00:02:42.372 --> 00:02:45.924
-Nếu vẫn báo hở, hãy kiểm tra lại dây và cổng cắm.
-
-42
-00:02:45.924 --> 00:02:47.960
-Sau đó tách hai que ra.
-
-43
-00:02:51.180 --> 00:02:53.340
+00:02:39.060 --> 00:02:41.095
 Bắt đầu bằng hai chân ngoài cùng.
 
+38
+00:02:41.095 --> 00:02:46.339
+Đặt mũi que đen vào chân một ở trên, máy vẫn báo OL vì mới một que chạm.
+
+39
+00:02:46.339 --> 00:02:50.650
+Giữ yên que đen, bỏ qua chân giữa, hạ que đỏ xuống chân ba.
+
+40
+00:02:50.650 --> 00:02:55.020
+Chờ số ổn định: ví dụ hiện chín phẩy tám mươi ki lô ôm.
+
+41
+00:02:57.620 --> 00:03:01.430
+Để rảnh tay, bạn dùng kẹp cách điện hoặc nhờ bạn giữ que.
+
+42
+00:03:01.430 --> 00:03:05.906
+Giờ xoay núm chậm từ đầu này sang đầu kia, đến chỗ chặn thì dừng.
+
+43
+00:03:05.906 --> 00:03:12.240
+Hai que vẫn đo toàn dải nên con số gần như đứng yên ở chín phẩy tám mươi ki lô ôm.
+
 44
-00:02:53.340 --> 00:02:55.191
-Cầm phần nhựa của que đen.
+00:03:14.660 --> 00:03:16.786
+Giữ nguyên que đen ở chân một.
 
 45
-00:02:55.191 --> 00:02:58.237
-Đặt mũi kim loại lên chân một, ở trên cùng.
+00:03:16.786 --> 00:03:21.037
+Nhấc hẳn que đỏ khỏi chân ba rồi hạ xuống chân hai ở giữa.
 
 46
-00:02:58.237 --> 00:03:02.240
-Lúc này mới có một que chạm nên máy vẫn báo hở.
+00:03:21.037 --> 00:03:25.508
+Lúc que đỏ rời ra, máy báo OL thoáng qua là bình thường.
 
 47
-00:03:05.020 --> 00:03:06.721
-Giữ que đen ở chân một.
+00:03:25.508 --> 00:03:30.710
+Với núm đang ở giữa hành trình, màn hình hiện bốn phẩy chín mươi ki lô ôm.
 
 48
-00:03:06.721 --> 00:03:07.921
-Bỏ qua chân giữa.
+00:03:33.140 --> 00:03:36.492
+Vặn núm chậm về phía đầu một và theo dõi số đo.
 
 49
-00:03:07.921 --> 00:03:10.407
-Hạ que đỏ xuống chân ba ở dưới cùng.
+00:03:36.492 --> 00:03:40.225
+Đoạn giữa chân một và con chạy ngắn dần nên số giảm liên tục.
 
 50
-00:03:10.407 --> 00:03:12.228
-Mỗi mũi chỉ chạm một chân.
+00:03:40.225 --> 00:03:43.536
+Khi về sát đầu một, số tụt về gần không ôm.
 
 51
-00:03:12.228 --> 00:03:14.920
-Đợi số ổn định rồi đọc cả đơn vị.
+00:03:43.536 --> 00:03:47.730
+Bạn thấy máy tự đổi đơn vị từ ki lô ôm sang ôm chưa?
 
 52
-00:03:17.700 --> 00:03:20.990
-Màn hình ví dụ hiện 9,80 kΩ.
+00:03:50.140 --> 00:03:53.664
+Giữ yên hai que, xoay chậm từ đầu một về đầu ba.
 
 53
-00:03:20.990 --> 00:03:23.183
-Đây là số đo giữa một và ba.
+00:03:53.664 --> 00:03:58.657
+Đến giữa hành trình, máy hiện bốn phẩy chín mươi ki lô ôm, đúng nửa toàn dải.
 
 54
-00:03:23.183 --> 00:03:25.102
-Bạn ghi tạm số này ra nháp.
+00:03:58.657 --> 00:04:02.769
+Xoay tiếp tới đầu ba, số lên chín phẩy tám mươi ki lô ôm.
 
 55
-00:03:25.102 --> 00:03:30.570
-Tí nữa mình sẽ đưa chính số đo này vào bảng, dù trên thân ghi 10 kΩ.
+00:04:02.769 --> 00:04:06.260
+Để ý xem số có tăng đều và liên tục không.
 
 56
-00:03:33.780 --> 00:03:39.817
-Để rảnh tay xoay núm, bạn có thể dùng đầu kẹp cách điện, hoặc nhờ bạn cùng nhóm giữ que.
+00:04:08.860 --> 00:04:13.147
+Muốn kiểm tra bằng phép cộng, phải đo hai phần ở cùng vị trí núm.
 
 57
-00:03:39.817 --> 00:03:42.490
-Giờ xoay chậm từ đầu này sang đầu kia.
+00:04:13.147 --> 00:04:16.291
+Mình xoay về một phần tư hành trình rồi dừng tay.
 
 58
-00:03:42.490 --> 00:03:44.180
-Đến chỗ chặn thì dừng.
+00:04:16.291 --> 00:04:22.539
+Vì nhỏ hơn bốn ki lô ôm, máy tự hiện ba số lẻ là hai phẩy bốn năm không ki lô ôm.
 
 59
-00:03:44.180 --> 00:03:48.110
-Hai que vẫn đo toàn dải nên số gần như đứng yên.
+00:04:22.539 --> 00:04:24.840
+Ghi ra nháp và giữ yên núm.
 
 60
-00:03:50.900 --> 00:03:52.624
-Bạn nhìn kỹ que đỏ.
+00:04:27.460 --> 00:04:29.237
+Không đụng vào núm xoay nhé.
 
 61
-00:03:52.624 --> 00:03:57.402
-Nhấc nó hẳn khỏi chân ba, đưa lên một hàng rồi mới hạ xuống chân hai.
+00:04:29.237 --> 00:04:34.487
+Giữ yên que đỏ ở chân hai, nhấc que đen khỏi chân một rồi đặt xuống chân ba.
 
 62
-00:03:57.402 --> 00:03:59.437
-Que đen giữ nguyên ở chân một.
+00:04:34.487 --> 00:04:38.416
+Đo điện trở thì đổi màu que vẫn cho kết quả như nhau.
 
 63
-00:03:59.437 --> 00:04:03.660
-Lúc que đỏ rời ra, máy báo hở thoáng qua là bình thường.
+00:04:38.416 --> 00:04:43.710
+Máy hiện phần còn lại là bảy phẩy ba năm ki lô ôm. Ghi tiếp vào nháp.
 
 64
-00:04:06.420 --> 00:04:08.642
-Giờ mình vặn ngược lại thật chậm.
+00:04:46.340 --> 00:04:49.262
+Thử cộng hai phần vừa đo ở cùng vị trí núm.
 
 65
-00:04:08.642 --> 00:04:10.230
-Theo dõi số trên máy.
+00:04:49.262 --> 00:04:56.769
+Lấy R một hai cộng R hai ba, tức hai phẩy bốn lăm cộng bảy phẩy ba lăm, được chín phẩy tám mươi ki lô ôm.
 
 66
-00:04:10.230 --> 00:04:15.688
-Khi con chạy về sát đầu một, phần đang đo rất ngắn, nên số về gần 0.
+00:04:56.769 --> 00:04:58.809
+Đúng bằng số đo hai chân biên.
 
 67
-00:04:15.688 --> 00:04:19.380
-Nếu số tăng, bạn chỉ cần vặn theo chiều ngược lại.
+00:04:58.809 --> 00:05:01.740
+Ngoài thực tế, hai số có thể lệch nhẹ.
 
 68
-00:04:22.140 --> 00:04:23.560
-Giữ nguyên hai que.
-
-69
-00:04:23.560 --> 00:04:26.577
-Mình xoay núm từ đầu một đến giữa hành trình.
-
-70
-00:04:26.577 --> 00:04:28.815
-Nhìn bên phải, số đo tăng dần.
-
-71
-00:04:28.815 --> 00:04:34.760
-Đến giữa, máy hiện 4,90 kΩ, gần bằng một nửa giá trị toàn dải.
-
-72
-00:04:36.540 --> 00:04:38.598
-Tiếp tục xoay về phía đầu ba.
-
-73
-00:04:38.598 --> 00:04:41.833
-Bạn thấy số tăng gần bằng giá trị toàn dải chưa?
-
-74
-00:04:41.833 --> 00:04:43.837
-Với mẫu này, số tăng đều.
-
-75
-00:04:43.837 --> 00:04:47.680
-Mình để ý xem có chỗ nào bị mất số giữa chừng không.
-
-76
-00:04:49.460 --> 00:04:54.428
-Muốn kiểm tra bằng phép cộng, phải đo hai phần tại cùng một vị trí núm.
-
-77
-00:04:54.428 --> 00:04:57.002
-Mình quay về khoảng một phần tư hành trình.
-
-78
-00:04:57.002 --> 00:05:00.587
-Máy chỉ 2,46 kΩ.
-
-79
-00:05:00.587 --> 00:05:02.450
-Ghi lại rồi giữ yên núm.
-
-80
-00:05:05.660 --> 00:05:08.212
-Lần này để yên que đỏ ở chân hai.
-
-81
-00:05:08.212 --> 00:05:12.466
-Nhấc que đen khỏi chân một, đưa vòng ra ngoài rồi đặt vào chân ba.
-
-82
-00:05:12.466 --> 00:05:14.734
-Như vậy ta đang đo hai và ba.
-
-83
-00:05:14.734 --> 00:05:17.830
-Đo điện trở thì đổi màu hai que vẫn được.
-
-84
-00:05:20.620 --> 00:05:22.212
-Núm vẫn ở chỗ cũ.
-
-85
-00:05:22.212 --> 00:05:25.487
-Bây giờ máy chỉ 7,34 kΩ.
-
-86
-00:05:25.487 --> 00:05:28.284
-Ghi vào dòng hai và ba trên giấy nháp.
-
-87
-00:05:28.284 --> 00:05:31.760
-Bạn vừa đo được phần dài còn lại của đường điện trở.
-
-88
-00:05:34.980 --> 00:05:38.739
-Lấy 2,46 cộng 7,34.
-
-89
-00:05:38.739 --> 00:05:44.381
-Kết quả là 9,80 kΩ, đúng bằng số đo hai chân ngoài trong ví dụ.
-
-90
-00:05:44.381 --> 00:05:48.280
-Ngoài thực tế, hai kết quả có thể lệch nhau một chút.
-
-91
-00:05:52.500 --> 00:05:55.298
+00:05:04.780 --> 00:05:07.491
 Bây giờ mới xoay tiếp về phía chân ba.
 
+69
+00:05:07.491 --> 00:05:13.653
+Cùng chiều xoay lúc nãy, R một hai tăng, còn R hai ba lại giảm về gần không ôm.
+
+70
+00:05:13.653 --> 00:05:16.004
+Vặn ngược về đầu một, số tăng trở lại.
+
+71
+00:05:16.004 --> 00:05:20.400
+Như vậy cả hai cặp có con chạy đều thay đổi ngược chiều nhau.
+
+72
+00:05:22.820 --> 00:05:28.130
+Gặp biến trở lạ không ghi số chân, bạn tạm gọi ba chân là A, B và C.
+
+73
+00:05:28.130 --> 00:05:31.690
+Đo lần lượt ba cặp, mỗi lần đều thử xoay nhẹ núm.
+
+74
+00:05:31.690 --> 00:05:37.330
+Cặp nào có điện trở gần như đứng yên và khớp giá trị trên thân chính là hai chân biên.
+
+75
+00:05:40.140 --> 00:05:45.065
+Ở ví dụ này, cặp A và C giữ nguyên khi xoay, còn hai cặp kia đều đổi.
+
+76
+00:05:45.065 --> 00:05:49.716
+Bạn tạm dừng để tự trả lời: trong A, B và C, chân nào là con chạy?
+
+77
+00:05:49.716 --> 00:05:54.080
+Đúng rồi, là chân B, vì chân ngoài cặp cố định luôn là con chạy.
+
+78
+00:05:57.100 --> 00:06:00.117
+Thấy máy báo OL, đừng vội ghi hư.
+
+79
+00:06:00.117 --> 00:06:07.116
+Kiểm tra que chạm chắc chưa, hay lỡ bấm nút vàng SELECT sang diode, hoặc bấm RANGE khóa thang nhỏ.
+
+80
+00:06:07.116 --> 00:06:09.677
+Giữ nút RANGE một giây để máy tự chọn thang lại.
+
+81
+00:06:09.677 --> 00:06:14.100
+Số đứng yên thì xem có đo nhầm hai chân biên không.
+
+82
+00:06:16.700 --> 00:06:24.621
+Khi đo với con chạy thấy số đổi đều, không đứt quãng và hai biên gần đúng giá trị ghi trên thân, bạn đánh dấu tốt.
+
+83
+00:06:24.621 --> 00:06:32.740
+Nếu đã loại trừ lỗi đo mà vẫn báo OL lặp lại ở cùng một chỗ, hãy báo giảng viên xác nhận trước khi ghi hư.
+
+84
+00:06:35.340 --> 00:06:37.734
+Nhấc que rồi xoay đồng hồ về tắt.
+
+85
+00:06:37.734 --> 00:06:40.008
+Mở bảng một gạch hai, trang mười một.
+
+86
+00:06:40.008 --> 00:06:47.012
+Chọn đúng cột biến trở được giao, và ghi đúng tên in trên bộ thí nghiệm như V R một ba không một.
+
+87
+00:06:47.012 --> 00:06:52.060
+Hàng giá trị đo chỉ ghi số hai chân biên, rồi đánh dấu ô còn tốt.
+
+88
+00:06:55.100 --> 00:06:58.007
+Trước khi vào lớp, bạn tự trả lời ba câu.
+
+89
+00:06:58.007 --> 00:07:02.345
+Giá trị ghi vào bảng một gạch hai đo giữa cặp chân nào?
+
+90
+00:07:02.345 --> 00:07:04.452
+Tại cùng vị trí núm, tổng hai phần bằng gì?
+
+91
+00:07:04.452 --> 00:07:07.562
+Làm sao tìm con chạy của biến trở lạ?
+
 92
-00:05:55.298 --> 00:06:00.812
-Cùng chiều xoay lúc nãy, cặp một và hai thì tăng, còn cặp hai và ba lại giảm.
-
-93
-00:06:00.812 --> 00:06:03.950
-Càng gần chân ba, phần còn lại càng ngắn.
-
-94
-00:06:06.700 --> 00:06:09.237
-Thử vặn ngược lại, hướng về đầu một.
-
-95
-00:06:09.237 --> 00:06:11.164
-Số trên máy tăng trở lại.
-
-96
-00:06:11.164 --> 00:06:14.545
-Như vậy cả hai cặp có chân giữa đều thay đổi.
-
-97
-00:06:14.545 --> 00:06:18.600
-Mẫu khác có thể tăng chậm rồi nhanh, tùy loại biến trở.
-
-98
-00:06:21.380 --> 00:06:25.594
-Khi gặp biến trở lạ, bạn đánh dấu ba chân tạm là A, B, C.
-
-99
-00:06:25.594 --> 00:06:28.990
-Đo lần lượt ba cặp, mỗi lần đều thử xoay.
-
-100
-00:06:28.990 --> 00:06:34.970
-Cặp nào có điện trở gần như không đổi và phù hợp số ghi trên thân thì đó là hai chân biên.
-
-101
-00:06:38.180 --> 00:06:41.130
-Ở ví dụ này, A và C giữ nguyên khi xoay.
-
-102
-00:06:41.130 --> 00:06:42.580
-Vậy chân nào là con chạy?
-
-103
-00:06:42.580 --> 00:06:44.860
-Bạn tạm dừng để tự trả lời.
-
-104
-00:06:44.860 --> 00:06:48.940
-Tự thử  •  Trong ba chân A, B và C, chân nào còn lại?
-
-105
-00:06:48.940 --> 00:06:53.400
-Đúng rồi, đó là chân B, vì cả hai cặp có chân B đều thay đổi.
-
-106
-00:06:56.180 --> 00:06:59.601
-Nếu thấy máy báo hở, bạn đừng vội đánh dấu hư.
-
-107
-00:06:59.601 --> 00:07:04.427
-Nhấc que, kiểm tra thang đo, thử lại hai que rồi đặt chắc từng mũi.
-
-108
-00:07:04.427 --> 00:07:08.570
-Nếu số đứng yên, xem có đang đo nhầm hai chân biên không.
-
-109
-00:07:10.340 --> 00:07:16.321
-Khi đo đúng cặp có con chạy, số thay đổi liên tục, không mất tiếp xúc, mình đánh dấu tốt.
-
-110
-00:07:16.321 --> 00:07:24.310
-Nếu đã loại trừ lỗi đo mà vẫn bị hở lặp lại ở cùng một chỗ, hãy báo giảng viên xác nhận trước khi ghi hư.
-
-111
-00:07:26.100 --> 00:07:28.233
-Giờ nhấc que và tắt đồng hồ.
-
-112
-00:07:28.233 --> 00:07:30.672
-Mở Bảng 1-2, trang mười một.
-
-113
-00:07:30.672 --> 00:07:34.024
-Giả sử thầy giao đo biến trở VR11.
-
-114
-00:07:34.024 --> 00:07:35.868
-Bạn tìm đúng cột đó.
-
-115
-00:07:35.868 --> 00:07:40.380
-Nếu mã trên bộ của bạn khác, hỏi thầy cột tương ứng trước khi ghi.
-
-116
-00:07:43.580 --> 00:07:46.860
-Ở hàng giá trị đo, ghi số giữa hai chân biên.
-
-117
-00:07:46.860 --> 00:07:49.786
-Trong ví dụ là 9,80 kΩ.
-
-118
-00:07:49.786 --> 00:07:54.479
-Hai số thay đổi theo núm chỉ dùng để kiểm tra, bạn để trên giấy nháp.
-
-119
-00:07:54.479 --> 00:07:57.390
-Khi làm thật hãy ghi số của chính bạn.
-
-120
-00:08:01.620 --> 00:08:07.686
-Mẫu của mình thay đổi bình thường khi xoay nên mình đánh dấu vào hàng biến trở còn tốt.
-
-121
-00:08:07.686 --> 00:08:09.522
-Ô biến trở hư để trống.
-
-122
-00:08:09.522 --> 00:08:14.840
-Qua biến trở tiếp theo, bạn tìm đúng mã rồi lặp lại các bước vừa rồi.
-
-123
-00:08:19.060 --> 00:08:22.325
-Bạn thử làm lại mà không nhìn đáp án nhé.
-
-124
-00:08:22.325 --> 00:08:25.725
-Đầu tiên tìm hai chân biên, đo và ghi giá trị.
-
-125
-00:08:25.725 --> 00:08:30.069
-Sau đó chuyển từng que sang chân con chạy, xoay chậm để kiểm tra.
-
-126
-00:08:30.069 --> 00:08:33.160
-Cuối cùng đánh dấu kết quả vào đúng cột.
+00:07:07.562 --> 00:07:12.570
+Tập sau, mình sang tụ điện, phân biệt tụ hóa, tụ gốm và cách xả tụ.

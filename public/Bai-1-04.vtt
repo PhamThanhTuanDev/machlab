@@ -1,493 +1,357 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:02.369
-Trên bàn có hai tụ điện.
+00:00:00.460 --> 00:00:04.782
+Trên bàn có hai tụ điện, một chiếc hình đĩa và một chiếc hình trụ.
 
 2
-00:00:02.369 --> 00:00:04.893
-Một chiếc hình đĩa, một chiếc hình trụ.
+00:00:04.782 --> 00:00:09.599
+Nếu giảng viên đưa bạn một chiếc, bạn sẽ đọc gì và đặt que vào đâu?
 
 3
-00:00:04.893 --> 00:00:09.445
-Nếu thầy đưa bạn một chiếc, bạn sẽ đọc gì, và đặt que vào đâu?
+00:00:09.599 --> 00:00:17.230
+Hôm nay mình cùng bạn đọc tụ hóa, giải mã tụ gốm, xả tụ, đo bằng đồng hồ số rồi ghi bảng một gạch ba.
 
 4
-00:00:09.445 --> 00:00:14.080
-Mình sẽ cùng làm từ đầu, rồi ghi một cột vào Bảng 1-3.
+00:00:19.060 --> 00:00:27.586
+Trước hết, tìm tên tụ in trên bộ thí nghiệm, chẳng hạn C hai mươi mốt trong bảng giáo trình, hoặc mã theo khối trên bộ mới.
 
 5
-00:00:15.860 --> 00:00:20.534
-Trước hết, tìm tên in trên bảng thí nghiệm, chẳng hạn C21.
+00:00:27.586 --> 00:00:31.967
+Đây chỉ là địa chỉ để tìm linh kiện, chưa cho biết điện dung.
 
 6
-00:00:20.534 --> 00:00:24.514
-Đây là địa chỉ để tìm linh kiện, chưa cho biết điện dung.
+00:00:31.967 --> 00:00:35.740
+Ghi nhớ tên này rồi nhìn chữ ngay trên thân tụ.
 
 7
-00:00:24.514 --> 00:00:29.620
-Bạn ghi nhớ tên này, rồi nhìn dòng chữ nhỏ ngay trên thân tụ.
+00:00:37.580 --> 00:00:40.351
+Trên tụ hóa này in thẳng hai con số.
 
 8
-00:00:31.380 --> 00:00:33.857
-Trên tụ hóa này có hai con số.
+00:00:40.351 --> 00:00:46.710
+Một trăm mi crô pha ra là điện dung, tức khả năng tích điện của tụ ở một điện áp nhất định.
 
 9
-00:00:33.857 --> 00:00:39.739
-Một trăm microfarad là điện dung, tức khả năng tích điện của tụ ở một điện áp nhất định.
-
-10
-00:00:39.739 --> 00:00:42.215
+00:00:46.710 --> 00:00:49.066
 Mười sáu vôn là điện áp định mức.
 
-11
-00:00:42.215 --> 00:00:46.190
+10
+00:00:49.066 --> 00:00:52.860
 Khi đo điện dung, mình không cấp điện áp đó vào tụ.
 
+11
+00:00:54.700 --> 00:00:56.222
+Tụ hóa có phân cực.
+
 12
-00:00:47.980 --> 00:00:50.069
-Xoay thân tụ nhôm này một chút.
+00:00:56.222 --> 00:00:58.638
+Mình xoay thân tụ nhôm này một chút.
 
 13
-00:00:50.069 --> 00:00:52.954
-Bạn thấy dải sáng có nhiều dấu trừ không?
+00:00:58.638 --> 00:01:02.312
+Bạn thấy dải sáng dọc theo vỏ có nhiều dấu trừ không?
 
 14
-00:00:52.954 --> 00:00:55.859
-Dò thẳng từ dải đó xuống chân bên phải.
+00:01:02.312 --> 00:01:06.270
+Dò thẳng từ dải đó xuống chân bên phải, đó là chân âm.
 
 15
-00:00:55.859 --> 00:00:57.219
-Đó là chân âm.
+00:01:06.270 --> 00:01:09.270
+Chân còn lại ở bên trái là chân dương.
 
 16
-00:00:57.219 --> 00:01:00.020
-Chân còn lại bên trái là chân dương.
+00:01:11.100 --> 00:01:14.092
+Ở tụ hóa mới, chân dài thường là chân dương.
 
 17
-00:01:01.780 --> 00:01:05.158
-Ở tụ nhôm mới, chân dài thường là chân dương.
+00:01:14.092 --> 00:01:19.537
+Nhưng trên bộ thí nghiệm, hai chân có thể đã bị cắt bằng nhau hoặc hàn sẵn lên bo.
 
 18
-00:01:05.158 --> 00:01:09.243
-Nhưng trên bảng thực hành, hai chân có thể đã bị cắt bằng nhau.
+00:01:19.537 --> 00:01:22.769
+Vì vậy hãy dựa vào dải trừ trên vỏ tụ.
 
 19
-00:01:09.243 --> 00:01:11.114
-Hãy dựa vào dấu trên vỏ.
+00:01:22.769 --> 00:01:26.320
+Nếu dấu bị mờ, bạn hỏi giảng viên trước khi đo.
 
 20
-00:01:11.114 --> 00:01:14.200
-Nếu dấu bị mờ, hỏi thầy trước khi đo.
+00:01:28.140 --> 00:01:30.510
+Đến lượt chiếc tụ gốm hình đĩa này.
 
 21
-00:01:16.980 --> 00:01:19.083
-Đến lượt chiếc tụ gốm hình đĩa.
+00:01:30.510 --> 00:01:34.360
+Loại này không phân cực nên đổi chỗ hai que vẫn đo được.
 
 22
-00:01:19.083 --> 00:01:22.990
-Loại này không phân cực, nên đổi chỗ hai que vẫn đo được.
+00:01:34.360 --> 00:01:38.031
+Trên mặt tụ ghi ba chữ số một không bốn và chữ K.
 
 23
-00:01:22.990 --> 00:01:25.694
-Ba chữ số trên mặt tụ là một mã.
+00:01:38.031 --> 00:01:43.210
+Mình đọc hai số đầu trước, rồi mới nhìn số cuối và chữ cái phía sau.
 
 24
-00:01:25.694 --> 00:01:29.260
-Mình đọc hai số đầu trước, rồi mới nhìn số cuối.
+00:01:45.020 --> 00:01:47.100
+Giữ lại mười từ hai số đầu.
 
 25
-00:01:31.020 --> 00:01:32.220
-Giữ lại mười.
+00:01:47.100 --> 00:01:52.747
+Số bốn ở cuối bảo ta viết thêm bốn số không, được một trăm nghìn pi cô pha ra.
 
 26
-00:01:32.220 --> 00:01:37.313
-Số bốn ở cuối bảo mình viết thêm bốn số không sau số mười.
+00:01:52.747 --> 00:01:56.036
+Chia cho một nghìn được một trăm na nô pha ra.
 
 27
-00:01:37.313 --> 00:01:40.000
-Kết quả là một trăm nghìn picofarad.
+00:01:56.036 --> 00:02:00.140
+Chia một nghìn lần nữa được không phẩy một mi crô pha ra.
 
 28
-00:01:40.000 --> 00:01:42.753
-Chia cho một nghìn, được một trăm nanofarad.
+00:02:03.140 --> 00:02:07.250
+Bạn thử đọc mã một không hai K trước khi xem đáp án nhé.
 
 29
-00:01:42.753 --> 00:01:46.680
-Chia một nghìn lần nữa, được không phẩy một microfarad.
+00:02:07.250 --> 00:02:13.122
+Giữ mười và thêm hai số không, được một nghìn pi cô pha ra, tức một na nô pha ra.
 
 30
-00:01:49.460 --> 00:01:54.234
-Bạn thử đọc mã một không hai trước khi mình nói đáp án nhé.
+00:02:13.122 --> 00:02:18.080
+Chữ K phía sau báo dung sai cộng trừ mười phần trăm, không phải đơn vị.
 
 31
-00:01:54.234 --> 00:01:56.600
-Giữ mười và thêm hai số không.
+00:02:21.100 --> 00:02:26.551
+Ở trang mười hai, ví dụ ba đọc trực tiếp bốn trăm bảy mươi pi cô pha ra.
 
 32
-00:01:56.600 --> 00:01:58.866
-Một nghìn picofarad bằng một nanofarad.
+00:02:26.551 --> 00:02:32.629
+Nhưng theo mã ba số, bốn bảy nhân mười mũ không chỉ bằng bốn mươi bảy pi cô pha ra.
 
 33
-00:01:58.866 --> 00:02:03.700
-Chữ K phía sau mã cho biết dung sai cộng trừ mười phần trăm.
+00:02:32.629 --> 00:02:36.860
+Thiếu thông tin thì tra loại tụ hoặc hỏi giảng viên, đừng đoán.
 
 34
-00:02:05.940 --> 00:02:11.392
-Ở trang mười hai, ví dụ thứ ba ghi trực tiếp bốn trăm bảy mươi picofarad.
+00:02:39.700 --> 00:02:45.026
+Gặp tụ màu như hình một gạch mười sáu, đọc theo thứ tự từ trên xuống.
 
 35
-00:02:11.392 --> 00:02:20.251
-Nhưng nếu hãng xác nhận dùng mã ba số, bốn bảy không nghĩa là bốn mươi bảy nhân mười mũ không, bằng bốn mươi bảy picofarad.
+00:02:45.026 --> 00:02:51.098
+Vàng bốn, tím bảy, vàng tiếp theo thêm bốn số không, được không phẩy bốn bảy mi crô pha ra.
 
 36
-00:02:20.251 --> 00:02:24.600
-Thiếu thông tin thì tra loại tụ hoặc hỏi thầy, đừng đoán.
-
-37
-00:02:27.380 --> 00:02:32.850
-Nếu gặp tụ màu như hình một gạch mười sáu, đọc theo thứ tự từ trên xuống.
-
-38
-00:02:32.850 --> 00:02:37.038
-Vàng là bốn, tím là bảy, vàng tiếp theo là bốn số không.
-
-39
-00:02:37.038 --> 00:02:39.090
-Được không phẩy bốn bảy microfarad.
-
-40
-00:02:39.090 --> 00:02:41.692
+00:02:51.098 --> 00:02:53.631
 Xanh lá là cộng trừ năm phần trăm.
 
-41
-00:02:41.692 --> 00:02:44.880
+37
+00:02:53.631 --> 00:02:56.740
 Vàng cuối là bốn trăm vôn theo bảng này.
 
+38
+00:02:59.580 --> 00:03:04.193
+Mình chỉ đo tụ áp thấp của bộ thí nghiệm, không đụng tụ điện lưới.
+
+39
+00:03:04.193 --> 00:03:07.496
+Trước tiên, tắt nguồn và rút dây tách tụ khỏi mạch.
+
+40
+00:03:07.496 --> 00:03:13.340
+Tụ vẫn có thể giữ điện sau khi tắt, nên xả qua điện trở khoảng một ki lô ôm.
+
+41
+00:03:13.340 --> 00:03:16.140
+Không chập tắt hai chân bằng tua vít.
+
 42
-00:02:48.100 --> 00:02:50.577
-Bây giờ mới đến phần cầm đồng hồ.
+00:03:18.540 --> 00:03:21.831
+Xả xong cần đo kiểm lại xem tụ đã hết điện chưa.
 
 43
-00:02:50.577 --> 00:02:54.836
-Mình chỉ thực hành trên tụ nhỏ ở bộ thí nghiệm điện áp thấp.
+00:03:21.831 --> 00:03:26.025
+Cắm đen vào COM, đỏ vào lỗ V ôm, xoay núm về V một chiều.
 
 44
-00:02:54.836 --> 00:03:00.466
-Tắt nguồn, rút dây cấp và tách tụ khỏi các nhánh khác theo hướng dẫn của thầy.
+00:03:26.025 --> 00:03:31.784
+Chạm hai que vào hai chân tụ, chờ số về gần không vôn rồi nhấc ra, đợi một chút đo lại.
 
 45
-00:03:00.466 --> 00:03:03.580
-Không tự tháo tụ trên bộ nguồn điện lưới.
+00:03:31.784 --> 00:03:33.970
+Nếu áp tăng lại, xả thêm.
 
 46
-00:03:05.340 --> 00:03:08.117
-Tụ có thể giữ điện sau khi tắt nguồn.
+00:03:36.580 --> 00:03:37.980
+Nhấc hai que ra.
 
 47
-00:03:08.117 --> 00:03:13.141
-Nhờ thầy hướng dẫn xả bằng điện trở phù hợp với tụ của bộ thí nghiệm.
+00:03:37.980 --> 00:03:44.721
+Đồng hồ số của lớp đo tụ qua lỗ COM và V ôm, không dùng ổ cắm riêng như giáo trình cũ.
 
 48
-00:03:13.141 --> 00:03:15.427
-Không chập hai chân bằng tua vít.
+00:03:44.721 --> 00:03:45.981
+Xoay núm sang nấc tụ C.
 
 49
-00:03:15.427 --> 00:03:19.470
-Chưa biết điện áp hoặc cách xả an toàn thì dừng lại.
+00:03:45.981 --> 00:03:51.020
+Máy tự chọn thang, hiện AUTO RANGE và không phẩy không không na nô pha ra.
 
 50
-00:03:22.220 --> 00:03:23.480
-Que đen cắm COM.
+00:03:53.620 --> 00:03:55.975
+Đo tụ gốm một không bốn K trước.
 
 51
-00:03:23.480 --> 00:03:25.276
-Que đỏ cắm cổng đo vôn.
+00:03:55.975 --> 00:04:02.058
+Muốn đo tụ nhỏ thật chuẩn, bạn giữ hai que hở và bấm nút trừ số đầu theo hướng dẫn máy.
 
 52
-00:03:25.276 --> 00:03:29.889
-Chọn đo điện áp một chiều, rồi chạm hai đầu que vào hai chân như hình.
+00:04:02.058 --> 00:04:09.190
+Đặt mỗi que vào một chân, giữ tay sau gờ nhựa, đừng để hai mũi kim chạm nhau rồi đợi số đứng yên.
 
 53
-00:03:29.889 --> 00:03:34.204
-Chờ số về gần không, nhấc que, đợi một chút và kiểm tra lại.
+00:04:11.820 --> 00:04:16.147
+Màn hình mô phỏng đang hiện chín mươi tám phẩy sáu na nô pha ra.
 
 54
-00:03:34.204 --> 00:03:37.160
-Nếu điện áp tăng lại, nhờ thầy hỗ trợ.
+00:04:16.147 --> 00:04:22.593
+Chia cho một nghìn, ta đổi được không phẩy không chín tám sáu mi crô pha ra, rất sát không phẩy một.
 
 55
-00:03:39.940 --> 00:03:42.833
-Nhấc cả hai que ra rồi nhìn mặt máy.
+00:04:22.593 --> 00:04:27.220
+Luôn đọc cả đơn vị ở góc phải, vì nhầm sẽ lệch một nghìn lần.
 
 56
-00:03:42.833 --> 00:03:47.467
-Nếu có ổ riêng ghi Cx, làm theo cách thứ nhất của giáo trình.
+00:04:30.060 --> 00:04:33.281
+Sang tụ hóa đã xả điện và tìm lại dải trừ.
 
 57
-00:03:47.467 --> 00:03:50.524
-Nếu máy đo tụ qua hai dây, làm theo cách thứ hai.
+00:04:33.281 --> 00:04:37.381
+Đặt que đen vào chân âm trước, rồi chạm que đỏ vào chân dương.
 
 58
-00:03:50.524 --> 00:03:54.990
-Máy chỉ có thang ôm thì không đọc được điện dung trực tiếp.
+00:04:37.381 --> 00:04:41.088
+Tụ hóa lớn nên nạp chậm hơn, bạn giữ yên chờ vài giây.
 
 59
-00:03:56.740 --> 00:04:01.126
-Với máy có ổ riêng, rút dây đo theo hướng dẫn của máy.
+00:04:41.088 --> 00:04:45.840
+Máy tự đổi đơn vị, hiện chín mươi sáu phẩy tám mi crô pha ra.
 
 60
-00:04:01.126 --> 00:04:04.906
-Chọn thang điện dung lớn hơn trị số trên thân.
+00:04:48.660 --> 00:04:56.651
+So số mô phỏng chín mươi sáu phẩy tám với một trăm ghi trên thân tụ, độ chênh là ba phẩy hai mi crô pha ra.
 
 61
-00:04:04.906 --> 00:04:09.052
-Ở đây tụ một trăm microfarad, nên mình chọn thang hai trăm microfarad.
+00:04:56.651 --> 00:05:03.980
+Lấy độ chênh chia cho một trăm rồi nhân một trăm phần trăm, ta được sai lệch bằng ba phẩy hai phần trăm.
 
 62
-00:04:09.052 --> 00:04:12.390
-Kiểm tra giới hạn của máy trước khi cắm.
+00:05:06.980 --> 00:05:10.850
+Giả sử hãng cho phép dung sai cộng trừ hai mươi phần trăm.
 
 63
-00:04:15.180 --> 00:04:18.133
-Đối chiếu dấu cộng và trừ in bên cạnh ổ.
+00:05:10.850 --> 00:05:15.875
+Tụ một trăm được phép từ tám mươi đến một trăm hai mươi mi crô pha ra.
 
 64
-00:04:18.133 --> 00:04:20.616
-Chân phía dải trừ đi vào lỗ trừ.
-
-65
-00:04:20.616 --> 00:04:22.308
-Chân kia đi vào lỗ cộng.
-
-66
-00:04:22.308 --> 00:04:28.140
-Giữ thân cách điện, đưa thẳng cả hai chân xuống, chờ số ổn định rồi đọc cả đơn vị.
-
-67
-00:04:30.340 --> 00:04:35.366
-Trên máy minh họa này, đen vào COM, đỏ vào cổng có ký hiệu đo tụ.
-
-68
-00:04:35.366 --> 00:04:37.251
-Không cắm vào cổng đo dòng.
-
-69
-00:04:37.251 --> 00:04:39.590
-Xoay núm đến chức năng điện dung.
-
-70
-00:04:39.590 --> 00:04:45.050
-Nếu dùng chung một vị trí, nhấn chọn đến khi màn hình hiện đơn vị điện dung.
-
-71
-00:04:47.820 --> 00:04:52.059
-Khi đo tụ nhỏ, giữ hai đầu que hở, cách nhau như lúc đo.
-
-72
-00:04:52.059 --> 00:04:56.903
-Nếu máy hỗ trợ, dùng chức năng trừ điện dung của dây theo hướng dẫn máy.
-
-73
-00:04:56.903 --> 00:04:59.931
-Đặt đen vào một chân, đỏ vào chân còn lại.
-
-74
-00:04:59.931 --> 00:05:02.310
-Đừng để hai đầu kim chạm nhau.
-
-75
-00:05:04.100 --> 00:05:05.500
-Đợi số đứng yên.
-
-76
-00:05:05.500 --> 00:05:09.000
-Màn hình đang hiện chín mươi tám phẩy sáu nanofarad.
-
-77
-00:05:09.000 --> 00:05:13.150
-Chia một nghìn, được không phẩy không chín tám sáu microfarad.
-
-78
-00:05:13.150 --> 00:05:16.200
-Đừng bỏ qua chữ nhỏ bên cạnh con số.
-
-79
-00:05:16.200 --> 00:05:20.110
-Nếu nhầm đơn vị, kết quả sẽ lệch một nghìn lần.
-
-80
-00:05:21.900 --> 00:05:23.535
-Nhấc que khỏi tụ gốm.
-
-81
-00:05:23.535 --> 00:05:28.477
-Với tụ hóa đã xả và kiểm tra hết điện, xác định lại phía có sọc trừ.
-
-82
-00:05:28.477 --> 00:05:31.905
-Trên máy đo tụ này, đặt que đen vào chân âm trước.
-
-83
-00:05:31.905 --> 00:05:36.510
-Giữ nguyên que đen, đưa que đỏ tới chân dương. Chờ máy đo xong.
-
-84
-00:05:39.740 --> 00:05:42.755
-Máy hiện chín mươi sáu phẩy tám microfarad.
-
-85
-00:05:42.755 --> 00:05:47.488
-So với một trăm ghi trên thân, chênh ba phẩy hai microfarad.
-
-86
-00:05:47.488 --> 00:05:51.475
-Lấy độ chênh chia cho một trăm rồi nhân một trăm phần trăm.
-
-87
-00:05:51.475 --> 00:05:54.530
-Sai lệch là ba phẩy hai phần trăm.
-
-88
-00:05:57.740 --> 00:06:01.990
-Giả sử nhà sản xuất cho phép cộng trừ hai mươi phần trăm.
-
-89
-00:06:01.990 --> 00:06:05.975
-Tụ một trăm được phép từ tám mươi đến một trăm hai mươi microfarad.
-
-90
-00:06:05.975 --> 00:06:07.788
+00:05:15.875 --> 00:05:18.097
 Số đo nằm trong khoảng.
 
-91
-00:06:07.788 --> 00:06:10.010
-Đây mới là kiểm tra điện dung.
+65
+00:05:18.097 --> 00:05:23.590
+Nhưng đây mới là đo điện dung, muốn kết luận tốt cần làm đủ kiểm tra của lớp.
 
-92
-00:06:10.010 --> 00:06:14.360
-Muốn kết luận còn tốt, cần làm đủ các kiểm tra của lớp.
+66
+00:05:26.420 --> 00:05:29.752
+Nếu nấc tụ báo OL, nhấc hai que ra trước.
 
-93
-00:06:16.140 --> 00:06:18.823
-Nếu máy hiện quá thang, nhấc hai que ra.
+67
+00:05:29.752 --> 00:05:35.252
+Xem chữ AUTO RANGE có mất do lỡ bấm RANGE không, nếu có thì giữ RANGE một giây.
 
-94
-00:06:18.823 --> 00:06:21.924
-Xem lại ổ cắm, chế độ và giới hạn thang.
+68
+00:05:35.252 --> 00:05:40.530
+Tụ lớn vượt thang cao nhất của máy cũng báo OL. Đừng vội kết luận hư.
 
-95
-00:06:21.924 --> 00:06:24.248
-Chọn thang lớn hơn nếu máy cho phép.
+69
+00:05:43.340 --> 00:05:48.150
+Hình một gạch mười bảy dùng VOM kim thang ôm xem tụ hóa nạp điện.
 
-96
-00:06:24.248 --> 00:06:26.435
-Kiểm tra tiếp xúc, rồi đo lại.
+70
+00:05:48.150 --> 00:05:53.100
+Chạm que, kim vọt về phía không ôm rồi lui dần về vô cùng là tụ tốt.
 
-97
-00:06:26.435 --> 00:06:30.410
-Chỉ một lần báo quá thang chưa đủ kết luận tụ bị hư.
+71
+00:05:53.100 --> 00:05:55.718
+Muốn thử lại, xả tụ hoặc đảo que.
 
-98
-00:06:32.180 --> 00:06:37.237
-Hình một gạch mười bảy dùng đồng hồ kim ở thang ôm để xem hiện tượng nạp.
+72
+00:05:55.718 --> 00:05:58.630
+Hỏi giảng viên cực tính que trước khi thử.
 
-99
-00:06:37.237 --> 00:06:41.044
-Kim có thể vọt lên rồi lui về phía điện trở rất lớn.
+73
+00:06:01.260 --> 00:06:04.592
+Kim đứng mãi gần không ôm, có thể tụ bị chập.
 
-100
-00:06:41.044 --> 00:06:43.761
-Cực tính que ở thang ôm phụ thuộc máy.
-
-101
-00:06:43.761 --> 00:06:47.610
-Để thầy chỉ đúng cực và cách xả trước mỗi lần thử.
-
-102
-00:06:50.380 --> 00:06:53.698
-Kim nằm mãi gần không ôm, có thể tụ bị chập.
-
-103
-00:06:53.698 --> 00:06:56.210
+74
+00:06:04.592 --> 00:06:07.034
 Dừng ở lưng chừng, có thể bị rò.
 
-104
-00:06:56.210 --> 00:07:00.332
-Không nhúc nhích cũng có thể do tụ quá nhỏ hoặc tiếp xúc kém.
+75
+00:06:07.034 --> 00:06:11.497
+Không nhúc nhích, có thể tụ đứt, khô, quá nhỏ hoặc tiếp xúc kém.
 
-105
-00:07:00.332 --> 00:07:01.840
-Đừng vội đánh dấu hư.
+76
+00:06:11.497 --> 00:06:15.480
+Đừng vội đánh dấu hư, hãy kiểm tra lại cùng giảng viên.
 
-106
-00:07:01.840 --> 00:07:03.910
-Hãy kiểm tra lại cùng thầy.
+77
+00:06:18.300 --> 00:06:20.651
+Mở bảng một gạch ba trang mười ba.
 
-107
-00:07:06.660 --> 00:07:08.080
-Mở trang mười ba.
+78
+00:06:20.651 --> 00:06:24.299
+Giả sử C hai mươi mốt là tụ gốm một không bốn.
 
-108
-00:07:08.080 --> 00:07:14.665
-Giả sử vị trí C21 trên bộ của bạn đúng là tụ gốm mã một không bốn như ví dụ.
+79
+00:06:24.299 --> 00:06:31.302
+Hàng giá trị ghi không phẩy một mi crô pha ra, số đo chín mươi tám phẩy sáu na nô pha ra để ra nháp.
 
-109
-00:07:14.665 --> 00:07:17.927
-Ở hàng giá trị, ghi không phẩy một microfarad.
+80
+00:06:31.302 --> 00:06:34.740
+Xác nhận xong mới đánh một dấu hàng tốt hoặc hư.
 
-110
-00:07:17.927 --> 00:07:22.570
-Số đo chín mươi tám phẩy sáu nanofarad để riêng trong phần nháp.
+81
+00:06:37.780 --> 00:06:39.606
+Bảng một gạch ba có ba dãy.
 
-111
-00:07:25.780 --> 00:07:29.611
-Giả sử em đã kiểm tra đủ và xác nhận tụ còn tốt.
+82
+00:06:39.606 --> 00:06:44.564
+Dãy đầu từ C hai mươi mốt đến C ba mươi ba, dãy hai đến C bốn mươi bốn.
 
-112
-00:07:29.611 --> 00:07:32.987
-Đánh một dấu vào hàng tụ còn tốt, cùng cột vừa ghi.
+83
+00:06:44.564 --> 00:06:49.260
+Dưới cùng còn sáu vị trí từ C sáu trăm lẻ một đến C sáu trăm lẻ sáu.
 
-113
-00:07:32.987 --> 00:07:35.800
-Nếu xác nhận hư, chỉ đánh hàng tụ hư.
+84
+00:06:49.260 --> 00:06:52.390
+Ghi đúng tên trên bo và xả tụ mỗi lần đổi.
 
-114
-00:07:35.800 --> 00:07:38.452
-Còn phân vân thì để trống và hỏi lại.
+85
+00:06:55.220 --> 00:06:58.090
+Bạn tự trả lời ba câu trước khi vào lớp.
 
-115
-00:07:38.452 --> 00:07:40.480
-Không đánh cùng lúc hai hàng.
+86
+00:06:58.090 --> 00:07:01.534
+Hai chân tụ hóa bằng nhau thì tìm chân âm ra sao?
 
-116
-00:07:43.700 --> 00:07:45.100
-Bảng có ba dãy.
+87
+00:07:01.534 --> 00:07:04.545
+Trước khi đo tụ, làm hai bước an toàn gì?
 
-117
-00:07:45.100 --> 00:07:48.137
-Đọc hết từng dãy rồi mới xuống dòng.
+88
+00:07:04.545 --> 00:07:09.077
+Chín mươi tám phẩy sáu na nô pha ra bằng bao nhiêu mi crô pha ra?
 
-118
-00:07:48.137 --> 00:07:51.574
-Đặc biệt, phía dưới còn sáu vị trí, từ C601 đến C606.
-
-119
-00:07:51.574 --> 00:07:58.300
-Mỗi lần đổi tụ, đối chiếu lại tên trên bộ, kiểm tra an toàn rồi mới đo.
-
-120
-00:08:00.060 --> 00:08:02.559
-Bây giờ bạn thử tự làm trên mô phỏng.
-
-121
-00:08:02.559 --> 00:08:05.959
-Tìm chân âm khi hai chân dài bằng nhau.
-
-122
-00:08:05.959 --> 00:08:08.358
-Chọn đúng cổng, đúng thang và đặt từng que.
-
-123
-00:08:08.358 --> 00:08:16.070
-Cuối cùng, nói rõ số nào đọc trên thân, số nào đo bằng máy, rồi tự điền một cột. Chúc bạn thực hành tốt.
+89
+00:07:09.077 --> 00:07:11.840
+Hẹn gặp ở tập đo điện áp một chiều.

@@ -1,573 +1,357 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:06.193
-Nếu trên bàn có hai chiếc máy mà bạn chưa biết cầm que nào, hãy bắt đầu cùng mình.
+00:00:00.460 --> 00:00:06.766
+Trên bàn thực hành có hai chiếc máy mà bạn chưa biết cầm que nào, hãy bắt đầu cùng mình.
 
 2
-00:00:06.193 --> 00:00:09.016
-Buổi đầu, chúng ta chỉ đo một điện trở.
+00:00:06.766 --> 00:00:11.811
+Nửa đầu buổi, ta đo một điện trở trên bộ thí nghiệm bằng đồng hồ số.
 
 3
-00:00:09.016 --> 00:00:13.000
-Khi làm được rồi, bạn mới cần xem phần máy hiện sóng.
+00:00:11.811 --> 00:00:16.800
+Quen tay rồi, mình mới sang máy hiện sóng với tín hiệu chuẩn có sẵn.
 
 4
-00:00:14.780 --> 00:00:17.185
-Đây là ảnh bộ thực hành trên lớp.
+00:00:18.620 --> 00:00:23.111
+Nhìn góc trên bên trái bộ thí nghiệm, tìm chữ R ba không một.
 
 5
-00:00:17.185 --> 00:00:19.094
-Nhìn vào góc trên bên trái.
+00:00:23.111 --> 00:00:28.507
+Linh kiện hình trụ có các vòng màu bên cạnh là điện trở, số đó chỉ là tên trên bo.
 
 6
-00:00:19.094 --> 00:00:20.943
-Tìm chữ R ba không một.
+00:00:28.507 --> 00:00:33.420
+Trên và dưới nó có hai cụm bốn chốt nối sẵn, là hai đầu cần đo.
 
 7
-00:00:20.943 --> 00:00:26.750
-Linh kiện nhỏ hình trụ, có các vòng màu bên cạnh dòng chữ đó, chính là điện trở.
+00:00:35.260 --> 00:00:40.293
+Dòng điện là chuyển động có hướng của điện tích, còn điện trở hạn chế dòng điện.
 
 8
-00:00:28.540 --> 00:00:32.086
-Dòng điện là sự chuyển động có hướng của điện tích.
+00:00:40.293 --> 00:00:44.913
+Giữ nguyên điện áp, điện trở càng lớn thì dòng qua nó càng nhỏ.
 
 9
-00:00:32.086 --> 00:00:34.360
-Điện trở làm hạn chế dòng điện.
+00:00:44.913 --> 00:00:46.313
+Đơn vị là ôm.
 
 10
-00:00:34.360 --> 00:00:40.600
-Khi giữ nguyên điện áp giữa hai đầu, điện trở càng lớn thì dòng qua nó càng nhỏ.
+00:00:46.313 --> 00:00:51.400
+Chữ ka nhỏ nghĩa là một nghìn, nên một ki lô ôm bằng một nghìn ôm.
 
 11
-00:00:42.380 --> 00:00:44.177
-Điện trở được đo bằng ôm.
+00:00:53.220 --> 00:00:59.214
+Trước khi đo, tắt nguồn bộ thí nghiệm và tháo dây cắm vào hai cụm của R ba không một.
 
 12
-00:00:44.177 --> 00:00:47.358
-Chữ ca nhỏ trước ký hiệu ôm nghĩa là một nghìn.
+00:00:59.214 --> 00:01:01.124
+Nếu có tụ tích điện, xả tụ trước.
 
 13
-00:00:47.358 --> 00:00:50.286
-Vì vậy một ki lô ôm bằng một nghìn ôm.
+00:01:01.124 --> 00:01:04.459
+Ở nấc ôm, đồng hồ tự cấp dòng nhỏ để đo.
 
 14
-00:00:50.286 --> 00:00:54.060
-Ba không một chỉ là tên để tìm linh kiện trên bo.
+00:01:04.459 --> 00:01:09.070
+Mạch còn điện hay dây nối song song sẽ gây sai số hoặc hỏng máy.
 
 15
-00:00:55.820 --> 00:00:59.906
-Bạn thấy hai cụm chân màu đỏ ở trên và dưới điện trở không?
+00:01:11.300 --> 00:01:14.522
+Đây là đồng hồ số D E hai bốn một của lớp.
 
 16
-00:00:59.906 --> 00:01:02.698
-Mỗi cụm có bốn chốt nối sẵn với nhau.
+00:01:14.522 --> 00:01:20.654
+Từ trên xuống có màn hình, hàng nút bấm gồm nút vàng SELECT, nút RANGE và nút giữ số.
 
 17
-00:01:02.698 --> 00:01:08.340
-Chạm một chốt của cụm trên và một chốt của cụm dưới mới là đo qua điện trở.
+00:01:20.654 --> 00:01:24.733
+Giữa máy là núm xoay chọn đại lượng, dưới cùng có bốn lỗ cắm.
 
 18
-00:01:10.100 --> 00:01:14.540
-Hãy dùng bộ thực hành đã tách nguồn và được xác nhận hết điện.
+00:01:24.733 --> 00:01:27.680
+Luôn đọc ký hiệu thay vì nhớ trái phải.
 
 19
-00:01:14.540 --> 00:01:17.869
-Tháo các dây đang cắm vào hai cụm của điện trở.
+00:01:29.900 --> 00:01:34.027
+Mỗi dây đo có một đầu phích cắm vào máy và một đầu kim nhọn.
 
 20
-00:01:17.869 --> 00:01:23.680
-Nếu còn tụ tích điện, nhờ giảng viên hướng dẫn xả và kiểm tra trước khi đo.
+00:01:34.027 --> 00:01:37.044
+Cầm phần nhựa phích đen, cắm sát vào lỗ COM.
 
 21
-00:01:25.460 --> 00:01:30.842
-Ở thang ôm, chính đồng hồ đưa một dòng rất nhỏ qua linh kiện để tìm giá trị.
+00:01:37.044 --> 00:01:42.414
+Tìm lỗ có chữ V và ký hiệu ôm ở ngoài cùng bên phải, cắm phích đỏ vào đó.
 
 22
-00:01:30.842 --> 00:01:36.660
-Nếu mạch còn điện từ bên ngoài, phép đo có thể sai và có thể làm hỏng đồng hồ.
+00:01:42.414 --> 00:01:45.020
+Hai lỗ đo dòng bên trái để trống.
 
 23
-00:01:38.420 --> 00:01:40.789
-Bây giờ đặt đồng hồ số trước mặt.
+00:01:46.860 --> 00:01:52.645
+Xoay núm từ vị trí tắt, qua hai nấc đo áp, sang đúng nấc có ký hiệu ôm.
 
 24
-00:01:40.789 --> 00:01:44.955
-Nhìn từ trên xuống, bạn có màn hình, núm xoay và các lỗ cắm.
+00:01:52.645 --> 00:01:58.627
+Đồng hồ lớp tự chọn thang nên màn hình hiện chữ AUTO RANGE, bạn không phải chọn thang tay.
 
 25
-00:01:44.955 --> 00:01:47.304
-Đồng hồ của bạn có thể khác hình.
+00:01:58.627 --> 00:02:03.340
+Không bấm nút vàng SELECT vì sẽ đổi sang đo diode hoặc thông mạch.
 
 26
-00:01:47.304 --> 00:01:51.710
-Hãy tìm ký hiệu thay vì nhớ vị trí bên trái hay bên phải.
+00:02:05.740 --> 00:02:09.260
+Tách hai đầu kim ra, màn hình hiện chữ OL.
 
 27
-00:01:53.460 --> 00:01:54.988
-Mỗi dây có hai đầu.
+00:02:09.260 --> 00:02:13.114
+Đó là hở mạch bình thường, chưa phải điện trở hay máy hỏng.
 
 28
-00:01:54.988 --> 00:01:58.887
-Đầu có phích cắm vào đồng hồ, đầu nhọn để chạm linh kiện.
+00:02:13.114 --> 00:02:16.988
+Giữ ngón tay sau gờ chặn, chạm nhẹ hai đầu kim vào nhau.
 
 29
-00:01:58.887 --> 00:02:03.670
-Cầm phần nhựa của phích đen, tìm lỗ có chữ com rồi cắm sát vào.
+00:02:16.988 --> 00:02:21.670
+Số phải về gần không ôm; nếu vẫn hở, kiểm tra lại phích cắm.
 
 30
-00:02:06.420 --> 00:02:08.168
-Tìm lỗ có ký hiệu ôm.
+00:02:24.100 --> 00:02:28.981
+Đặt mũi kim đen vào một chốt kim loại ở cụm dưới, tránh tì lên đế nhựa.
 
 31
-00:02:08.168 --> 00:02:11.082
-Trên chiếc đồng hồ mẫu, lỗ đó nằm bên phải.
+00:02:28.981 --> 00:02:32.926
+Đưa mũi kim đỏ vào một chốt cụm trên, đợi số đứng yên.
 
 32
-00:02:11.082 --> 00:02:12.538
-Cắm phích đỏ vào đây.
+00:02:32.926 --> 00:02:39.070
+Ví dụ mô phỏng hiện không phẩy chín tám bảy ki lô ôm, tức chín trăm tám mươi bảy ôm.
 
 33
-00:02:12.538 --> 00:02:17.460
-Lỗ ghi mười am pe ở bên trái dùng cho phép đo khác, mình để trống.
+00:02:41.900 --> 00:02:47.100
+Nếu hai que cùng chạm một cụm, dòng thử đi tắt nên máy báo gần không ôm.
 
 34
-00:02:20.220 --> 00:02:22.974
-Mình dự đoán điện trở khoảng một nghìn ôm.
+00:02:47.100 --> 00:02:50.220
+Chỉ cần nhấc một que sang cụm còn lại.
 
 35
-00:02:22.974 --> 00:02:25.116
-Thang hai trăm ôm sẽ không đủ.
+00:02:50.220 --> 00:02:55.300
+Với điện trở thường, đổi chỗ hai que thì số đo giữ nguyên vì không phân cực.
 
 36
-00:02:25.116 --> 00:02:27.198
-Xoay tới thang hai ki lô ôm.
+00:02:55.300 --> 00:02:58.480
+Sang bài diode, chiều que mới quan trọng.
 
 37
-00:02:27.198 --> 00:02:31.190
-Nếu máy tự chọn thang, chỉ cần chọn chế độ đo ôm.
+00:03:00.900 --> 00:03:02.885
+Xoay vòng nhũ vàng sang phải.
 
 38
-00:02:33.980 --> 00:02:35.544
-Tách hai đầu kim ra.
+00:03:02.885 --> 00:03:09.319
+Nâu là một, đen là không, ghép thành mười; vòng đỏ nhân một trăm, ra một nghìn ôm.
 
 39
-00:02:35.544 --> 00:02:38.023
-Đồng hồ mẫu hiện hai chữ ô, lờ.
+00:03:09.319 --> 00:03:12.448
+Nhũ vàng cho phép lệch năm phần trăm, tức năm mươi ôm.
 
 40
-00:02:38.023 --> 00:02:41.837
-Giữa hai đầu chưa có đường cho dòng thử đi qua.
+00:03:12.448 --> 00:03:18.030
+Khoảng đạt từ chín trăm năm mươi đến một nghìn không trăm năm mươi ôm.
 
 41
-00:02:41.837 --> 00:02:45.520
-Đừng vội kết luận điện trở hỏng khi bạn nhìn thấy chữ này.
+00:03:20.860 --> 00:03:24.092
+Trong báo cáo, ta tính sai số theo phần trăm.
 
 42
-00:02:47.300 --> 00:02:51.871
-Chạm nhẹ hai đầu kim loại vào nhau, tay cầm sau phần chắn của que.
+00:03:24.092 --> 00:03:29.676
+Lấy độ lệch giữa giá trị đo và giá trị đọc, chia cho giá trị đọc rồi nhân một trăm.
 
 43
-00:02:51.871 --> 00:02:53.716
-Số đo phải về gần không.
+00:03:29.676 --> 00:03:36.480
+Thay số mô phỏng: mười ba ôm chia một nghìn ôm, nhân một trăm, ra một phẩy ba phần trăm.
 
 44
-00:02:53.716 --> 00:02:58.320
-Nếu vẫn báo hở, kiểm tra hai phích cắm và núm chọn trước đã.
+00:03:39.500 --> 00:03:41.789
+Ghi kết quả vào bảng một gạch một.
 
 45
-00:03:01.100 --> 00:03:03.668
-Bây giờ nhìn lại hai cụm của điện trở.
+00:03:41.789 --> 00:03:47.235
+Giáo trình in tên cũ R một, còn trên bộ thí nghiệm bạn ghi đúng R ba không một.
 
 46
-00:03:03.668 --> 00:03:10.560
-Hãy dừng video, dùng ngón tay chỉ trên màn hình xem bạn sẽ đặt que đen ở đâu và que đỏ ở đâu.
+00:03:47.235 --> 00:03:50.829
+Điền giá trị đọc, số đo thật của bạn và sai số.
 
 47
-00:03:15.780 --> 00:03:18.709
-Đặt đầu kim đen vào một chốt ở cụm dưới.
+00:03:50.829 --> 00:03:54.270
+Xong việc, nhấc hai que rồi xoay núm về tắt.
 
 48
-00:03:18.709 --> 00:03:22.223
-Chạm vào phần kim loại, đừng tì lên đế nhựa màu đỏ.
+00:03:56.900 --> 00:03:59.133
+Giờ mình sang máy hiện sóng Pintek.
 
 49
-00:03:22.223 --> 00:03:24.240
-Tay còn lại cầm que đỏ.
+00:03:59.133 --> 00:04:04.747
+Khác đồng hồ chỉ hiện một số, máy này vẽ điện áp thay đổi theo thời gian.
 
 50
-00:03:27.020 --> 00:03:30.366
-Bây giờ đặt đầu kim đỏ vào một chốt của cụm trên.
+00:04:04.747 --> 00:04:12.650
+Hôm nay ta chỉ dùng sóng vuông chuẩn hai vôn đỉnh đến đỉnh, một ki lô héc có sẵn trên máy, chưa nối vào mạch.
 
 51
-00:03:30.366 --> 00:03:33.154
-Hai đầu kim đã ở hai phía của điện trở.
+00:04:15.060 --> 00:04:19.304
+Máy hiện sóng dùng dây đầu dò riêng, không dùng que đồng hồ số.
 
 52
-00:03:33.154 --> 00:03:36.760
-Đợi con số đứng yên rồi đọc cả số lẫn đơn vị.
+00:04:19.304 --> 00:04:24.334
+Đặt rãnh đầu tròn khớp hai chốt cổng C H một, đẩy nhẹ rồi xoay khóa.
 
 53
-00:03:39.540 --> 00:03:42.911
-Đồng hồ mẫu hiện không phẩy chín tám bảy ki lô ôm.
+00:04:24.334 --> 00:04:27.609
+Đầu kia gồm móc tín hiệu và kẹp mass màu đen.
 
 54
-00:03:42.911 --> 00:03:46.681
-Nhân với một nghìn, ta được chín trăm tám mươi bảy ôm.
+00:04:27.609 --> 00:04:30.780
+Công tắc trên thân đầu dò gạt về nhân một.
 
 55
-00:03:46.681 --> 00:03:48.467
-Đây là ví dụ minh họa.
+00:04:33.180 --> 00:04:35.897
+Nhìn hai cọc nhỏ ở mép dưới mặt máy.
 
 56
-00:03:48.467 --> 00:03:52.000
-Bạn hãy ghi con số của đồng hồ bạn đang cầm.
+00:04:35.897 --> 00:04:41.071
+Cọc trái ghi GND là mốc mass; kẹp dây đen vào phần kim loại của nó.
 
 57
-00:03:54.780 --> 00:03:59.302
-Nếu cả hai que cùng chạm một cụm, dòng thử đi qua đoạn nối sẵn.
+00:04:41.071 --> 00:04:44.720
+Vòng phải ghi hai vôn đỉnh đến đỉnh là ngõ tín hiệu chuẩn.
 
 58
-00:03:59.302 --> 00:04:02.638
-Máy báo gần không vì bạn chưa đo qua điện trở.
+00:04:44.720 --> 00:04:48.090
+Kéo vỏ đầu dò, móc vào vòng rồi thả nhẹ.
 
 59
-00:04:02.638 --> 00:04:05.290
-Hãy nhấc một que sang cụm còn lại.
+00:04:50.500 --> 00:04:54.863
+Nhấn nút nguồn bật máy, đợi tia sáng hiện lên và chọn kênh một.
 
 60
-00:04:08.060 --> 00:04:13.224
-Với điện trở thường, đổi chỗ que đen và đỏ thì số đo gần như không đổi.
+00:04:54.863 --> 00:05:00.041
+Gạt công tắc ngõ vào kênh một về GND mà không cần tháo kẹp mass.
 
 61
-00:04:13.224 --> 00:04:16.082
-Cách này chỉ áp dụng cho điện trở đang đo.
+00:05:00.041 --> 00:05:03.860
+Xoay núm vị trí dọc đưa đường ngang về đúng vạch giữa.
 
 62
-00:04:16.082 --> 00:04:19.560
-Sang bài đi ốt, chiều hai que sẽ quan trọng.
+00:05:03.860 --> 00:05:06.030
+Đó chính là mốc không vôn.
 
 63
-00:04:21.340 --> 00:04:22.986
-Nhấc cả hai que ra.
+00:05:08.460 --> 00:05:12.568
+Gạt công tắc ngõ vào kênh một từ GND sang DC.
 
 64
-00:04:22.986 --> 00:04:26.835
-Để biết mình nên đo được bao nhiêu, hãy đọc các vạch màu.
+00:05:12.568 --> 00:05:16.090
+Nếu để quên ở GND, bạn chỉ thấy đường ngang.
 
 65
-00:04:26.835 --> 00:04:29.357
-Mình lấy ví dụ điện trở bốn vòng.
+00:05:16.090 --> 00:05:21.626
+Kiểm tra hai núm tinh chỉnh dọc và ngang đã vặn hết về vạch chuẩn và đẩy vào trong.
 
 66
-00:04:29.357 --> 00:04:32.590
-Xoay cho vòng nhũ vàng nằm ở cuối bên phải.
+00:05:21.626 --> 00:05:23.980
+Không vặn núm này để ép số.
 
 67
-00:04:34.380 --> 00:04:36.186
-Vòng nâu cho chữ số một.
+00:05:26.420 --> 00:05:30.006
+Xoay núm vôn mỗi ô kênh một về không phẩy năm vôn.
 
 68
-00:04:36.186 --> 00:04:38.032
-Vòng đen cho chữ số không.
+00:05:30.006 --> 00:05:34.100
+Xoay núm thời gian mỗi ô về không phẩy hai mi li giây.
 
 69
-00:04:38.032 --> 00:04:43.370
-Đặt hai chữ số cạnh nhau theo thứ tự từ trái qua phải. Ta được số mười.
+00:05:34.100 --> 00:05:37.606
+Chọn chế độ kích tự động và nguồn kích là kênh một.
 
 70
-00:04:45.140 --> 00:04:47.851
-Vòng thứ ba màu đỏ ứng với số hai.
+00:05:37.606 --> 00:05:42.040
+Nếu hình trôi ngang, vặn nhẹ mức kích đến khi sóng đứng yên.
 
 71
-00:04:47.851 --> 00:04:51.966
-Ở vị trí này, hai nghĩa là thêm hai số không sau số mười.
+00:05:44.660 --> 00:05:46.533
+Nhìn vào lưới trên màn hình.
 
 72
-00:04:51.966 --> 00:04:54.600
-Mười nhân một trăm bằng một nghìn ôm.
+00:05:46.533 --> 00:05:50.493
+Đếm từ bậc thấp lên bậc cao: một, hai, ba, bốn ô dọc.
 
 73
-00:04:56.380 --> 00:05:01.285
-Linh kiện ghi một nghìn ôm không nhất thiết phải đo ra đúng một nghìn.
+00:05:50.493 --> 00:05:55.004
+Điện áp đỉnh đến đỉnh bằng số ô dọc nhân thang vôn mỗi ô.
 
 74
-00:05:01.285 --> 00:05:04.420
-Vòng nhũ vàng cho phép lệch năm phần trăm.
+00:05:55.004 --> 00:06:00.220
+Thay số: bốn nhân không phẩy năm bằng hai vôn đỉnh đến đỉnh, khớp nhãn chuẩn.
 
 75
-00:05:04.420 --> 00:05:08.030
-Năm phần trăm của một nghìn là năm mươi ôm.
+00:06:03.060 --> 00:06:07.893
+Chọn một cạnh đi lên rồi đếm ngang đến cạnh lên kế tiếp: đúng năm ô.
 
 76
-00:05:09.820 --> 00:05:13.363
-Lấy một nghìn trừ năm mươi, ta được giới hạn dưới.
+00:06:07.893 --> 00:06:14.892
+Chu kỳ bằng năm ô nhân không phẩy hai mi li giây, ra một mi li giây, tức không phẩy không không một giây.
 
 77
-00:05:13.363 --> 00:05:16.361
-Cộng thêm năm mươi, ta được giới hạn trên.
+00:06:14.892 --> 00:06:18.110
+Lấy một chia chu kỳ, ra một ki lô héc.
 
 78
-00:05:16.361 --> 00:05:22.640
-Chín trăm tám mươi bảy nằm giữa hai mốc này, nên kết quả ví dụ nằm trong dung sai.
+00:06:21.140 --> 00:06:25.720
+Trên giấy, kẻ trục mi li giây và trục vôn, ghi rõ hai thang đo.
 
 79
-00:05:24.420 --> 00:05:28.666
-Khi ghi báo cáo, thầy còn hỏi số đo lệch bao nhiêu phần trăm.
+00:06:25.720 --> 00:06:31.460
+Đánh dấu hai mức cách nhau bốn ô rồi vẽ sóng vuông có mỗi chu kỳ rộng năm ô.
 
 80
-00:05:28.666 --> 00:05:32.848
-Trước hết lấy số lớn trừ số nhỏ, được mười ba ôm.
+00:06:31.460 --> 00:06:36.360
+Xong việc, tháo móc tín hiệu trước, tháo kẹp đen sau rồi tắt nguồn máy.
 
 81
-00:05:32.848 --> 00:05:38.090
-Hai vạch đứng trong công thức có nghĩa là chỉ lấy độ lớn của phần chênh lệch.
+00:06:38.980 --> 00:06:41.501
+Ba lỗi hay gặp trên máy hiện sóng.
 
 82
-00:05:39.860 --> 00:05:43.072
-Mười ba ôm là lệch so với mốc một nghìn ôm.
+00:06:41.501 --> 00:06:45.912
+Một, quên gạt ngõ vào sang DC, màn hình chỉ có đường ngang.
 
 83
-00:05:43.072 --> 00:05:45.215
-Vì vậy mẫu số là một nghìn.
+00:06:45.912 --> 00:06:50.108
+Hai, đầu dò gạt nhầm nhân mười làm sóng thấp đi mười lần.
 
 84
-00:05:45.215 --> 00:05:48.230
-Lấy mười ba chia một nghìn, rồi nhân một trăm.
+00:06:50.108 --> 00:06:55.310
+Ba, núm tinh chỉnh lệch vạch chuẩn hoặc bị kéo ra khiến số ô sai thang.
 
 85
-00:05:48.230 --> 00:05:50.830
-Kết quả là một phẩy ba phần trăm.
+00:06:58.140 --> 00:07:00.879
+Trước khi vào lớp, bạn tự trả lời ba câu.
 
 86
-00:05:52.620 --> 00:05:55.031
-Dòng đầu ghi mã điện trở trên bo.
+00:07:00.879 --> 00:07:03.885
+Đo điện trở thì dây đen và dây đỏ cắm lỗ nào?
 
 87
-00:05:55.031 --> 00:05:59.551
-Cột giá trị đọc lấy từ màu, cột giá trị đo lấy trên màn hình.
+00:07:03.885 --> 00:07:08.179
+Hai que chạm cùng một cụm R ba không một thì máy báo gì?
 
 88
-00:05:59.551 --> 00:06:03.388
-So sánh một phẩy ba phần trăm với năm phần trăm cho phép.
+00:07:08.179 --> 00:07:11.225
+Quên gạt từ GND sang DC sẽ thấy gì?
 
 89
-00:06:03.388 --> 00:06:06.440
-Cuối cùng nhấc hai que và tắt đồng hồ.
-
-90
-00:06:09.660 --> 00:06:12.533
-Bạn thử làm lại mà không nhìn lời giải nhé.
-
-91
-00:06:12.533 --> 00:06:14.239
-Dây đen cắm lỗ nào?
-
-92
-00:06:14.239 --> 00:06:15.845
-Núm xoay chỉ vào đâu?
-
-93
-00:06:15.845 --> 00:06:18.938
-Nếu hai que cùng một cụm, máy sẽ hiện gì?
-
-94
-00:06:18.938 --> 00:06:22.600
-Khi tự trả lời được, mình chuyển sang máy hiện sóng.
-
-95
-00:06:28.820 --> 00:06:33.578
-Máy hiện sóng cho ta nhìn thấy điện áp thay đổi theo thời gian.
-
-96
-00:06:33.578 --> 00:06:36.641
-Hôm nay mình chỉ dùng tín hiệu mẫu có sẵn trên máy.
-
-97
-00:06:36.641 --> 00:06:42.710
-Bạn không cần lắp thêm mạch và cũng không dùng lại hai que của đồng hồ số.
-
-98
-00:06:44.500 --> 00:06:46.560
-Đây là dây của máy hiện sóng.
-
-99
-00:06:46.560 --> 00:06:49.798
-Một đầu có vòng kim loại tròn để nối vào máy.
-
-100
-00:06:49.798 --> 00:06:52.152
-Ở đầu kia, đầu móc lấy tín hiệu.
-
-101
-00:06:52.152 --> 00:06:55.650
-Kẹp đen trên dây ngắn dùng làm mốc để so sánh.
-
-102
-00:06:57.420 --> 00:07:01.131
-Trên ảnh máy của lớp, tìm chữ kênh một ở bên trái.
-
-103
-00:07:01.131 --> 00:07:03.915
-Đặt rãnh của đầu tròn đúng vào hai chốt.
-
-104
-00:07:03.915 --> 00:07:06.549
-Đẩy nhẹ rồi xoay vòng khóa cho chắc.
-
-105
-00:07:06.549 --> 00:07:10.360
-Nếu đầu dò có công tắc, chọn nhân một cho bài này.
-
-106
-00:07:12.140 --> 00:07:14.074
-Nhìn hai cọc nhỏ cạnh nhau.
-
-107
-00:07:14.074 --> 00:07:17.084
-Cọc có ký hiệu đất ở bên trái là mốc.
-
-108
-00:07:17.084 --> 00:07:21.041
-Kẹp dây đen vào phần kim loại của đầu nối đất phù hợp.
-
-109
-00:07:21.041 --> 00:07:24.760
-Nếu cọc nằm sâu, dùng đầu chuyển của phòng thực hành.
-
-110
-00:07:27.540 --> 00:07:31.058
-Còn vòng kim loại bên phải ghi hai vôn đỉnh đến đỉnh.
-
-111
-00:07:31.058 --> 00:07:33.110
-Kéo vỏ đầu dò để lộ móc.
-
-112
-00:07:33.110 --> 00:07:35.455
-Móc vào vòng kim loại rồi thả nhẹ.
-
-113
-00:07:35.455 --> 00:07:38.940
-Bạn vừa nối đầu đo với tín hiệu mẫu của máy.
-
-114
-00:07:41.700 --> 00:07:45.185
-Bật máy, đợi màn hình sáng rồi chọn kênh một.
-
-115
-00:07:45.185 --> 00:07:48.671
-Gạt công tắc của kênh một về vị trí lấy mốc không.
-
-116
-00:07:48.671 --> 00:07:52.237
-Chỉnh núm vị trí để đưa đường ngang về chính giữa.
-
-117
-00:07:52.237 --> 00:07:54.460
-Bạn không cần tháo kẹp đen.
-
-118
-00:07:56.220 --> 00:08:00.683
-Gạt công tắc vừa rồi từ vị trí lấy mốc không sang một chiều.
-
-119
-00:08:00.683 --> 00:08:04.635
-Đưa các núm tinh chỉnh về vạch hiệu chuẩn và tắt phóng đại.
-
-120
-00:08:04.635 --> 00:08:09.570
-Nếu để quên ở vị trí lấy mốc, bạn vẫn chỉ thấy một đường ngang.
-
-121
-00:08:11.340 --> 00:08:15.151
-Núm dọc của kênh một chọn nửa vôn cho mỗi ô lớn.
-
-122
-00:08:15.151 --> 00:08:19.364
-Núm thời gian chọn không phẩy hai mili giây cho mỗi ô ngang.
-
-123
-00:08:19.364 --> 00:08:22.072
-Chọn kích tự động, nguồn kích là kênh một.
-
-124
-00:08:22.072 --> 00:08:25.080
-Nếu hình trôi, chỉnh mức kích từ từ.
-
-125
-00:08:27.860 --> 00:08:29.325
-Bây giờ nhìn vào lưới.
-
-126
-00:08:29.325 --> 00:08:32.101
-Đếm khoảng cách từ bậc thấp lên bậc cao.
-
-127
-00:08:32.101 --> 00:08:33.281
-Một, hai, ba, bốn ô.
-
-128
-00:08:33.281 --> 00:08:38.080
-Một ô ứng với nửa vôn, nên bốn ô là hai vôn đỉnh đến đỉnh.
-
-129
-00:08:39.860 --> 00:08:44.467
-Muốn biết bao lâu thì tín hiệu lặp lại, hãy chọn một cạnh đi lên.
-
-130
-00:08:44.467 --> 00:08:46.675
-Đi ngang đến cạnh đi lên tiếp theo.
-
-131
-00:08:46.675 --> 00:08:49.651
-Năm ô, mỗi ô không phẩy hai mili giây.
-
-132
-00:08:49.651 --> 00:08:52.150
-Một chu kỳ dài một mili giây.
-
-133
-00:08:53.900 --> 00:08:57.527
-Tần số là số lần tín hiệu lặp lại trong một giây.
-
-134
-00:08:57.527 --> 00:08:59.643
-Một giây có một nghìn mili giây.
-
-135
-00:08:59.643 --> 00:09:04.176
-Mỗi lần lặp mất một mili giây, vậy có một nghìn lần trong một giây.
-
-136
-00:09:04.176 --> 00:09:06.250
-Đó là một ki lô héc.
-
-137
-00:09:08.020 --> 00:09:12.156
-Trên giấy, kẻ trục ngang ghi mili giây và trục dọc ghi vôn.
-
-138
-00:09:12.156 --> 00:09:14.661
-Đánh dấu hai mức cách nhau bốn ô.
-
-139
-00:09:14.661 --> 00:09:18.420
-Vẽ cạnh lên, đi ngang, rồi vẽ cạnh xuống theo hình.
-
-140
-00:09:18.420 --> 00:09:21.960
-Cạnh lên tiếp theo cách cạnh lên đầu tiên năm ô.
-
-141
-00:09:26.180 --> 00:09:31.197
-Khi xong, tháo đầu móc khỏi vòng tín hiệu trước, sau đó tháo kẹp đen.
-
-142
-00:09:31.197 --> 00:09:33.303
-Tắt máy theo hướng dẫn của lớp.
-
-143
-00:09:33.303 --> 00:09:41.010
-Bạn thử giải thích xem, nếu quên chuyển công tắc từ vị trí lấy mốc sang một chiều, màn hình sẽ hiện gì?
+00:07:11.225 --> 00:07:14.010
+Tập sau mình đọc bốn và năm vòng màu.
