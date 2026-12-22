@@ -1,0 +1,497 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:02.680
+Bạn chỉnh nguồn cho ra sáu vôn.
+
+2
+00:00:02.680 --> 00:00:05.610
+Cắm thêm tải, liệu điện áp có giữ nguyên?
+
+3
+00:00:05.610 --> 00:00:08.633
+Mình sẽ làm hết đề hai bằng bộ thí nghiệm.
+
+4
+00:00:08.633 --> 00:00:15.180
+Ta vẽ mạch, đặt trước biến trở, đo điện áp rồi chỉnh tới khi đồng hồ hiện đúng sáu vôn.
+
+5
+00:00:17.020 --> 00:00:20.049
+Đề yêu cầu thiết kế mạch ổn áp sáu vôn.
+
+6
+00:00:20.049 --> 00:00:26.243
+Phần thực hành có một điểm sơ đồ, một điểm tính toán và năm điểm đo điện áp với hiệu chỉnh.
+
+7
+00:00:26.243 --> 00:00:29.191
+Còn ba điểm vấn đáp về linh kiện ổn áp.
+
+8
+00:00:29.191 --> 00:00:32.420
+Nhớ giữ lại kết quả trước và sau khi chỉnh.
+
+9
+00:00:34.260 --> 00:00:40.554
+Mình dành mười lăm phút đầu để vẽ và tính, rồi mười lăm phút để kiểm linh kiện và lắp.
+
+10
+00:00:40.554 --> 00:00:44.405
+Chừa hai mươi lăm phút cho hiệu chỉnh và hai lượt khảo sát.
+
+11
+00:00:44.405 --> 00:00:49.940
+Năm phút cuối mình soát đơn vị, ghi nhận xét và chuẩn bị phần vấn đáp.
+
+12
+00:00:51.740 --> 00:00:55.444
+Trên giấy, vẽ khối LM ba một bảy và ghi đủ ba chân.
+
+13
+00:00:55.444 --> 00:00:59.685
+Chốt cộng vê một chiều của bộ thí nghiệm cấp vào chân ba, ký hiệu V I.
+
+14
+00:00:59.685 --> 00:01:02.641
+Chân hai là V O, chân một là A D J.
+
+15
+00:01:02.641 --> 00:01:05.160
+Vẽ thêm đường GND làm mốc chung.
+
+16
+00:01:06.980 --> 00:01:09.737
+Từ V O, vẽ R một về A D J.
+
+17
+00:01:09.737 --> 00:01:14.951
+Từ nút đó, nối điện trở sáu trăm tám mươi ôm với phần dùng của biến trở rồi về GND.
+
+18
+00:01:14.951 --> 00:01:18.756
+Đánh dấu con chạy, và chấm nút A D J nơi ba đường gặp nhau.
+
+19
+00:01:18.756 --> 00:01:21.110
+Cả nhánh dưới được gọi là R hai.
+
+20
+00:01:22.940 --> 00:01:29.767
+Thêm một tụ một trăm na nô pha ra từ V I xuống GND và một tụ cùng trị số từ V O xuống GND.
+
+21
+00:01:29.767 --> 00:01:32.369
+Đây là tụ không phân cực, mã một không bốn.
+
+22
+00:01:32.369 --> 00:01:37.150
+Vẽ tải mười ki lô ôm song song với tụ ngõ ra, rồi chấm các điểm rẽ.
+
+23
+00:01:38.980 --> 00:01:44.393
+Khi đang ổn áp, chân V O cao hơn chân A D J khoảng một phẩy hai lăm vôn.
+
+24
+00:01:44.393 --> 00:01:46.415
+Áp rơi này đặt trên R một.
+
+25
+00:01:46.415 --> 00:01:50.704
+Bỏ qua dòng nhỏ ở chân chỉnh, dòng qua hai điện trở gần bằng nhau.
+
+26
+00:01:50.704 --> 00:01:54.110
+Từ đó viết công thức điện áp ra như trên hình.
+
+27
+00:01:57.020 --> 00:01:58.959
+Chuyển vế để tìm R hai.
+
+28
+00:01:58.959 --> 00:02:02.296
+Lấy điện áp ra chia cho điện áp chuẩn rồi trừ một.
+
+29
+00:02:02.296 --> 00:02:05.654
+Sáu chia một phẩy hai lăm, trừ một, được ba phẩy tám.
+
+30
+00:02:05.654 --> 00:02:11.350
+Nhân với R một là hai trăm hai mươi ôm, ta được tám trăm ba mươi sáu ôm.
+
+31
+00:02:14.380 --> 00:02:21.077
+Chọn điện trở cố định sáu trăm tám mươi ôm và biến trở mười ki lô ôm có trên bộ thí nghiệm.
+
+32
+00:02:21.077 --> 00:02:26.411
+Lấy tám trăm ba mươi sáu trừ sáu trăm tám mươi, được một trăm năm mươi sáu ôm.
+
+33
+00:02:26.411 --> 00:02:29.980
+Đây là giá trị giữa con chạy và một chân biên.
+
+34
+00:02:32.820 --> 00:02:36.693
+Mình dự trù ngõ vào cao hơn ngõ ra khoảng hai vôn.
+
+35
+00:02:36.693 --> 00:02:41.083
+Sáu cộng hai là tám vôn, ngưỡng dự kiến để mạch bắt đầu ổn áp.
+
+36
+00:02:41.083 --> 00:02:43.897
+Khi đo mình tìm ngưỡng của chính mạch đang lắp.
+
+37
+00:02:43.897 --> 00:02:47.450
+Núm chỉnh nguồn vào là vê e rờ ba một bảy.
+
+38
+00:02:50.260 --> 00:02:54.229
+Ở sáu vôn, tải một trăm ôm lấy sáu mươi mi li ampe.
+
+39
+00:02:54.229 --> 00:02:58.563
+Sáu vôn bình phương chia một trăm ôm cho không phẩy ba sáu oát.
+
+40
+00:02:58.563 --> 00:03:00.945
+Mình dùng tải định mức từ nửa oát.
+
+41
+00:03:00.945 --> 00:03:06.090
+Nếu bàn thi thiếu loại đủ công suất, ghi rõ chưa khảo sát mức tải này.
+
+42
+00:03:09.100 --> 00:03:12.062
+Tìm IC một ba không ba ở khối mười ba.
+
+43
+00:03:12.062 --> 00:03:16.657
+Nhìn mặt chữ, chân hướng xuống, thứ tự là A D J, V O, V I.
+
+44
+00:03:16.657 --> 00:03:20.174
+Trên bộ, dò nhãn cạnh các chốt đỏ, trắng và xanh dương.
+
+45
+00:03:20.174 --> 00:03:23.920
+Với IC, mình sẽ kiểm chức năng qua điện áp sau khi lắp.
+
+46
+00:03:25.740 --> 00:03:28.370
+Tắt nguồn và để điện trở rời khỏi mạch.
+
+47
+00:03:28.370 --> 00:03:31.292
+Dây đen cắm COM, dây đỏ vào lỗ vôn ôm.
+
+48
+00:03:31.292 --> 00:03:33.889
+Xoay núm về ôm, máy tự chọn thang.
+
+49
+00:03:33.889 --> 00:03:36.984
+Đo lần lượt hai điện trở hồi tiếp và bốn tải.
+
+50
+00:03:36.984 --> 00:03:40.610
+Ghi điện trở thực của từng tải để tính dòng về sau.
+
+51
+00:03:42.420 --> 00:03:45.418
+Đo hai chân biên để nhận giá trị toàn dải.
+
+52
+00:03:45.418 --> 00:03:50.895
+Chuyển một que sang con chạy và xoay tới khi phần dùng gần một trăm năm mươi sáu ôm.
+
+53
+00:03:50.895 --> 00:03:55.612
+Nối thử với con sáu trăm tám mươi ôm, rồi đo hai đầu cả chuỗi.
+
+54
+00:03:55.612 --> 00:03:59.170
+Mục tiêu ban đầu là tám trăm ba mươi sáu ôm.
+
+55
+00:04:00.980 --> 00:04:07.184
+Nếu tụ từng dùng, tắt nguồn, xả qua điện trở rồi kiểm điện áp gần không trước khi chuyển nấc.
+
+56
+00:04:07.184 --> 00:04:10.906
+Để tụ rời khỏi mạch và xoay sang nấc đo điện dung.
+
+57
+00:04:10.906 --> 00:04:13.117
+Đặt que vào hai chân từng tụ.
+
+58
+00:04:13.117 --> 00:04:17.990
+Với mã một không bốn, số đọc phải quanh một trăm na nô pha ra.
+
+59
+00:04:19.820 --> 00:04:23.710
+Để nguồn tắt và xoay núm vê e rờ ba một bảy về nhỏ nhất.
+
+60
+00:04:23.710 --> 00:04:26.590
+Dây một nối GND của nguồn vào đường mốc chung.
+
+61
+00:04:26.590 --> 00:04:30.890
+Dây hai nối chốt cộng vê một chiều tới V I xanh dương của IC.
+
+62
+00:04:30.890 --> 00:04:34.390
+Chừa chốt V O và A D J để nối hồi tiếp.
+
+63
+00:04:36.220 --> 00:04:40.570
+Đường ba nối hai đầu R một vào V O trắng và A D J đỏ.
+
+64
+00:04:40.570 --> 00:04:44.871
+Đường bốn nối A D J qua điện trở sáu trăm tám mươi ôm tới con chạy.
+
+65
+00:04:44.871 --> 00:04:47.698
+Đường năm đưa chân biên đã chọn về GND.
+
+66
+00:04:47.698 --> 00:04:51.160
+Dùng đúng cặp chân đã đo để giữ giá trị đặt trước.
+
+67
+00:04:52.980 --> 00:04:56.551
+Thêm đường sáu, đặt tụ thứ nhất từ V I về GND.
+
+68
+00:04:56.551 --> 00:04:59.635
+Đường bảy đặt tụ thứ hai từ V O về GND.
+
+69
+00:04:59.635 --> 00:05:02.918
+Đường tám nối tải mười ki lô ôm từ V O về cùng mốc.
+
+70
+00:05:02.918 --> 00:05:06.800
+Xem lại hai đầu tải, chúng nằm đúng hai nút của tụ ngõ ra.
+
+71
+00:05:08.620 --> 00:05:09.920
+Lần dây theo sơ đồ.
+
+72
+00:05:09.920 --> 00:05:16.701
+Kiểm tra V I và V O không bị đổi chỗ, R một có đi từ V O về A D J, và R hai có về GND.
+
+73
+00:05:16.701 --> 00:05:18.915
+Nhìn xem dây nào nối tắt nguồn hoặc tải.
+
+74
+00:05:18.915 --> 00:05:21.430
+Trước khi bật, nhấc que khỏi phép đo ôm.
+
+75
+00:05:23.260 --> 00:05:28.325
+Chuyển máy sang vôn một chiều, giữ dây đen ở COM, dây đỏ ở lỗ vôn ôm.
+
+76
+00:05:28.325 --> 00:05:29.525
+Bật nguồn thấp áp.
+
+77
+00:05:29.525 --> 00:05:32.757
+Đặt đen vào GND rồi đặt đỏ vào V I.
+
+78
+00:05:32.757 --> 00:05:35.020
+Tăng núm chỉnh nguồn tới khoảng chín vôn.
+
+79
+00:05:35.020 --> 00:05:38.120
+Chờ màn hình ổn định thì ghi điện áp vào.
+
+80
+00:05:39.940 --> 00:05:41.661
+Giữ que đen ở GND.
+
+81
+00:05:41.661 --> 00:05:46.687
+Nhấc que đỏ khỏi V I và chuyển sang V O, vẫn dùng nấc vôn một chiều.
+
+82
+00:05:46.687 --> 00:05:51.333
+Trong ví dụ, đồng hồ hiện sáu phẩy không bốn vôn với tải mười ki lô ôm.
+
+83
+00:05:51.333 --> 00:05:53.930
+Ghi số này vào dòng trước hiệu chỉnh.
+
+84
+00:05:55.740 --> 00:06:03.695
+Mức sáu phẩy không bốn lệch không phẩy không bốn vôn, chia sáu rồi đổi sang phần trăm được khoảng không phẩy sáu bảy.
+
+85
+00:06:03.695 --> 00:06:08.093
+Mình giảm nhẹ phần dùng của biến trở hồi tiếp và nhìn đồng hồ.
+
+86
+00:06:08.093 --> 00:06:13.670
+Khi hiện sáu phẩy không không vôn, dừng lại và ghi số sau chỉnh.
+
+87
+00:06:16.700 --> 00:06:19.760
+Giữ tải mười ki lô ôm, chỉ đổi núm nguồn vào.
+
+88
+00:06:19.760 --> 00:06:23.437
+Mỗi mức, đo V I và chỉnh tới gần giá trị trong đề.
+
+89
+00:06:23.437 --> 00:06:27.590
+Sau đó giữ núm đứng yên, chuyển que đỏ sang V O và ghi số.
+
+90
+00:06:27.590 --> 00:06:30.870
+Lặp lại từ hai tới mười hai vôn theo bảng đề.
+
+91
+00:06:32.700 --> 00:06:34.725
+So các cặp số theo thứ tự.
+
+92
+00:06:34.725 --> 00:06:40.933
+Trong ví dụ, ngõ ra tăng theo ngõ vào rồi gần như đứng yên ở sáu vôn kể từ tám vôn vào.
+
+93
+00:06:40.933 --> 00:06:42.925
+Tám vôn là ngưỡng minh họa.
+
+94
+00:06:42.925 --> 00:06:47.860
+Nếu hai mức đo cách xa nhau, đo thêm giữa chúng để tìm ngưỡng sát hơn.
+
+95
+00:06:49.660 --> 00:06:52.703
+Đặt ngõ vào cao hơn ngưỡng vừa tìm một vôn.
+
+96
+00:06:52.703 --> 00:06:57.876
+Tắt nguồn mỗi lần thay tải, rồi bật lại và kiểm tra V I bằng que đỏ.
+
+97
+00:06:57.876 --> 00:07:02.137
+Nếu lệch, đưa về mức đã chọn trước khi chuyển đỏ sang V O.
+
+98
+00:07:02.137 --> 00:07:05.440
+Giữ nguyên biến trở hồi tiếp suốt lượt khảo sát.
+
+99
+00:07:07.260 --> 00:07:10.035
+Trong ví dụ, ba tải nhẹ cho sáu vôn.
+
+100
+00:07:10.035 --> 00:07:13.387
+Với tải một trăm ôm, giả sử đọc năm phẩy chín lăm vôn.
+
+101
+00:07:13.387 --> 00:07:17.878
+Chia số đó cho một trăm ôm, được năm mươi chín phẩy năm mi li ampe.
+
+102
+00:07:17.878 --> 00:07:22.050
+So các số V O để nhận xét mạch giữ áp tốt đến đâu.
+
+103
+00:07:24.980 --> 00:07:29.732
+Tắt nguồn, xả tụ rồi tách một đầu nhánh R hai để đo ở nấc ôm.
+
+104
+00:07:29.732 --> 00:07:35.197
+Nếu đọc tám trăm hai mươi chín ôm, công thức gần đúng cho năm phẩy chín sáu vôn.
+
+105
+00:07:35.197 --> 00:07:37.136
+Ghi riêng số tính và số đo.
+
+106
+00:07:37.136 --> 00:07:40.980
+Soát hai bảng, nhận xét và sai số trước với sau chỉnh.
+
+107
+00:07:43.900 --> 00:07:47.340
+Nếu V O thấp, đo lại V I ngay tại chân IC.
+
+108
+00:07:47.340 --> 00:07:53.691
+V I đủ mà vặn biến trở không đổi số thì tắt nguồn, lần lại nhánh A D J và cặp chân biến trở.
+
+109
+00:07:53.691 --> 00:07:57.920
+Nếu chỉ sụt với tải nặng, kiểm lại điện áp vào và giá trị tải.
+
+110
+00:07:59.740 --> 00:08:04.390
+Đó là điện áp vào nhỏ nhất để ngõ ra bắt đầu giữ được mức đã đặt.
+
+111
+00:08:04.390 --> 00:08:09.714
+Mình tìm bằng cách giữ tải cố định rồi tăng V I và đọc V O ở từng mức.
+
+112
+00:08:09.714 --> 00:08:14.130
+Nếu điện áp vào thiếu khoảng dư cần thiết, điện áp ra sẽ tụt theo.
+
+113
+00:08:15.940 --> 00:08:21.574
+Một phẩy hai lăm vôn chia hai trăm hai mươi ôm cho khoảng năm phẩy bảy mi li ampe.
+
+114
+00:08:21.574 --> 00:08:24.773
+Dòng này giúp duy trì tải tối thiểu cho IC.
+
+115
+00:08:24.773 --> 00:08:28.601
+Nếu dùng R một tới mười ki lô ôm, dòng nền rất nhỏ.
+
+116
+00:08:28.601 --> 00:08:32.100
+Khi tải ngoài nhẹ, điện áp ra có thể trôi lên.
+
+117
+00:08:35.020 --> 00:08:37.185
+LM ba một bảy có chân chỉnh.
+
+118
+00:08:37.185 --> 00:08:40.625
+Mình chọn hai điện trở hồi tiếp để đặt điện áp ra.
+
+119
+00:08:40.625 --> 00:08:43.730
+Bảy tám không năm cho mức cố định gần năm vôn.
+
+120
+00:08:43.730 --> 00:08:50.030
+Nếu tăng R hai trong mạch này, V O tăng theo, miễn là đầu vào vẫn còn đủ khoảng dư.
+
+121
+00:08:51.860 --> 00:08:54.187
+R một nằm giữa hai chân nào?
+
+122
+00:08:54.187 --> 00:08:57.992
+V O cao hơn sáu vôn thì chỉnh R hai tăng hay giảm?
+
+123
+00:08:57.992 --> 00:09:01.706
+Khi thay tải, mình giữ V I cao hơn ngưỡng đã đo bao nhiêu?
+
+124
+00:09:01.706 --> 00:09:06.600
+Qua đề ba, mình sẽ nâng đích lên mười hai vôn và tính lại nguồn vào.

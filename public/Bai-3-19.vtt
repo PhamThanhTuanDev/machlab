@@ -13,345 +13,345 @@ Chỉ thêm một con diode, chuyện gì xảy ra?
 Hôm nay mình lắp mạch, đo bằng đồng hồ, xem bằng máy hiện sóng rồi điền bảng báo cáo.
 
 4
-00:00:19.460 --> 00:00:20.660
+00:00:19.460 --> 00:00:20.760
 Sơ đồ rất ngắn.
 
 5
-00:00:20.660 --> 00:00:28.383
-Từ chốt sáu vôn xoay chiều, đi vào chân A của diode, ra chân K, qua điện trở tải mười ki lô ôm rồi về chốt không.
+00:00:20.760 --> 00:00:27.554
+Từ chốt sáu vôn xoay chiều, đi vào chân A của diode, ra chân K, qua điện trở tải rồi về chốt không.
 
 6
-00:00:28.383 --> 00:00:30.170
-Điện áp vào đo ở nguồn.
+00:00:27.554 --> 00:00:34.522
+Giáo trình in tải mười ki lô ôm, trên lớp giảng viên cho dùng một ki lô ôm nên mình làm theo số này.
 
 7
-00:00:30.170 --> 00:00:32.960
+00:00:34.522 --> 00:00:37.440
 Điện áp ra đo ngay trên điện trở tải.
 
 8
-00:00:35.380 --> 00:00:39.747
+00:00:39.860 --> 00:00:44.227
 Ở nửa chu kỳ dương, chân A cao hơn chân K nên diode dẫn.
 
 9
-00:00:39.747 --> 00:00:42.405
+00:00:44.227 --> 00:00:46.885
 Dòng đi qua tải, từ trên xuống dưới.
 
 10
-00:00:42.405 --> 00:00:48.440
+00:00:46.885 --> 00:00:52.920
 Diode giữ lại khoảng không phẩy bảy vôn, vì vậy điện áp ra thấp hơn điện áp vào một chút.
 
 11
-00:00:50.660 --> 00:00:54.213
+00:00:55.140 --> 00:00:58.692
 Sang nửa chu kỳ âm, chân A thấp hơn chân K.
 
 12
-00:00:54.213 --> 00:00:59.380
+00:00:58.692 --> 00:01:03.860
 Diode ngắt, trong mạch gần như không có dòng, nên điện áp trên tải bằng không.
 
 13
-00:00:59.380 --> 00:01:05.130
+00:01:03.860 --> 00:01:09.610
 Lúc này diode gánh toàn bộ điện áp ngược, cao nhất khoảng tám phẩy bốn chín vôn.
 
 14
-00:01:07.340 --> 00:01:08.640
+00:01:11.820 --> 00:01:13.120
 Tính trước khi đo.
 
 15
-00:01:08.640 --> 00:01:11.745
+00:01:13.120 --> 00:01:16.225
 Sáu vôn ghi trên chốt là giá trị hiệu dụng.
 
 16
-00:01:11.745 --> 00:01:16.745
+00:01:16.225 --> 00:01:21.225
 Nhân với căn hai, đỉnh của điện áp vào là tám phẩy bốn chín vôn.
 
 17
-00:01:16.745 --> 00:01:22.770
+00:01:21.225 --> 00:01:27.250
 Trong lớp, bạn thay sáu vôn bằng số đo được, vì chốt này thường cao hơn nhãn một chút.
 
 18
-00:01:25.380 --> 00:01:29.455
+00:01:29.860 --> 00:01:33.935
 Dòng đi qua một diode, nên trừ không phẩy bảy vôn một lần.
 
 19
-00:01:29.455 --> 00:01:35.670
+00:01:33.935 --> 00:01:40.150
 Tám phẩy bốn chín trừ không phẩy bảy, đỉnh của điện áp ra là bảy phẩy bảy chín vôn.
 
 20
-00:01:38.100 --> 00:01:41.805
+00:01:42.580 --> 00:01:46.285
 Điện áp ra là những cái bướu, cách nhau bằng khoảng nghỉ.
 
 21
-00:01:41.805 --> 00:01:50.758
+00:01:46.285 --> 00:01:55.238
 Nếu san đều diện tích các bướu ra cả chu kỳ, ta được một mức bằng đỉnh chia cho pi, tức là nhân với không phẩy ba một tám.
 
 22
-00:01:50.758 --> 00:01:52.870
+00:01:55.238 --> 00:01:57.350
 Đó là giá trị một chiều.
 
 23
-00:01:55.500 --> 00:01:56.380
+00:01:59.980 --> 00:02:00.860
 Thay số.
 
 24
-00:01:56.380 --> 00:02:01.385
+00:02:00.860 --> 00:02:05.865
 Không phẩy ba một tám nhân bảy phẩy bảy chín, được hai phẩy bốn tám vôn.
 
 25
-00:02:01.385 --> 00:02:05.760
+00:02:05.865 --> 00:02:10.240
 Nhớ lấy đỉnh của điện áp ra, không lấy đỉnh của điện áp vào.
 
 26
-00:02:08.380 --> 00:02:14.706
-Lấy hai phẩy bốn tám vôn chia cho mười nghìn ôm, được không phẩy hai bốn tám mi li ampe.
+00:02:12.860 --> 00:02:18.797
+Lấy hai phẩy bốn tám vôn chia cho một nghìn ôm, được hai phẩy bốn tám mi li ampe.
 
 27
-00:02:14.706 --> 00:02:19.133
+00:02:18.797 --> 00:02:23.197
 Mạch chỉ có một vòng nên đây cũng là dòng trung bình qua diode.
 
 28
-00:02:19.133 --> 00:02:22.240
+00:02:23.197 --> 00:02:26.200
 Con số này điền vào cột cuối của bảng.
 
 29
-00:02:24.860 --> 00:02:28.436
-Trên bo, tìm diode và điện trở mười ki lô ôm.
+00:02:28.820 --> 00:02:32.292
+Trên bo, tìm diode và điện trở một ki lô ôm.
 
 30
-00:02:28.436 --> 00:02:34.057
+00:02:32.292 --> 00:02:37.763
 Vạch sáng trên thân diode chỉ chân K, và chân này phải hướng về phía điện trở tải.
 
 31
-00:02:34.057 --> 00:02:36.748
-Mười ki lô ôm có vòng nâu, đen, cam.
+00:02:37.763 --> 00:02:40.539
+Một ki lô ôm có vòng nâu, đen, đỏ.
 
 32
-00:02:36.748 --> 00:02:42.610
+00:02:40.539 --> 00:02:46.350
 Bộ thí nghiệm gắn một nê không không bảy, dùng thay cho một nê không không bốn được.
 
 33
-00:02:44.820 --> 00:02:46.670
+00:02:48.580 --> 00:02:50.430
 Tắt nguồn rồi nối ba dây.
 
 34
-00:02:46.670 --> 00:02:50.271
+00:02:50.430 --> 00:02:54.031
 Dây thứ nhất, từ chốt sáu vôn xoay chiều đến chân A.
 
 35
-00:02:50.271 --> 00:02:53.892
+00:02:54.031 --> 00:02:57.652
 Dây thứ hai, từ chân K đến đầu trên của điện trở.
 
 36
-00:02:53.892 --> 00:02:58.960
+00:02:57.652 --> 00:03:02.720
 Dây thứ ba, từ đầu dưới của điện trở về chốt không. Vòng mạch đã kín.
 
 37
-00:03:01.580 --> 00:03:04.868
+00:03:05.340 --> 00:03:08.628
 Trước khi bật, lấy ngón tay lần theo vòng mạch.
 
 38
-00:03:04.868 --> 00:03:09.082
+00:03:08.628 --> 00:03:12.842
 Từ chốt sáu vôn, qua diode, qua điện trở, về chốt không.
 
 39
-00:03:09.082 --> 00:03:12.603
+00:03:12.842 --> 00:03:16.363
 Xem vạch trên thân diode có nằm về phía tải không.
 
 40
-00:03:12.603 --> 00:03:17.150
+00:03:16.363 --> 00:03:20.910
 Kiểm tra không có dây nào nối thẳng hai chốt nguồn với nhau.
 
 41
-00:03:18.980 --> 00:03:20.040
+00:03:22.740 --> 00:03:23.800
 Bật nguồn.
 
 42
-00:03:20.040 --> 00:03:21.440
+00:03:23.800 --> 00:03:25.200
 Đo điện áp vào trước.
 
 43
-00:03:21.440 --> 00:03:25.525
+00:03:25.200 --> 00:03:29.285
 Chọn vôn xoay chiều, một que ở chốt sáu vôn, một que ở chốt không.
 
 44
-00:03:25.525 --> 00:03:29.198
+00:03:29.285 --> 00:03:32.958
 Số mô phỏng là năm phẩy chín chín vôn.
 
 45
-00:03:29.198 --> 00:03:32.970
+00:03:32.958 --> 00:03:36.730
 Trên bộ thí nghiệm thật, bạn ghi đúng số mình đọc được.
 
 46
-00:03:35.380 --> 00:03:37.037
+00:03:39.140 --> 00:03:40.703
 Chuyển sang vôn một chiều.
 
 47
-00:03:37.037 --> 00:03:40.675
+00:03:40.703 --> 00:03:44.385
 Que đỏ ở đầu trên của tải, que đen ở chốt không.
 
 48
-00:03:40.675 --> 00:03:45.971
-Mô phỏng đọc hai phẩy bốn bốn vôn, gần với hai phẩy bốn tám vôn đã tính.
+00:03:44.385 --> 00:03:49.689
+Mô phỏng đọc hai phẩy ba tám vôn, gần với hai phẩy bốn tám vôn đã tính.
 
 49
-00:03:45.971 --> 00:03:50.280
+00:03:49.689 --> 00:03:53.900
 Đồng hồ không báo đỉnh, nó báo mức trung bình của các bướu.
 
 50
-00:03:52.700 --> 00:03:54.366
+00:03:56.300 --> 00:03:57.966
 Giờ dùng máy hiện sóng.
 
 51
-00:03:54.366 --> 00:03:57.934
+00:03:57.966 --> 00:04:01.534
 Cả hai kẹp mass đặt cùng một chỗ, là chốt không.
 
 52
-00:03:57.934 --> 00:04:02.591
+00:04:01.534 --> 00:04:06.191
 Đầu dò kênh một vào chốt sáu vôn, kênh hai vào đầu trên của tải.
 
 53
-00:04:02.591 --> 00:04:08.500
+00:04:06.191 --> 00:04:12.100
 Hai kẹp mass thông với nhau trong máy, nên không được đặt ở hai điểm khác điện thế.
 
 54
-00:04:11.100 --> 00:04:14.176
+00:04:14.700 --> 00:04:17.776
 Đặt đường không vôn ở giữa rồi chọn ghép DC.
 
 55
-00:04:14.176 --> 00:04:20.268
+00:04:17.776 --> 00:04:23.868
 Đỉnh tám phẩy năm vôn sẽ tràn màn hình nếu để hai vôn mỗi ô, nên chọn năm vôn mỗi ô.
 
 56
-00:04:20.268 --> 00:04:25.900
+00:04:23.868 --> 00:04:29.500
 Thời gian để năm mi li giây mỗi ô, một chu kỳ hai mươi mi li giây dài bốn ô.
 
 57
-00:04:28.500 --> 00:04:30.391
+00:04:32.100 --> 00:04:33.991
 Chuyển sang chế độ hai kênh.
 
 58
-00:04:30.391 --> 00:04:36.296
+00:04:33.991 --> 00:04:39.896
 Kênh hai đi sát dưới kênh một ở nửa dương, và nằm yên ở không vôn trong nửa âm.
 
 59
-00:04:36.296 --> 00:04:40.610
+00:04:39.896 --> 00:04:44.210
 Khoảng hở nhỏ ở đỉnh chính là phần điện áp rơi trên diode.
 
 60
-00:04:43.420 --> 00:04:45.480
+00:04:47.020 --> 00:04:49.070
 Xem riêng điện áp ra cho rõ.
 
 61
-00:04:45.480 --> 00:04:49.541
+00:04:49.070 --> 00:04:53.110
 Hạ mốc không vôn xuống hai ô rồi đổi sang hai vôn mỗi ô.
 
 62
-00:04:49.541 --> 00:04:52.807
-Đỉnh cao gần bốn ô, tức khoảng bảy phẩy chín vôn.
+00:04:53.110 --> 00:04:56.460
+Đỉnh cao gần bốn ô, tức khoảng bảy phẩy bảy vôn.
 
 63
-00:04:52.807 --> 00:04:57.670
+00:04:56.460 --> 00:05:01.200
 Vẽ hình này vào phần b, ghi rõ vị trí không vôn và hai thang đo.
 
 64
-00:05:00.500 --> 00:05:04.712
+00:05:04.020 --> 00:05:08.232
 Đưa mốc không vôn về giữa, rồi chuyển kênh hai sang AC.
 
 65
-00:05:04.712 --> 00:05:08.376
+00:05:08.232 --> 00:05:11.896
 Máy bỏ đi phần một chiều, nên cả sóng tụt xuống.
 
 66
-00:05:08.376 --> 00:05:11.900
+00:05:11.896 --> 00:05:15.420
 Đoạn phẳng nằm dưới đường giữa khoảng một phẩy hai ô.
 
 67
-00:05:11.900 --> 00:05:16.960
+00:05:15.420 --> 00:05:20.480
 Nhân với hai vôn được hai phẩy bốn vôn, đúng là giá trị một chiều.
 
 68
-00:05:19.980 --> 00:05:20.860
+00:05:23.500 --> 00:05:24.360
 Điền bảng.
 
 69
-00:05:20.860 --> 00:05:22.707
+00:05:24.360 --> 00:05:26.200
 Hàng lý thuyết ghi số tính.
 
 70
-00:05:22.707 --> 00:05:27.115
-Hàng đồng hồ ghi năm phẩy chín chín và hai phẩy bốn bốn vôn.
+00:05:26.200 --> 00:05:30.676
+Hàng đồng hồ ghi năm phẩy chín chín và hai phẩy ba tám vôn.
 
 71
-00:05:27.115 --> 00:05:31.299
+00:05:30.676 --> 00:05:34.789
 Hàng máy hiện sóng ghi sáu phẩy không và hai phẩy bốn vôn.
 
 72
-00:05:31.299 --> 00:05:35.440
+00:05:34.789 --> 00:05:38.920
 Cột dòng điện lấy điện áp một chiều chia cho điện trở.
 
 73
-00:05:38.660 --> 00:05:41.884
+00:05:42.140 --> 00:05:45.662
 Sai số bằng độ lệch chia cho giá trị lý thuyết.
 
 74
-00:05:41.884 --> 00:05:47.039
-Đồng hồ lệch không phẩy không bốn vôn, tức là một phẩy sáu phần trăm.
+00:05:45.662 --> 00:05:49.170
+Đồng hồ lệch một phần mười vôn, tức là bốn phần trăm.
 
 75
-00:05:47.039 --> 00:05:52.361
+00:05:49.170 --> 00:05:54.060
 Máy hiện sóng lệch không phẩy không tám vôn, tức là ba phẩy hai phần trăm.
 
 76
-00:05:52.361 --> 00:05:55.630
-Đọc ô bằng mắt nên thường lệch nhiều hơn.
+00:05:54.060 --> 00:05:59.210
+Lệch vì diode thật rơi hơn không phẩy bảy vôn một chút khi dòng lên đỉnh.
 
 77
-00:05:58.660 --> 00:06:02.289
-Tắt nguồn, thay mười ki lô ôm bằng một ki lô ôm.
+00:06:02.220 --> 00:06:04.646
+Giáo trình in tải mười ki lô ôm.
 
 78
-00:06:02.289 --> 00:06:05.779
-Mô phỏng đọc hai phẩy ba chín vôn, chỉ giảm chút xíu.
+00:06:04.646 --> 00:06:08.975
+Nếu đề cho số đó, tắt nguồn rồi thay điện trở, cách làm y hệt.
 
 79
-00:06:05.779 --> 00:06:10.163
-Nhưng dòng tăng gần mười lần, lên hai phẩy ba chín mi li ampe.
+00:06:08.975 --> 00:06:13.138
+Mô phỏng đọc hai phẩy bốn bốn vôn, chỉ nhích lên chút xíu.
 
 80
-00:06:10.163 --> 00:06:13.370
-Dòng lớn hơn làm diode rơi áp nhiều hơn.
+00:06:13.138 --> 00:06:18.250
+Nhưng dòng nhỏ đi gần mười lần, còn không phẩy hai bốn bốn mi li ampe.
 
 81
-00:06:16.180 --> 00:06:17.420
+00:06:21.060 --> 00:06:22.300
 Ba lỗi hay gặp.
 
 82
-00:06:17.420 --> 00:06:21.309
+00:06:22.300 --> 00:06:26.189
 Một, diode cắm ngược, các bướu nằm bên dưới đường không vôn.
 
 83
-00:06:21.309 --> 00:06:24.881
+00:06:26.189 --> 00:06:29.761
 Hai, đo điện áp ra mà quên đổi sang vôn một chiều.
 
 84
-00:06:24.881 --> 00:06:30.360
+00:06:29.761 --> 00:06:35.240
 Ba, đặt kẹp mass kênh hai ở đầu trên của tải, làm ngắn mạch qua dây mass.
 
 85
-00:06:33.180 --> 00:06:35.127
+00:06:38.060 --> 00:06:40.007
 Bạn thử trả lời ba câu.
 
 86
-00:06:35.127 --> 00:06:37.676
+00:06:40.007 --> 00:06:42.556
 Vì sao nửa âm không xuất hiện trên tải?
 
 87
-00:06:37.676 --> 00:06:41.334
+00:06:42.556 --> 00:06:46.214
 Đồng hồ thang một chiều báo đỉnh hay trung bình?
 
 88
-00:06:41.334 --> 00:06:44.651
+00:06:46.214 --> 00:06:49.531
 Khi chuyển sang AC, sóng tụt xuống bao nhiêu?
 
 89
-00:06:44.651 --> 00:06:49.500
+00:06:49.531 --> 00:06:54.380
 Tập sau, mình thêm một tụ điện để lấp khoảng trống giữa các bướu.

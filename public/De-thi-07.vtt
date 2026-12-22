@@ -1,0 +1,525 @@
+WEBVTT
+
+1
+00:00:00.460 --> 00:00:03.862
+Hai đèn thay nhau nháy dù bạn chẳng bấm công tắc.
+
+2
+00:00:03.862 --> 00:00:05.867
+Làm sao mạch tự đổi lượt?
+
+3
+00:00:05.867 --> 00:00:13.940
+Mình sẽ lắp cho mắt thấy trước, rồi đổi linh kiện để mạch chạy ở một ki lô héc và dùng máy hiện sóng kiểm tra.
+
+4
+00:00:15.740 --> 00:00:17.853
+Bạn gạch bốn việc trên tờ đề.
+
+5
+00:00:17.853 --> 00:00:23.791
+Sơ đồ một điểm, LED sáng hai điểm, mạch hoạt động ba điểm, thiết kế một ki lô héc một điểm.
+
+6
+00:00:23.791 --> 00:00:26.379
+Ba điểm còn lại là vấn đáp về tụ.
+
+7
+00:00:26.379 --> 00:00:31.240
+Khi nộp, nhớ có bằng chứng cho cả bản đèn và bản một ki lô héc.
+
+8
+00:00:33.060 --> 00:00:39.080
+Mình dành mười lăm phút đầu để vẽ và tính, rồi mười lăm phút kiểm linh kiện và lắp.
+
+9
+00:00:39.080 --> 00:00:43.233
+Dành hai mươi lăm phút cho đo, đổi cấu hình rồi hiệu chỉnh.
+
+10
+00:00:43.233 --> 00:00:48.580
+Chừa năm phút cuối để soát bảng, nhãn hai kênh và đơn vị trước khi nộp.
+
+11
+00:00:50.380 --> 00:00:52.542
+Vẽ hai transistor NPN, chân E về mass.
+
+12
+00:00:52.542 --> 00:00:57.085
+Mỗi cực C lên năm vôn qua một điện trở ba trăm ba mươi ôm.
+
+13
+00:00:57.085 --> 00:00:59.086
+Vẽ LED song song C E.
+
+14
+00:00:59.086 --> 00:01:02.149
+Chân A của LED về cực C, chân K về mass.
+
+15
+00:01:02.149 --> 00:01:04.750
+Transistor ngắt thì LED cùng nhánh sáng.
+
+16
+00:01:06.580 --> 00:01:09.980
+Thêm một điện trở từ thanh năm vôn xuống mỗi chân B.
+
+17
+00:01:09.980 --> 00:01:15.487
+Mình gọi điện trở đi tới Q hai là R B một, vì nó định thời cùng tụ C một.
+
+18
+00:01:15.487 --> 00:01:17.083
+Nhánh kia làm đối xứng.
+
+19
+00:01:17.083 --> 00:01:21.290
+Bản nháy của đề dùng hai điện trở bốn mươi bảy ki lô ôm.
+
+20
+00:01:23.100 --> 00:01:28.069
+Mỗi tụ hóa mười mi crô pha ra nối cực C bên này sang cực B bên kia.
+
+21
+00:01:28.069 --> 00:01:29.726
+Dấu cộng ở phía cực C.
+
+22
+00:01:29.726 --> 00:01:32.486
+Chỗ hai dây đi ngang qua nhau không chấm nối.
+
+23
+00:01:32.486 --> 00:01:36.075
+Khi cực C một bên tụt, tụ kéo chân B bên kia xuống.
+
+24
+00:01:36.075 --> 00:01:38.820
+Chân B nạp lên rồi hai bên đổi vai.
+
+25
+00:01:40.660 --> 00:01:45.184
+Cộng hai nửa chu kỳ được gần một phẩy bốn nhân R B nhân C.
+
+26
+00:01:45.184 --> 00:01:49.609
+Thay số cho không phẩy sáu năm tám giây, hay một phẩy năm hai héc.
+
+27
+00:01:49.609 --> 00:01:50.629
+Đó là ước tính.
+
+28
+00:01:50.629 --> 00:01:53.441
+Gắn LED song song làm mạch lật sớm hơn.
+
+29
+00:01:53.441 --> 00:01:56.920
+Mô phỏng có LED cho khoảng ba phẩy một ba héc.
+
+30
+00:01:59.820 --> 00:02:05.648
+Đến bản một ki lô héc, lấy một chia cho một nghìn héc, được chu kỳ một mi li giây.
+
+31
+00:02:05.648 --> 00:02:12.095
+Lấy chu kỳ chia một phẩy bốn, được tích R B nhân C khoảng bảy trăm mười bốn mi crô giây.
+
+32
+00:02:12.095 --> 00:02:14.750
+Mình dùng cùng tích đó cho hai nhánh.
+
+33
+00:02:17.660 --> 00:02:21.920
+Chọn tụ mã một không bốn, tức không phẩy một mi crô pha ra.
+
+34
+00:02:21.920 --> 00:02:26.276
+Chia tích định thời cho điện dung, ra bảy phẩy một bốn ki lô ôm.
+
+35
+00:02:26.276 --> 00:02:33.370
+Mỗi nhánh ghép điện trở sáu phẩy hai ki lô ôm với biến trở một ki lô ôm để còn chỗ chỉnh xuống.
+
+36
+00:02:36.300 --> 00:02:41.978
+Ước tính dòng cực C từ năm vôn trừ áp bão hòa, chia cho điện trở ba trăm ba mươi ôm.
+
+37
+00:02:41.978 --> 00:02:46.303
+Dòng cực B tính tương tự với sụt áp mối nối B E và R B.
+
+38
+00:02:46.303 --> 00:02:48.196
+Tỉ số dòng cỡ hai mươi bốn.
+
+39
+00:02:48.196 --> 00:02:51.430
+Khi đo, mình kiểm tra cực C thực sự xuống thấp.
+
+40
+00:02:54.340 --> 00:02:58.624
+Lắp que đen ở COM, que đỏ ở V ôm rồi xoay về nấc ôm.
+
+41
+00:02:58.624 --> 00:03:00.099
+Để máy tự chọn thang.
+
+42
+00:03:00.099 --> 00:03:02.534
+Chạm vào hai chân một điện trở rời.
+
+43
+00:03:02.534 --> 00:03:05.344
+Làm lần lượt với từng con của cả hai nhánh.
+
+44
+00:03:05.344 --> 00:03:08.660
+Ghi số thực tế để ghép hai nhánh gần bằng nhau.
+
+45
+00:03:10.460 --> 00:03:15.495
+Đo hai chân biên trước, rồi đo từ con trượt tới một chân biên và vặn thử.
+
+46
+00:03:15.495 --> 00:03:18.456
+Nối tiếp cặp chân đó với điện trở cố định.
+
+47
+00:03:18.456 --> 00:03:22.010
+Đo cả cụm, chỉnh tới bảy phẩy một bốn ki lô ôm.
+
+48
+00:03:22.010 --> 00:03:26.120
+Làm giống vậy cho nhánh còn lại khi cả hai cụm còn rời.
+
+49
+00:03:27.940 --> 00:03:30.736
+Ở nấc ôm, bấm nút vàng tới chế độ diode.
+
+50
+00:03:30.736 --> 00:03:33.612
+Mỗi LED đo thuận, đỏ ở A, rồi đảo que.
+
+51
+00:03:33.612 --> 00:03:37.846
+Với từng transistor, giữ đỏ ở B và thử đen ở E, rồi ở C.
+
+52
+00:03:37.846 --> 00:03:39.783
+Đảo que kiểm cả hai chiều ngược.
+
+53
+00:03:39.783 --> 00:03:42.180
+Đối chiếu sơ đồ chân trước khi lắp.
+
+54
+00:03:44.020 --> 00:03:48.631
+Xả mỗi tụ qua điện trở một ki lô ôm rồi kiểm tra còn gần không vôn.
+
+55
+00:03:48.631 --> 00:03:51.812
+Nhấc que, xoay sang nấc điện dung và đo tụ rời.
+
+56
+00:03:51.812 --> 00:03:56.482
+Đo hết hai tụ hóa mười mi crô pha ra và hai tụ mã một không bốn.
+
+57
+00:03:56.482 --> 00:03:58.750
+Đánh dấu cực âm của tụ hóa.
+
+58
+00:04:00.580 --> 00:04:02.914
+Trên bộ thí nghiệm, dò chốt theo tên.
+
+59
+00:04:02.914 --> 00:04:07.060
+Nối hai nhánh ba trăm ba mươi ôm từ năm vôn tới hai cực C.
+
+60
+00:04:07.060 --> 00:04:08.750
+Nối hai chân E về mass.
+
+61
+00:04:08.750 --> 00:04:13.800
+Với mỗi LED, đưa A tới cực C cùng nhánh và K về mass. Nguồn vẫn tắt.
+
+62
+00:04:15.620 --> 00:04:21.314
+Bây giờ đưa năm vôn qua điện trở bốn mươi bảy ki lô ôm tới chân B của Q hai.
+
+63
+00:04:21.314 --> 00:04:25.214
+Dây còn lại qua điện trở bằng nó tới chân B của Q một.
+
+64
+00:04:25.214 --> 00:04:29.880
+Lần từng đường từ thanh nguồn tới đúng chốt B để tránh nhầm sang C.
+
+65
+00:04:31.700 --> 00:04:38.204
+Cắm tụ thứ nhất với đầu cộng ở cực C của Q một, đầu có sọc âm sang chân B của Q hai.
+
+66
+00:04:38.204 --> 00:04:41.032
+Lặp lại theo chiều bên kia với tụ thứ hai.
+
+67
+00:04:41.032 --> 00:04:43.011
+Bạn lần từng đầu dây bằng tay.
+
+68
+00:04:43.011 --> 00:04:47.230
+Điểm giao hai đường trên sơ đồ chỉ là chỗ chúng đi qua nhau.
+
+69
+00:04:49.060 --> 00:04:50.120
+Nguồn còn tắt.
+
+70
+00:04:50.120 --> 00:04:53.831
+So lại chân transistor, hướng hai tụ và chiều hai LED.
+
+71
+00:04:53.831 --> 00:04:58.302
+Nếu dùng chế độ thông mạch, xả tụ trước rồi rà các dây mass.
+
+72
+00:04:58.302 --> 00:05:02.505
+Kiểm tra không có dây nối tắt thẳng thanh năm vôn xuống mass.
+
+73
+00:05:02.505 --> 00:05:05.060
+Rà xong mới bật nguồn thấp áp.
+
+74
+00:05:06.860 --> 00:05:09.194
+Nhấc que khỏi mạch trước khi đổi nấc.
+
+75
+00:05:09.194 --> 00:05:13.629
+Xoay sang vôn một chiều, vẫn cắm đen ở COM và đỏ ở V ôm.
+
+76
+00:05:13.629 --> 00:05:16.591
+Chạm đen vào mass, rồi đỏ vào chốt năm vôn.
+
+77
+00:05:16.591 --> 00:05:18.437
+Màn minh họa hiện năm vôn.
+
+78
+00:05:18.437 --> 00:05:21.540
+Ghi số thật của bạn vào bảng và kiểm dấu.
+
+79
+00:05:23.340 --> 00:05:25.193
+Chờ hai LED thay nhau sáng.
+
+80
+00:05:25.193 --> 00:05:28.912
+Khi Q một dẫn, LED cùng nhánh tắt vì áp cực C thấp.
+
+81
+00:05:28.912 --> 00:05:31.522
+Tụ nạp tới ngưỡng rồi hai bên đổi vai.
+
+82
+00:05:31.522 --> 00:05:36.490
+Nếu ghi chu kỳ, bấm giờ qua mười chu kỳ trên cùng một đèn và chia mười.
+
+83
+00:05:36.490 --> 00:05:39.380
+Một lượt đổi đèn chỉ là nửa chu kỳ.
+
+84
+00:05:41.180 --> 00:05:46.199
+Tắt nguồn, xả tụ rồi tháo cả hai LED để cực C lên được gần mức nguồn.
+
+85
+00:05:46.199 --> 00:05:49.649
+Thay tụ bằng cặp một không bốn và lắp hai cụm trở đã chỉnh.
+
+86
+00:05:49.649 --> 00:05:56.920
+Đầu dò một lần, kênh một tới cực C của Q một, kênh hai tới cực C của Q hai. Cả hai kẹp về mass.
+
+87
+00:05:58.740 --> 00:06:00.349
+Nhìn cả mặt máy Pintek.
+
+88
+00:06:00.349 --> 00:06:03.967
+Hai đầu dò vào hai ngõ có chữ kênh một và kênh hai.
+
+89
+00:06:03.967 --> 00:06:06.603
+Bật nguồn mạch sau khi gắn chắc.
+
+90
+00:06:06.603 --> 00:06:09.333
+Chọn chế độ hiển thị cả hai kênh ở cần dọc.
+
+91
+00:06:09.333 --> 00:06:14.860
+Cả hai tia đều xanh, nên lát nữa mình sẽ đặt hai vạch không ở hai độ cao.
+
+92
+00:06:16.700 --> 00:06:19.202
+Gạt cả hai đầu vào về GND.
+
+93
+00:06:19.202 --> 00:06:24.265
+Dùng núm vị trí dọc đặt vạch kênh một ở giữa, kênh hai thấp hơn khoảng ba ô.
+
+94
+00:06:24.265 --> 00:06:26.787
+Nhớ hai mốc trước khi gạt về DC.
+
+95
+00:06:26.787 --> 00:06:32.090
+Xoay vôn mỗi ô về hai cho cả hai kênh và giữ núm tinh chỉnh ở vạch chuẩn.
+
+96
+00:06:33.900 --> 00:06:37.558
+Xoay thời gian mỗi ô tới không phẩy hai mi li giây.
+
+97
+00:06:37.558 --> 00:06:39.546
+Chọn nguồn kích là kênh một.
+
+98
+00:06:39.546 --> 00:06:43.029
+Kéo núm mức kích ra để bắt đầu từ sườn xuống.
+
+99
+00:06:43.029 --> 00:06:47.042
+Xoay mức kích vào giữa hai mức điện áp cho vệt đứng yên.
+
+100
+00:06:47.042 --> 00:06:49.900
+Giữ núm tinh chỉnh quét ở vạch chuẩn.
+
+101
+00:06:51.700 --> 00:06:54.587
+Lấy hai sườn xuống liên tiếp của kênh hai.
+
+102
+00:06:54.587 --> 00:07:01.444
+Khoảng năm phẩy bốn một ô, nhân không phẩy hai mi li giây, ra gần một phẩy không tám mi li giây.
+
+103
+00:07:01.444 --> 00:07:08.640
+Trên kênh một, hai phẩy bốn năm ô dọc nhân hai vôn cho khoảng bốn phẩy chín vôn đỉnh đến đỉnh.
+
+104
+00:07:11.540 --> 00:07:14.906
+Nghịch đảo chu kỳ cho khoảng chín trăm hai mươi bốn héc.
+
+105
+00:07:14.906 --> 00:07:18.813
+So với một nghìn héc, sai khoảng bảy phẩy sáu phần trăm.
+
+106
+00:07:18.813 --> 00:07:23.364
+Nhân tổng trở cũ với tần số mô phỏng chia cho tần số đích.
+
+107
+00:07:23.364 --> 00:07:30.220
+Tắt nguồn, xả tụ và cô lập từng cụm để chỉnh cả hai xuống khoảng sáu phẩy sáu ki lô ôm.
+
+108
+00:07:33.260 --> 00:07:34.890
+Nối lại rồi bật nguồn.
+
+109
+00:07:34.890 --> 00:07:38.609
+Mô phỏng sau chỉnh cho chu kỳ rất gần một mi li giây.
+
+110
+00:07:38.609 --> 00:07:43.319
+Trên giấy, kẻ hai mốc không và vẽ hai vệt thẳng hàng theo thời gian.
+
+111
+00:07:43.319 --> 00:07:45.482
+Một vệt thấp thì vệt kia cao.
+
+112
+00:07:45.482 --> 00:07:49.740
+Ghi thang hai trục, hai mức áp và đánh dấu một chu kỳ.
+
+113
+00:07:52.540 --> 00:07:56.402
+Trong bảng, tách dự kiến với kết quả đo lần đầu và sau chỉnh.
+
+114
+00:07:56.402 --> 00:08:02.305
+Ghi thời gian dẫn của từng transistor, chu kỳ, tần số, hai mức áp và sai số.
+
+115
+00:08:02.305 --> 00:08:04.867
+Thêm ghi chú trạng thái hai LED ở bản nháy.
+
+116
+00:08:04.867 --> 00:08:10.210
+Khi thi, bạn điền số đo của mình và nộp kèm sơ đồ với bản vẽ sóng.
+
+117
+00:08:12.020 --> 00:08:17.830
+Bắt đầu từ năm vôn và mass, rồi rà chân transistor, chiều LED và hai tụ nối chéo.
+
+118
+00:08:17.830 --> 00:08:21.648
+Nếu cực C không xuống thấp ở bản nháy, kiểm dòng cực B.
+
+119
+00:08:21.648 --> 00:08:26.095
+Với bản nhanh, nếu hai nửa không bằng nhau, so hai cặp linh kiện.
+
+120
+00:08:26.095 --> 00:08:28.740
+Sau cùng rà dây dò và mức kích.
+
+121
+00:08:30.580 --> 00:08:37.644
+Nếu được hỏi mã một không bốn, bạn nói mười nhân mười mũ bốn pi cô pha ra, bằng một trăm na nô pha ra.
+
+122
+00:08:37.644 --> 00:08:39.795
+Tụ gốm này cắm được hai chiều.
+
+123
+00:08:39.795 --> 00:08:44.610
+Với tụ hóa, đọc sọc âm, xả trước khi đo rồi dùng nấc điện dung.
+
+124
+00:08:47.220 --> 00:08:50.045
+Giữ hai điện trở và tăng đồng đều hai tụ.
+
+125
+00:08:50.045 --> 00:08:55.290
+Thời gian nạp dài hơn, nên chu kỳ gần gấp đôi và tần số gần giảm một nửa.
+
+126
+00:08:55.290 --> 00:08:57.995
+Bạn có thể trả lời từ công thức định thời.
+
+127
+00:08:57.995 --> 00:09:03.300
+Còn nếu gắn thêm LED ở cực C, mức điện áp đổi và kết quả có thể lệch.
+
+128
+00:09:05.140 --> 00:09:08.204
+Tạm dừng và tự trả lời ba câu trên màn.
+
+129
+00:09:08.204 --> 00:09:12.650
+Nếu quên chiều chỉnh, xem lại lần đo đầu có tần số thấp hơn đích.
+
+130
+00:09:12.650 --> 00:09:15.954
+Nếu quên điểm kẹp, lần từ mass của bộ thí nghiệm.
+
+131
+00:09:15.954 --> 00:09:21.020
+Tập sau mình dùng op amp làm mạch khuếch đại đảo với độ lợi âm bảy.

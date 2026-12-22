@@ -13,337 +13,349 @@ Mạch điện tử cần điện áp đều hơn.
 Hôm nay mình mắc thêm tụ hóa song song với tải để lấp khoảng trống đó, rồi đo điện áp trung bình và độ gợn sóng.
 
 4
-00:00:19.100 --> 00:00:26.108
-Mạch giữ nguyên phần của tập trước, từ chốt sáu vôn xoay chiều qua diode và tải mười ki lô ôm về chốt không.
+00:00:19.100 --> 00:00:26.424
+Mạch giữ nguyên phần của tập trước, từ chốt sáu vôn xoay chiều qua diode và tải một ki lô ôm về chốt không.
 
 5
-00:00:26.108 --> 00:00:30.942
-Điểm mới là tụ lọc mười mi crô pha ra mắc song song với tải.
+00:00:26.424 --> 00:00:29.334
+Điểm mới là tụ lọc mắc song song với tải.
 
 6
-00:00:30.942 --> 00:00:35.150
-Cực dương của tụ nối vào đầu ra, cực âm về chốt không.
+00:00:29.334 --> 00:00:33.147
+Trên lớp dùng tụ bốn mươi bảy mi crô pha ra để tính.
 
 7
-00:00:37.580 --> 00:00:41.843
-Khi điện áp nguồn lên tới đỉnh dương, diode dẫn và nạp đầy tụ.
+00:00:33.147 --> 00:00:37.420
+Cực dương của tụ nối vào đầu ra, cực âm về chốt không.
 
 8
-00:00:41.843 --> 00:00:45.497
-Khi nguồn hạ thấp hơn áp trên tụ, diode lập tức ngắt.
+00:00:39.820 --> 00:00:44.083
+Khi điện áp nguồn lên tới đỉnh dương, diode dẫn và nạp đầy tụ.
 
 9
-00:00:45.497 --> 00:00:48.362
-Lúc này tụ xả từ từ qua điện trở tải.
+00:00:44.083 --> 00:00:47.737
+Khi nguồn hạ thấp hơn áp trên tụ, diode lập tức ngắt.
 
 10
-00:00:48.362 --> 00:00:52.760
-Đến đỉnh tiếp theo, tụ lại được nạp đầy, tạo dạng răng cưa.
+00:00:47.737 --> 00:00:50.602
+Lúc này tụ xả từ từ qua điện trở tải.
 
 11
-00:00:55.180 --> 00:00:58.306
-Tụ lọc ở đây là tụ hóa nên có phân cực.
+00:00:50.602 --> 00:00:55.000
+Đến đỉnh tiếp theo, tụ lại được nạp đầy, tạo dạng răng cưa.
 
 12
-00:00:58.306 --> 00:01:01.758
-Trên thân tụ, dải sọc sáng in dấu trừ chỉ cực âm.
+00:00:57.420 --> 00:01:00.546
+Tụ lọc ở đây là tụ hóa nên có phân cực.
 
 13
-00:01:01.758 --> 00:01:06.680
-Cực âm luôn nối về chốt không, cực dương nối đầu ra phía chân K của diode.
+00:01:00.546 --> 00:01:03.998
+Trên thân tụ, dải sọc sáng in dấu trừ chỉ cực âm.
 
 14
-00:01:06.680 --> 00:01:09.740
-Cắm ngược cực có thể làm tụ hỏng hoặc nổ.
+00:01:03.998 --> 00:01:08.920
+Cực âm luôn nối về chốt không, cực dương nối đầu ra phía chân K của diode.
 
 15
-00:01:12.140 --> 00:01:16.929
-Giáo trình trang hai mươi tám cho hai công thức khi bán kỳ có tụ lọc.
+00:01:08.920 --> 00:01:11.980
+Cắm ngược cực có thể làm tụ hỏng hoặc nổ.
 
 16
-00:01:16.929 --> 00:01:21.798
-Điện áp một chiều tính theo tích hai nhân tần số nhân điện trở nhân tụ.
+00:01:14.380 --> 00:01:19.169
+Giáo trình trang hai mươi tám cho hai công thức khi bán kỳ có tụ lọc.
 
 17
-00:01:21.798 --> 00:01:24.816
-Độ gợn phần trăm tỉ lệ nghịch với tích đó.
+00:01:19.169 --> 00:01:24.038
+Điện áp một chiều tính theo tích hai nhân tần số nhân điện trở nhân tụ.
 
 18
-00:01:24.816 --> 00:01:29.000
-Trước khi thay số, nhớ đổi về đơn vị ôm và pha ra.
+00:01:24.038 --> 00:01:27.056
+Độ gợn phần trăm tỉ lệ nghịch với tích đó.
 
 19
-00:01:32.020 --> 00:01:35.976
-Tính trường hợp đầu với mười ki lô ôm và mười mi crô pha ra.
+00:01:27.056 --> 00:01:31.240
+Trước khi thay số, nhớ đổi về đơn vị ôm và pha ra.
 
 20
-00:01:35.976 --> 00:01:40.456
-Lấy hai nhân năm mươi nhân mười nghìn nhân mười mũ trừ năm, ra đúng bằng mười.
+00:01:34.260 --> 00:01:38.176
+Tính với một ki lô ôm và bốn mươi bảy mi crô pha ra.
 
 21
-00:01:40.456 --> 00:01:46.140
-Nhân mười phần mười một với đỉnh ra bảy phẩy bảy chín vôn, được bảy phẩy không tám vôn.
+00:01:38.176 --> 00:01:43.477
+Hai nhân năm mươi nhân một nghìn nhân bốn mươi bảy phần triệu, ra bốn phẩy bảy.
 
 22
-00:01:49.140 --> 00:01:56.462
-Ở cấu hình này, tích tần số nhân điện trở nhân tụ bằng năm, hai căn ba xấp xỉ ba phẩy bốn sáu bốn.
+00:01:43.477 --> 00:01:50.860
+Lấy bốn phẩy bảy chia năm phẩy bảy, nhân đỉnh ra bảy phẩy bảy chín vôn, được sáu phẩy bốn hai vôn.
 
 23
-00:01:56.462 --> 00:02:01.533
-Chia một cho ba phẩy bốn sáu bốn nhân năm, độ gợn ra năm phẩy tám phần trăm.
+00:01:53.900 --> 00:01:57.415
+Tích tần số nhân điện trở nhân tụ bằng hai phẩy ba lăm.
 
 24
-00:02:01.533 --> 00:02:08.010
-Lấy bảy phẩy không tám chia mười nghìn, dòng tải là không phẩy bảy không tám mi li ampe.
+00:01:57.415 --> 00:02:00.005
+Hai căn ba xấp xỉ ba phẩy bốn sáu bốn.
 
 25
-00:02:11.020 --> 00:02:16.005
-Giữ nguyên mười ki lô ôm nhưng tăng tụ lên một trăm mi crô pha ra.
+00:02:00.005 --> 00:02:05.780
+Lấy một chia cho tích hai số này, độ gợn ra mười hai phẩy ba phần trăm.
 
 26
-00:02:16.005 --> 00:02:18.498
-Tích này tăng mười lần, lên một trăm.
+00:02:05.780 --> 00:02:11.860
+Dòng tải là sáu phẩy bốn hai vôn chia một nghìn ôm, được sáu phẩy bốn hai mi li ampe.
 
 27
-00:02:18.498 --> 00:02:22.900
-Điện áp một chiều lên bảy phẩy bảy một vôn, rất gần đỉnh ra.
+00:02:14.860 --> 00:02:19.811
+Giữ nguyên một ki lô ôm nhưng tăng tụ lên bốn trăm bảy mươi mi crô pha ra.
 
 28
-00:02:22.900 --> 00:02:27.170
-Độ gợn giảm mười lần, chỉ còn không phẩy năm tám phần trăm.
+00:02:19.811 --> 00:02:22.556
+Tích này tăng mười lần, lên bốn mươi bảy.
 
 29
-00:02:29.980 --> 00:02:33.110
-Từ mạch tập trước, tắt nguồn rồi mắc thêm tụ.
+00:02:22.556 --> 00:02:27.236
+Điện áp một chiều lên bảy phẩy sáu ba vôn, rất gần đỉnh ra.
 
 30
-00:02:33.110 --> 00:02:37.045
-Dây thứ nhất nối đầu trên của tải sang chốt dương tụ.
+00:02:27.236 --> 00:02:31.170
+Độ gợn giảm mười lần, còn một phẩy hai ba phần trăm.
 
 31
-00:02:37.045 --> 00:02:42.073
-Dây thứ hai nối chốt âm tụ về đầu dưới tải, chỗ thông với chốt không.
+00:02:33.980 --> 00:02:37.110
+Từ mạch tập trước, tắt nguồn rồi mắc thêm tụ.
 
 32
-00:02:42.073 --> 00:02:47.140
-Nếu bộ thí nghiệm có tụ khác, bạn tính lý thuyết theo đúng tụ đã lắp.
+00:02:37.110 --> 00:02:41.045
+Dây thứ nhất nối đầu trên của tải sang chốt dương tụ.
 
 33
-00:02:49.740 --> 00:02:53.878
-Bật nguồn, đo điện áp ra bằng đồng hồ ở thang vôn một chiều.
+00:02:41.045 --> 00:02:46.073
+Dây thứ hai nối chốt âm tụ về đầu dưới tải, chỗ thông với chốt không.
 
 34
-00:02:53.878 --> 00:02:57.229
-Que đỏ ở đầu trên tải, que đen ở chốt không.
+00:02:46.073 --> 00:02:51.140
+Nếu bộ thí nghiệm có tụ khác, bạn tính lý thuyết theo đúng tụ đã lắp.
 
 35
-00:02:57.229 --> 00:03:03.040
-Mô phỏng đọc bảy phẩy hai bảy vôn, tăng vọt so với hai phẩy bốn bốn vôn lúc không tụ.
+00:02:53.740 --> 00:02:57.847
+Bật nguồn, đo điện áp ra bằng đồng hồ ở nấc vôn một chiều.
 
 36
-00:03:03.040 --> 00:03:05.960
-Vào lớp, bạn ghi đúng số máy mình đọc.
+00:02:57.847 --> 00:03:01.073
+Que đỏ ở đầu trên tải, que đen ở chốt không.
 
 37
-00:03:08.580 --> 00:03:11.260
-Cách kẹp máy hiện sóng giống hệt tập trước.
+00:03:01.073 --> 00:03:06.920
+Mô phỏng đọc sáu phẩy năm tám vôn, tăng vọt so với hai phẩy ba tám vôn lúc không tụ.
 
 38
-00:03:11.260 --> 00:03:13.940
-Cả hai kẹp mass đặt chung ở chốt không.
+00:03:06.920 --> 00:03:09.840
+Vào lớp, bạn ghi đúng số máy mình đọc.
 
 39
-00:03:13.940 --> 00:03:18.407
-Đầu dò kênh một ở chốt sáu vôn xoay chiều để xem điện áp vào.
+00:03:12.460 --> 00:03:15.140
+Cách kẹp máy hiện sóng giống hệt tập trước.
 
 40
-00:03:18.407 --> 00:03:23.730
-Kênh hai đặt ở đầu trên tải, cũng là cực dương tụ, để xem điện áp ra.
+00:03:15.140 --> 00:03:17.820
+Cả hai kẹp mass đặt chung ở chốt không.
 
 41
-00:03:26.140 --> 00:03:31.092
-Đặt cả hai kênh năm vôn mỗi ô, năm mi li giây mỗi ô, ghép DC.
+00:03:17.820 --> 00:03:22.287
+Đầu dò kênh một ở chốt sáu vôn xoay chiều để xem điện áp vào.
 
 42
-00:03:31.092 --> 00:03:34.520
-Đường màu xanh là điện áp ra, nằm sát đỉnh sóng vào.
+00:03:22.287 --> 00:03:27.610
+Kênh hai đặt ở đầu trên tải, cũng là cực dương tụ, để xem điện áp ra.
 
 43
-00:03:34.520 --> 00:03:40.270
-Khi sóng vào xuống nửa âm, đường ra chỉ tụt nhẹ rồi lại nạp lên ở đỉnh tiếp theo.
+00:03:30.020 --> 00:03:34.973
+Đặt cả hai kênh năm vôn mỗi ô, năm mi li giây mỗi ô, ghép DC.
 
 44
-00:03:42.900 --> 00:03:49.516
-Xem riêng kênh hai ở hai vôn mỗi ô, hạ mốc không xuống hai ô để vẽ hình ba gạch bốn phần b.
+00:03:34.973 --> 00:03:38.470
+Đường màu xanh là điện áp ra, chạm gần đỉnh sóng vào.
 
 45
-00:03:49.516 --> 00:03:54.085
-Mô phỏng cho sóng chạy từ sáu phẩy sáu hai đến bảy phẩy chín không vôn.
+00:03:38.470 --> 00:03:45.140
+Khi sóng vào xuống nửa âm, đường ra dốc dần xuống hơn năm vôn, rồi lại nạp lên ở đỉnh tiếp theo.
 
 46
-00:03:54.085 --> 00:03:58.360
-Gợn chỉ hơn nửa ô nên đọc ở ghép DC rất khó chuẩn.
+00:03:47.740 --> 00:03:54.523
+Xem riêng kênh hai ở hai vôn mỗi ô, hạ mốc không xuống hai ô để vẽ hình ba gạch bốn phần b.
 
 47
-00:04:01.180 --> 00:04:04.800
-Đưa mốc không về giữa rồi gạt kênh hai sang AC.
+00:03:54.523 --> 00:03:58.946
+Mô phỏng cho sóng chạy từ năm phẩy bốn đến bảy phẩy bảy sáu vôn.
 
 48
-00:04:04.800 --> 00:04:08.522
-Máy cắt bỏ phần một chiều, đưa sóng gợn về giữa màn hình.
+00:03:58.946 --> 00:04:03.630
+Gợn cao hơn một ô một chút, muốn đọc chính xác thì phải phóng to.
 
 49
-00:04:08.522 --> 00:04:11.942
-Giảm thang về không phẩy năm vôn mỗi ô để phóng to.
+00:04:06.460 --> 00:04:10.018
+Đưa mốc không về giữa rồi gạt kênh hai sang AC.
 
 50
-00:04:11.942 --> 00:04:17.730
-Mô phỏng cao hai phẩy năm bốn ô, tức gợn một phẩy hai bảy vôn đỉnh đỉnh.
+00:04:10.018 --> 00:04:13.998
+Máy cắt bỏ phần một chiều, đưa sóng gợn về giữa màn hình.
 
 51
-00:04:20.540 --> 00:04:24.022
-Từ gợn đỉnh đỉnh, ta đổi sang độ gợn phần trăm.
+00:04:13.998 --> 00:04:17.616
+Giảm thang về không phẩy năm vôn mỗi ô để phóng to.
 
 52
-00:04:24.022 --> 00:04:32.452
-Xem sóng gợn như răng cưa, chia một phẩy hai bảy cho ba phẩy bốn sáu bốn, được không phẩy ba sáu bảy vôn hiệu dụng.
+00:04:17.616 --> 00:04:22.700
+Mô phỏng cao bốn phẩy bảy ô, tức gợn hai phẩy ba sáu vôn đỉnh đỉnh.
 
 53
-00:04:32.452 --> 00:04:37.260
-Chia tiếp cho bảy phẩy hai bảy vôn một chiều, ta được năm phần trăm.
+00:04:25.540 --> 00:04:28.920
+Từ gợn đỉnh đỉnh, ta đổi sang độ gợn phần trăm.
 
 54
-00:04:40.300 --> 00:04:44.235
-Điền bảng cho cặp mười ki lô ôm, mười mi crô pha ra.
+00:04:28.920 --> 00:04:37.331
+Xem sóng gợn như răng cưa, chia hai phẩy ba sáu cho ba phẩy bốn sáu bốn, được không phẩy sáu tám hai vôn hiệu dụng.
 
 55
-00:04:44.235 --> 00:04:48.643
-Lý thuyết cho bảy phẩy không tám vôn và năm phẩy tám phần trăm.
+00:04:37.331 --> 00:04:42.980
+Chia tiếp cho sáu phẩy năm tám vôn một chiều, ta được mười phẩy bốn phần trăm.
 
 56
-00:04:48.643 --> 00:04:52.685
-Mô phỏng cho bảy phẩy hai bảy vôn và năm phần trăm.
+00:04:46.020 --> 00:04:50.481
+Điền bảng cho cặp một ki lô ôm, bốn mươi bảy mi crô pha ra.
 
 57
-00:04:52.685 --> 00:04:56.860
-Hai bên lệch nhau vì diode không sụt đúng không phẩy bảy vôn.
+00:04:50.481 --> 00:04:54.622
+Lý thuyết cho sáu phẩy bốn hai vôn và mười hai phẩy ba phần trăm.
 
 58
-00:04:59.900 --> 00:05:04.682
-Tắt nguồn, đổi sang tụ một trăm mi crô pha ra, giữ tải mười ki lô ôm.
+00:04:54.622 --> 00:04:59.575
+Mô phỏng cho sáu phẩy năm tám vôn và mười phẩy bốn phần trăm.
 
 59
-00:05:04.682 --> 00:05:07.213
-Mô phỏng tăng lên bảy phẩy bảy ba vôn.
+00:04:59.575 --> 00:05:03.840
+Công thức gợn là gần đúng, gợn càng lớn thì lệch càng nhiều.
 
 60
-00:05:07.213 --> 00:05:09.663
-Ở thang cũ, gợn dẹt gần như phẳng.
+00:05:06.860 --> 00:05:13.033
+Tắt nguồn, xả tụ rồi đổi sang bốn trăm bảy mươi mi crô pha ra, giữ tải một ki lô ôm.
 
 61
-00:05:09.663 --> 00:05:15.630
-Hạ thang AC xuống năm mươi mi li vôn mỗi ô, đọc được một trăm bốn ba mi li vôn.
+00:05:13.033 --> 00:05:15.692
+Mô phỏng tăng lên bảy phẩy bốn bốn vôn.
 
 62
-00:05:18.460 --> 00:05:23.917
-Tắt nguồn, giữ tụ một trăm mi crô pha ra nhưng đổi tải sang một ki lô ôm.
+00:05:15.692 --> 00:05:17.527
+Ở thang cũ, gợn dẹt gần như phẳng.
 
 63
-00:05:23.917 --> 00:05:28.471
-Tải nhỏ làm dòng tăng mười lần, lên bảy phẩy mười sáu mi li ampe.
+00:05:17.527 --> 00:05:23.900
+Hạ thang AC xuống năm mươi mi li vôn mỗi ô, đọc được hai trăm tám lăm mi li vôn.
 
 64
-00:05:28.471 --> 00:05:34.610
-Tụ xả nhanh hơn nên áp còn bảy phẩy mười sáu vôn và gợn tăng lại một phẩy hai sáu vôn.
+00:05:26.740 --> 00:05:28.862
+Trên lớp còn có bài thiết kế.
 
 65
-00:05:37.420 --> 00:05:42.041
-Giữ tải một ki lô ôm và tăng tụ lên một nghìn mi crô pha ra.
+00:05:28.862 --> 00:05:34.608
+Giảng viên cho độ gợn và tụ bốn mươi bảy mi crô pha ra, bạn tìm điện trở.
 
 66
-00:05:42.041 --> 00:05:45.796
-Tụ lớn chứa gấp mười lần điện tích nên giữ áp vững hơn.
+00:05:34.608 --> 00:05:43.421
+Chuyển vế công thức gợn, với hai mươi phần trăm thì R bằng sáu trăm mười bốn ôm, với mười lăm phần trăm thì tám trăm mười chín ôm.
 
 67
-00:05:45.796 --> 00:05:52.410
-Mô phỏng cho bảy phẩy sáu một vôn, còn gợn giảm mạnh xuống một trăm bốn mốt mi li vôn đỉnh đỉnh.
+00:05:43.421 --> 00:05:46.580
+Cách lắp và chỉnh có trong tập giải đề một.
 
 68
-00:05:55.220 --> 00:06:00.324
-Tắt nguồn xong, tụ một nghìn mi crô pha ra vẫn giữ điện áp gần tám vôn.
+00:05:49.380 --> 00:05:53.963
+Giữ tải một ki lô ôm và tăng tụ lên một nghìn mi crô pha ra.
 
 69
-00:06:00.324 --> 00:06:06.328
-Trước khi tháo, nối hai chân tụ qua điện trở một ki lô ôm vài giây để xả hết điện.
+00:05:53.963 --> 00:05:57.640
+Tụ lớn chứa nhiều điện tích hơn nên giữ áp vững hơn.
 
 70
-00:06:06.328 --> 00:06:09.290
-Đừng chập thẳng hai chân tụ bằng dây dẫn.
+00:05:57.640 --> 00:06:04.820
+Mô phỏng cho bảy phẩy bốn lăm vôn, còn gợn giảm xuống một trăm ba lăm mi li vôn đỉnh đỉnh, chưa tới ba ô.
 
 71
-00:06:11.900 --> 00:06:14.925
-Đây là bảng tổng hợp bốn trường hợp có tụ.
+00:06:07.660 --> 00:06:12.764
+Tắt nguồn xong, tụ một nghìn mi crô pha ra vẫn giữ điện áp gần tám vôn.
 
 72
-00:06:14.925 --> 00:06:19.861
-Tăng tụ mười lần, áp một chiều lên sát đỉnh và gợn giảm mười lần.
+00:06:12.764 --> 00:06:18.768
+Trước khi tháo, nối hai chân tụ qua điện trở một ki lô ôm vài giây để xả hết điện.
 
 73
-00:06:19.861 --> 00:06:22.223
-Mọi cột đo ở đây đều là mô phỏng.
+00:06:18.768 --> 00:06:21.730
+Đừng chập thẳng hai chân tụ bằng dây dẫn.
 
 74
-00:06:22.223 --> 00:06:28.190
-Trên lớp, nếu dùng tụ khác trên bộ thí nghiệm, hãy tính lý thuyết theo đúng tụ đã lắp.
+00:06:24.340 --> 00:06:25.743
+Đây là bảng tổng hợp.
 
 75
-00:06:31.420 --> 00:06:35.036
-Đây là quy luật cho câu kết luận trang ba mươi ba.
+00:06:25.743 --> 00:06:31.073
+Với tải một ki lô ôm, tăng tụ thì áp một chiều lên sát đỉnh và gợn giảm theo.
 
 76
-00:06:35.036 --> 00:06:38.319
-Tích điện trở nhân tụ quyết định độ gợn.
+00:06:31.073 --> 00:06:38.386
+Hàng cuối là cặp mười ki lô ôm, mười mi crô pha ra in trong giáo trình, để bạn dùng khi đề cho đúng số đó.
 
 77
-00:06:38.319 --> 00:06:42.989
-Hai cặp có cùng tích không phẩy một giây cho gợn khoảng năm phần trăm.
+00:06:38.386 --> 00:06:40.590
+Cột đo ở đây là mô phỏng.
 
 78
-00:06:42.989 --> 00:06:48.240
-Hai cặp cùng tích một giây cho gợn nửa phần trăm, chỉ khác dòng tải.
+00:06:43.820 --> 00:06:47.266
+Đây là quy luật cho câu kết luận trang ba mươi ba.
 
 79
-00:06:51.260 --> 00:06:53.670
-Ba lỗi cần tránh khi dùng tụ lọc.
+00:06:47.266 --> 00:06:50.461
+Tích điện trở nhân tụ quyết định độ gợn.
 
 80
-00:06:53.670 --> 00:06:57.079
-Một, cắm ngược cực tụ hóa làm tụ hỏng hoặc nổ.
+00:06:50.461 --> 00:06:55.555
+Hai cặp có cùng tích không phẩy một giây đều cho gợn khoảng năm phần trăm.
 
 81
-00:06:57.079 --> 00:07:01.367
-Hai, để kênh hai ở DC nên không phóng to được sóng gợn.
+00:06:55.555 --> 00:07:00.890
+Hai cặp cùng tích một giây đều cho khoảng nửa phần trăm, chỉ khác dòng tải.
 
 82
-00:07:01.367 --> 00:07:07.140
-Ba, tính theo tụ trong sách nhưng lắp tụ khác, hoặc quên xả tụ lớn trước khi tháo.
+00:07:03.900 --> 00:07:06.310
+Ba lỗi cần tránh khi dùng tụ lọc.
 
 83
-00:07:09.940 --> 00:07:11.730
-Bạn thử trả lời ba câu.
+00:07:06.310 --> 00:07:09.719
+Một, cắm ngược cực tụ hóa làm tụ hỏng hoặc nổ.
 
 84
-00:07:11.730 --> 00:07:14.118
-Cực dương tụ hóa nối vào điểm nào?
+00:07:09.719 --> 00:07:14.007
+Hai, để kênh hai ở DC nên không phóng to được sóng gợn.
 
 85
-00:07:14.118 --> 00:07:17.160
-Vì sao chuyển kênh hai sang AC khi đo gợn?
+00:07:14.007 --> 00:07:19.780
+Ba, tính theo tụ trong sách nhưng lắp tụ khác, hoặc quên xả tụ lớn trước khi tháo.
 
 86
-00:07:17.160 --> 00:07:21.776
-Giảm điện trở mười lần và tăng tụ mười lần thì gợn đổi ra sao?
+00:07:22.580 --> 00:07:24.370
+Bạn thử trả lời ba câu.
 
 87
-00:07:21.776 --> 00:07:25.120
+00:07:24.370 --> 00:07:26.758
+Cực dương tụ hóa nối vào điểm nào?
+
+88
+00:07:26.758 --> 00:07:29.800
+Vì sao chuyển kênh hai sang AC khi đo gợn?
+
+89
+00:07:29.800 --> 00:07:34.416
+Giảm điện trở mười lần và tăng tụ mười lần thì gợn đổi ra sao?
+
+90
+00:07:34.416 --> 00:07:37.760
 Tập sau, mình học chỉnh lưu toàn kỳ điểm giữa.

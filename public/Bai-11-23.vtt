@@ -1,349 +1,389 @@
 WEBVTT
 
 1
-00:00:00.460 --> 00:00:06.262
+00:00:00.460 --> 00:00:06.079
 Cùng một con transistor C một tám một năm, khi nào nó đóng như công tắc, khi nào không?
 
 2
-00:00:06.262 --> 00:00:11.914
-Hôm nay mình lắp mạch bài mười một, chỉnh dòng B để khảo sát ngắt và bão hòa.
+00:00:06.079 --> 00:00:13.092
+Hôm nay mình làm bài khảo sát theo bản trên lớp đang dùng, thay lần lượt bốn điện trở vào chân B.
 
 3
-00:00:11.914 --> 00:00:14.960
-Ta đo áp từng chân rồi suy ra dòng.
+00:00:13.092 --> 00:00:17.230
+Ta đo áp từng chân, suy ra dòng, rồi tính bê ta.
 
 4
-00:00:16.780 --> 00:00:20.812
+00:00:19.060 --> 00:00:23.092
 Transistor có ba chế độ là ngắt, khuếch đại và bão hòa.
 
 5
-00:00:20.812 --> 00:00:24.904
+00:00:23.092 --> 00:00:27.184
 Ngắt giống công tắc mở, bão hòa giống công tắc đóng kín.
 
 6
-00:00:24.904 --> 00:00:29.216
+00:00:27.184 --> 00:00:31.496
 Vùng khuếch đại nằm ở giữa, dùng để phóng lớn tín hiệu.
 
 7
-00:00:29.216 --> 00:00:33.590
+00:00:31.496 --> 00:00:35.870
 Trong mạch đóng cắt, ta chỉ muốn nhảy gọn giữa ngắt và bão hòa.
 
 8
-00:00:36.020 --> 00:00:40.752
+00:00:38.300 --> 00:00:43.032
 Khi điện áp B E chưa đủ không phẩy sáu vôn, mối nối này không dẫn.
 
 9
-00:00:40.752 --> 00:00:44.221
+00:00:43.032 --> 00:00:46.501
 Dòng B bằng không nên dòng C cũng gần bằng không.
 
 10
-00:00:44.221 --> 00:00:51.200
+00:00:46.501 --> 00:00:53.480
 Không có dòng qua điện trở cực C, nên điện áp C E giữ gần năm vôn. Transistor như công tắc mở.
 
 11
-00:00:53.620 --> 00:00:59.377
+00:00:55.900 --> 00:01:01.657
 Khi B E dẫn thuận khoảng không phẩy bảy vôn còn B C ngược, transistor vào vùng khuếch đại.
 
 12
-00:00:59.377 --> 00:01:02.407
+00:01:01.657 --> 00:01:04.687
 Lúc này dòng C bằng bê ta nhân dòng B.
 
 13
-00:01:02.407 --> 00:01:05.740
+00:01:04.687 --> 00:01:08.020
 Dòng B đổi bao nhiêu, dòng C đổi tỉ lệ theo.
 
 14
-00:01:05.740 --> 00:01:09.030
+00:01:08.020 --> 00:01:11.310
 Điện áp C E nằm lưng chừng dưới năm vôn.
 
 15
-00:01:11.660 --> 00:01:16.332
+00:01:13.940 --> 00:01:18.612
 Tăng dòng B vượt mức dòng bão hòa chia bê ta, transistor vào bão hòa.
 
 16
-00:01:16.332 --> 00:01:18.856
+00:01:18.612 --> 00:01:21.136
 Cả B E và B C đều dẫn thuận.
 
 17
-00:01:18.856 --> 00:01:23.427
+00:01:21.136 --> 00:01:25.707
 Điện áp C E tụt xuống chỉ còn không phẩy một đến không phẩy hai vôn.
 
 18
-00:01:23.427 --> 00:01:26.530
+00:01:25.707 --> 00:01:28.810
 Tăng thêm dòng B, dòng C vẫn không tăng.
 
 19
-00:01:29.140 --> 00:01:31.694
+00:01:31.420 --> 00:01:33.953
 Hình mười một gạch một dùng nguồn năm vôn.
 
 20
-00:01:31.694 --> 00:01:37.772
-Biến trở cùng ba phẩy ba ki lô ôm vào B, điện trở cực C vào C, chân E về GND.
+00:01:33.953 --> 00:01:40.829
+Trên lớp, giảng viên bỏ biến trở trong giáo trình, thay bằng một điện trở R B nối từ năm vôn xuống chân B.
 
 21
-00:01:37.772 --> 00:01:41.909
-Giáo trình ghi R một bốn trăm bảy mươi ôm rồi một ki lô ôm.
+00:01:40.829 --> 00:01:48.028
+R B lần lượt là năm mươi ki lô ôm, một trăm ki lô ôm, một mê ga ôm và một phẩy năm mê ga ôm.
 
 22
-00:01:41.909 --> 00:01:45.290
-Mình hiểu là điện trở cực C, nhớ hỏi giảng viên.
+00:01:48.028 --> 00:01:50.540
+Cực C giữ ba trăm ba mươi ôm.
 
 23
-00:01:48.300 --> 00:01:50.707
+00:01:53.540 --> 00:01:55.947
 Nhắc lại chân C một tám một năm.
 
 24
-00:01:50.707 --> 00:01:54.317
+00:01:55.947 --> 00:01:59.557
 Quay mặt có chữ về phía bạn, ba chân hướng xuống dưới.
 
 25
-00:01:54.317 --> 00:01:57.204
+00:01:59.557 --> 00:02:02.444
 Từ trái sang phải là E, C và B.
 
 26
-00:01:57.204 --> 00:02:03.000
+00:02:02.444 --> 00:02:08.240
 Bài này chỉ dùng nguồn năm vôn một chiều của bộ thí nghiệm, nhớ tắt nguồn khi đổi dây.
 
 27
-00:02:05.420 --> 00:02:09.674
-Biến trở hai trăm ki lô ôm luôn nối tiếp ba phẩy ba ki lô ôm.
+00:02:10.660 --> 00:02:13.854
+Trên phiếu viết tay, chữ ki lô rất dễ đọc sót.
 
 28
-00:02:09.674 --> 00:02:16.884
-Khi vặn biến trở về không, điện trở này hạn dòng B quanh một phẩy ba mi li ampe, tránh hỏng B E.
+00:02:13.854 --> 00:02:18.789
+Cột đầu là năm mươi ki lô ôm, dòng B chỉ tám mươi sáu mi crô ampe.
 
 29
-00:02:16.884 --> 00:02:20.660
-Tắt nguồn, dùng thang ôm chỉnh đúng từng mốc biến trở.
+00:02:18.789 --> 00:02:26.298
+Lắp nhầm năm mươi ôm, dòng vọt lên tám mươi sáu mi li ampe, quá mức năm mươi mi li ampe mà chân B chịu được.
 
 30
-00:02:23.260 --> 00:02:26.618
-Tắt nguồn rồi lắp điện trở cực C bốn trăm bảy mươi ôm.
+00:02:26.298 --> 00:02:28.630
+Luôn đo điện trở trước khi cắm.
 
 31
-00:02:26.618 --> 00:02:31.825
-Dây một cấp năm vôn vào biến trở, dây hai nối qua ba phẩy ba ki lô ôm tới chân B.
+00:02:31.260 --> 00:02:34.577
+Tắt nguồn rồi lắp điện trở cực C ba trăm ba mươi ôm.
 
 32
-00:02:31.825 --> 00:02:37.620
-Dây ba cấp năm vôn vào R C, dây bốn nối tới C, dây năm đưa E về GND.
+00:02:34.577 --> 00:02:39.441
+Dây một cấp năm vôn vào đầu R B, dây hai nối đầu kia của R B tới chân B.
 
 33
-00:02:40.420 --> 00:02:43.156
-Bật nguồn năm vôn, chọn thang vôn một chiều.
+00:02:39.441 --> 00:02:45.810
+Dây ba cấp năm vôn vào R ba, dây bốn nối R ba tới chân C, dây năm đưa chân E về GND.
 
 34
-00:02:43.156 --> 00:02:47.530
-Vì chân E đã nối thẳng GND, bạn đặt cố định que đen tại GND.
+00:02:48.620 --> 00:02:51.982
+Bật nguồn năm vôn, xoay đồng hồ về nấc vôn một chiều.
 
 35
-00:02:47.530 --> 00:02:50.459
-Chạm que đỏ vào chân B, đọc điện áp B E.
+00:02:51.982 --> 00:02:56.445
+Vì chân E đã nối thẳng GND, bạn đặt cố định que đen tại GND.
 
 36
-00:02:50.459 --> 00:02:54.420
-Chuyển que đỏ sang chân C, ta đọc ngay điện áp C E.
+00:02:56.445 --> 00:02:59.267
+Chạm que đỏ vào chân B, đọc điện áp B E.
 
 37
-00:02:57.060 --> 00:02:59.417
-Không cần cắt mạch để chèn đồng hồ dòng.
+00:02:59.267 --> 00:03:03.170
+Chuyển que đỏ sang chân C, ta đọc ngay điện áp C E.
 
 38
-00:02:59.417 --> 00:03:05.300
-Lấy năm vôn trừ điện áp B E, chia cho ba phẩy ba ki lô ôm cộng biến trở, ta ra dòng B.
+00:03:05.780 --> 00:03:08.134
+Không cần cắt mạch để chèn đồng hồ dòng.
 
 39
-00:03:05.300 --> 00:03:09.890
-Lấy năm vôn trừ điện áp C E, chia cho R C, ta ra dòng C.
+00:03:08.134 --> 00:03:13.385
+Lấy năm vôn trừ điện áp B E, chia cho R B, ta ra dòng B, cỡ mi crô ampe.
 
 40
-00:03:12.900 --> 00:03:16.185
-Xem ba mức đầu mô phỏng với bốn trăm bảy mươi ôm.
+00:03:13.385 --> 00:03:19.640
+Lấy năm vôn trừ điện áp C E, chia cho ba trăm ba mươi ôm, ta ra dòng C, cỡ mi li ampe.
 
 41
-00:03:16.185 --> 00:03:21.321
-Biến trở tăng từ không đến bốn mươi ki lô ôm, dòng B giảm hơn mười lần.
+00:03:22.660 --> 00:03:24.781
+Cột đầu, năm mươi ki lô ôm.
 
 42
-00:03:21.321 --> 00:03:28.550
-Vậy mà dòng C vẫn quanh mười phẩy ba mi li ampe, điện áp C E dưới không phẩy hai vôn. Mạch bão hòa.
+00:03:24.781 --> 00:03:31.152
+Dòng B là tám mươi sáu mi crô ampe, nhân bê ta ba trăm được hai mươi lăm phẩy tám mi li ampe.
 
 43
-00:03:31.580 --> 00:03:35.302
-Tăng biến trở lên tám mươi ki lô ôm, trạng thái đổi hẳn.
+00:03:31.152 --> 00:03:34.898
+Nhưng ba trăm ba mươi ôm chỉ cho qua tối đa mười bốn phẩy năm.
 
 44
-00:03:35.302 --> 00:03:41.316
-Điện áp C E vọt lên một phẩy sáu sáu vôn, dòng C tụt còn bảy phẩy một mi li ampe.
+00:03:34.898 --> 00:03:40.470
+Dòng C chạm trần, điện áp C E còn không phẩy hai vôn, đó là bão hòa.
 
 45
-00:03:41.316 --> 00:03:46.730
-Tới hai trăm ki lô ôm, áp lên ba phẩy sáu lăm vôn, mạch đã sang khuếch đại.
+00:03:43.500 --> 00:03:45.685
+Cột hai, một trăm ki lô ôm.
 
 46
-00:03:49.740 --> 00:03:55.043
-Để tính biên bão hòa, ta tìm bê ta ở vùng khuếch đại, không lấy lúc bão hòa.
+00:03:45.685 --> 00:03:52.743
+Dòng B còn bốn mươi ba mi crô ampe, nhân ba trăm được mười hai phẩy chín mi li ampe, chưa tới trần.
 
 47
-00:03:55.043 --> 00:04:01.524
-Tại tám mươi ki lô ôm, lấy bảy phẩy một mi li ampe chia năm mươi mốt phẩy bốn mi crô ampe.
+00:03:52.743 --> 00:03:58.349
+Điện áp C E bằng năm trừ bốn phẩy hai sáu, còn không phẩy bảy bốn vôn.
 
 48
-00:04:01.524 --> 00:04:04.730
-Kết quả bê ta khoảng một trăm ba mươi tám.
+00:03:58.349 --> 00:04:01.550
+Transistor đã sang vùng khuếch đại, nhưng nằm sát biên.
 
 49
-00:04:07.940 --> 00:04:13.923
-Lấy bốn phẩy chín vôn chia bốn trăm bảy mươi ôm, dòng bão hòa là mười phẩy bốn mi li ampe.
+00:04:04.580 --> 00:04:10.114
+Hai cột cuối, dòng B chỉ còn bốn phẩy ba và hai phẩy tám bảy mi crô ampe.
 
 50
-00:04:13.923 --> 00:04:17.912
-Chia bê ta, dòng B cần bảy mươi lăm phẩy năm mi crô ampe.
+00:04:10.114 --> 00:04:13.776
+Dòng C là một phẩy hai chín và không phẩy tám sáu mi li ampe.
 
 51
-00:04:17.912 --> 00:04:22.730
-Suy ra R B tối đa năm mươi sáu phẩy sáu ki lô ôm, khớp bảng.
+00:04:13.776 --> 00:04:18.538
+Điện áp C E lên bốn phẩy năm bảy rồi bốn phẩy bảy hai vôn.
 
 52
-00:04:25.940 --> 00:04:29.224
-Sang trường hợp hai, tắt nguồn trước khi đổi linh kiện.
+00:04:18.538 --> 00:04:23.160
+Nhiều bạn ghi là ngắt, nhưng dòng C vẫn còn, nên đây là khuếch đại.
 
 53
-00:04:29.224 --> 00:04:34.896
-Tháo bốn trăm bảy mươi ôm ở cực C, thay bằng một ki lô ôm vạch nâu, đen, đỏ.
+00:04:26.380 --> 00:04:29.673
+Bê ta bằng dòng C chia dòng B, cùng đơn vị.
 
 54
-00:04:34.896 --> 00:04:36.096
-Giữ nguyên nhánh B.
+00:04:29.673 --> 00:04:35.469
+Cột một mê ga ôm, một nghìn hai trăm chín mươi chia bốn phẩy ba mi crô ampe, được ba trăm.
 
 55
-00:04:36.096 --> 00:04:40.530
-R C lớn hơn gấp đôi nên mạch sẽ giữ bão hòa lâu hơn.
+00:04:35.469 --> 00:04:41.149
+Cột năm mươi ki lô ôm chỉ ra một trăm sáu mươi chín, vì dòng C bị chặn trần.
 
 56
-00:04:43.140 --> 00:04:45.925
-Đo sáu mốc biến trở với một ki lô ôm.
+00:04:41.149 --> 00:04:44.810
+Tỉ số tụt xuống như vậy cũng là dấu hiệu bão hòa.
 
 57
-00:04:45.925 --> 00:04:49.307
-Dòng bão hòa giảm còn khoảng bốn phẩy chín mi li ampe.
+00:04:48.020 --> 00:04:51.353
+Đo xong một cột thì tắt nguồn rồi mới đổi R B.
 
 58
-00:04:49.307 --> 00:04:55.575
-Tại tám mươi ki lô ôm, điện áp C E chỉ một trăm sáu mươi bốn mi li vôn, vẫn bão hòa.
+00:04:51.353 --> 00:04:58.158
+Không có sẵn năm mươi ki lô ôm, bạn chỉnh biến trở hai trăm ki lô ôm tới đúng giá trị rồi đo lại.
 
 59
-00:04:55.575 --> 00:04:58.440
-Tới một trăm sáu mươi ki lô ôm mới hết.
+00:04:58.158 --> 00:05:04.266
+Không có một phẩy năm mê ga ôm, bạn nối tiếp một mê ga ôm với bốn trăm bảy mươi ki lô ôm.
 
 60
-00:05:01.460 --> 00:05:03.166
-Tính cho một ki lô ôm.
+00:05:04.266 --> 00:05:06.610
+Khi tính, dùng số vừa đo được.
 
 61
-00:05:03.166 --> 00:05:08.039
-Lấy bốn phẩy chín chia một nghìn, dòng bão hòa là bốn phẩy chín mi li ampe.
+00:05:09.220 --> 00:05:10.641
+Đây là bảng cần điền.
 
 62
-00:05:08.039 --> 00:05:12.020
-Chia bê ta, dòng B cần ba mươi lăm phẩy năm mi crô ampe.
+00:05:10.641 --> 00:05:14.544
+Mỗi cột ghi điện áp C E, dòng B, dòng C, trạng thái và bê ta.
 
 63
-00:05:12.020 --> 00:05:16.220
-Suy ra R B tối đa khoảng một trăm hai mươi ki lô ôm.
+00:05:14.544 --> 00:05:20.267
+Đi từ trái sang phải, dòng B và dòng C phải giảm, điện áp C E phải tăng.
 
 64
-00:05:19.420 --> 00:05:22.636
-Vẽ hai đường điện áp C E lên cùng một đồ thị.
+00:05:20.267 --> 00:05:25.730
+Cột nào đi ngược chiều thì đo lại, thường là do ghi nhầm mi crô với mi li ampe.
 
 65
-00:05:22.636 --> 00:05:26.846
-Đường bốn trăm bảy mươi ôm rời đáy ngay sau bốn mươi ki lô ôm.
+00:05:28.740 --> 00:05:30.060
+Tính điểm ranh giới.
 
 66
-00:05:26.846 --> 00:05:30.545
-Đường một ki lô ôm bám đáy tới tận tám mươi ki lô ôm.
+00:05:30.060 --> 00:05:36.267
+Lấy bốn phẩy tám vôn chia ba trăm ba mươi ôm, dòng bão hòa là mười bốn phẩy năm mi li ampe.
 
 67
-00:05:30.545 --> 00:05:33.790
-Kết luận, R C lớn hơn thì dễ bão hòa hơn.
+00:05:36.267 --> 00:05:40.900
+Chia bê ta ba trăm, dòng B cần bốn mươi tám phẩy năm mi crô ampe.
 
 68
-00:05:36.820 --> 00:05:40.897
-Để bão hòa, R B phải nhỏ hơn cỡ bê ta lần R C.
+00:05:40.900 --> 00:05:46.950
+Suy ra R B tối đa khoảng tám mươi tám phẩy bảy ki lô ôm, nằm giữa hai cột đầu.
 
 69
-00:05:40.897 --> 00:05:45.162
-Nhưng bê ta giữa từng con C một tám một năm chênh nhau rất rộng.
+00:05:50.180 --> 00:05:52.664
+Vẽ điện áp C E theo R B.
 
 70
-00:05:45.162 --> 00:05:49.010
-Nếu chọn dòng B vừa sát biên, mạch dễ trượt sang khuếch đại.
+00:05:52.664 --> 00:05:56.071
+Bên trái biên, đường nằm sát đáy, transistor đóng như công tắc.
 
 71
-00:05:49.010 --> 00:05:52.650
-Thực tế nên chọn dòng B gấp vài lần mức tối thiểu.
+00:05:56.071 --> 00:06:01.409
+Qua khỏi biên, điện áp C E tăng nhanh rồi tiến dần về năm vôn.
 
 72
-00:05:55.660 --> 00:05:56.740
-Ba lỗi hay gặp.
+00:06:01.409 --> 00:06:04.506
+Bốn chấm trên hình là bốn cột trong bảng của bạn.
 
 73
-00:05:56.740 --> 00:06:00.094
-Một, cắm nhầm chân B với C trên C một tám một năm.
+00:06:04.506 --> 00:06:07.210
+Chỉ chấm đầu nằm trong vùng bão hòa.
 
 74
-00:06:00.094 --> 00:06:05.571
-Hai, bỏ mất ba phẩy ba ki lô ôm rồi vặn biến trở về không, dễ hỏng mối nối B E.
+00:06:10.220 --> 00:06:14.840
+Bê ta mỗi con mỗi khác, nên số của bạn không trùng bảng mẫu là chuyện thường.
 
 75
-00:06:05.571 --> 00:06:08.700
-Ba, để dây ở cổng đo dòng khi chạm đo áp.
+00:06:14.840 --> 00:06:16.885
+Nhìn cột một trăm ki lô ôm.
 
 76
-00:06:11.500 --> 00:06:16.081
-Trong bảng báo cáo, hàng tổng ghi biến trở cộng ba phẩy ba ki lô ôm.
+00:06:16.885 --> 00:06:20.427
+Bê ta hai trăm thì điện áp C E hơn hai vôn.
 
 77
-00:06:16.081 --> 00:06:21.199
-Ghi số đo thật điện áp B E và C E của bạn rồi tính hai dòng.
+00:06:20.427 --> 00:06:23.159
+Bê ta ba trăm còn không phẩy bảy bốn.
 
 78
-00:06:21.199 --> 00:06:26.280
-Dưới không phẩy hai vôn ghi bão hòa, tăng mạnh theo biến trở ghi khuếch đại.
+00:06:23.159 --> 00:06:25.328
+Bê ta bốn trăm thì bão hòa luôn.
 
 79
-00:06:29.300 --> 00:06:30.820
-Tóm gọn ba ý chính.
+00:06:25.328 --> 00:06:28.910
+Vì vậy hãy kết luận theo điện áp C E đo được.
 
 80
-00:06:30.820 --> 00:06:35.491
-Muốn ngắt, giữ điện áp B E dưới không phẩy sáu vôn để C E gần năm vôn.
+00:06:31.940 --> 00:06:33.000
+Ba lỗi hay gặp.
 
 81
-00:06:35.491 --> 00:06:39.797
-Muốn bão hòa, cấp đủ dòng B để C E xuống dưới không phẩy hai vôn.
+00:06:33.000 --> 00:06:36.366
+Một, cắm nhầm chân B với C trên C một tám một năm.
 
 82
-00:06:39.797 --> 00:06:42.480
-R C lớn hơn thì dễ bão hòa hơn.
+00:06:36.366 --> 00:06:41.270
+Hai, lấy nhầm năm mươi ôm thay cho năm mươi ki lô ôm, dễ hỏng mối nối B E.
 
 83
-00:06:45.100 --> 00:06:46.862
-Bạn tự trả lời ba câu.
+00:06:41.270 --> 00:06:44.640
+Ba, để dây đỏ ở lỗ đo dòng rồi chạm đo áp.
 
 84
-00:06:46.862 --> 00:06:50.678
-Nhìn mặt chữ C một tám một năm, ba chân xếp thế nào?
+00:06:47.460 --> 00:06:50.074
+Cả bốn cột đều không có trạng thái ngắt.
 
 85
-00:06:50.678 --> 00:06:53.394
-Tính dòng C không cắt mạch bằng công thức nào?
+00:06:50.074 --> 00:06:54.602
+Muốn thấy ngắt, bạn tắt nguồn, tháo R B để hở chân B, rồi bật lại.
 
 86
-00:06:53.394 --> 00:06:58.158
-Tăng R C lên một ki lô ôm thì dễ hay khó bão hòa hơn?
+00:06:54.602 --> 00:07:01.083
+Không có dòng B nên dòng C gần bằng không, đồng hồ đọc điện áp C E gần đủ năm vôn.
 
 87
-00:06:58.158 --> 00:07:00.920
+00:07:01.083 --> 00:07:05.150
+So với bốn phẩy bảy hai vôn của cột cuối để thấy khác nhau.
+
+88
+00:07:08.180 --> 00:07:09.741
+Tóm gọn ba ý chính.
+
+89
+00:07:09.741 --> 00:07:12.950
+Ngắt là không có dòng B, C E gần năm vôn.
+
+90
+00:07:12.950 --> 00:07:16.543
+Bão hòa là đủ dòng B, C E xuống khoảng không phẩy hai vôn.
+
+91
+00:07:16.543 --> 00:07:20.568
+Ở giữa là khuếch đại, dòng C bằng bê ta nhân dòng B.
+
+92
+00:07:20.568 --> 00:07:25.150
+Muốn đóng chắc như công tắc, chọn dòng B gấp vài lần mức tối thiểu.
+
+93
+00:07:27.780 --> 00:07:29.642
+Bạn tự trả lời ba câu.
+
+94
+00:07:29.642 --> 00:07:33.977
+Nhìn mặt chữ C một tám một năm, ba chân xếp thế nào?
+
+95
+00:07:33.977 --> 00:07:36.780
+Tính dòng C không cắt mạch bằng công thức nào?
+
+96
+00:07:36.780 --> 00:07:42.337
+Cột một mê ga ôm có điện áp C E gần năm vôn, transistor đang ngắt hay khuếch đại?
+
+97
+00:07:42.337 --> 00:07:45.730
 Tập sau, ta dựng cổng đảo NOT bằng transistor.
