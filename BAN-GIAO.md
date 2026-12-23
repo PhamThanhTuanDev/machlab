@@ -13,7 +13,7 @@ MạchLab là website thực hành Điện tử cơ bản bằng tiếng Việt 
 
 - Hai tài liệu thầy gửi là **Giao_trinh_tam.pdf** và **Kiem_tra_cuoi_ky.docx** trong thư mục môn học của chủ dự án. Các bản hướng dẫn Equation và giải đề do AI soạn chỉ để tham khảo. Nếu thiếu nguồn, ghi rõ phần chưa đối chiếu. Không đưa tài liệu riêng lên kho công khai.
 - Đi từ thao tác đơn giản tới phức tạp. Giải thích ký hiệu, cách nhận chân và lắp mạch, sau đó chỉ rõ từng điểm kẹp que, mốc chung, chế độ máy, thang đo, cách đọc ô và ghi kết quả. Ghi rõ giả thiết của mô hình và phân biệt số tính, số mô phỏng, số đo tại lớp.
-- Giữ đường đi từ tập đo sang báo cáo. Hỏi trước khi thay ô đã có số khác, đánh dấu số mô phỏng và kiểm tra cả phiếu in. Không tự lấp số đo thật bằng số mẫu. Trang có 41 video: tập 01–04 phát trong BAI-1.html#hoc/, tập 05–41 phát trong index.html#video/ và khai báo ở site/videos.js. Lời giải Đề 1–10 cũng nằm trong tệp này với số n từ 101 đến 110. Từ 23/12/2026 mọi video dùng hình đồng hồ DE-241 và máy hiện sóng Pintek vẽ theo mô phỏng trên web.
+- Giữ đường đi từ tập đo sang báo cáo. Hỏi trước khi thay ô đã có số khác, đánh dấu số mô phỏng và kiểm tra cả phiếu in. Không tự lấp số đo thật bằng số mẫu. Trang có 41 video: tập 01–04 phát trong BAI-1.html#hoc/, tập 05–41 phát trong index.html#video/ và khai báo ở site/videos.js. Lời giải Đề 1–10 cũng nằm trong tệp này với số n từ 101 đến 110. Từ 23/12/2026 mọi video dùng hình đồng hồ DE-241 và máy hiện sóng Pintek vẽ theo mô phỏng trên web. Video trên kênh YouTube của thầy khai báo ở site/thay.js, gồm mạch, tập và đề tương ứng, và được nhúng từ YouTube, không chép tệp về kho.
 
 ## Bản đồ mã nguồn
 
