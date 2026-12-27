@@ -33,6 +33,8 @@ Các đường dẫn trong bảng tính từ public nếu nằm cùng hàng vớ
 
 Dữ liệu lưu ở localStorage theo trình duyệt và tên miền. Không xóa dữ liệu để thử. Nếu đổi cấu trúc bản ghi, kiểm tra nhập lại JSON cũ, đơn vị, số 0, dấu phẩy thập phân, ô trống, tải lại trang, CSV và bản in. Không đưa số liệu cá nhân hay khóa đăng nhập vào Git.
 
+Trang **Nối dây trên kit** của mạch LM317 nằm ở BAI-12.html#kit/12 và #kit/13. bai-12/kit-mach.js giữ bảng linh kiện, vị trí chốt đọc từ ảnh kit của lớp, bộ giải mạch theo thời gian và phần chấm theo Hình 12-12. bai-12/kit-3d.js dựng bo bằng Three.js, bai-12/kit.js là giao diện và đồng hồ. Bài khác có trang này khi nạp một đối tượng KitLab trước machlab/main.js. Ảnh chụp ở lớp không đưa vào kho. Ảnh cho thấy chốt 12~ ở khối 3 chỉ còn lỗ hàn, đế IC1303 trống và VR1301 là 10 kΩ. Một phần nhãn bị chốt che, chưa đối chiếu lại trên kit thật.
+
 ## Viết công thức
 
 Viết công thức ký hiệu trước, rồi thay số và kết quả kèm đơn vị. Tính bằng giá trị chưa làm tròn. Dùng hàm fmt hoặc fmtU của đúng trang. Ví dụ cho các bài dùng mlEquation
