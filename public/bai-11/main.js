@@ -1,14 +1,15 @@
 'use strict'
 function detach(){Object.assign(state,{live:false,tips:[],sel:'',msg:'',port:'',range:'',split:false,zero:false,couple:'GND',safe:false})}
+const kit=typeof KitLab==='undefined'?null:KitLab
 function route(){
  detach()
  const [t,i]=location.hash.slice(1).split('/')
- page=['lap','do','so','lt'].includes(t)?t:'lap'
+ page=['lap','do','so','lt'].includes(t)||t==='kit'&&kit?t:'lap'
  id=parts[+i]?+i:0;part=parts[id];state=labs[id];detach()
- $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Tập đo'],['so','Báo cáo'],['lt','Lý thuyết']].map(([k,v])=>'<a href="#'+k+'/'+id+'" class="'+(k===page?'active':'')+'">'+ic(k==='lt'?'file':k)+v+'</a>').join('')
+ $('#nav').innerHTML=[['lap','Lắp mạch 3D'],...(kit?[['kit','Nối dây trên kit']]:[]),['do','Tập đo'],['so','Báo cáo'],['lt','Lý thuyết']].map(([k,v])=>'<a href="#'+k+'/'+id+'" class="'+(k===page?'active':'')+'">'+ic(k==='lt'?'file':k)+v+'</a>').join('')
  $('#tabs').innerHTML=groups.map((v,j)=>'<a class="'+(j===part.g?'selected':'')+'" href="#'+page+'/'+(j===part.g?id:parts.findIndex(p=>p.g===j))+'"><span>0'+(j+1)+'</span>'+v+'</a>').join('')
  $('#cases').innerHTML=parts.filter(p=>p.g===part.g).map(p=>'<a href="#'+page+'/'+p.idx+'" class="'+(p===part?'active':'')+'">'+p.name+'<small>Hình '+p.fig+' · tr. '+p.pg+'</small></a>').join('')
- $('#action').innerHTML=page==='so'?btn('print','In / PDF','main'):'<a class="btn main" href="#'+(page==='lap'?'do':page==='lt'?'lap':'so')+'/'+id+'">'+(page==='lap'?'Tập đo':page==='lt'?'Lắp mạch':'Báo cáo')+ic('next')+'</a>'
+ $('#action').innerHTML=page==='so'?btn('print','In / PDF','main'):'<a class="btn main" href="#'+(page==='lap'||page==='kit'?'do':page==='lt'?'lap':'so')+'/'+id+'">'+(page==='lap'||page==='kit'?'Tập đo':page==='lt'?'Lắp mạch':'Báo cáo')+ic('next')+'</a>'
  if($('#print'))$('#print').onclick=()=>print11(false)
  $('#source').innerHTML='<a target="_blank" href="index.html#tai-lieu/'+part.pdf+'">Trang '+part.pg+' · Tra giáo trình ↗</a> '+safetyLinks+' <a href="index.html#bai-hoc">Lộ trình</a>'
  render();window.scrollTo(0,0)
@@ -28,6 +29,7 @@ function boardUI(){
 
 function render(){
  destroyBoard?.();destroyBoard=null
+ if(page==='kit'){destroyBoard=kit.render(11,id,kitHosts.rows({bare:true}));return}
  if(page==='so')return report()
  if(page==='lt'){$('#work').innerHTML=box('I–II · Chuẩn bị trước khi thực hành',theoryText())+box(part.name,figure(part)+special(part)+'<p>'+explain[part.type]+'</p>'+answers(part,doc.items[id]))+hint(warning,'warn');return}
  const s=state,p=part,meas=page==='do',net=looks(),tasks=net.wires,l=names11(),q=meas?task():tasks[s.n],to=meas?pinsOf(q)[s.tips.length]:q&&q[0],ok=ready()

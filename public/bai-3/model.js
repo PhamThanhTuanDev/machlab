@@ -14,7 +14,7 @@ const btn=(id,l,cl='')=>'<button type="button" id="'+id+'" class="'+cl+'">'+l+'<
 const eq=mlEquation
 const svg=(w,h,b,t)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(t)+'">'+b+'</svg>'
 function msg(s){let e=$('#toast');e.textContent=s;e.hidden=false;clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,3400)}
-const icons={
+const icons={kit:'M9 7V3M15 7V3M6 7h12v5a6 6 0 0 1-12 0zM12 18v4',
  lap:'M12 2 2 7l10 5 10-5z M2 7v10l10 5 10-5V7M12 12v10',
  do:'M3 4h18v14H3zM8 21h8M5 11h3l2-4 4 8 2-4h3',
  so:'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6',

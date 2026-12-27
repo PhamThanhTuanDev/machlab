@@ -32,6 +32,7 @@ function labMenu(k){
  const r=stationRows.find(row=>row[6]===i)
  top.push([r[0],title,r[2],g===i])
  }
+ if(typeof KitLab!=='undefined')top.unshift(['bo','Trên kit 3D','grid',k==='bo'])
  const group=stationRows.filter(row=>row[6]===g)
  if(g===6)group.unshift(benches.find(row=>row[0]==='osc'))
  return '<div class="tabrow labtabs">'+top.map(([id,t,ico,a])=>`<a class="${a?'active':''}" href="#lab/${id}">${ic(ico,18)}${t}</a>`).join('')+'</div>'+

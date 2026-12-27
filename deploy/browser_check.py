@@ -11,6 +11,8 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url='http://127.0.0.1:%d/'%server.server_port
 book=json.loads((root/'site/book.js').read_text('utf-8-sig').split('=',1)[1].strip(';\n '))
 films=json.loads((root/'site/videos.js').read_text('utf-8').split('=',1)[1].strip(';\n '))
+# Số mạch có trang nối dây trên kit 3D ở mỗi bài, theo kit/circuits.js.
+kits={k:[str(i) for i in range(n)] for k,n in {'1':9,'2':3,'3':12,'11':12,'12':14,'13':4,'IC':7}.items()}
 def routes():
  yield 'index.html',['bai-hoc','video','on-thi','bao-cao','tai-lieu','tai-lieu/19','da-luu']+['video/'+str(v['n']) for v in films]+['video/bai-'+k for k in dict.fromkeys(v['k'] for v in films)]
  for k,data in book.items():
@@ -18,6 +20,7 @@ def routes():
   else:links=[t+'/'+str(r[0]) for t in ['lap','do','so','tk' if k=='3' else 'lt'] if k!='2' or t!='lt' for r in data['m'] if t!='tk' or r[0]==0]
   if k=='1':links+=['lt/'+r[0] for r in data['m']]
   if k in ['2','3']:links+=['lt/'+str(r[0]) for r in data['m']]
+  if k in kits:links+=[('lab/bo/' if k=='1' else 'kit/')+i for i in kits[k]]
   yield 'ON-THI.html' if k=='thi' else 'BAI-'+k+'.html',links
 def start(pw,width):
  b=pw.chromium.launch(headless=True,args=['--enable-unsafe-swiftshader']);p=b.new_page(viewport={'width':width,'height':800},is_mobile=width<768,has_touch=width<768)

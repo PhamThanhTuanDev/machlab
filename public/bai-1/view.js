@@ -220,9 +220,17 @@ function colorDialog(){
 function colorPreview(){
  const a=decodeBand(+tmp.bn,'b',tmp);$('#colorFigure').innerHTML=displayBand(a)+bandForm(a)
 }
+// Nối dây và đo ngay trên kit 3D của lớp.
+let leaveKit=null
+function kitPage(sub){
+ const n=KitBook[1][sub]?sub:'0'
+ $('#main').innerHTML=heading('Nối dây và đo trên kit','')+labMenu('bo')+'<div class="modes">'+Object.entries(KitBook[1]).map(([k,d])=>'<a href="#lab/bo/'+k+'" class="'+(k===n?'on':'')+'">'+d.title+'</a>').join('')+'</div><section id="work"></section>'
+ leaveKit=KitLab.render(1,n,kitHosts.first(n))
+}
 function show(){
  if(typeof releaseCap==='function')releaseCap()
- let [p,id]=location.hash.slice(1).split('/')
+ leaveKit?.();leaveKit=null
+ let [p,id,sub]=location.hash.slice(1).split('/')
  route=['lab','baocao','lt'].includes(p)?p:'hoc'
  if(route==='hoc')ep=Number(id)>=1&&Number(id)<=episodes.length&&Number.isInteger(Number(id))?Number(id)-1:0
  if(route==='lab'||route==='lt')simID=benches.find(b=>b[0]===id)?.[0]||'kit'
@@ -238,7 +246,8 @@ function show(){
   oldVideo.onseeked=oldVideo.onplay=oldVideo.ontimeupdate=oldVideo.onended=oldVideo.onloadedmetadata=null
   oldVideo.pause();oldVideo.removeAttribute('src');oldVideo.load()
  }
- if(route==='lab')labPage(id)
+ if(route==='lab'&&id==='bo'&&typeof KitLab!=='undefined')kitPage(sub)
+ else if(route==='lab')labPage(id)
  else if(route==='baocao')reportPage(id)
  else if(route==='lt')MLBasics.first($('#main'),simID)
  else videoPage(ep)
