@@ -4,17 +4,25 @@ const kitFormat=(x,p=6)=>Number.isFinite(x)?String(Number(x.toFixed(p))).replace
 const kitHosts={
  // Bài 11, 12, 13 và IC số: ô r<hàng>_<đại lượng>, thông số mạch nằm trong state.d.
  rows(o={}){
-  const put=(fields,d)=>{
-   const r=doc.items[id];state.d={...r.d}
-   for(const k in d||{})if(k in state.d&&k!=='')state.d[k]=kitFormat(d[k])
+  const put=(fields,d,i)=>{
+   const r=doc.items[id]
+   // Đề thi giữ thông số riêng cho từng lượt nên phải sang đúng lượt trước khi ghi.
+   if(o.exam&&state.i!==i)chooseRow(part,state,i)
+   state.d={...r.d}
+   for(const k in d||{})if(k in state.d){state.d[k]=kitFormat(d[k]);if(part.def?.[k]&&k+'U' in state.d)state.d[k+'U']=part.def[k][1]}
+   if(o.exam&&!Object.keys(r.m).some(k=>k.startsWith('r'+i+'_')&&r.m[k])){
+    // Lượt còn trống và thông số vẫn là mặc định thì đưa thẳng trị số trên kit vào, khỏi hỏi.
+    const std=defaults(part),other=pairRows(part)?rowConfig(part,r,1-i):std,same=(x,k)=>val(x,k)===val(r.d,k)
+    if(keys(part).every(k=>same(std,k)||same(other,k)||same(state.d,k)))r.d={...state.d}
+   }
    return transfer(fields)
   }
-  return {work:$('#work'),warn:typeof warning==='string'?hint(warning,'warn'):'',figure:()=>figure(part),report:()=>'#so/'+id,
+  return {work:$('#work'),warn:typeof warning==='string'?hint(warning,'warn'):'',figure:()=>figure(part),report:()=>'#so/'+id,opt:k=>doc.items[id].d[k],figureTitle:o.exam?'Sơ đồ của đề':'',
    save(j){
     const r='r'+j.i+'_',f={[r+j.k]:j.value,[r+j.k+'U']:j.unit}
     for(const k in j.extra)if(j.extra[k])f[r+k]=j.extra[k]
     for(const k in j.more){f[r+k]=kitFormat(j.more[k][0]);f[r+k+'U']=j.more[k][1]}
-    return put(f,j.d)
+    return put(f,j.d,j.i)
    },
    model:i=>typeof compute==='function'?compute(part,param(part,state.d),i):{},
    show:(k,v)=>fmt(v/units[unitOf(k)],3)+' '+unitOf(k),
@@ -24,7 +32,7 @@ const kitHosts={
      if(o.bare){f[k]=kitFormat(v,8);if(u)f[k+'U']=u;continue}
      const q=unitOf(k),key='r'+j.i+'_'+k;f[key]=kitFormat(v*(units[u]||1)/units[q],9);f[key+'U']=q
     }
-    return put(f,j.d)
+    return put(f,j.d,j.i)
    }}
  },
  second(){

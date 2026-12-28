@@ -1,15 +1,17 @@
 'use strict'
 function detach(){Object.assign(state,{live:false,tips:[],sel:'',msg:'',port:'',range:'',split:false,zero:false,couple:'GND',safe:false})}
+// Trang nối dây và đo trên kit 3D của lớp.
+const kit=typeof KitLab==='undefined'?null:KitLab
 function route(){
  detach()
  const [t,i]=location.hash.slice(1).split('/')
- page=['lap','do','so','lt'].includes(t)?t:'lap'
+ page=['lap','do','so','lt'].includes(t)||t==='kit'&&kit?t:'lap'
  id=parts[+i]?+i:0;part=parts[id];state=labs[id];detach()
- $('#nav').innerHTML=[['lap','Lắp mạch 3D'],['do','Tập đo'],['so','Báo cáo'],['lt','Ôn đề']].map(([k,v])=>'<a href="#'+k+'/'+id+'" class="'+(k===page?'active':'')+'">'+ic(k==='lt'?'file':k)+v+'</a>').join('')
+ $('#nav').innerHTML=[['lap','Lắp mạch 3D'],...(kit?[['kit','Nối dây trên kit']]:[]),['do','Tập đo'],['so','Báo cáo'],['lt','Ôn đề']].map(([k,v])=>'<a href="#'+k+'/'+id+'" class="'+(k===page?'active':'')+'">'+ic(k==='lt'?'file':k)+v+'</a>').join('')
  $('h1').innerHTML='<span>Đề '+(id+1)+'</span>'+part.title
  document.title=part.name+' | MạchLab'
  $('#tabs').innerHTML=parts.map((v,j)=>'<a title="'+v.goal+'" class="'+(j===id?'selected':'')+'" href="#'+page+'/'+j+'">'+(j+1)+'</a>').join('')
- $('#cases').innerHTML='<div><strong>'+part.goal+'</strong><small>Vấn đáp 3đ · '+part.oral+'　　 '+part.points+'</small></div><div class="actions"><a class="btn" href="#lt/'+id+'">Luyện vấn đáp</a>'+(id<9?'<a class="btn" href="#lap/'+(id+1)+'">Đề tiếp '+ic('next')+'</a>':'')+'</div>'
+ $('#cases').innerHTML='<div><strong>'+part.goal+'</strong><small>Vấn đáp 3đ · '+part.oral+'　　 '+part.points+'</small></div><div class="actions"><a class="btn" href="#lt/'+id+'">Luyện vấn đáp</a>'+(id<9?'<a class="btn" href="#'+(page==='kit'?'kit':'lap')+'/'+(id+1)+'">Đề tiếp '+ic('next')+'</a>':'')+'</div>'
  $('#action').innerHTML=page==='so'?btn('print','In / PDF','main'):'<a class="btn main" href="#'+(page==='lap'?'do':page==='lt'?'lap':'so')+'/'+id+'">'+(page==='lap'?'Tập đo':page==='lt'?'Lắp mạch':'Báo cáo')+ic('next')+'</a>'
  if($('#print'))$('#print').onclick=()=>print11(false)
  $('#source').innerHTML='<a href="BAI-'+part.related+'.html">Ôn bài nền</a> '+safetyLinks+' <a href="ON-THI.pdf">Phiếu in</a> <a href="index.html#bai-hoc">Lộ trình</a>'
@@ -29,6 +31,7 @@ function boardUI(){
 
 function render(){
  destroyBoard?.();destroyBoard=null
+ if(page==='kit'){destroyBoard=kit.render('thi',id,kitHosts.rows({exam:1}));return}
  if(page==='so')return report()
  if(page==='lt'){$('#work').innerHTML=box('Đọc đề và chuẩn bị',theoryText())+box(part.name,figure(part)+special(part)+'<p>'+explain[part.type]+'</p>'+answers(part,doc.items[id]))+hint(warning,'warn')+resources(part);return}
  const s=state,p=part,meas=page==='do',net=looks(),tasks=net.wires,l=names11(),q=meas?task():tasks[s.n],to=meas?pinsOf(q)[s.tips.length]:q&&q[0],ok=ready()

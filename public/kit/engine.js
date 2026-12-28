@@ -14,10 +14,11 @@ function nets(st){
 const VT=.02585
 const soft=(x,w)=>x/w>40?x:x/w<-40?0:w*Math.log1p(Math.exp(x/w))
 // IC ổn áp theo hành vi: giữ điện áp ref giữa VO và chân chuẩn khi VI cao hơn VO đủ mức dự trữ.
-const REG={317:{ref:1.25,drop:1.55,iq:5e-5,pins:['VI','ADJ','VO']},7805:{ref:5,drop:1.7,iq:4e-3,pins:['VI','GND','VO']},7905:{ref:5,drop:1.7,iq:2e-3,neg:1,pins:['VI','GND','VO']},337:{ref:1.25,drop:1.55,iq:6e-5,neg:1,pins:['VI','ADJ','VO']}}
+const REG={317:{ref:1.25,line:5.6e-5,drop:1.55,iq:5e-5,pins:['VI','ADJ','VO']},7805:{ref:5,drop:1.7,iq:4e-3,pins:['VI','GND','VO']},7905:{ref:5,drop:1.7,iq:2e-3,neg:1,pins:['VI','GND','VO']},337:{ref:1.25,drop:1.55,iq:6e-5,neg:1,pins:['VI','ADJ','VO']}}
+// line: áp chuẩn tăng theo áp rơi VI−VO, chọn để LM317 nén gợn khoảng 65 dB ở ngõ ra 10 V như bảng dữ liệu.
 function reg(m,vi,va,vo){
  if(m.neg)[vi,va,vo]=[-vi,-va,-vo]
- const room=4*soft(vi-vo-m.drop,.05),want=Math.min(1.5,20*soft(m.ref-(vo-va),.003)),on=1-Math.exp(-room/.001),live=1-Math.exp(-soft(vi-va-1,.1)/.5),s=m.neg?-1:1
+ const room=4*soft(vi-vo-m.drop,.05),want=Math.min(1.5,20*soft(m.ref*(1+(m.line||0)*Math.max(0,vi-vo))-(vo-va),.003)),on=1-Math.exp(-room/.001),live=1-Math.exp(-soft(vi-va-1,.1)/.5),s=m.neg?-1:1
  return [s*(want*room/(want+room+1e-12)+(m.ref<2?.0035*on:0)),s*m.iq*(m.ref<2?on:live)]
 }
 function solveLin(A,b,n){
@@ -166,7 +167,7 @@ function iterate(q,V,prev,t,dt,test){
   let far=0
   for(let k=0;k<n;k++){const d=Y[k]-X[k];far=Math.max(far,Math.abs(d))}
   // Càng lặp lâu, bước đi tối đa càng ngắn, nhờ vậy các đoạn gãy của IC ổn áp không làm nghiệm nhảy qua lại.
-  const lim=Math.min(1,(it<(q.Q.length?50:7)?1e9:it<(q.Q.length?65:20)?3:it<80?.6:it<100?.12:it<130?.025:.005)/Math.max(far,1e-12))
+  const lim=Math.min(1,(it<(q.Q.length?50:7)?1e9:it<(q.Q.length?65:20)?3:it<80?.6:it<100?.12:it<130?.025:.005*Math.pow(.8,it-130))/Math.max(far,1e-12))
   if(lim<1){const Z=new Float64Array(n);for(let k=0;k<n;k++)Z[k]=X[k]+(Y[k]-X[k])*lim;X=Z}else X=Y
   if(far<2e-5&&it>0&&!rough)return X
  }
@@ -196,7 +197,8 @@ function step(q,V,prev,t,dt,test){
    const L=e.in.map(k=>at(X,k)>1.4),s=e.s;let {a,b}=s
    if(L[4]&&L[5]){a=1;b=4}else if(L[2]&&L[3])a=b=0
    else{if(s.ck[0]&&!L[0])a^=1;if(s.ck[1]&&!L[1])b=(b+1)%5}
-   const ck=[+L[0],+L[1]];if(a!==s.a||b!==s.b)change=true
+   // Khi đang bị xóa, cạnh xuống của QA sang CP1 không được đếm.
+   const ck=[+L[0],L[2]&&L[3]?0:+L[1]];if(a!==s.a||b!==s.b)change=true
    e.s={a,b,ck}
   }
   if(!change)break
@@ -215,7 +217,8 @@ function simulate(st,start){
  if(mains||gen){
   mode='ac';if(gen)T=1/gen.gen.f
   const N=gen?400:100,DT=T/N;let old=null,still=0
-  for(;cyc<(gen?12:90);cyc++){
+  // Chỉ báo chưa hội tụ khi lỗi nằm trong chu kỳ cuối, là chu kỳ được đem ra đo.
+  for(;cyc<(gen?12:90);cyc++){q.bad=0;
    wave=[]
    for(let k=1;k<=N;k++){V=step(q,V,V,k*DT,DT);wave.push(V)}
    const m=V.map((_,j)=>wave.reduce((a,w)=>a+w[j],0)/N)
@@ -225,9 +228,11 @@ function simulate(st,start){
  }else{
   if(free){
    // Mạch tự dao động: chạy từ lúc đóng nguồn, tìm chu kỳ rồi lấy đúng một chu kỳ cuối.
-   const R=q.R.filter(r=>r.n!=='DMM').map(r=>r.r).sort((a,b)=>a-b),guess=st.def?.free||1.4*(R.at(-1)||1e4)*Math.max(...q.C.map(c=>c.c),1e-9),dt=guess/400
+   const R=q.R.filter(r=>r.n!=='DMM').map(r=>r.r).sort((a,b)=>a-b),guess=[st.def?.free].flat()[Array.isArray(st.def?.free)?st.ci||0:0]||1.4*(R.at(-1)||1e4)*Math.max(...q.C.map(c=>c.c),1e-9),dt=guess/400
    let U=new Float64Array(q.n);{const c=q.C[0];if(c&&q.Q.length){if(c.a>=0)U[c.a]=4.4;if(c.b>=0)U[c.b]=.6}}
    const run=[];for(let k=0;k<3600;k++){U=step(q,U,U,k*dt,dt);if(k>1200)run.push(U)}
+   // Đúng lúc hai transistor đổi vai, điện áp nhảy tức thời nên vài bước lặp dừng khi còn lệch cỡ mV. Quá 2% số bước mới coi là có vấn đề.
+   if(q.bad<72)q.bad=0
    let best=-1,span=.3
    for(let j=0;j<q.n;j++){let lo=1e9,hi=-1e9;for(const w of run){lo=Math.min(lo,w[j]);hi=Math.max(hi,w[j])}if(hi-lo>span){span=hi-lo;best=j;q.mid=(hi+lo)/2}}
    if(best>=0){

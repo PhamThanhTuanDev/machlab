@@ -6,7 +6,7 @@ const KitBook=(()=>{
 const G13='Các chốt GND trên bo đã nối chung, dùng chốt nào gần cũng được.'
 const LOAD=[['R1308','10 kΩ'],['R1306','4,7 kΩ'],['R1305','1 kΩ'],['R1601','100 Ω']]
 const loads=LOAD.map(([k,l])=>({name:l,load:k}))
-const book={1:{},2:{},3:{},11:{},12:{},13:{},IC:{}}
+const book={1:{},2:{},3:{},11:{},12:{},13:{},IC:{},thi:{}}
 
 /* ---------- Bài 1: đo rời ngay trên bo ---------- */
 const R1=['R301','R402','R403','R1302','R1306','R1307','R1207','R1208','R1204','R1206','R1601']
@@ -157,6 +157,74 @@ Object.assign(book.IC,{
   steps:[['MONO','IC106.CP0','Nút MONO cấp từng xung vào CP0.'],['IC106.Q0','IC106.CP1','Q0 nối sang CP1 để đếm tiếp phần chia 5.'],...(mod===10?[['SW0d','IC106.R01','SW0 làm nút xóa về 0.'],['IC106.R01','IC106.R02','Hai chân xóa nối chung.']]:[['IC106.Q1','IC106.R01','Q1 về chân xóa thứ nhất.'],['IC106.Q2','IC106.R02','Q2 về chân xóa thứ hai.']]),['IC106.R91','IC106.R92','Hai chân đặt 9 nối chung.'],['IC106.R92','G11','Giữ hai chân đặt 9 ở mức thấp.'],['IC106.Q3','LD3','Bit cao nhất ra đèn LD3.'],['IC106.Q2','LD2','Q2 ra LD2.'],['IC106.Q1','LD1','Q1 ra LD1.'],['IC106.Q0','LD0','Bit thấp nhất ra LD0.']],
   meas:['qa','qb','qc','qd'].map((k,i)=>[k,'Q'+i+' ('+'ABCD'[i]+')','vdc','IC106.Q'+i,GD,'V']),note:[L5,'Bộ đếm nhận cạnh xuống, nên số tăng khi thả nút MONO.',...(mod===10?['SW0 phải ở mức thấp thì bộ đếm mới chạy. Gạt lên rồi xuống để về 0.']:[])]}]))
 })
+/* ---------- Ôn thi: 10 đề ----------
+   start là núm ở lượt đầu theo số tính, tuned là núm sau khi đã chỉnh trên mô phỏng. */
+const T10=book.thi,avg=w=>w.reduce((a,x)=>a+x,0)/w.length,span=w=>Math.max(...w)-Math.min(...w)
+const vn=(x,p=2)=>Number.isFinite(x)?String(Number(x.toFixed(p))).replace('.',','):'—'
+const rise=w=>{const m=(Math.max(...w)+Math.min(...w))/2;return w.findIndex((v,i)=>v>=m&&w.at(i-1)<m)}
+const phase=w=>{let x=0,y=0;w.forEach((v,i)=>{const t=2*Math.PI*i/w.length;x+=v*Math.sin(t);y+=v*Math.cos(t)});return Math.atan2(y,x)}
+const turns=(a,b)=>[{name:'Lần đầu',start:a},{name:'Sau chỉnh',tuned:b}]
+const VRN='Núm hiển thị điện trở giữa chân 2 và chân 3, đúng bằng phần biến trở tham gia vào mạch.'
+T10[0]={title:'Chỉnh lưu bán kỳ, r = 20%',pair:1,show:['VR901'],knobs:{VR901:290},cases:turns({VR901:290},{VR901:187}),
+ steps:[['AC6b','D102.A','6~ vào A của D102.'],['D102.K','C403.+','K có vạch, ra cực + của tụ 47 µF. Đây là Vo.'],['C403.−','AC0b','Cực − của tụ về 0~.'],['C403.+','R1207.1','Vo vào điện trở 330 Ω ở khối 12.'],['R1207.2','VR901.2','Nối tiếp với biến trở 1 kΩ ở khối 10, vào con chạy.'],['VR901.1','VR901.2','Nối chung chân 1 với con chạy.'],['VR901.3','AC0b','Chân 3 về 0~. RL là 330 Ω cộng phần biến trở.']],
+ meas:[['dc','Vo, một chiều','vdc','C403.+','C403.−','V'],['ac','Vo, phần gợn RMS','vac','C403.+','C403.−','V']],
+ scope:{ch1:['CH1 · Vi','AC6b','AC0b'],ch2:['CH2 · Vo','C403.+','C403.−'],rec:({a,b,T})=>{const m=avg(b);return [['ip','Vi đỉnh đến đáy',span(a),'V'],['pp','Gợn Vo đỉnh đến đáy',span(b),'V'],['T','Chu kỳ',T*1000,'ms'],['ac','Gợn RMS, máy tính từ sóng',Math.sqrt(avg(b.map(v=>(v-m)**2))),'V']]}},
+ d:p=>({r:330+p.knob('VR901'),c:47}),
+ tell:p=>{const o=p.read('C403.+','C403.−'),r=o.ac/o.v,R=330+p.knob('VR901');return ['RL = 330 + '+vn(p.knob('VR901'),0)+' = <b>'+vn(R,0)+' Ω</b>. Độ gợn r = '+vn(o.ac,3)+' / '+vn(o.v,3)+' = <b>'+vn(100*r,1)+' %</b>.',Math.abs(r-.2)>.004?'Lần thử kế tiếp: RL mới = '+vn(R,0)+' × '+vn(100*r,1)+' / 20 ≈ <b>'+vn(R*r/.2,0)+' Ω</b>.':'Đã đạt 20%.']},
+ map:[['D 1N4007','D102, khối 4'],['C 47 µF','C403, khối 4'],['RL','R1207 330 Ω nối tiếp VR901 1 kΩ']],
+ note:['Công thức cho RL khoảng 614 Ω. Lắp đúng số đó thì r đo được thấp hơn 20% vì công thức coi tụ xả suốt cả chu kỳ. Giảm RL cho tới khi r = 20%, rồi ghi RL vào phần hiệu chỉnh.',VRN,'Tụ hóa thật có thể lệch tới 20% nên RL trên máy thật sẽ khác số mô phỏng.']}
+const lmThi=()=>lm('R1305').map(([a,b,t])=>[a,b,t.replaceAll('R67','R1').replaceAll('R68','R2')])
+const reg=(vo,first,done)=>({...adj,title:'Ổn áp '+vo+' V dùng LM317',pair:1,alias:[['R67','R1'],['R68','R2']],knobs:{VR1301:first},cases:turns({VR1301:first},{VR1301:done}),steps:lmThi,
+ meas:[['vi','Vi, trên tụ lọc','vdc','C401.+','G13','V'],['vadj','Chân ADJ','vdc','IC1303.ADJ','G13b','V'],['dc','Vo','vdc','IC1303.VO','G13b','V']],
+ scope:{modes:1,tip:'Gợn rất nhỏ so với mức một chiều. Gạt CH1 và CH2 sang AC, rồi hạ VOLT/DIV hoặc bấm Chọn thang giúp.',ch1:['CH1 · Vi sau cầu','C401.+','G13'],ch2:['CH2 · Vo','IC1303.VO','G13b'],rec:({b,T})=>[['pp','Gợn Vo đỉnh đến đáy',span(b)*1000,'mV'],['T','Chu kỳ gợn, nửa chu kỳ lưới',T*500,'ms']]},
+ d:p=>({cap:1000,r:220,rs:220,vr:p.knob('VR1301'),rl:1000}),
+ tell:p=>{const v=p.read('IC1303.VO','G13b').v;return ['Vo = <b>'+vn(v)+' V</b>, lệch '+vn(Math.abs(v-vo)/vo*100,1)+' % so với '+vo+' V.'+(Math.abs(v-vo)>.05?' '+(v>vo?'Giảm':'Tăng')+' biến trở để về đúng '+vo+' V.':'')]},
+ map:[['Cầu diode B2','D401, khối 4'],['C lọc','C401 1000 µF, khối 4'],['Ci, Co 104','C1301 và C1304, khối 13'],['317T','Đế IC1303, khối 13'],['R1 220 Ω','R1302, từ VO tới ADJ'],['R2 220 Ω','R1309, từ ADJ tới biến trở'],['VR','VR1301, trên kit là 10 kΩ'],['RL 1 kΩ','R1305']],
+ note:['Số tính: R2 + VR = 220 × ('+vo+' / 1,25 − 1) = '+vn(220*(vo/1.25-1),0)+' Ω, nên VR = '+first+' Ω. Dòng chân ADJ làm Vo nhích lên một chút, vặn lại núm để về đúng '+vo+' V.','Kit có tụ 1000 µF nên phiếu ghi C lọc 1000 µF thay cho 2200 µF.',...adj.note]})
+T10[1]=reg(6,616,603);T10[2]=reg(12,1672,1649)
+const bjt2=(title,series)=>({title,plug:['Q1201','Q1202'],show:['sw'],cases:AB,
+ steps:[[A,'R1201.1','SW0 là ngõ vào A.'],['R1201.2','Q1201.B','RA 4,7 kΩ vào B của Q1.'],[B,'R911.1','SW1 là ngõ vào B. R911 4,7 kΩ nằm ở khối 10.'],['R911.2','Q1202.B','RB 4,7 kΩ vào B của Q2.'],[V,'R1209.1','+5V vào RC, 1 kΩ.'],['R1209.2','Q1201.C','Đầu dưới của RC là ngõ ra Y, nối tới C của Q1.'],
+  ...(series?[['Q1201.E','Q1202.C','Hai transistor nối tiếp.'],['Q1202.E',G,'E của Q2 về GND.']]:[['R1209.2','Q1202.C','Y nối tới C của Q2, hai transistor song song.'],['Q1201.E','G12a','E của Q1 về GND.'],['Q1202.E',G,'E của Q2 về GND.']])],
+ meas:[['va','Ngõ vào A','vdc',A,G,'V'],['vb','Ngõ vào B','vdc',B,G,'V'],['vo','Vo, ngõ ra Y','vdc','R1209.2',G,'V'],['ce1','VCE1','vdc','Q1201.C','Q1201.E','V'],['ce2','VCE2','vdc','Q1202.C','Q1202.E','V'],['ic1','IC1','adc','Q1201.C','vào','mA'],['ic2','IC2','adc','Q1202.C','vào','mA']],
+ d:()=>({rb:4700,rc:1000}),tell:p=>{const v=p.read('R1209.2',G).v;return ['Vo = <b>'+vn(v)+' V</b>, Y = <b>'+(v>=2?1:v<=.8?0:'chưa rõ')+'</b>. Q1: '+p.state('Q1201')+'. Q2: '+p.state('Q1202')+'.']},
+ map:[['Q1, Q2','Q1201 và Q1202, C1815 ở khối 12'],['RA, RB 4,7 kΩ','R1201 khối 12, R911 khối 10'],['RC 1 kΩ','R1209, khối 12'],['A, B','SW0, SW1']],
+ note:['Muốn có đèn báo thì nối thêm Y sang LD0 ở khối IC số. Đèn lấy dòng qua RC nên mức 1 của Y thấp hơn 5 V. Tháo dây đó trước khi ghi số.','Bài 11 dùng RC 330 Ω, RB 10 kΩ và LED ngay tại Y. Hai cách đều đúng, hỏi thầy cách được dùng khi thi.',...(series?['Khi Q2 ngắt, điểm giữa hai transistor gần như thả nổi nên VCE1, VCE2 lúc đó thay đổi theo que đo.']:['Transistor thật không giống hệt nhau nên lúc A = B = 1, IC1 và IC2 có thể chia không đều.'])]})
+T10[3]=bjt2('Cổng NAND dùng BJT',1);T10[4]=bjt2('Cổng NOR dùng BJT',0)
+T10[5]={...book[13][3],title:'Đèn tự bật khi trời tối',meas:[['vp','VA, tại V+ của op-amp','vdc',U+'.V+','G14','V'],['vn','Điện áp đặt, tại V−','vdc',U+'.V−','G14','V'],['coil','Áp cuộn dây relay','vdc','RL.1','RL.2','V']],d:p=>({r1:4700,r2:4700,r3:1200,pot:p.knob('VR1402'),bright:250,dark:10000}),
+ tell:p=>{const a=p.read(U+'.V+','G14').v,b=p.read(U+'.V−','G14').v;return ['VA = <b>'+vn(a)+' V</b> '+(a>b?'lớn hơn':'nhỏ hơn')+' V− = <b>'+vn(b)+' V</b> nên đèn '+(a>b?'sáng':'tắt')+'.']},
+ map:[['R1 4,7 kΩ','R1401, khối 14'],['QT','CDS1401, khối 14'],['R2 4,7 kΩ + VR','R1403 và VR1402'],['R3 1,2 kΩ','R1410'],['TL082','LM741 ở IC1402, đã có sẵn nguồn'],['RB 4,7 kΩ, D1','R1616 và D1602, khối 16'],['T1, D2, relay','Module relay: Q16, D7, RELAY']],
+ note:[...book[13][3].note,'Quang trở trên mô hình là 250 Ω khi sáng và 10 kΩ khi tối. Đo quang trở thật trước rồi chỉnh VR để V− nằm giữa hai mức VA.','Tiếp điểm relay trên kit nối sẵn ra đầu J-DEN. Đèn chỉ dùng nguồn thấp áp cách ly.']}
+T10[6]={title:'Đa hài, LED chậm rồi 1 kHz',free:[1.1,.001],plug:c=>['Q1203','Q1204',...(c.rl==='slow'?['LED1202','LED1203']:[])],show:c=>c.rl==='slow'?[]:['VR1502','VR1501'],knobs:{VR1502:1600,VR1501:1600},
+ cases:[{name:'LED chậm',rl:'slow'},{name:'Đo 1 kHz',rl:'fast',start:{VR1502:1600,VR1501:1600},tuned:{VR1502:1200,VR1501:1200}}],
+ steps:c=>c.rl==='slow'?[['V10','R1211.1','+5V vào RC1, 1 kΩ.'],['R1211.2','LED1202.A','RC1 nối tiếp LED thứ nhất.'],['LED1202.K','Q1203.C','K của LED vào C của Q1.'],['R1211.1','R1214.1','+5V sang RB1, 10 kΩ.'],['R1214.2','Q1203.B','Vào B của Q1.'],['R1214.1','R1215.1','+5V sang RB2, 10 kΩ.'],['R1215.2','Q1204.B','Vào B của Q2.'],['R1215.1','R1217.1','+5V sang RC2, 1 kΩ.'],['R1217.2','LED1203.A','RC2 nối tiếp LED thứ hai.'],['LED1203.K','Q1204.C','K của LED vào C của Q2.'],['Q1203.C','C1210.+','Cực + của tụ 100 µF ở C của Q1.'],['C1210.−','Q1204.B','Cực − chéo sang B của Q2.'],['Q1204.C','C1211.+','Cực + của tụ thứ hai ở C của Q2.'],['C1211.−','Q1203.B','Cực − chéo sang B của Q1.'],['Q1203.E','G12','E về GND.'],['Q1204.E','G12c','E về GND.']]
+ :[['V10','R1211.1','+5V vào RC1, 1 kΩ.'],['R1211.2','Q1203.C','Vào thẳng C của Q1, bỏ LED khi đo tần số.'],['R1211.1','R1217.1','+5V sang RC2, 1 kΩ.'],['R1217.2','Q1204.C','Vào thẳng C của Q2.'],['V5','R1503.1','+5V ở khối 5 vào điện trở 5,6 kΩ của RB1, khối 15.'],['R1503.2','VR1502.2','Nối tiếp biến trở VR1502, vào con chạy.'],['VR1502.1','VR1502.2','Nối chung chân 1 với con chạy.'],['VR1502.3','Q1203.B','Chân 3 vào B của Q1. RB1 là 5,6 kΩ cộng biến trở.'],['R1503.1','R1504.1','+5V sang điện trở 5,6 kΩ của RB2.'],['R1504.2','VR1501.2','Nối tiếp biến trở VR1501, vào con chạy.'],['VR1501.1','VR1501.2','Nối chung chân 1 với con chạy.'],['VR1501.3','Q1204.B','Chân 3 vào B của Q2.'],['Q1203.C','C1202.+','Tụ 0,1 µF thứ nhất, khối 12.'],['C1202.−','Q1204.B','Chéo sang B của Q2.'],['Q1204.C','C1305.+','Tụ 0,1 µF thứ hai lấy ở khối 13.'],['C1305.−','Q1203.B','Chéo sang B của Q1.'],['Q1203.E','G12','E về GND.'],['Q1204.E','G12c','E về GND.']],
+ meas:[],scope:{ch1:['CH1 · C của Q1','Q1203.C','G12'],ch2:['CH2 · C của Q2','Q1204.C','G12c'],rec:({a,b,T})=>{const n=a.length;return [['hi','Mức cao',Math.max(...a),'V'],['lo','Mức thấp',Math.min(...a),'V'],['T','Chu kỳ',T*1000,'ms'],['dt','Lệch hai cạnh lên',((rise(b)-rise(a)+n)%n)/n*T*1000,'ms']]}},
+ d:(p,c)=>c.rl==='slow'?{slow:10000,cs:100,rc:1000}:{r:5600+(p.knob('VR1502')+p.knob('VR1501'))/2,c:.1,rc:1000},
+ tell:(p,c)=>{if(!p.T||p.mode!=='free')return ['Mạch chưa dao động. Tắt rồi bật lại nguồn, sau đó dò hai tụ nối chéo.'];if(c.rl==='slow')return ['f = 1 / T = <b>'+vn(1/p.T)+' Hz</b>. Hai LED thay nhau sáng.'];const f=1/p.T,R=5600+(p.knob('VR1502')+p.knob('VR1501'))/2;return ['f = 1 / T = <b>'+vn(f,0)+' Hz</b>, RB trung bình '+vn(R/1000,2)+' kΩ.',Math.abs(f-1000)>15?'Lần thử kế tiếp: RB mới = '+vn(R/1000,2)+' × '+vn(f,0)+' / 1000 ≈ <b>'+vn(R*f/1e6,2)+' kΩ</b>, chỉnh hai biến trở bằng nhau.':'Đã đạt khoảng 1 kHz.']},
+ map:[['Q1, Q2','Q1203 và Q1204, khối 12'],['RC1, RC2 1 kΩ','R1211 và R1217'],['RB chậm 10 kΩ','R1214 và R1215'],['C chậm 100 µF','C1210 và C1211'],['RB nhanh','5,6 kΩ (R1503, R1504) + VR1502, VR1501'],['C nhanh 0,1 µF','C1202 khối 12, C1305 khối 13']],
+ note:['Đề có hai phần. Lắp bản chậm để thấy LED, sau đó tắt nguồn, thay tụ và RB rồi đo 1 kHz.','Công thức f = 1 / (1,386 RC) cho RB khoảng 7,2 kΩ. Ở nguồn 5 V, VBE làm chu kỳ dài hơn công thức nên phải giảm RB.','VR1502 là 10 kΩ, VR1501 là 20 kΩ, nên góc vặn khác nhau dù cùng số ôm.','Bài này mẫu dùng +5V. Nguồn 12V kéo cực B xuống quá mức chịu áp ngược của C1815.']}
+const amp=(gain,title,inv)=>{const N=inv?67:77,more=inv?[]:[['R1413.2','R1408.1','Nối tiếp thêm 10 kΩ.']],end=inv?'R1413.2':'R1408.2'
+ return {title,pair:1,show:['gen','VR1402'],gen:{f:1000,vp:.5,dc:0},knobs:{VR1402:3000},cases:turns({VR1402:3000},{VR1402:3000}),
+ steps:[...(inv?[['GEN.S','R1416.2','Sin 1 kHz, 1 Vpp vào Rin, 10 kΩ.'],['R1416.1',U+'.V−','Rin vào ngõ đảo, chân 2.'],[U+'.V+','G14','Ngõ không đảo, chân 3, về GND.']]:[['GEN.S',U+'.V+','Sin 1 kHz, 1 Vpp vào ngõ không đảo, chân 3.'],['R1416.1',U+'.V−','Rg 10 kΩ vào ngõ đảo, chân 2.'],['R1416.2','G14','Đầu kia của Rg về GND.']]),['GEN.G','G14','Mass máy phát về GND.'],[U+'.Vo','R1414.1','Ngõ ra, chân 6, vào nhánh hồi tiếp Rf: đầu tiên là 47 kΩ.'],['R1414.2','R1413.1','Nối tiếp 20 kΩ.'],...more,[end,'VR1402.2','Vào con chạy của biến trở 10 kΩ.'],['VR1402.1','VR1402.2','Nối chung chân 1 với con chạy.'],['VR1402.3',U+'.V−','Chân 3 về ngõ đảo. Rf là '+N+' kΩ cộng phần biến trở.']],
+ meas:[],scope:{ch1:['CH1 · Vi','GEN.S','G14'],ch2:['CH2 · Vo',U+'.Vo','G14'],rec:({a,b,T})=>{let q=(phase(a)-phase(b))/(2*Math.PI);q=((q%1)+1)%1;if(q>.995||q<.005)q=0;return [['ip','Vi đỉnh đến đáy',span(a),'V'],['op','Vo đỉnh đến đáy',span(b),'V'],['T','Chu kỳ',T*1000,'ms'],['dt','Lệch hai đỉnh',q*T*1000,'ms']]}},
+ d:p=>({amp:1,f:1000,r:10000,rf:N*1000+p.knob('VR1402')}),
+ tell:p=>{const i=p.read('GEN.S','G14').pp,o=p.read(U+'.Vo','G14').pp,R=N+p.knob('VR1402')/1000,k=inv?R*7/(o/i):R*8/(o/i-1);return ['Rf = '+N+' + '+vn(p.knob('VR1402')/1000)+' = <b>'+vn(R)+' kΩ</b>. Vo / Vi = '+vn(o)+' / '+vn(i)+' = <b>'+vn(o/i)+'</b>, '+(inv?'ngược pha nên Av = −':'cùng pha nên Av = +')+vn(o/i)+'.',...(Math.abs(o/i-Math.abs(gain))>.05?['Lần thử kế tiếp: Rf ≈ <b>'+vn(k,1)+' kΩ</b>.']:[])]},
+ map:[[inv?'Rin 10 kΩ':'Rg 10 kΩ','R1416, khối 14'],['Rf '+(N+3)+' kΩ','R1414 47 kΩ + R1413 20 kΩ'+(inv?'':' + R1408 10 kΩ')+' + VR1402'],['741, chân 2, 3, 6','IC1402: V−, V+, Vo'],['Chân 7 và 4','±12V đã nối sẵn bên trong bo']],
+ note:[opNote,VRN,'Trên mô phỏng điện trở đúng trị số nên lần đầu đã đạt. Điện trở thật lệch vài phần trăm, khi đó dùng biến trở để chỉnh lại.']}}
+T10[7]=amp(-7,'Op-amp đảo, độ lợi −7',1);T10[8]=amp(9,'Op-amp không đảo, độ lợi +9',0)
+// Chân xóa của 74LS90 theo số cuối MSSV. Q0 đã có hai dây nên lấy bit thấp nhất ở CP1.
+const QN=['IC106.CP1','IC106.Q1','IC106.Q2','IC106.Q3'],QL=['QA','QB','QC','QD']
+const clear=x=>{const on=[0,1,2,3].filter(i=>x&1<<i),l=i=>QL[i]+(i?'':', lấy ở CP1 vì đã nối chung với Q0,')
+ if(x===10)return [['SW0d','IC106.R01','Mod 10 là vòng đếm sẵn có, SW0 chỉ làm nút xóa về 0.'],['IC106.R01','IC106.R02','Hai chân xóa nối chung.']]
+ if(on.length===1)return [[QN[on[0]],'IC106.R01',x+' viết nhị phân chỉ có '+QL[on[0]]+' bằng 1. '+(on[0]?'Đưa '+QL[on[0]]:'QA lấy ở CP1, đưa')+' về chân xóa thứ nhất.'],['IC106.R01','IC106.R02','Nối luôn sang chân xóa thứ hai.']]
+ if(on.length===2)return [[QN[on[0]],'IC106.R01',l(on[0])+' về chân xóa thứ nhất.'],[QN[on[1]],'IC106.R02',QL[on[1]]+' về chân xóa thứ hai.']]
+ return [[QN[on[0]],'IC102.A0','Có ba bit bằng 1 nên cần thêm cổng AND 7408. '+l(on[0])+' vào ngõ thứ nhất.'],[QN[on[1]],'IC102.B0',QL[on[1]]+' vào ngõ thứ hai của cổng AND.'],['IC102.Y0','IC106.R01','Ngõ ra cổng AND về chân xóa thứ nhất.'],[QN[on[2]],'IC106.R02',QL[on[2]]+' về chân xóa thứ hai.']]}
+T10[9]={title:'Đếm Mod X bằng 74LS90',plug:['IC106'],mod:1,opt:{key:'digit',label:'Số cuối MSSV',list:[0,1,2,3,4,5,6,7,8,9],def:5,say:v=>'X = '+v+' + 1 = '+(v+1)},show:c=>['pulse',...(c.opt===9?['sw']:[])],
+ cases:Array.from({length:11},(_,i)=>({name:'Xung '+i,pulses:i})),
+ steps:c=>[['MONO','IC106.CP0','Nút MONO cấp từng xung vào CP0, chân 14.'],['IC106.Q0','IC106.CP1','QA (Q0) nối sang CP1, chân 1, để đếm tiếp.'],...clear(c.opt+1),['IC106.R91','IC106.R92','Hai chân đặt 9 nối chung.'],['IC106.R92','G11','Giữ hai chân đặt 9 ở mức thấp.'],['IC106.Q3','LD3','QD, bit cao nhất, ra đèn LD3.'],['IC106.Q2','LD2','QC ra LD2.'],['IC106.Q1','LD1','QB ra LD1.'],['IC106.Q0','LD0','QA, bit thấp nhất, ra LD0.']],
+ meas:QL.map((n,i)=>['q'+'abcd'[i],n+', chốt Q'+i,'vdc','IC106.Q'+i,GD,'V']),d:(p,c)=>({digit:c.opt}),
+ map:[['CLK, chân 14','CP0'],['Chân 1','CP1'],['R0 chân 2, 3','R01, R02'],['Chân 6, 7','R91, R92'],['QA 12, QB 9, QC 8, QD 11','Q0, Q1, Q2, Q3'],['VCC 5, GND 10','Đã nối sẵn trên bo']],
+ note:[L5,'Chọn số cuối MSSV ở khung Điều khiển trước khi nối. Đổi số thì chỉ các dây về chân xóa thay đổi.','Bộ đếm nhận cạnh xuống, nên số tăng khi thả nút MONO.','Trạng thái X chỉ tồn tại rất ngắn rồi bị xóa, nên đèn không kịp hiện số X.']}
 return book
 })()
 if(typeof module!=='undefined')module.exports=KitBook

@@ -28,7 +28,8 @@ try{
 let st=null,D=null,H=null,name='',view=null,sim=null,last=null,cmp=null,past=[],blink=0,seen='',saved='',cursor=.25,shownTab='dmm'
 const lim=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d
 const cases=()=>D.cases||[{name:''}]
-const kase=()=>({...cases()[st.ci],i:st.ci})
+const kase=()=>({...cases()[st.ci],i:st.ci,...(D.opt?{opt:st.opt}:{})})
+const plugs=()=>(typeof D.plug==='function'?D.plug(kase()):D.plug)||[]
 const steps=()=>typeof D.steps==='function'?D.steps(kase()):D.steps||[]
 const meas=()=>{const c=kase();return c.meas||(typeof D.meas==='function'?D.meas(c):D.meas)||[]}
 const scope=()=>{
@@ -39,30 +40,32 @@ const scope=()=>{
 function open(lesson,id){
  name=lesson+'/'+id;D=KitBook[lesson][id]
  const o=store[name]||{},c=lim(o.ci,0,cases().length-1,0)|0
- st={wires:[],plug:{},knob:{...D.knobs},vdc:D.vdc??5,sw:[0,0],dark:0,ci:c,on:false,sel:'',pick:-1,tips:['',''],osc:['','','',''],tool:'wire',color:'auto',follow:true,msg:'',bad:'',want:[],need:[],open:-1,end:'',far:'',mem:{},pulse:0,press:'',m:0,def:D,gen:D.gen,amm:false}
+ st={wires:[],plug:{},knob:{...D.knobs},vdc:D.vdc??5,sw:[0,0],dark:0,ci:c,on:false,sel:'',pick:-1,tips:['',''],osc:['','','',''],tool:'wire',color:'auto',follow:true,msg:'',bad:'',want:[],need:[],open:-1,end:'',far:'',mem:{},pulse:0,press:'',m:0,def:D,gen:D.gen,amm:false,own:{}}
+ if(D.opt){const v=o.opt??H.opt?.(D.opt.key);st.opt=D.opt.list.includes(+v)&&v!==''&&v!=null?+v:D.opt.def}
  set(cases()[c])
  if(Array.isArray(o.wires))st.wires=o.wires.filter(w=>Array.isArray(w)&&B.pins[w[0]]&&B.pins[w[1]]&&w[0]!==w[1]).slice(0,90).map(w=>[w[0],w[1],COLORS[w[2]]?w[2]:'green'])
  for(const k in o.plug||{})if(B.byName[k]?.plug&&o.plug[k])st.plug[k]=1
  for(const k in o.knob||{})if(B.byName[k]?.kind==='pot')st.knob[k]=lim(o.knob[k],0,B.byName[k].value,B.byName[k].value/2)
  if(o.vdc!=null)st.vdc=lim(o.vdc,0,13,5)
- if(D.power)for(const k of D.plug||[])st.plug[k]=1
+ if(D.power)for(const k of plugs())st.plug[k]=1
  past=[];sim=last=null;seen=saved='';cursor=.25;shownTab=scope()&&!meas().length?'osc':'dmm'
 }
 // Đưa núm, nguồn và công tắc về đúng hàng của phiếu.
 function set(c){
+ if(c.start)Object.assign(st.knob,c.start)
  if(c.knob)Object.assign(st.knob,c.knob)
  if(c.vdc!=null)st.vdc=c.vdc
  if(c.sw)st.sw=[...c.sw]
  if(c.dark!=null)st.dark=c.dark
  st.gen=c.genOff?null:D.gen
 }
-const keep=()=>{store[name]={wires:st.wires,plug:st.plug,knob:st.knob,vdc:st.vdc,ci:st.ci};try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}}
+const keep=()=>{store[name]={wires:st.wires,plug:st.plug,knob:st.knob,vdc:st.vdc,ci:st.ci,...(D.opt?{opt:st.opt}:{})};try{localStorage.setItem(KEY,JSON.stringify(store))}catch{}}
 const snap=()=>{past.push(JSON.stringify([st.wires,st.plug]));if(past.length>60)past.shift()}
 const closed=()=>({...st,open:-1,osc:[]})
 function judge(){
  if(!steps().length)return {ok:true,list:[],real:k=>k}
- if(D.check==='317'){const c=K.check317({...closed(),plug:st.plug,load:kase().load||'R1305'});return {...c,real:k=>k}}
- return K.compare(steps(),closed(),D.plug)
+ if(D.check==='317'){const c=K.check317({...closed(),plug:st.plug,load:kase().load||'R1305'});const nick=t=>(D.alias||[]).reduce((x,[a,b])=>x.replaceAll(a,b),t);return {...c,list:c.list.map(x=>({...x,text:nick(x.text),why:nick(x.why)})),real:k=>k}}
+ return K.compare(steps(),closed(),plugs())
 }
 /* Nối dây */
 function paint(a,b){
@@ -121,18 +124,18 @@ function plug(k){
 function tap(){
  if(!st.on)return st.msg='Bật nguồn rồi mới bấm MONO.'
  st.pulse=1;K.simulate(st);st.pulse=0;st.msg='Đã cấp một xung vào MONO.'
- if(D.mod&&st.sw[0]===0){const i=st.ci>=cases().length-1?1:st.ci+1;st.ci=i;saved=''}
+ if(D.mod&&st.sw[0]===0){if(st.ci>=cases().length-1)choose(1);else st.ci++;saved=''}
 }
 function cut(i){if(live())return;snap();shut();const [a,b]=st.wires.splice(i,1)[0];st.pick=-1;st.msg='Đã tháo dây '+say(a)+' và '+say(b)+'.'}
 function sample(){
  if(live())return
  if(st.wires.length&&!confirm('Thay các dây đang có bằng bản nối mẫu?'))return
- snap();shut();st.wires=[];for(const k of D.plug||[])st.plug[k]=1
+ snap();shut();st.wires=[];for(const k of plugs())st.plug[k]=1
  for(const [a,b] of steps())st.wires.push([a,b,paint(a,b)])
  st.sel='';st.pick=-1;st.msg='Đã nối mẫu '+st.wires.length+' dây. Bật nguồn rồi đặt que đo.'
 }
 function choose(i){
- const old=kase(),c=cases()[i];st.ci=i;saved='';set(c)
+ const old=kase(),c=cases()[i];if(D.pair)st.own[old.i]={...st.knob};st.ci=i;saved='';set(c);if(D.pair&&st.own[i])Object.assign(st.knob,st.own[i])
  // Đổi điện trở tải hoặc điện trở base: dời các dây sang điện trở mới.
  for(const k of ['load','rb'])if(c[k]&&old[k]&&c[k]!==old[k]){
   if(st.on){st.on=false;st.mem={}}
@@ -191,10 +194,10 @@ function run(){
 }
 const state=n=>{if(!sim)return '';const v=(a,b)=>K.read(K.simulate({...st,tips:[n+'.'+a,n+'.'+b],amm:false,osc:[],open:-1,mem:{...st.mem}}).between(n+'.'+a,n+'.'+b))?.v||0,be=v('B','E'),ce=v('C','E');return be<.5?'Ngắt':ce<.35?'Bão hòa':'Tích cực'}
 const mean=w=>w?w.reduce((a,b)=>a+b,0)/w.length:0
-const P=()=>({knob:k=>st.knob[k],state,led:n=>{const s=K.simulate({...st,tips:['',''],amm:false,osc:[],open:-1,mem:{...st.mem}});return mean(s.leds[n])>.001?'Sáng':'Tắt'}})
+const P=()=>({knob:k=>st.knob[k],state,T:sim?.T,mode:sim?.mode,read:(a,b)=>K.read(K.simulate({...st,tips:[a,b],amm:false,osc:[],open:-1,mem:{...st.mem}},last).between(a,b))||{},led:n=>{const s=K.simulate({...st,tips:['',''],amm:false,osc:[],open:-1,mem:{...st.mem}});return mean(s.leds[n])>.001?'Sáng':'Tắt'}})
 /* Hai máy đo */
 function ready(m){
- const c=kase(),off=(D.plug||[]).find(k=>!st.plug[k])
+ const c=kase(),off=plugs().find(k=>!st.plug[k])
  if(off)return 'Đế '+off+' còn trống. Cắm '+(B.byName[off].kind==='socket'?'LED':B.byName[off].text)+' rồi đo.'
  if(!cmp.ok)return 'Mạch chưa đúng sơ đồ nên chưa ghi vào báo cáo được. '+(cmp.list.find(x=>!x.ok)?.why||'')
  for(const k in c.knob||{})if(Math.abs(st.knob[k]-c.knob[k])>B.byName[k].value*.004)return 'Vặn '+k+' về '+ohms(c.knob[k])+' cho đúng hàng '+c.name+'.'
@@ -252,7 +255,7 @@ function osc(){
  else if(bad)tip=bad
  else if(!st.on){tip='Máy đã chỉnh xong. Bật nguồn để xem sóng.';go=power()}
  else if(list.some(i=>mode[i]==='GND')){const z=xy?r.zero:list.every(i=>r.zeros[i]);tip=z?'Đã lấy mốc 0. Gạt '+list.filter(i=>mode[i]==='GND').map(i=>'CH'+(i+1)).join(', ')+' sang '+(s?.modes?'chế độ cần đo':'DC')+'.':'Kênh đang ở GND. Vặn POSITION đưa vệt về vạch giữa rồi chuyển sang DC.'}
- else tip=!s||right?MLOsc.problem(list,{xy,inv:!!s?.inv,lock:!xy})||'Đếm ô trên màn, nhân với thang rồi ghi kết quả.':'Đang xem sóng ở vị trí khác với phiếu.'
+ else tip=!s||right?(MLOsc.problem(list,{xy,inv:!!s?.inv,lock:!xy})&&(s?.tip||MLOsc.problem(list,{xy,inv:!!s?.inv,lock:!xy})))||'Đếm ô trên màn, nhân với thang rồi ghi kết quả.':'Đang xem sóng ở vị trí khác với phiếu.'
  MLOsc.guide(tip,go||{...power(),disabled:false})
  $('#kitLcd').hidden=true
  const box=$('#kitSave'),fine=right&&st.on&&!bad&&!list.some(i=>mode[i]==='GND')&&!MLOsc.problem(list,{xy,inv:!!s?.inv,lock:!xy})&&(!xy||r.zero&&mode.every(x=>x==='DC')),why=fine?ready():''
@@ -284,6 +287,7 @@ function result(){
  if(!st.on)return hint(st.bad||(!steps().length?D.bare:cmp.ok?'Mạch đúng sơ đồ. Bật nguồn để đo.':'Nguồn đang tắt. Bật nguồn để xem mạch hiện tại chạy thế nào, kể cả khi nối chưa đủ.'),st.bad?'warn':'')
  const lit=Object.entries(sim.leds).map(([k,w])=>[k,mean(w)>.0008]).filter(([k])=>!/^LD\d/.test(k)),bits=[3,2,1,0].filter(i=>sim.leds['LD'+i]),out=[]
  if(D.goal&&cmp.ok){const goal=D.goal(P()),own=K.simulate({...st,tips:['IC1303.VO','G13'],amm:false,osc:[],open:-1},last),vo=K.read(own.between('IC1303.VO','G13'));out.push('<p class="kit-eq">Công thức: 1,25 × (1 + (220 + '+fmt(st.knob.VR1301,0)+') / 220) = <b>'+fmt(goal,2)+' V</b></p>');if(vo.v<goal*.97)out.push(hint('VO thấp hơn công thức vì VI không còn đủ cao. LM317 cần VI lớn hơn VO chừng 2 đến 3 V. Giảm biến trở để ổn áp trở lại.','warn'))}
+ if(D.tell&&cmp.ok&&st.open<0)out.push(...D.tell(P(),kase()).map(x=>'<p class="kit-eq">'+x+'</p>'))
  if(bits.length)out.push('<p class="kit-bits">'+bits.map(i=>'<span class="'+(mean(sim.leds['LD'+i])>.0008?'on':'')+'">LD'+i+'</span>').join('')+(bits.length===4?'<b>= '+bits.reduce((a,i)=>a+(mean(sim.leds['LD'+i])>.0008?1<<i:0),0)+'</b>':'')+'</p>')
  if(lit.length)out.push('<p class="kit-bits">'+lit.map(([k,v])=>'<span class="'+(v?'on':'')+'">'+k+(v?' sáng':' tắt')+'</span>').join('')+'</p>')
  if(sim.q.coil)out.push('<p class="kit-bits"><span class="'+(sim.relay?'on':'')+'">Relay '+(sim.relay?'đã hút, đèn sáng':'chưa hút, đèn tắt')+'</span></p>')
@@ -298,7 +302,7 @@ function shell(){
  '<div id="kit3d" tabindex="0" role="application" aria-label="Kit 3D. Kéo để xoay, bấm hai chốt để nối dây."><div id="kitLcd" hidden></div>'+'<span class="kit-tag" hidden></span>'.repeat(4)+'</div>'+
  '<div class="kit-next" id="kitNext" aria-live="polite"></div></article><div class="kit-more">'+
  (steps().length?box('Đối chiếu sơ đồ <span class="counter" id="kitScore"></span>','<ul class="kit-check" id="kitCheck"></ul>','kit-match'):'')+
- '<div class="kit-foot">'+(H.figure?box('Sơ đồ trong giáo trình',H.figure()+(D.map?'<table class="kit-map"><tr><th>Trên sơ đồ</th><th>Trên kit</th></tr>'+D.map.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>':'')):'')+
+ '<div class="kit-foot">'+(H.figure?box(H.figureTitle||'Sơ đồ trong giáo trình',H.figure()+(D.map?'<table class="kit-map"><tr><th>Trên sơ đồ</th><th>Trên kit</th></tr>'+D.map.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>':'')):'')+
  box('Điều cần biết','<ul class="kit-notes">'+[...(D.note||[]),'Vị trí và nhãn dựng theo ảnh chụp kit ở lớp. Vài nhãn bị chốt che nên hãy đọc lại chữ in trên bo trước khi cắm.','Các chốt GND trên bo được xem là nối chung.'].map(x=>'<li>'+x+'</li>').join('')+'</ul>')+'</div></div></div>'+
  '<div class="kit-right"><div class="kit-side"><article class="box" id="kitSim"></article>'+(steps().length?'<article class="box" id="kitSteps"></article>':'')+'</div>'+
  '<article class="box kit-measure" id="kitMeas"><h2>Đo trên mạch này <span class="counter">Mô phỏng</span></h2><div class="kit-tabs" role="group" aria-label="Chọn máy đo"><button type="button" data-tab="dmm">Đồng hồ DE-241</button><button type="button" data-tab="osc">Máy hiện sóng</button></div><div id="kitList"></div><div id="kitSave"></div></article><div id="kitDmm"></div><div id="kitOsc"></div></div></div>'+(H.warn||'')
@@ -325,7 +329,8 @@ function look(k){
 }
 /* Khung điều khiển dựng một lần để thanh trượt không mất tay khi đang kéo. */
 function knobs(keepScroll){
- const show=[...new Set([...(D.show||[]),...(extra?[extra]:[])])],c=cases(),rows=[]
+ const show=[...new Set([...((typeof D.show==='function'?D.show(kase()):D.show)||[]),...(extra?[extra]:[])])],c=cases(),rows=[]
+ if(D.opt)rows.push('<label class="kit-case"><span>'+D.opt.label+'</span><select id="kitOpt">'+D.opt.list.map(v=>'<option value="'+v+'">'+v+' · '+D.opt.say(v)+'</option>').join('')+'</select></label>')
  if(c.length>1||c[0].name)rows.push('<label class="kit-case"><span>Hàng trong phiếu</span><select id="kitCase">'+c.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+'</option>').join('')+'</select></label>')
  for(const k of show)if(B.byName[k]?.kind==='pot'){const v=B.byName[k].value;rows.push('<label class="kit-vr"><span>'+k+', từ chân 2 đến chân 3 <b data-val="'+k+'"></b></span><input type="range" data-knob3="'+k+'" min="0" max="'+v+'" step="'+v/1000+'"></label>')}
  if(show.includes('vdc'))rows.push('<label class="kit-vr"><span>Núm chỉnh nguồn ±Vdc <b data-val="vdc"></b></span><input type="range" id="kitVdc" min="0" max="13" step="0.1"></label>')
@@ -334,10 +339,13 @@ function knobs(keepScroll){
  if(show.includes('light'))flip.push('<button type="button" id="kitDark"></button>')
  if(show.includes('pulse'))flip.push(btn('kitPulse','Bấm MONO, cấp một xung','main'))
  if(flip.length)rows.push('<div class="kit-flip">'+flip.join('')+'</div>')
+ if(kase().tuned||kase().start)rows.push('<div class="kit-flip">'+btn('kitTune','Đặt núm theo mẫu của lượt này')+'</div>')
  if(show.includes('gen')&&D.gen)rows.push('<p class="kit-small">Máy phát: sin '+fmt(D.gen.f)+' Hz, đỉnh '+fmt(D.gen.vp,2)+' V'+(D.gen.dc?', lệch DC +'+fmt(D.gen.dc,1)+' V':'')+'.</p>')
  $('#kitSim').innerHTML='<h2>Điều khiển và kết quả</h2>'+rows.join('')+'<div id="kitOut2"></div>'
  const go=f=>e=>{st.msg='';st.bad='';f(e);refresh()}
- if($('#kitCase'))$('#kitCase').onchange=go(e=>choose(+e.target.value))
+ if($('#kitCase'))$('#kitCase').onchange=go(e=>{choose(+e.target.value);if(typeof D.show==='function'||c.some(x=>x.tuned))knobs()})
+ if($('#kitTune'))$('#kitTune').onclick=go(()=>Object.assign(st.knob,kase().tuned||kase().start))
+ if($('#kitOpt'))$('#kitOpt').onchange=go(e=>{st.opt=+e.target.value;st.on=false;st.ci=0;saved='';shut();st.tips=['',''];got[name]={};st.msg='Đã chọn '+D.opt.label+' '+st.opt+', '+D.opt.say(st.opt)+'. Sửa các dây về chân xóa hoặc bấm Nối mẫu.';knobs()})
  all('[data-knob3]').forEach(e=>e.oninput=go(()=>st.knob[e.dataset.knob3]=+e.value))
  if($('#kitVdc'))$('#kitVdc').oninput=go(e=>{st.vdc=+e.target.value;const i=c.findIndex(x=>x.vdc!=null&&!x.load&&Math.abs(x.vdc-st.vdc)<.02);if(i>=0&&!c[0].load&&!c[0].meas)st.ci=i})
  all('[data-sw]').forEach(e=>e.onclick=go(()=>touch('SW'+e.dataset.sw)))
@@ -347,6 +355,7 @@ function knobs(keepScroll){
 }
 function values(){
  if($('#kitCase'))$('#kitCase').value=st.ci
+ if($('#kitOpt'))$('#kitOpt').value=st.opt
  all('[data-knob3]').forEach(e=>{const k=e.dataset.knob3;e.value=st.knob[k]??B.byName[k].value/2;$('[data-val="'+k+'"]').textContent=ohms(+e.value)})
  if($('#kitVdc')){$('#kitVdc').value=st.vdc;$('[data-val=vdc]').textContent='±'+fmt(st.vdc,1)+' V'}
  all('[data-sw]').forEach(e=>{const i=+e.dataset.sw;e.textContent='SW'+i+' · '+'AB'[i]+' = '+st.sw[i];e.setAttribute('aria-pressed',!!st.sw[i])})
@@ -359,7 +368,7 @@ function list(){
  $('#kitDmm').hidden=o;$('#kitOsc').hidden=!o
  // Máy hiện sóng rộng nên nằm riêng một hàng dưới bo, đồng hồ thì đứng cạnh bo.
  const more=$('.kit-more'),home=$(o?'.kit-page':'.kit-left');if(more.parentNode!==home){if(o)home.append($('#kitOsc'),more);else{home.append(more);$('.kit-right').append($('#kitOsc'))}}
- $('#kitList').innerHTML=o?(s?'<div class="kit-chs">'+[s.a,s.b].map((c,i)=>c?'<p><i class="ch'+(i+1)+'"></i><b>'+c[0]+'</b> mũi ở '+say(cmp.real(c[1]))+', mass ở '+say(cmp.real(c[2]))+'</p>':'').join('')+'</div>':'<p class="kit-small">Phiếu của mạch này không yêu cầu máy hiện sóng. Bạn vẫn có thể đặt đầu dò để xem.</p>')+
+ $('#kitList').innerHTML=o?(s?'<div class="kit-chs">'+[s.a,s.b].map((c,i)=>c?'<p><i class="ch'+(i+1)+'"></i><b>'+c[0]+'</b> mũi ở '+say(cmp.real(c[1]))+', mass ở '+say(cmp.real(c[2]))+'</p>':'').join('')+(s.tip?'<p>'+s.tip+'</p>':'')+'</div>':'<p class="kit-small">Phiếu của mạch này không yêu cầu máy hiện sóng. Bạn vẫn có thể đặt đầu dò để xem.</p>')+
  '<div class="kit-quick">'+(s?btn('kitProbe','Đặt đầu dò giúp tôi','main'):'')+[['t1','Mũi CH1'],['g1','Mass CH1'],['t2','Mũi CH2'],['g2','Mass CH2']].map(([k,l])=>'<button type="button" data-tool2="'+k+'" aria-pressed="'+(st.tool===k)+'">'+l+'</button>').join('')+(st.osc.some(Boolean)?btn('kitUnclip','Gỡ đầu dò'):'')+'</div>'
  :(m.length?'<ul class="kit-meas">'+m.map((x,i)=>{const on=match(x);return '<li class="'+(on?'on':'')+'"><div><b>'+x[1]+'</b><small>'+KIND[x[2]]+' · '+(x[2]==='adc'?'mở dây ở '+say(cmp.real(x[3]))+', dòng đi '+x[4]:'đỏ '+say(cmp.real(x[3]))+', đen '+say(cmp.real(x[4])))+'</small></div>'+(fin[st.ci+x[0]]?'<span class="kit-got" title="Đã ghi">'+tick+'</span>':'')+'<button type="button" data-q="'+i+'" aria-pressed="'+!!on+'">Đặt que</button></li>'}).join('')+'</ul>':'<p class="kit-small">Phiếu của mạch này đọc trên máy hiện sóng. Bạn vẫn có thể đặt que để thử.</p>')+
  (st.tips[0]||st.tips[1]?'<div class="kit-quick">'+btn('kitSwap','Đảo hai que')+btn('kitLift',st.open>=0?'Nhấc que, nối lại dây':'Nhấc que')+'<span>Đỏ: '+(say(st.tips[0])||'chưa đặt')+' · Đen: '+(say(st.tips[1])||'chưa đặt')+'</span></div>':'')
@@ -381,7 +390,7 @@ function refresh(first){
  cmp=judge();run();keep()
  const s=steps().map(([a,b,why])=>({a:cmp.real(a),b:cmp.real(b),why})),net=K.nets(closed());for(const x of s)x.done=net(x.a)===net(x.b)
  const next=s.findIndex(x=>!x.done),q=s[next],fin=cmp.ok&&s.length>0
- st.need=(D.plug||[]).filter(k=>!st.plug[k])
+ st.need=plugs().filter(k=>!st.plug[k])
  st.want=st.on||fin||st.tool!=='wire'||st.need.length?[]:q?[q.a,q.b]:[]
  view?.update(st);glow()
  $('#kitLamp').innerHTML='<i class="lamp '+(st.on?'on':'')+'"></i>'+(st.on?'Nguồn đang bật':'Nguồn đã tắt')
