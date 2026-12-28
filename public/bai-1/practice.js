@@ -37,8 +37,8 @@ function xyResult(d,p='xy'){
  if(!a||b===null||b>a)return warn('Đo A và B theo cùng trục dọc, cùng thang. Cần A > 0 và 0 ≤ B ≤ A. Để trống nếu chưa đo.')
  const x=Math.asin(b/a)*180/Math.PI,valid=tilt==='up'||tilt==='down'||a===b
  const c=tilt==='down'
- return (valid?xyPlot(a,b,c):'')+eq('Tỉ số trên trục Y',chain('|sin φ|',frac('B','A'),frac(fmt(b),fmt(a)),fmt(b/a,6)))+
- eq('Góc chính · máy tính ở chế độ độ',chain('α','arcsin('+frac('B','A')+')','arcsin('+frac(fmt(b),fmt(a))+')',fmt(x,3)+'°'))+
+ return (valid?xyPlot(a,b,c):'')+eq('Tỉ số trên trục Y',chain('|sin φ|',frac(mlDo('B'),mlDo('A')),frac(mlDo(fmt(b)),mlDo(fmt(a))),fmt(b/a,6)))+
+ eq('Góc chính · máy tính ở chế độ độ',chain('α','arcsin('+frac(mlDo('B'),mlDo('A'))+')','arcsin('+frac(mlDo(fmt(b)),mlDo(fmt(a)))+')',fmt(x,3)+'°'))+
  (valid?eq('Độ lớn góc lệch pha',c?chain('|φ|','180° − α','180° − '+fmt(x,3)+'°',fmt(180-x,3)+'°'):chain('|φ|','α',fmt(x,3)+'°')):warn('Có hai khả năng '+fmt(x,3)+'° hoặc '+fmt(180-x,3)+'°. Chọn hướng nghiêng của vệt khi hai kênh không bị đảo cực.'))+
  '<p class="hint">Hai sóng sin cùng tần số, tâm ở gốc. Hình minh họa chuẩn hóa, không biểu thị biên độ thật. Muốn biết kênh nào sớm hơn, chuyển về chế độ hai kênh theo thời gian.</p>'
 }
@@ -119,7 +119,7 @@ function trueTest(n,s,i){
    return (low!=null&&high!=null&&low>high?warn('Mức nhỏ nhất đang lớn hơn mức lớn nhất. Kiểm tra thứ tự và dấu.'): '')+[0,1].map(j=>{
     const nominal=col('n',j),m=col('m',j)
     if(m==null||nominal==null)return ''
-    return nominal===0?eq('Độ lệch tuyệt đối ở mốc 0 V',chain('ΔU','|U<sub>đo</sub> − U₀|','|'+fmt(m)+' − 0|',fmt(Math.abs(m))+' V')):deviation('Sai số ở mức '+(j?'lớn nhất':'nhỏ nhất'),'U',m,nominal)
+    return nominal===0?eq('Độ lệch tuyệt đối ở mốc 0 V',chain('ΔU','|'+mlDo('U<sub>đo</sub>')+' − U₀|','|'+mlDo(fmt(m))+' − 0|',fmt(Math.abs(m))+' V')):deviation('Sai số ở mức '+(j?'lớn nhất':'nhỏ nhất'),'U',m,nominal)
    }).join('')
   }
   const a=rec[s+'n']?.trim()?col('n'):loads[i],b=col('m')
@@ -176,7 +176,7 @@ function subGuide(n){
   if(!(u>0&&w>0))continue
   const ch=[a,b].every(t=>v(g,t)>0&&v(t,g)==='OL')?'N':[a,b].every(t=>v(t,g)>0&&v(g,t)==='OL')?'P':''
   if(!ch)continue
-  return eq('Độ chênh khi đảo chiều · cặp '+a+'–'+b,chain('ΔR','|R<sub>'+a+b+'</sub> − R<sub>'+b+a+'</sub>|','|'+fmt(u)+' − '+fmt(w)+'|',fmt(Math.abs(u-w))+' Ω'))+
+  return eq('Độ chênh khi đảo chiều · cặp '+a+'–'+b,chain('ΔR','|'+mlDo('R<sub>'+a+b+'</sub>')+' − '+mlDo('R<sub>'+b+a+'</sub>')+'|','|'+mlDo(fmt(u))+' − '+mlDo(fmt(w))+'|',fmt(Math.abs(u-w))+' Ω'))+
    warn('Nếu hai giá trị của cặp '+a+'–'+b+' coi như bằng nhau trong sai số đo thì đây là cặp D–S, G = '+g+'. Hai phép thử với G gợi ý kênh '+ch+'. Tra datasheet để xác nhận và phân biệt D với S.')
  }
  return warn('Không đủ căn cứ để xác định G. Đo lại từng cặp, kiểm tra cực tính que ở thang Ω và tra datasheet.')

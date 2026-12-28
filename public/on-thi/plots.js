@@ -59,7 +59,7 @@ function initRuler(r,s){
   const count=num($('#count').value),u=time()?'ms':'V',mult=time()?1:+$('#factor').value,per=+$('#per').value
   const v=count===null||count===0&&$('#which').value==='T'?null:count*mult*per
   $('#fill').disabled=v===null
-  $('#convert').innerHTML=v===null?hint('Nhập số ô hợp lệ.'):eq('Từ màn hình',time()?'t':'U',time()?'N × Time/div':'N × V/div × k',fmt(count)+' × '+fmt(per)+(time()?'':' × '+mult),fmt(v,8)+' '+u)
+  $('#convert').innerHTML=v===null?hint('Nhập số ô hợp lệ.'):eq('Từ màn hình',time()?'t':'U',mlDo('N')+(time()?' × Time/div':' × V/div × k'),mlDo(fmt(count))+' × '+fmt(per)+(time()?'':' × '+mult),fmt(v,8)+' '+u)
   return {v,u}
  }
  function reset(){

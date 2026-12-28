@@ -63,7 +63,7 @@ function scope(){
    menu.innerHTML=opt([...dest.points.map((t,j)=>[j,t.type==='p'?'Điểm '+(j+1):pointName(t.type)]),[dest.points.length,'Thêm điểm']],dest.points.findIndex(t=>t.type==='p'&&!t.x&&!t.y)<0?dest.points.length:dest.points.findIndex(t=>t.type==='p'&&!t.x&&!t.y))
    wrap.prepend(menu)
    wrap.querySelector('button').disabled=Math.abs(x)>5||Math.abs(y)>4
-   $('#example').innerHTML=eq('Điện áp diode','V<sub>D</sub>',(sig(part)<0?'−':'')+'U<sub>CH1</sub>',(sig(part)<0?'−':'')+'('+fmt(p.X)+')',fmt(p.vd)+' V')+eq('Dòng anode → cathode','I<sub>D</sub>',frac((sig(part)>0?'−':'')+'U<sub>CH2</sub>','R'),frac((sig(part)>0?'−':'')+'('+fmt(p.Y)+')',fmt(res(s)/1000)+' kΩ'),fmt(p.i)+' mA')+'<p class="muted">Số luyện tập theo mô hình gần đúng. Cực tính đã quy về tín hiệu trước khi đảo. Số này không được ghi vào báo cáo.</p>'
+   $('#example').innerHTML=eq('Điện áp diode','V<sub>D</sub>',(sig(part)<0?'−':'')+mlDo('U<sub>CH1</sub>'),(sig(part)<0?'−':'')+'('+mlDo(fmt(p.X))+')',fmt(p.vd)+' V')+eq('Dòng anode → cathode','I<sub>D</sub>',frac((sig(part)>0?'−':'')+mlDo('U<sub>CH2</sub>'),'R'),frac((sig(part)>0?'−':'')+'('+mlDo(fmt(p.Y))+')',fmt(res(s)/1000)+' kΩ'),fmt(p.i)+' mA')+'<p class="muted">Số luyện tập theo mô hình gần đúng. Cực tính đã quy về tín hiệu trước khi đảo. Số này không được ghi vào báo cáo.</p>'
   }
   if(good)$('#cursor').oninput=e=>{
    cursor=+e.target.value/960

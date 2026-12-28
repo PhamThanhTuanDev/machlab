@@ -15,7 +15,7 @@ function designRun(rs,c,v){
 }
 function designBody(print=false){
  const n=Number(rec.bank),rs=Number(rec.series)/1000,v=Number(rec.vsec),c=n*.01
- const sim=designRun(rs,c,v),min=1/(4*Math.sqrt(3)*50*6*.01),q=4*50*6*c,peak=18*(1+1/q)
+ const sim=designRun(rs,c,v),min=1/(4*Math.sqrt(3)*50*6*.01),q=4*50*6*c,x='4 × 50 × 6 × '+n+' × 10 × 10⁻³',peak=18*(1+1/q)
  const schematic=svg(550,198,`<g fill="none" stroke="#223d58" stroke-width="2.6" stroke-linejoin="round">
  <path d="M52 71V41H86m54 0h32M86 33h54v16H86ZM52 127v30h120"/>
  <circle cx="52" cy="99" r="28"/><path d="M34 99q9-23 18 0t18 0"/>
@@ -29,7 +29,7 @@ function designBody(print=false){
  eq('Toàn kỳ · gợn RMS dưới 1%','C<sub>min</sub>',frac('1','4√3 f R · 0,01'),frac('1','4√3 × 50 × 6 × 0,01'),fmt(min*1e6,1)+' µF')+
  eq('Với dung sai −20%','C<sub>thấp</sub>','0,8 nC₀','0,8 × '+n+' × 10 000',fmt(c*.8*1e6,0)+' µF')+
  hint(c*.8>min?'C thấp nhất vẫn lớn hơn C tối thiểu theo xấp xỉ.':'Chưa đủ dự phòng dung sai. Hãy tăng số tụ.',c*.8>min?'':'warn')+
- eq('Đỉnh cần có trên tải','V<sub>o(p)</sub>',frac('1 + 4fRC','4fRC')+' V<sub>o(DC)</sub>',frac('1 + '+fmt(q),fmt(q))+' × 18',fmt(peak)+' V')+
+ eq('Đỉnh cần có trên tải','V<sub>o(p)</sub>',frac('1 + 4fRC','4fRC')+' V<sub>o(DC)</sub>',frac('1 + '+x,x)+' × 18',fmt(peak)+' V')+
  eq('Chưa kể sụt trên nguồn','V<sub>i(rms)</sub>',frac('V<sub>o(p)</sub> + 2V<sub>F</sub>','√2'),frac(fmt(peak)+' + 2 × 0,9','√2'),fmt((peak+1.8)/Math.SQRT2)+' V')
  const s='<p>Nguồn sin '+fmt(v)+' V RMS, 50 Hz. Giả định mỗi diode sụt 0,9 V. Điện trở nguồn tương đương '+fmt(rs,4)+' Ω, tụ danh định '+fmt(c*1e6,0)+' µF. Lấy chu kỳ cuối sau 30 chu kỳ.</p>'+
  '<div class="metrics"><p><small>DC trên tải</small><b>'+fmt(sim.mean)+' V</b></p><p><small>Gợn RMS / DC</small><b>'+fmt(sim.rip)+'%</b></p></div>'+

@@ -151,11 +151,11 @@ function scopeMeter(el,p,s,a,w){
   $('#cursorRead').textContent='t = '+fmtU(t,'ms')+' · CH1 '+fmtU(show(0)(t))+' · CH2 '+fmtU(show(1)(t))
  }
  $('#cursor').oninput=move;move()
- let h=eq('Một chu kỳ · cùng cạnh, cùng kênh','T','Nₜ × Time/div',fmt(w.T*1000/s.time,5)+' × '+fmt(s.time),fmtU(w.T,'ms'))
- if(w.ip)h+=eq('Độ cao đỉnh đến đáy CH1','Vi(pp)','N₁ × V/div × k',fmt(w.ip/v1,4)+' × '+fmt(s.scale)+' × '+s.gain,fmtU(w.ip))
+ let h=eq('Một chu kỳ · cùng cạnh, cùng kênh','T',mlDo('Nₜ')+' × Time/div',mlDo(fmt(w.T*1000/s.time,5))+' × '+fmt(s.time),fmtU(w.T,'ms'))
+ if(w.ip)h+=eq('Độ cao đỉnh đến đáy CH1','Vi(pp)',mlDo('N₁')+' × V/div × k',mlDo(fmt(w.ip/v1,4))+' × '+fmt(s.scale)+' × '+s.gain,fmtU(w.ip))
  const d=w.op??w.pp??w.hi-w.lo
- h+=eq('Độ cao đỉnh đến đáy CH2',w.pp!=null?'ΔVpp':'Vo(pp)','N₂ × V/div × k',fmt(d/v2,4)+' × '+fmt(s.ch2)+' × '+s.gain,fmtU(d))
- if(w.dt!=null)h+=eq('Lệch hai đỉnh hoặc hai cạnh lên','Δt','NΔ × Time/div',fmt(w.dt*1000/s.time)+' × '+fmt(s.time),fmtU(w.dt,'ms'))
+ h+=eq('Độ cao đỉnh đến đáy CH2',w.pp!=null?'ΔVpp':'Vo(pp)',mlDo('N₂')+' × V/div × k',mlDo(fmt(d/v2,4))+' × '+fmt(s.ch2)+' × '+s.gain,fmtU(d))
+ if(w.dt!=null)h+=eq('Lệch hai đỉnh hoặc hai cạnh lên','Δt',mlDo('NΔ')+' × Time/div',mlDo(fmt(w.dt*1000/s.time))+' × '+fmt(s.time),fmtU(w.dt,'ms'))
  el.insertAdjacentHTML('beforeend',box('Đọc lưới · 1 vạch nhỏ = 0,2 ô',h+hint(summary(p,a,s.i))+
  (ac?hint('CH2 đang bỏ thành phần DC. Đổi về DC để đọc mức tuyệt đối. Ghi phiếu sử dụng mức DC của mô hình.'):'')))
  const bad=s.time*.01<w.T*.999||s.time*.01>w.T*9||el.querySelector('.clip')

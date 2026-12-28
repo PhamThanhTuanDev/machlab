@@ -49,14 +49,14 @@ window.MLBasics = (() => {
   const menu='<label class="ml-choice">Chọn nội dung<select id="ml-basic-topic">'+lessons.map(([v,t],i)=>'<option value="'+v+'" '+(v===k?'selected':'')+'>'+(i+1)+' · '+t+'</option>').join('')+'</select></label>'
   const n=numText
   const exercises={
-   kit:[field('r','Danh định (Ω)',1000)+field('m','DMM (Ω)',987),({r,m})=>r>0&&m>=0&&eq('δ = '+F('|R<sub>đo</sub> − R<sub>danh định</sub>|','R<sub>danh định</sub>')+' × 100%','= '+F('|'+n(m)+' − '+n(r)+'|',n(r))+' × 100% ≈ '+n(Math.abs(m-r)/r*100)+'%')],
-   vr:[field('r','A–B (kΩ)',10)+field('m','A–W (kΩ)',3),({r,m})=>r>0&&m>=0&&m<=r&&eq('R<sub>WB</sub> ≈ R<sub>AB</sub> − R<sub>AW</sub>','= '+n(r)+' − '+n(m)+' = '+n(r-m)+' kΩ')],
+   kit:[field('r','Danh định (Ω)',1000)+field('m','DMM (Ω)',987),({r,m})=>r>0&&m>=0&&eq('δ = '+F('|'+mlDo('R<sub>đo</sub>')+' − R<sub>danh định</sub>|','R<sub>danh định</sub>')+' × 100%','= '+F('|'+mlDo(n(m))+' − '+n(r)+'|',n(r))+' × 100% ≈ '+n(Math.abs(m-r)/r*100)+'%')],
+   vr:[field('r','A–B (kΩ)',10)+field('m','A–W (kΩ)',3),({r,m})=>r>0&&m>=0&&m<=r&&eq('R<sub>WB</sub> ≈ '+mlDo('R<sub>AB</sub>')+' − '+mlDo('R<sub>AW</sub>'),'= '+mlDo(n(r))+' − '+mlDo(n(m))+' = '+n(r-m)+' kΩ')],
    tu:[field('c','Mã 3 chữ số, số mũ 0–6',104),({c})=>Number.isInteger(c)&&c>=100&&c<=999&&c%10<=6&&eq('C = AB × 10<sup>N</sup> pF','= '+Math.floor(c/10)+' × 10<sup>'+c%10+'</sup> pF','= '+n(Math.floor(c/10)*10**(c%10)/1000)+' nF')],
    chia:[field('v','Nguồn (V)',6)+field('a','R₁ (kΩ)',1)+field('b','R₂ (kΩ)',2),({v,a,b})=>a>0&&b>0&&eq('V<sub>o</sub> = V<sub>i</sub> × '+F('R₂','R₁ + R₂'),'= '+s(v)+' × '+F(n(b),n(a)+' + '+n(b))+' ≈ '+n(v*b/(a+b))+' V')],
-   dong:[field('v','Áp trên tải (V)',6)+field('r','Tải (kΩ)',1),({v,r})=>r>0&&eq('I = '+F('U','R')+' = '+F(s(v)+' V',n(r)+' kΩ')+' ≈ '+n(v/r)+' mA')],
-   ap:[field('a','Đỏ (V)',6)+field('b','Đen (V)',0),({a,b})=>eq('U = V<sub>đỏ</sub> − V<sub>đen</sub>','= '+s(a)+' − '+s(b)+' = '+n(a-b)+' V')],
-   osc:[field('x','Một chu kỳ (ô)',5)+field('t','ms/ô',0.2)+field('y','Đỉnh – đáy (ô)',4)+field('v','V/ô đã tính đầu dò',0.5),({x,t,y,v})=>Math.min(x,t,y,v)>0&&eq('T = Nₓ × t/ô = '+n(x)+' × '+n(t)+' = '+n(x*t)+' ms','f = '+F(1,"T")+' = '+F('1 000',n(x*t))+' ≈ '+n(1000/(x*t))+' Hz','V<sub>pp</sub> = Nᵧ × V/ô = '+n(y)+' × '+n(v)+' = '+n(y*v)+' V')],
-   pha:[field('dt','Độ trễ (ms)',0.25)+field('t','Chu kỳ (ms)',1),({dt,t})=>t>0&&dt>=0&&dt<=t&&eq('|φ| = 360° × '+F('Δt','T'),'= 360° × '+F(n(dt),n(t))+' ≈ '+n(360*dt/t)+'°')],
+   dong:[field('v','Áp trên tải (V)',6)+field('r','Tải (kΩ)',1),({v,r})=>r>0&&eq('I = '+F(mlDo('U'),'R')+' = '+F(mlDo(s(v))+' V',n(r)+' kΩ')+' ≈ '+n(v/r)+' mA')],
+   ap:[field('a','Đỏ (V)',6)+field('b','Đen (V)',0),({a,b})=>eq('U = '+mlDo('V<sub>đỏ</sub>')+' − '+mlDo('V<sub>đen</sub>'),'= '+mlDo(s(a))+' − '+mlDo(s(b))+' = '+n(a-b)+' V')],
+   osc:[field('x','Một chu kỳ (ô)',5)+field('t','ms/ô',0.2)+field('y','Đỉnh – đáy (ô)',4)+field('v','V/ô đã tính đầu dò',0.5),({x,t,y,v})=>Math.min(x,t,y,v)>0&&eq('T = '+mlDo('Nₓ')+' × t/ô = '+mlDo(n(x))+' × '+n(t)+' = '+n(x*t)+' ms','f = '+F(1,"T")+' = '+F(1,mlDo(n(x))+' × '+n(t)+' × 10⁻³')+' ≈ '+n(1000/(x*t))+' Hz','V<sub>pp</sub> = '+mlDo('Nᵧ')+' × V/ô = '+mlDo(n(y))+' × '+n(v)+' = '+n(y*v)+' V')],
+   pha:[field('dt','Độ trễ (ms)',0.25)+field('t','Chu kỳ (ms)',1),({dt,t})=>t>0&&dt>=0&&dt<=t&&eq('|φ| = 360° × '+F(mlDo('Δt'),mlDo('T')),'= 360° × '+F(mlDo(n(dt)),mlDo(n(t)))+' ≈ '+n(360*dt/t)+'°')],
    led:[field('v','Nguồn (V)',5)+field('f','V thuận (V)',2)+field('i','Dòng (mA)',10),({v,f,i})=>v>f&&f>0&&i>0&&eq('R = '+F('V<sub>S</sub> − V<sub>F</sub>','I'),'= '+F(n(v)+' − '+n(f),n(i)+' × 10⁻³')+' ≈ '+n((v-f)*1000/i)+' Ω')],
    bienap:[field('n','Vòng sơ cấp',200)+field('m','Vòng thứ cấp',100)+field('u','Áp sơ cấp (V)',6),({n:r,m,u})=>Math.min(r,m,u)>0&&eq('U₂ ≈ U₁ × '+F('N₂','N₁'),'= '+n(u)+' × '+F(n(m),n(r))+' ≈ '+n(u*m/r)+' V')]
   }
@@ -72,7 +72,7 @@ window.MLBasics = (() => {
   const title='Hình 2-'+p.fig+' · '+p.name
   const fields=field('x','CH1 có dấu (V)',[-0.65,-2,-4.7][i])+field('y','CH2 có dấu (V)',[1,2,5][i])+field('r','R (kΩ)',1)
   root.innerHTML=wrap(card(title,'<div class="ml-diagram">'+diagram(p)+'</div><p>'+text+'</p><p>'+p.orient+'</p><details><summary>Thông số và giới hạn</summary>'+facts[i]+'</details>')+card('Từ dây đo đến đặc tuyến','<p>'+safeText+'</p>'+theory(i)+'<ol><li>Chọn X–Y. Đặt hai kênh về GND và đưa chấm về gốc.</li><li>Chuyển cả hai sang DC. Đọc X theo chiều ngang, Y theo chiều dọc. Kiểm tra chiều đảo và tỉ lệ đầu dò.</li><li>Ghi số ô từ gốc và thang đo trong báo cáo. Vẽ từng cặp điện áp và dòng, đánh dấu gối đường cong.</li></ol>'+practice('do/'+i,'so/'+i)),trial(fields,'Nhập điện áp đã quy đổi từ số ô × V/ô, đã tính hệ số đầu dò và chiều đảo.')+quiz('Vì sao không đọc trực tiếp trục Y là dòng?','Máy đo điện áp rơi trên R. Chia số vôn này cho điện trở tính bằng kΩ để ra mA, rồi xét chiều dòng.'))
-  live(root,({x,y,r})=>r>0&&eq('V<sub>D</sub> = '+(z?'':'−')+'U<sub>CH1</sub> = '+(z?'':'−')+s(x)+' = '+numText(z?x:-x)+' V','I<sub>D</sub> = '+F((z?'−':'')+'U<sub>CH2</sub>','R')+' = '+F((z?'−':'')+s(y),numText(r))+' ≈ '+numText((z?-y:y)/r)+' mA')+'<p>Điện áp và dòng quy ước theo chiều A → K.'+(x*y>0?' <b>Hai đại lượng đang ngược dấu. Kiểm tra cực tính và chế độ đảo của từng kênh.</b>':'')+(z&&x<0?' Ở nhánh ngược, |V<sub>D</sub>| = '+numText(-x)+' V.':'')+'</p>')
+  live(root,({x,y,r})=>r>0&&eq('V<sub>D</sub> = '+(z?'':'−')+mlDo('U<sub>CH1</sub>')+' = '+(z?'':'−')+mlDo(s(x))+' = '+numText(z?x:-x)+' V','I<sub>D</sub> = '+F((z?'−':'')+mlDo('U<sub>CH2</sub>'),'R')+' = '+F((z?'−':'')+mlDo(s(y)),numText(r))+' ≈ '+numText((z?-y:y)/r)+' mA')+'<p>Điện áp và dòng quy ước theo chiều A → K.'+(x*y>0?' <b>Hai đại lượng đang ngược dấu. Kiểm tra cực tính và chế độ đảo của từng kênh.</b>':'')+(z&&x<0?' Ở nhánh ngược, |V<sub>D</sub>| = '+numText(-x)+' V.':'')+'</p>')
  }
  function third(root,i,p,d){
   const init=params(d,p),a=rangeOK(d,p)?init:params(presets(p),p)
@@ -82,12 +82,12 @@ window.MLBasics = (() => {
   live(root,v=>{
    const x={...v,r:v.r*1000,c:v.c/1e6,m:p.m,n:p.paths}
    if(v.c<0||!good(x))return '<p>Kiểm tra lại áp vào, tần số, tải và tụ. Đỉnh vào phải lớn hơn tổng sụt áp diode.</p>'
-   const t=theory(x),sim=simulate(x),k=x.m===1?'0,318':'0,636'
+   const t=theory(x),sim=simulate(x),k=x.m===1?'0,318':'0,636',rc=x.m+' × '+n(x.f)+' × '+x.r+' × '+mlFarad(x.c),top='(√2 × '+n(v.v)+' − '+x.n+' × '+n(x.drop)+')'
    const trace=values=>values.filter((_,j)=>j%5===0).map((y,j)=>(j? 'L':'M')+(10+j*1.25)+' '+(78-y/t.peak*64).toFixed(2)).join('')
    return '<svg class="ml-wave" role="img" aria-label="Một chu kỳ điện áp vào và ra" viewBox="0 0 320 156"><path d="M10 10V146M10 78H310" stroke="#89aab5"/><path d="'+trace(sim.vi)+'" fill="none" stroke="#ffc864" stroke-width="2" stroke-dasharray="5 3"/><path d="'+trace(sim.dc)+'" fill="none" stroke="#49ecbd" stroke-width="2.5"/></svg><p>Vàng đứt nét là áp vào, xanh liền là áp ra. Một chu kỳ nguồn, mốc 0 V ở giữa.</p>'+
     '<p>n = '+x.n+' diode trên đường dẫn, m = '+x.m+' đỉnh nạp mỗi chu kỳ. Đổi kΩ sang Ω và µF sang F.</p>'+
     eq('V<sub>p</sub> ≈ √2 V<sub>i</sub> − nV<sub>F</sub>','= √2 × '+n(v.v)+' − '+x.n+' × '+n(x.drop)+' ≈ '+n(t.top,3)+' V','f<sub>gợn</sub> = mf = '+x.m+' × '+n(x.f)+' = '+n(x.m*x.f)+' Hz')+
-    (x.c?eq('b = 2mfRC','= 2 × '+x.m+' × '+n(x.f)+' × '+n(x.r)+' × '+n(v.c,6)+' × 10⁻⁶ ≈ '+n(t.b,6),'V<sub>DC</sub> ≈ '+F('b','1 + b')+' × V<sub>p</sub>','≈ '+F(n(t.b,6),'1 + '+n(t.b,6))+' × '+n(t.top,3)+' ≈ '+n(t.dc,3)+' V','r ≈ '+F('100%','√3 × b')+' ≈ '+n(t.rip,3)+'%'):eq('V<sub>DC</sub> ≈ '+k+' × V<sub>p</sub>','= '+k+' × '+n(t.top,3)+' ≈ '+n(t.dc,3)+' V','r ≈ '+n(t.rip)+'%'))+
+    (x.c?eq('V<sub>DC</sub> ≈ '+F('2mfRC','1 + 2mfRC')+' × V<sub>p</sub>','≈ '+F('2 × '+rc,'1 + 2 × '+rc)+' × '+top+' ≈ '+n(t.dc,3)+' V','r ≈ '+F('100%','2√3 mfRC'),'≈ '+F('100%','2√3 × '+rc),'≈ '+n(t.rip,3)+'%'):eq('V<sub>DC</sub> ≈ '+k+' × V<sub>p</sub>','= '+k+' × '+top+' ≈ '+n(t.dc,3)+' V','r ≈ '+n(t.rip)+'%'))+
     '<p>Công thức trên là gần đúng. Đồ thị mô phỏng sụt áp diode cố định và tụ xả qua tải. Trung bình trên đồ thị là '+n(sim.mean,3)+' V. Khi tụ lọc nhỏ, kết quả có thể khác nhiều.</p>'
   })
  }

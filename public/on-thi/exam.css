@@ -8,6 +8,6 @@ summary{cursor:pointer;font-weight:650;color:#07594e}
 #useConfig,#suggest,#fill{margin-top:12px}
 #paper .principle{width:100%;max-width:85mm}#paper .principle svg{max-height:42mm}
 @media(max-width:700px){#tabs{display:grid;grid-template-columns:repeat(5,1fr)}#tabs a{width:100%}#cases{display:flex;padding:12px}#cases small{font-size:12px}#meterView .scopeGraph>svg{width:100%;margin:0}#work .wave11{grid-template-columns:1fr}.turn label{min-width:0}}
-@media print{#paper .principle figcaption{font-size:8pt}#paper .schem{grid-template-columns:1fr 1fr}#paper .wave11 svg{max-height:36mm}#paper h3{break-after:avoid}#paper .sheet{break-before:page}#paper .schem{padding:0;margin:0}#paper .notes{margin:4px 0}#paper .wave11{break-inside:auto}#paper tr,#paper .wave11 svg{break-inside:avoid}}
+@media print{#paper .principle figcaption{font-size:8pt}#paper .schem{grid-template-columns:1fr 1fr}#paper .wave11 svg{max-height:30mm}#paper h3{break-after:avoid}#paper .sheet{break-before:page}#paper .schem{padding:0;margin:0}#paper .notes{margin:4px 0}#paper .wave11{break-inside:auto}#paper tr,#paper .wave11 svg{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){#flash b{animation:none!important}}
 

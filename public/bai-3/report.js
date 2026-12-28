@@ -57,28 +57,27 @@ function results(p,d,j=0){
 }
 function theorySteps(a,t,z){
  if(!t)return hint('Kiểm tra R, C, tần số, điện áp và sụt áp. Cần điện áp đỉnh lớn hơn tổng sụt áp.','warn')
- const {v,f,r,c,n,m,drop}=a,h=2*m,k=h*f*r*c,sign=z<0?'−':''
+ const {v,f,r,c,n,m,drop}=a,h=2*m,x=h+' × '+fmt(f)+' × '+fmt(r)+' × '+mlFarad(c),top='√2 × '+fmt(v)+' − '+n+' × '+fmt(drop),sign=z<0?'−':''
  let s=eq('Biên độ đầu vào mỗi nhánh','V<sub>i(p)</sub>','√2 V<sub>i(rms)</sub>','√2 × '+fmt(v),fmt(t.peak,6)+' V')+
- eq('Đỉnh đầu ra · độ lớn','V<sub>o(p)</sub>','V<sub>i(p)</sub> − n V<sub>F</sub>',fmt(t.peak,6)+' − '+n+' × '+fmt(drop),fmt(t.top,6)+' V')
+ eq('Đỉnh đầu ra · độ lớn','V<sub>o(p)</sub>','V<sub>i(p)</sub> − n V<sub>F</sub>',top,fmt(t.top,6)+' V')
  if(c){
-  s+=eq('Đổi đơn vị · Ω, F, Hz','q',h+'fRC',h+' × '+fmt(f)+' × '+fmt(r)+' × '+fmt(c,10),fmt(k,7))+
-  eq('Trung bình có tụ','V<sub>o(DC)</sub>',sign+frac(h+'fRC','1 + '+h+'fRC')+' · V<sub>o(p)</sub>',sign+frac(fmt(k,7),'1 + '+fmt(k,7))+' × '+fmt(t.top,6),fmt(z*t.dc,6)+' V')+
-  eq('Hệ số gợn · gần đúng','r',frac('1',h+'√3 fRC')+' × 100%',frac('1','√3 × '+fmt(k,7))+' × 100%',fmt(t.rip,5)+'%')
+  s+=eq('Trung bình có tụ · R tính bằng Ω, C bằng F, f bằng Hz','V<sub>o(DC)</sub>',sign+frac(h+'fRC','1 + '+h+'fRC')+' · V<sub>o(p)</sub>',sign+frac(x,'1 + '+x)+' × ('+top+')',fmt(z*t.dc,6)+' V')+
+  eq('Hệ số gợn · gần đúng','r',frac('1',h+'√3 fRC')+' × 100%',frac('1',h+'√3 × '+fmt(f)+' × '+fmt(r)+' × '+mlFarad(c))+' × 100%',fmt(t.rip,5)+'%')
   if(f*r*c<1)s+=hint('RC nhỏ so với chu kỳ. Xấp xỉ lọc tụ của giáo trình có thể sai nhiều.','warn')
  }else{
   const ratio=m===1?'0,318':'0,636'
-  s+=eq('Không có tụ','V<sub>o(DC)</sub>',ratio+' V<sub>o(p)</sub>',ratio+' × '+fmt(t.top,6),fmt(t.dc,6)+' V')+eq('Hệ số theo giáo trình','r',fmt(t.rip)+'%')
+  s+=eq('Không có tụ','V<sub>o(DC)</sub>',ratio+' V<sub>o(p)</sub>',ratio+' × ('+top+')',fmt(t.dc,6)+' V')+eq('Hệ số theo giáo trình','r',fmt(t.rip)+'%')
  }
  return s+currentMath(a,linesOf(t,z))
 }
 const linesOf=(t,z)=>({...t,dc:t.dc*z})
-function currentMath(a,L){
+function currentMath(a,L,c=x=>x){
  if(L.load==null)return ''
- return eq('Dòng qua tải · lấy độ lớn','I<sub>L</sub>',frac('|V<sub>o(DC)</sub>|','R'),frac('|'+fmt(L.dc,6)+'| V',fmt(a.r/1000,6)+' kΩ'),fmt(L.load,6)+' mA')+
- eq('Trung bình qua một diode khi các nhánh cân bằng','I<sub>D(DC)</sub>',frac('I<sub>L</sub>','m'),frac(fmt(L.load,6),a.m),fmt(L.i,6)+' mA')
+ return eq('Dòng qua tải · lấy độ lớn','I<sub>L</sub>',frac('|'+c('V<sub>o(DC)</sub>')+'|','R'),frac('|'+c(fmt(L.dc,6))+'| V',fmt(a.r/1000,6)+' kΩ'),fmt(L.load,6)+' mA')+
+ eq('Trung bình qua một diode khi các nhánh cân bằng','I<sub>D(DC)</sub>',frac(c('I<sub>L</sub>'),'m'),frac(c(fmt(L.load,6)),a.m),fmt(L.i,6)+' mA')
 }
 function errorsEq(label,s,x,t){
- return eq(label,'δ<sub>'+s+'</sub>',frac('|'+s+'<sub>đo</sub> − '+s+'<sub>LT</sub>|','|'+s+'<sub>LT</sub>|')+' × 100%',frac('|'+fmt(x,6)+' − ('+fmt(t,6)+')|',fmt(Math.abs(t),6))+' × 100%',fmt(perr(t,x),5)+'%')
+ return eq(label,'δ<sub>'+s+'</sub>',frac('|'+mlDo(s+'<sub>đo</sub>')+' − '+s+'<sub>LT</sub>|','|'+s+'<sub>LT</sub>|')+' × 100%',frac('|'+mlDo(fmt(x,6))+' − ('+fmt(t,6)+')|',fmt(Math.abs(t),6))+' × 100%',fmt(perr(t,x),5)+'%')
 }
 function measuredMath(r,i){
  const {a,th,vi,dc,ac,lines}=r,L=lines[i]
@@ -87,13 +86,13 @@ function measuredMath(r,i){
  for(const [j,b] of [vi,dc,ac].entries()){
   if(b.u==null)continue
   const sym=['V<sub>i(pp)</sub>','V<sub>o(DC)</sub>','V<sub>g(pp)</sub>'][j]
-  s+=eq(['CH vào · đỉnh đến đỉnh','CH ra · mức trung bình so với 0','Gợn đỉnh đến đỉnh'][j],sym,'N × S × k',fmt(b.n)+' × '+fmt(b.units,7)+' × '+b.gain,fmt(b.u,7)+' V')
-  if(!j&&b.r===null)s+=eq('Nguồn sin','V<sub>i(rms)</sub>',frac('V<sub>i(pp)</sub>','2√2'),frac(fmt(b.u,7),'2√2'),fmt(L.vi,6)+' V')
+  s+=eq(['CH vào · đỉnh đến đỉnh','CH ra · mức trung bình so với 0','Gợn đỉnh đến đỉnh'][j],sym,mlDo('N')+' × S × k',mlDo(fmt(b.n))+' × '+fmt(b.units,7)+' × '+b.gain,fmt(b.u,7)+' V')
+  if(!j&&b.r===null)s+=eq('Nguồn sin','V<sub>i(rms)</sub>',frac(mlDo('V<sub>i(pp)</sub>'),'2√2'),frac(mlDo(fmt(b.u,7)),'2√2'),fmt(L.vi,6)+' V')
  }
- if(L.approx)s+=eq('Gợn gần tam giác · xấp xỉ','V<sub>g(rms)</sub>',frac('V<sub>g(pp)</sub>','2√3'),frac(fmt(ac.u,7),'2√3'),fmt(L.ripple,7)+' V')
+ if(L.approx)s+=eq('Gợn gần tam giác · xấp xỉ','V<sub>g(rms)</sub>',frac(mlDo('V<sub>g(pp)</sub>'),'2√3'),frac(mlDo(fmt(ac.u,7)),'2√3'),fmt(L.ripple,7)+' V')
  }
- s+=currentMath(a,L)
- if(L.rip!=null)s+=eq('Hệ số gợn','r',frac('V<sub>g(rms)</sub>','|V<sub>o(DC)</sub>|')+' × 100%',frac(fmt(L.ripple,8),fmt(Math.abs(L.dc),6))+' × 100%',fmt(L.rip,6)+'%')
+ s+=currentMath(a,L,mlDo)
+ if(L.rip!=null)s+=eq('Hệ số gợn','r',frac(mlDo('V<sub>g(rms)</sub>'),'|'+mlDo('V<sub>o(DC)</sub>')+'|')+' × 100%',frac(mlDo(fmt(L.ripple,8)),mlDo(fmt(Math.abs(L.dc),6)))+' × 100%',fmt(L.rip,6)+'%')
  if(th&&L.dc!==null)s+=errorsEq('Sai số điện áp','V',L.dc,lines[0].dc)
  if(th&&L.rip!=null)s+=errorsEq('Sai số hệ số gợn','r',L.rip,th.rip)
  return s||hint('Chưa có số để thay. Để trống nếu chưa đo.')

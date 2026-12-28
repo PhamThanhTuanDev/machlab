@@ -5,7 +5,7 @@ function chain(...terms){
 }
 function deviation(label,x,m,n){
  const q=errorPct(m,n)
- return eq(label,chain('δ<sub>'+x+'</sub>',frac('|'+x+'<sub>đo</sub> − '+x+'₀|','|'+x+'₀|')+' × 100%',frac('|'+fmt(m,9)+' − '+(n<0?'('+fmt(n,9)+')':fmt(n,9))+'|',fmt(n==null?null:Math.abs(n),9))+' × 100%',pct(q)))
+ return eq(label,chain('δ<sub>'+x+'</sub>',frac('|'+mlDo(x+'<sub>đo</sub>')+' − '+x+'₀|','|'+x+'₀|')+' × 100%',frac('|'+mlDo(fmt(m,9))+' − '+(n<0?'('+fmt(n,9)+')':fmt(n,9))+'|',fmt(n==null?null:Math.abs(n),9))+' × 100%',pct(q)))
 }
 function tolerancesEq(x,n,d,u){
  if(n==null||d==null||d>100)return ''
@@ -52,9 +52,9 @@ function compareR(o){
 }
 function scopeEq(o){
  const {x,y,sv,st,probe,T,V,f}=o
- return eq('Điện áp đỉnh–đỉnh · ô dọc × V/ô × hệ số đầu dò',chain('Vₚₚ','Nᵧ × Sᵥ × k',fmt(y)+' × '+fmt(sv)+' × '+probe,fmt(V)+' V'))+
- eq('Chu kỳ · ô ngang × ms/ô',chain('T','Nₓ × Sₜ',fmt(x)+' × '+fmt(st==null?null:st*1000,9),fmt(T?T*1000:null,9)+' ms'))+
- eq('Tần số · đổi T sang giây',chain('f',frac('1','T'),frac('1',T?fmt(T,12):'—'),fmt(f,3)+' Hz'))
+ return eq('Điện áp đỉnh–đỉnh · ô dọc × V/ô × hệ số đầu dò',chain('Vₚₚ',mlDo('Nᵧ')+' × Sᵥ × k',mlDo(fmt(y))+' × '+fmt(sv)+' × '+probe,fmt(V)+' V'))+
+ eq('Chu kỳ · ô ngang × ms/ô',chain('T',mlDo('Nₓ')+' × Sₜ',mlDo(fmt(x))+' × '+fmt(st==null?null:st*1000,9),fmt(T?T*1000:null,9)+' ms'))+
+ eq('Tần số · đổi T sang giây',chain('f',frac('1',mlDo('T')),frac('1',T?mlDo(mlSecond(T)):'—'),fmt(f,3)+' Hz'))
 }
 function divEq(z){
  const {U,r,s,theory,load,vom,dmm,ana}=z

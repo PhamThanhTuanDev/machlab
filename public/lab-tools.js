@@ -66,6 +66,8 @@ function mlRadicals(html){
   n===undefined ? raw : '<math class="ml-root" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>'+n+'</mn></msqrt></math>')
 }
 
+// Số đo và số tính ra từ số đo được tô màu khác với số lý thuyết.
+const mlDo=x=>'<span class="ml-do">'+x+'</span>'
 const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
 
 // Shared renderer for authored equation fragments. Keep input fields, labels and
@@ -120,12 +122,14 @@ const mlMathSymbols=(()=>{
   }
  }
  function render(list){
-  return list.map(({html,sub,sup})=>{
-   if(!sub&&!sup)return html
+  return list.map(({html,sub,sup,real})=>{
    const tag=sub&&sup?'msubsup':sub?'msub':'msup'
-   return '<'+tag+'>'+html+(sub?text(sub):'')+(sup||'')+'</'+tag+'>'
+   const out=sub||sup?'<'+tag+'>'+html+(sub?text(sub):'')+(sup||'')+'</'+tag+'>':html
+   return real?'<mstyle class="ml-do">'+out+'</mstyle>':out
   }).join('')
  }
+ // Rough width in characters, counting only the longer half of a fraction.
+ const size=list=>list.reduce((n,a)=>n+(a.len??(a.html+(a.sub||'')+(a.sup||'')).replace(/<[^>]+>/g,'').length),0)
  function parse(el){
   const items=[]
   for(const node of el.childNodes){
@@ -135,8 +139,11 @@ const mlMathSymbols=(()=>{
    if(node.nodeName==='SUB'&&last)last.sub=[last.sub,sub(node.textContent)].filter(Boolean).join(',')
    else if(node.nodeName==='SUP'&&last)last.sup=row(render(parse(node)))
    else if(node.matches('.frac,.ml-fr')){
-    const [a,b]=node.children
-    items.push({html:'<mfrac>'+row(render(parse(a)))+row(render(parse(b)))+'</mfrac>'})
+    const [a,b]=[...node.children].map(parse)
+    items.push({html:'<mfrac>'+row(render(a))+row(render(b))+'</mfrac>',kind:'frac',len:Math.max(size(a),size(b))})
+   }else if(node.matches('.ml-do')){
+    if(last&&last.kind!=='op'&&/\s$/.test(node.previousSibling?.data||''))items.push({html:'<mspace width="0.19em"/>',kind:'space'})
+    items.push(...parse(node).map(a=>({...a,real:true})))
    }else if(node.style?.textDecoration==='overline'){
     items.push({html:'<mover accent="true">'+text(node.textContent,'mi')+'<mo>¯</mo></mover>'})
    }else if(node.matches('.term,br,.hint')){
@@ -157,7 +164,19 @@ const mlMathSymbols=(()=>{
    // Dense numeric substitutions get narrower operator spacing, never a split
    // through a numerator. Keep short terms at the normal text size.
    const wide=(content.match(/<mo>[×·+−]|<mn>/g)||[]).length>=8 || content.replace(/<[^>]+>/g,'').length>21
-   out+='<math class="ml-expr'+(wide?' ml-long':'')+'" xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true">'+(wide?content.replace(/<mo>([×·+−])<\/mo>/g,'<mo lspace="0.12em" rspace="0.12em">$1</mo>'):content)+'</math>'
+   // A long product may wrap before × once a fraction or bracket has closed.
+   const parts=[[]]
+   let depth=0
+   for(const a of line){
+    const c=a.html.replace(/<[^>]+>/g,''),prev=parts.at(-1).at(-1)
+    if(wide&&c==='×'&&!depth&&['frac','close'].includes(prev?.kind))parts.push([])
+    parts.at(-1).push(a)
+    if(c==='(')depth++
+    else if(c===')')depth--
+    else if(c==='|')depth+=depth%1?-.5:.5
+   }
+   const len=Math.max(...parts.map(size))
+   out+=parts.map(part=>'<math class="ml-expr'+(wide?' ml-long" style="--len:'+len:'')+'" xmlns="http://www.w3.org/1998/Math/MathML" displaystyle="true">'+(wide?render(part).replace(/<mo>([×·+−])<\/mo>/g,'<mo lspace="0.12em" rspace="0.12em">$1</mo>'):render(part))+'</math>').join(' ')
    line=[]
   }
   for(const a of items){
@@ -174,6 +193,11 @@ const mlMathSymbols=(()=>{
   return pieces(parse(el.content))
  }
 })()
+
+// Trị số để thế vào công thức theo đơn vị gốc: 47 µF viết 47 × 10⁻⁶, 20 ms viết 20 × 10⁻³.
+const mlTimes=(x,k)=>Number((x*10**k).toPrecision(7)).toLocaleString('vi-VN',{useGrouping:false,maximumFractionDigits:6})+' × 10⁻'+({3:'³',6:'⁶',9:'⁹',12:'¹²'})[k]
+const mlFarad=x=>Number.isFinite(x)?mlTimes(x,x>=9.99e-8?6:x>=9.99e-11?9:12):'—'
+const mlSecond=x=>!Number.isFinite(x)?'—':x>=1?String(Number(x.toPrecision(7))).replace('.',','):mlTimes(x,x>=9.99e-5?3:6)
 
 function mlEquation(label,...terms){
  return '<div class="eq"><small>'+label+'</small><div>'+terms.map((x,i)=>

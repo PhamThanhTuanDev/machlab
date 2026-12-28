@@ -92,46 +92,46 @@ function math11(p,r,i,print=false){
    eq('Điều kiện RB ≤ RB,max','R<sub>B,max</sub>','βR<sub>C</sub> '+frac('VCC − VBE','VCC − VCE,sat'),fmt(beta)+' × '+fmt(rc)+' × '+frac(fmt(u)+' − '+fmt(be),fmt(u)+' − '+fmt(sat)),fmt(beta*rc*(u-be)/(u-sat)/1000,4)+' kΩ'):''
   str+=eq('Dòng base dự kiến','I<sub>B</sub>',frac('max(0, Vin − VBE)','RB'),frac('max(0, '+fmt(v.va)+' − '+fmt(be)+')',fmt(v.rb)),fmt(v.ib*1e6,4)+' µA')+
    eq('Giới hạn bởi tải','I<sub>C,sat</sub>',frac('VCC − VCE,sat','R<sub>C</sub>'),frac(fmt(u)+' − '+fmt(sat),fmt(rc)),fmt((u-sat)/rc*1e3,5)+' mA')+
-   eq('Mô hình gần đúng','I<sub>C</sub>','min(βIB, IC,sat)','min('+fmt(v.ib*beta*1000,4)+' mA, '+fmt((u-sat)/rc*1e3,4)+' mA)',fmt(v.ic*1e3,4)+' mA')
+   eq('Mô hình gần đúng','I<sub>C</sub>','min(βIB, IC,sat)','min('+fmt(beta)+' × '+fmt(v.ib*1000,5)+' mA, '+fmt((u-sat)/rc*1e3,4)+' mA)',fmt(v.ic*1e3,4)+' mA')
   if(t!=='not')str+=eq('Điện áp dự kiến','V<sub>CE</sub>','VCC − IC R<sub>C</sub>',fmt(u)+' − '+fmt(v.ic,8)+' × '+fmt(rc),fmt(v.vce,5)+' V')
   const vbe=read('vbe'),va=t==='not'?read('va'):u
-  if(vbe!==null&&va!==null)str+=eq('Dòng base suy từ điện áp đo','I<sub>B</sub>',frac('Vin − VBE,đo','RB'),frac(fmt(va)+' − ('+fmt(vbe)+')',fmt(v.rb)),fmt((va-vbe)/v.rb*1e6,4)+' µA')
-  if(m!==null)str+=eq('Từ số đo · '+(t==='not'?'tổng dòng qua R2, có nhánh LED':'dòng collector suy ra'),'I<sub>R</sub>',frac('VCC − VCE,đo','R<sub>C</sub>'),frac(fmt(u)+' − ('+fmt(m)+')',fmt(rc)),fmt((u-m)/rc*1000,5)+' mA')
+  if(vbe!==null&&va!==null)str+=eq('Dòng base suy từ điện áp đo','I<sub>B</sub>',frac((t==='not'?mlDo('Vin'):'Vin')+' − <span class="ml-do">VBE,đo</span>','RB'),frac((t==='not'?mlDo(fmt(va)):fmt(va))+' − ('+mlDo(fmt(vbe))+')',fmt(v.rb)),fmt((va-vbe)/v.rb*1e6,4)+' µA')
+  if(m!==null)str+=eq('Từ số đo · '+(t==='not'?'tổng dòng qua R2, có nhánh LED':'dòng collector suy ra'),'I<sub>R</sub>',frac('VCC − <span class="ml-do">VCE,đo</span>','R<sub>C</sub>'),frac(fmt(u)+' − ('+mlDo(fmt(m))+')',fmt(rc)),fmt((u-m)/rc*1000,5)+' mA')
   if(ib!==null&&ic!==null)str+=hint('Kiểm tra IC ≤ βIB · '+fmt(ic*1000,5)+' mA '+(ic<=beta*ib*1.000001?'≤':'>')+' '+fmt(beta)+' × '+fmt(ib*1000,6)+' mA. Đối chiếu thêm VCE và phân cực B–C, nhất là khi IB gần 0.')
-  if(ib>0&&ic!==null)str+=eq(t==='rb'&&m>.3?'Hệ số khuếch đại từ số đo':'Tỉ số dòng đo được',t==='rb'&&m>.3?'β':'β<sub>ép</sub>',frac('IC','IB'),frac(fmt(ic*1000,6)+' mA',fmt(ib*1000,7)+' mA'),fmt(ic/ib,4))
-  if(m!=null&&v.vce>0)str+=eq('Sai số VCE','δ',frac('|V<sub>CE,đo</sub> − V<sub>CE,LT</sub>|','|V<sub>CE,LT</sub>|')+' × 100%',frac('|'+fmt(m)+' − '+fmt(v.vce)+'|',fmt(v.vce))+' × 100%',fmt(Math.abs(m-v.vce)/v.vce*100,3)+'%')
+  if(ib>0&&ic!==null)str+=eq(t==='rb'&&m>.3?'Hệ số khuếch đại từ số đo':'Tỉ số dòng đo được',t==='rb'&&m>.3?'β':'β<sub>ép</sub>',frac('<span class="ml-do">IC</span>','<span class="ml-do">IB</span>'),frac(mlDo(fmt(ic*1000,6))+' mA',mlDo(fmt(ib*1000,7))+' mA'),fmt(ic/ib,4))
+  if(m!=null&&v.vce>0)str+=eq('Sai số VCE','δ',frac('|<span class="ml-do">V<sub>CE,đo</sub></span> − V<sub>CE,LT</sub>|','|V<sub>CE,LT</sub>|')+' × 100%',frac('|'+mlDo(fmt(m))+' − '+fmt(v.vce)+'|',fmt(v.vce))+' × 100%',fmt(Math.abs(m-v.vce)/v.vce*100,3)+'%')
   return str+hint('Trạng thái dự kiến ở '+rows(p)[i]+' · '+v.q+(t==='not'?' · LED '+(v.led?'sáng':'tắt'):'')+'. Ghi TT BJT theo quan sát và phép đo.')
  }
  if(t==='osc'){
   const prefix=i?'b':'a',n=getV(d,prefix+'n',''),sec=getV(d,prefix+'t','ms'),T=n*sec
-  let str=eq('Chu kỳ dự kiến với hai nhánh bằng nhau','T<sub>LT</sub>','1,4RC','1,4 × '+fmt(a.rt)+' × '+fmt(a.c,9),fmt(v.T*1000,6)+' ms')+
-  eq('Tần số lý thuyết','f<sub>LT</sub>',frac('1','1,4RC'),frac('1',fmt(v.T,9)),fmt(v.f,5)+' Hz')
-  if(n>0&&sec>0)str+=eq('Chu kỳ từ lưới','T','N × Time/div',fmt(n)+' × '+fmt(sec*1000,6),fmt(T*1000,6)+' ms')+
-   eq('Tần số đo','f',frac('1','T'),frac('1',fmt(T,9)),fmt(1/T,6)+' Hz')+
-   eq('Sai số','δ',frac('|f<sub>đo</sub> − f<sub>LT</sub>|','f<sub>LT</sub>')+' × 100%',frac('|'+fmt(1/T)+' − '+fmt(v.f)+'|',fmt(v.f))+' × 100%',fmt(Math.abs(v.T/T-1)*100,4)+'%')
+  let str=eq('Chu kỳ dự kiến với hai nhánh bằng nhau','T<sub>LT</sub>','1,4RC','1,4 × '+fmt(a.rt)+' × '+mlFarad(a.c),fmt(v.T*1000,6)+' ms')+
+  eq('Tần số lý thuyết','f<sub>LT</sub>',frac('1','1,4RC'),frac('1','1,4 × '+fmt(a.rt)+' × '+mlFarad(a.c)),fmt(v.f,5)+' Hz')
+  if(n>0&&sec>0)str+=eq('Chu kỳ từ lưới','T','<span class="ml-do">N</span> × Time/div',mlDo(fmt(n))+' × '+fmt(sec*1000,6),fmt(T*1000,6)+' ms')+
+   eq('Tần số đo','f',frac('1','<span class="ml-do">T</span>'),frac('1',mlDo(mlSecond(T))),fmt(1/T,6)+' Hz')+
+   eq('Sai số','δ',frac('|<span class="ml-do">f<sub>đo</sub></span> − f<sub>LT</sub>|','f<sub>LT</sub>')+' × 100%',frac('|'+mlDo(fmt(1/T))+' − '+fmt(v.f)+'|',fmt(v.f))+' × 100%',fmt(Math.abs(v.T/T-1)*100,4)+'%')
   else str+=hint('Nhập số ô ngang N của một chu kỳ và thời gian mỗi ô.')
   return str
  }
  if(t==='lamp'){
   const qt=read('qt','kΩ'),pot=read('vr','kΩ')??a.pot
   let str=eq('Ngưỡng ước lượng hai tiếp giáp','V<sub>ng</sub>','2VBE','2 × '+fmt(be),fmt(2*be)+' V')
-  if(qt>0)str+=eq('Phân áp chưa tính dòng vào base','V<sub>B1,hở</sub>',frac('12 RQT','R1 + VR + RQT'),frac('12 × '+fmt(qt),fmt(a.rs)+' + '+fmt(pot)+' + '+fmt(qt)),fmt(12*qt/(a.rs+pot+qt))+' V')
+  if(qt>0)str+=eq('Phân áp chưa tính dòng vào base','V<sub>B1,hở</sub>',frac('12 <span class="ml-do">RQT</span>','R1 + '+(read('vr','kΩ')==null?'VR':mlDo('VR'))+' + <span class="ml-do">RQT</span>'),frac('12 × '+mlDo(fmt(qt)),fmt(a.rs)+' + '+(read('vr','kΩ')==null?fmt(pot):mlDo(fmt(pot)))+' + '+mlDo(fmt(qt))),fmt(12*qt/(a.rs+pot+qt))+' V')
   const q1=getV(d,'r0_qt','kΩ'),q2=getV(d,'r1_qt','kΩ')
-  if(q1>0&&q2>0)str+=eq('Tỉ lệ tối / sáng','k',frac('R<sub>tối</sub>','R<sub>sáng</sub>'),frac(fmt(q2),fmt(q1)),fmt(q2/q1,3))+hint(q2>q1?'Phù hợp với quang trở tăng khi bị che.':'Kiểm tra nhãn sáng, tối và điều kiện đo.')
+  if(q1>0&&q2>0)str+=eq('Tỉ lệ tối / sáng','k',frac('<span class="ml-do">R<sub>tối</sub></span>','<span class="ml-do">R<sub>sáng</sub></span>'),frac(mlDo(fmt(q2)),mlDo(fmt(q1))),fmt(q2/q1,3))+hint(q2>q1?'Phù hợp với quang trở tăng khi bị che.':'Kiểm tra nhãn sáng, tối và điều kiện đo.')
   return str
  }
  if(t==='ttl'){
   const vo=read('out'),rl=loads[(i-1)%3]*1000
-  if(i&&vo!=null)return eq('Dòng tải có dấu · dương từ OUT sang tải','I<sub>L</sub>',frac('VOUT − Vmốc','RL'),frac(fmt(vo)+' − '+(i>3?5:0),fmt(rl)),fmt((vo-(i>3?5:0))/rl*1000,4)+' mA')
+  if(i&&vo!=null)return eq('Dòng tải có dấu · dương từ OUT sang tải','I<sub>L</sub>',frac('<span class="ml-do">VOUT</span> − Vmốc','RL'),frac(mlDo(fmt(vo))+' − '+(i>3?5:0),fmt(rl)),fmt((vo-(i>3?5:0))/rl*1000,4)+' mA')
   const V=ttlCols.map(k=>getV(d,k))
-  return (V[0]!=null&&V[2]!=null?eq('Biên chống nhiễu cao','NM<sub>H</sub>','VOH − VIH',fmt(V[0])+' − '+fmt(V[2]),fmt(V[0]-V[2])+' V'):'')+
-  (V[1]!=null&&V[3]!=null?eq('Biên chống nhiễu thấp','NM<sub>L</sub>','VIL − VOL',fmt(V[3])+' − '+fmt(V[1]),fmt(V[3]-V[1])+' V'):'')+hint('Đọc VOH và VOL tại hai vùng bằng phẳng. Ghi VIH, VIL theo tiêu chí chuyển mức thầy quy định. Giá trị mô phỏng minh họa đặc tuyến, các giới hạn bảo đảm của IC cần xem datasheet.')
+  return (V[0]!=null&&V[2]!=null?eq('Biên chống nhiễu cao','NM<sub>H</sub>','<span class="ml-do">VOH</span> − <span class="ml-do">VIH</span>',mlDo(fmt(V[0]))+' − '+mlDo(fmt(V[2])),fmt(V[0]-V[2])+' V'):'')+
+  (V[1]!=null&&V[3]!=null?eq('Biên chống nhiễu thấp','NM<sub>L</sub>','<span class="ml-do">VIL</span> − <span class="ml-do">VOL</span>',mlDo(fmt(V[3]))+' − '+mlDo(fmt(V[1])),fmt(V[3]-V[1])+' V'):'')+hint('Đọc VOH và VOL tại hai vùng bằng phẳng. Ghi VIH, VIL theo tiêu chí chuyển mức thầy quy định. Giá trị mô phỏng minh họa đặc tuyến, các giới hạn bảo đảm của IC cần xem datasheet.')
  }
  let str=eq('Dòng từ nguồn qua R3 · collector Q1','I<sub>R3</sub>',frac('VCC − VC1','R3'))
  const series=['and','nand'].includes(t),v1=read('ce1'),v2=read('ce2')
  if(v1!==null&&(!series||v2!==null)){
   const vc=v1+(series?v2:0)
-  str=(series?eq('Điện áp nút ra tầng đầu','V<sub>C1</sub>','VCE1 + VCE2',fmt(v1)+' + '+fmt(v2),fmt(vc)+' V'):'')+eq('Dòng qua R3','I<sub>R3</sub>',frac('VCC − VC1','R3'),frac(fmt(u)+' − '+fmt(vc),fmt(rc)),fmt((u-vc)/rc*1e3)+' mA')
+  str=(series?eq('Điện áp nút ra tầng đầu','V<sub>C1</sub>','<span class="ml-do">VCE1</span> + <span class="ml-do">VCE2</span>',mlDo(fmt(v1))+' + '+mlDo(fmt(v2)),fmt(vc)+' V'):'')+eq('Dòng qua R3','I<sub>R3</sub>',frac('VCC − <span class="ml-do">VC1</span>','R3'),frac(fmt(u)+' − '+mlDo(fmt(vc)),fmt(rc)),fmt((u-vc)/rc*1e3)+' mA')
  }
  return str+hint('Dự kiến '+rows(p)[i]+' · LED '+(v.led?'sáng':'tắt')+'. Dùng cả VBE lẫn VCE để nhận xét. Với hai transistor nối tiếp, nút giữa có thể trôi mức khi nhánh hở.')
 }

@@ -78,7 +78,7 @@ def verify(p):
  p.goto(url+'BAI-3.html#lt/1')
  assert '7,078' in p.text_content('.ml-result')
  # Keep coefficients and variables outside each root, including after live updates.
- assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2','3']
+ assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2','2','3','3']
  assert p.evaluate('''() => {
   const sample=document.createElement('div')
   sample.innerHTML=mlMathSymbols('4√345 fRC + √0,25')
@@ -96,7 +96,7 @@ def verify(p):
  }''')
  p.locator('[data-try=c]').fill('0')
  assert '121%' in p.text_content('.ml-result')
- assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2']
+ assert p.locator('.ml-result msqrt > mn').all_text_contents()==['2','2','2']
  p.goto(url+'ON-THI.html#so/0')
  p.wait_for_selector('main .eq mfrac', state='attached')
  assert 'i(rms)' in p.locator('main .eq msub mtext').all_text_contents()

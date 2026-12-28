@@ -204,10 +204,39 @@ function kitScene(host,K,on){
   // Linh kiện cần cắm mà chưa cắm thì treo phía trên đế của nó.
   for(const name in chips){const c=chips[name],on=!!st.plug[name];c.visible=on||st.need.includes(name);c.position.y=on?0:1.9}
   for(const name in caps){const p=K.byName[name];if(p.kind==='sw')caps[name].position.z=Z(p.z)+(st.sw[+name.at(-1)]?-.22:.22);else caps[name].position.y=st.press===name||name==='MONOBTN'&&st.pulse?-.16:0}
+  ringed(st.marks||[])
   paint()
  }
 
  function shine(m){for(const k in lamps)lamps[k].emissiveIntensity=Math.min(2.2,(m[k]||0)*2.2);paint()}
+
+/* Vòng khoanh chỗ đặt que, vẽ đè lên hình nên dây và tụ không che được. */
+ let rounds=[]
+ function ringed(list){
+  const by=new Map();for(const m of list)if(K.pins[m.k])by.set(m.k,[...(by.get(m.k)||[]),m])
+  const key=JSON.stringify([...by]);if(key===rounds.key)return
+  rounds.forEach(r=>{r.ring.remove();r.tag.remove()})
+  rounds=[...by].map(([k,own])=>{
+   const wait=own.filter(m=>!m.done),ring=document.createElement('i'),tag=document.createElement('span'),show=wait.length?wait:own
+   ring.className='kit-ring'+(wait.length?'':' done')+(own.some(m=>m.now&&!m.done)?' now':'');ring.style.borderColor=show[0].color
+   if(show[1]&&show[1].color!==show[0].color){ring.style.borderRightColor=ring.style.borderBottomColor=show[1].color}
+   tag.className='kit-spot';ring.style.visibility=tag.style.visibility='hidden';tag.textContent=show.map(m=>m.l).join(' + ');tag.style.borderColor=show[0].color
+   host.append(ring,tag);return {k,ring,tag,named:!!wait.length,w:tag.offsetWidth,h:tag.offsetHeight}
+  });rounds.key=key
+ }
+ function circle(w,h){
+  const at=rounds.map(r=>{const p=K.pins[r.k],x=X(p.x),z=Z(p.z),c=project(x,.3,z),a=project(x-.62,.3,z),b=project(x+.62,.3,z);return {...r,x:c[0],y:c[1],r:clamp(Math.hypot(b[0]-a[0],b[1]-a[1])/2*(p.small?.8:1),13,60),ok:c[2]&&c[0]>0&&c[1]>0&&c[0]<w&&c[1]<h}})
+  const lcd=host.querySelector('#kitLcd'),busy=at.filter(r=>r.ok).map(r=>[r.x-r.r,r.y-r.r,r.x+r.r,r.y+r.r])
+  if(lcd&&!lcd.hidden)busy.push([lcd.offsetLeft,lcd.offsetTop,lcd.offsetLeft+lcd.offsetWidth,lcd.offsetTop+lcd.offsetHeight])
+  for(const r of at){
+   r.ring.style.visibility=r.tag.style.visibility='';r.ring.hidden=!r.ok;r.tag.hidden=!r.ok||!r.named;if(!r.ok)continue
+   r.ring.style.width=r.ring.style.height=2*r.r+'px';r.ring.style.transform='translate('+(r.x-r.r)+'px,'+(r.y-r.r)+'px)'
+   if(!r.named)continue
+   const g=r.r+7,spots=[[-r.w/2,-g-r.h],[-r.w/2,g],[g,-r.h/2],[-g-r.w,-r.h/2],[g*.6,-g-r.h],[-g*.6-r.w,-g-r.h],[g*.6,g],[-g*.6-r.w,g],[-r.w/2,-g-r.h*2-6],[-r.w/2,g+r.h+6]].map(([a,b])=>[clamp(r.x+a,3,Math.max(3,w-r.w-3)),clamp(r.y+b,3,Math.max(3,h-r.h-3))])
+   const free=([a,b])=>!busy.some(q=>a<q[2]+3&&a+r.w>q[0]-3&&b<q[3]+3&&b+r.h>q[1]-3),s=spots.find(free)||spots[0]
+   busy.push([s[0],s[1],s[0]+r.w,s[1]+r.h]);r.tag.style.transform='translate('+s[0]+'px,'+s[1]+'px)'
+  }
+ }
 
  /* Máy quay */
  const cam={x:0,z:0,yaw:0,pitch:1.05,d:30},LIM={d:[4,170],p:[.35,1.55]}
@@ -222,7 +251,7 @@ function kitScene(host,K,on){
   eye.lookAt(cam.x,.2,cam.z);eye.updateProjectionMatrix();eye.updateMatrixWorld()
   const s=clamp(cam.d*.62,6,34);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:110});sun.shadow.camera.updateProjectionMatrix()
   sun.target.position.set(cam.x,0,cam.z);sun.position.set(cam.x-12,36,cam.z-12)
-  renderer.render(scene,eye)
+  renderer.render(scene,eye);circle(w,h)
   const names=[...new Set([...shown.want||[],shown.sel,hover].filter(Boolean))].slice(0,4)
   tags.forEach((t,i)=>{const k=names[i];t.hidden=!k;if(!k)return;const [x,y,ok]=screen(k);t.hidden=!ok||x<0||y<0||x>w||y>h;t.textContent=K.pins[k].label;t.className='kit-tag'+(k===shown.sel?' sel':shown.want?.includes(k)?' want':'');const half=t.offsetWidth/2+4;t.style.transform='translate('+clamp(x,half,Math.max(half,w-half))+'px,'+Math.max(30,y-26)+'px) translate(-50%,-100%)'})
  }
@@ -300,6 +329,6 @@ function kitScene(host,K,on){
  host.addEventListener('wheel',wheel,{passive:false})
  host.onkeydown=e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(e.target!==host)return;if(k){pan(...k);paint();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoom(.85);else if(e.key==='-')zoom(1.18)}
  const ob=new ResizeObserver(paint);ob.observe(host)
- return {update,shine,near,view,zoom,mode:m=>mode=m,screen,cam,
-  destroy(){dead=true;ob.disconnect();cancelAnimationFrame(handle);cancelAnimationFrame(move);host.removeEventListener('wheel',wheel);sun.shadow.dispose();scene.traverse(m=>{m.geometry?.dispose();m.dispose?.();if(m.material){for(const x of [].concat(m.material)){x.map?.dispose();x.dispose()}}});renderer.renderLists.dispose();delete canvas.dataset.ready;canvas.remove()}}
+ return {update,shine,near,view,zoom,mode:m=>mode=m,screen,cam,inside:k=>{const [x,y,ok]=screen(k);return ok&&x>20&&y>20&&x<host.clientWidth-20&&y<host.clientHeight-20},
+  destroy(){dead=true;ob.disconnect();ringed([]);cancelAnimationFrame(handle);cancelAnimationFrame(move);host.removeEventListener('wheel',wheel);sun.shadow.dispose();scene.traverse(m=>{m.geometry?.dispose();m.dispose?.();if(m.material){for(const x of [].concat(m.material)){x.map?.dispose();x.dispose()}}});renderer.renderLists.dispose();delete canvas.dataset.ready;canvas.remove()}}
 }

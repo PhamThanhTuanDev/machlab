@@ -109,7 +109,7 @@ function monitor(){
   const period=ttl?1/a.f:w.T,v=s.scale*s.gain
   MLOsc.feed(fn.map(fn=>({fn,T:period})),s.live)
   el.innerHTML='<div class="box scopeGraph">'+graph(s.live?fn[0]:s.couple==='GND'?()=>0:null,v,s.time,0,'CH1 · '+(s.i?'B':'A')+' · '+s.couple,'#ffcd5f')+graph(s.live?fn[1]:s.couple==='GND'?()=>0:null,s.ch2*s.gain,s.time,0,'CH2 · '+(ttl?'OUT':s.i?'Vo₁':'Vo₂')+' · '+s.couple,'#72e5ec')+
-  (s.live?eq('Một chu kỳ từ cạnh lên đến cạnh lên','T','N × Time/div',fmt(period*1000/s.time,5)+' × '+fmt(s.time),fmt(period*1000,5)+' ms')+
+  (s.live?eq('Một chu kỳ từ cạnh lên đến cạnh lên','T',mlDo('N')+' × Time/div',mlDo(fmt(period*1000/s.time,5))+' × '+fmt(s.time),fmt(period*1000,5)+' ms')+
    hint(ttl?'Khi Vi tăng, Vo giảm thoải trước rồi mới rơi nhanh. Mẫu chuyển mức giả định. VOH = 3,55 V, VOL = 0,2 V, VIH = 1,6 V, VIL = 1,1 V. Đối chiếu bằng máy thật.':'Mỗi nhánh đảo trạng thái sau khoảng '+fmt(w.T*500,5)+' ms. Đếm N ô theo chiều ngang. Cạnh xuống của CH2 dựng đứng, cạnh lên bo tròn vì tụ nạp qua điện trở collector. Nếu còn cắm LED, mức cao đo được sẽ thấp hơn nguồn. '+(w.T*1000>s.time*10?'Tăng Time/div để đủ chu kỳ.':'')):'')+'</div>'
   if(s.live)recordControl(el,()=>{
    const prefix=s.i?'b':'a'

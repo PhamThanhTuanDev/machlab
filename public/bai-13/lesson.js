@@ -145,16 +145,16 @@ function equations(p,r,i,a){
  const from=metrics(p,i).some(k=>r.origin[mark(k,i)])?hint('Phép tính ở lượt này có số tập đo *.'):''
  if(t==='offset'){
   const x=m('vo')
-  return from+eq('Theo trang 117','U<sub>offset,vào</sub>',frac('U<sub>offset,ra</sub>','A<sub>v</sub>'),frac(n(x),n(a.gain)),x==null?'Chờ Vo':n(1e6*x/a.gain,7)+' µV')+(x!==null&&Math.abs(x)>=a.limit*.98?hint('Ngõ ra gần bão hòa mẫu. Số quy đổi chỉ minh họa công thức, không xác định đáng tin cậy offset vào.','warn'):'')
+  return from+eq('Theo trang 117','U<sub>offset,vào</sub>',frac('<span class="ml-do">U<sub>offset,ra</sub></span>','A<sub>v</sub>'),frac(mlDo(n(x)),n(a.gain)),x==null?'Chờ Vo':n(1e6*x/a.gain,7)+' µV')+(x!==null&&Math.abs(x)>=a.limit*.98?hint('Ngõ ra gần bão hòa mẫu. Số quy đổi chỉ minh họa công thức, không xác định đáng tin cậy offset vào.','warn'):'')
  }
  if(t==='sensor'){
   const qt=i?a.dark:a.bright,bright=read(r,'vp',0),dark=read(r,'vp',1)
-  let h=eq('Phân áp quang trở','V<sub>+</sub>',frac('U · R<sub>QT</sub>','R₁ + R<sub>QT</sub>'),frac(n(a.u)+' × '+n(qt),n(a.r1)+' + '+n(qt)),fmtU(w.vp))+
+  let h=eq('Phân áp quang trở','V<sub>+</sub>',frac('U · <span class="ml-do">R<sub>QT</sub></span>','R₁ + <span class="ml-do">R<sub>QT</sub></span>'),frac(n(a.u)+' × '+mlDo(n(qt)),n(a.r1)+' + '+mlDo(n(qt))),fmtU(w.vp))+
    eq('Ngưỡng so sánh','V<sub>−</sub>',frac('U · R₃','R₂ + VR + R₃'),frac(n(a.u)+' × '+n(a.r3),n(a.r2)+' + '+n(a.pot)+' + '+n(a.r3)),fmtU(w.vn))
-  if(m('vp')!=null&&m('vn')!=null)h+=eq('Chênh lệch đã ghi','ΔV','V<sub>+</sub> − V<sub>−</sub>',n(m('vp'))+' − '+n(m('vn')),fmtU(m('vp')-m('vn')))
+  if(m('vp')!=null&&m('vn')!=null)h+=eq('Chênh lệch đã ghi','ΔV','<span class="ml-do">V<sub>+</sub></span> − <span class="ml-do">V<sub>−</sub></span>',mlDo(n(m('vp')))+' − '+mlDo(n(m('vn'))),fmtU(m('vp')-m('vn')))
   if(bright!=null&&dark!=null){
    const mid=(bright+dark)/2
-   h+=eq('Mốc thử giữa hai lần đo','V<sub>−,đặt</sub>',frac('V<sub>+,sáng</sub> + V<sub>+,tối</sub>','2'),frac(n(bright)+' + '+n(dark),'2'),fmtU(mid))
+   h+=eq('Mốc thử giữa hai lần đo','V<sub>−,đặt</sub>',frac('<span class="ml-do">V<sub>+,sáng</sub></span> + <span class="ml-do">V<sub>+,tối</sub></span>','2'),frac(mlDo(n(bright))+' + '+mlDo(n(dark)),'2'),fmtU(mid))
    const low=a.u*a.r3/(a.r2+a.r3+10000),high=a.u*a.r3/(a.r2+a.r3)
    h+=hint('Núm 0–10 kΩ cho V− từ '+fmtU(low)+' đến '+fmtU(high)+'. '+(bright>=dark?'Kiểm tra lại hai lượt sáng và tối.':Math.max(low,bright)>=Math.min(high,dark)?'Không tìm được mốc trong khoảng. Kiểm tra mạch với thầy.':'Chỉnh để V+ sáng < V− < V+ tối. '+(mid>high||mid<low?'Trung điểm nằm ngoài dải núm. Chọn mốc khác trong phần giao.':'')))
   }
@@ -166,14 +166,14 @@ function equations(p,r,i,a){
   h+=eq('Theo công thức tr. 133 · R3 chia với R4','|UTP| = |LTP|',frac('R₃','R₃ + R₄')+' V<sub>CC</sub>',frac(n(a.rg),n(a.rg)+' + '+n(a.rf))+' × '+n(a.u),fmtU(goal))
   for(let k of ['up','down']){
    const ref=k==='up'?goal:-goal
-   if(m(k)!=null)h+=eq('Sai số '+(k==='up'?'UTP':'LTP'),'ε',frac('|V<sub>đo</sub> − V<sub>LT</sub>|','|V<sub>LT</sub>|')+' × 100%',frac('|'+n(m(k))+' − ('+n(ref)+')|',n(goal))+' × 100%',n(Math.abs(m(k)-ref)*100/goal)+' %')
+   if(m(k)!=null)h+=eq('Sai số '+(k==='up'?'UTP':'LTP'),'ε',frac('|<span class="ml-do">V<sub>đo</sub></span> − V<sub>LT</sub>|','|V<sub>LT</sub>|')+' × 100%',frac('|'+mlDo(n(m(k)))+' − ('+n(ref)+')|',n(goal))+' × 100%',n(Math.abs(m(k)-ref)*100/goal)+' %')
   }
-  if(m('up')!=null&&m('down')!=null)h+=eq('Bề rộng cửa trễ','ΔV','UTP − LTP',n(m('up'))+' − ('+n(m('down'))+')',fmtU(m('up')-m('down')))
+  if(m('up')!=null&&m('down')!=null)h+=eq('Bề rộng cửa trễ','ΔV','<span class="ml-do">UTP</span> − <span class="ml-do">LTP</span>',mlDo(n(m('up')))+' − ('+mlDo(n(m('down')))+')',fmtU(m('up')-m('down')))
   return h+hint('Mẫu dùng mức bão hòa thay VCC nên hai ngưỡng có thể khác giá trị lý thuyết.')
  }
- for(const k of ['lo','hi'])if(m(k)!=null)h+=eq(k==='hi'?'Bão hòa dương':'Bão hòa âm','p',frac('|V<sub>sat</sub>|','|V<sub>CC</sub>|')+' × 100%',frac(n(Math.abs(m(k))),n(a.u))+' × 100%',n(Math.abs(m(k))*100/a.u)+' %')
+ for(const k of ['lo','hi'])if(m(k)!=null)h+=eq(k==='hi'?'Bão hòa dương':'Bão hòa âm','p',frac('|<span class="ml-do">V<sub>sat</sub></span>|','|V<sub>CC</sub>|')+' × 100%',frac(mlDo(n(Math.abs(m(k)))),n(a.u))+' × 100%',n(Math.abs(m(k))*100/a.u)+' %')
  const [x,y,z,b]=['x1','x2','y1','y2'].map(m)
- if([x,y,z,b].every(Number.isFinite))h+=x===y?hint('Hai Vi trùng nhau, không thể chia cho 0.','warn'):eq('Hai điểm trong vùng khuếch đại · đổi mV sang V','A<sub>v</sub>',frac('V<sub>o2</sub> − V<sub>o1</sub>','V<sub>i2</sub> − V<sub>i1</sub>'),frac(n(b)+' − ('+n(z)+')',n(y,9)+' − ('+n(x,9)+')'),n((b-z)/(y-x)))
+ if([x,y,z,b].every(Number.isFinite))h+=x===y?hint('Hai Vi trùng nhau, không thể chia cho 0.','warn'):eq('Hai điểm trong vùng khuếch đại · đổi mV sang V','A<sub>v</sub>',frac('<span class="ml-do">V<sub>o2</sub></span> − <span class="ml-do">V<sub>o1</sub></span>','<span class="ml-do">V<sub>i2</sub></span> − <span class="ml-do">V<sub>i1</sub></span>'),frac(mlDo(n(b))+' − ('+mlDo(n(z))+')',mlDo(n(y,9))+' − ('+mlDo(n(x,9))+')'),n((b-z)/(y-x)))
  else h+=hint('Ghi hai cặp (Vi, Vo) trong đoạn dốc, tránh vùng bão hòa. Trục X của bảng vùng dùng Av mẫu để ước tính biên.')
  return h
 }

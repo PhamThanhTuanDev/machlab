@@ -95,7 +95,7 @@ function showMeter(rebuild){
  if(readOK){
   const volt=inputSig(k)?2*Math.SQRT2*a.v:mode==='AC'?w.pp:z*w.mean,y=s.y*s.gain,n=volt/y
   const note=inputSig(k)?'Một chu kỳ chiếm '+fmt(1000/a.f/s.x,3)+' ô ngang. Đọc hai đỉnh đối diện rồi tính RMS.':mode==='AC'?'AC bỏ mức DC. Đọc từ đáy thấp nhất tới đỉnh cao nhất. '+(p.c?'Chỉ coi gợn gần tam giác khi tụ xả ít giữa hai lần nạp.':'Sóng chỉnh lưu không tụ không có dạng tam giác.'):'Vệt DC giữ cả phần gợn. Mốc 0 là mũi tên bên trái. '+(p.c?'Với gợn nhỏ gần tuyến tính, trung bình xấp xỉ nửa tổng mức cao nhất và thấp nhất.':'Mức trung bình là diện tích có dấu trong một chu kỳ chia thời gian chu kỳ. Không lấy nửa đỉnh.')
-  if(!dm)$('#meterView .scopeGraph').insertAdjacentHTML('beforeend',eq('Đọc vệt mô phỏng · '+(mode==='DC'?'từ mốc 0 tới trung bình':'từ đáy tới đỉnh'),mode==='DC'?'V<sub>DC</sub>':'V<sub>pp</sub>','N × S × k',fmt(n,5)+' × '+fmt(s.y,5)+' × '+s.gain,fmt(volt,6)+' V')+(inputSig(k)?eq('Điện áp hiệu dụng của sóng sin','V<sub>i(rms)</sub>',frac('V<sub>pp</sub>','2√2'),frac(fmt(volt,6),'2√2'),fmt(a.v,5)+' V'):'')+hint(note))
+  if(!dm)$('#meterView .scopeGraph').insertAdjacentHTML('beforeend',eq('Đọc vệt mô phỏng · '+(mode==='DC'?'từ mốc 0 tới trung bình':'từ đáy tới đỉnh'),mode==='DC'?'V<sub>DC</sub>':'V<sub>pp</sub>',mlDo('N')+' × S × k',mlDo(fmt(n,5))+' × '+fmt(s.y,5)+' × '+s.gain,fmt(volt,6)+' V')+(inputSig(k)?eq('Điện áp hiệu dụng của sóng sin','V<sub>i(rms)</sub>',frac(mlDo('V<sub>pp</sub>'),'2√2'),frac(mlDo(fmt(volt,6)),'2√2'),fmt(a.v,5)+' V'):'')+hint(note))
  }
  if(readOK)recordControl($('#meterView'),()=>{
   const d=rec.rows[id],data={}

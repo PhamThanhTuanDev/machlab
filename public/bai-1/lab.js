@@ -130,7 +130,7 @@ function labUpdate(){
   if(!r){dialUpdate(k,null);MLDmm.guide('Nhập R₁₃ lớn hơn 0.');el.innerHTML='';$('#vgraph').innerHTML='';return}
   got=dialUpdate(k,ls===4?r:ls===3?a:b)
   el.innerHTML=potDiagram(a,b)+eq('Tổng hai phần · Ω','R₁₂ + R₂₃ = '+fmt(a)+' + '+fmt(b)+' = <b>'+fmt(r)+' Ω</b>')
-  $('#vgraph').innerHTML=potGraph(r,x,a,b)+'<div>'+eq('Đầu 1 đến con chạy','R₁₂ = '+(min?'Rₑ + (R₁₃ − 2Rₑ) × x':'R₁₃ × x')+' = '+(min?'20 + ':'')+fmt(r-2*min)+' × '+x+'% = '+fmt(a)+' Ω')+eq('Phần còn lại','R₂₃ = R₁₃ − R₁₂ = '+fmt(r)+' − '+fmt(a)+' = '+fmt(b)+' Ω')+'</div>'
+  $('#vgraph').innerHTML=potGraph(r,x,a,b)+'<div>'+eq('Đầu 1 đến con chạy','R₁₂ = '+(min?'Rₑ + (R₁₃ − 2Rₑ) × x':'R₁₃ × x')+' = '+(min?'20 + ('+fmt(r)+' − 2 × 20)':fmt(r))+' × '+x+'% = '+fmt(a)+' Ω')+eq('Phần còn lại','R₂₃ = R₁₃ − R₁₂ = '+fmt(r)+' − '+fmt(a)+' = '+fmt(b)+' Ω')+'</div>'
  }else if(k==='osc'){
   $('#labReport').href=sim.wave==='square'?'#baocao/cal':'#baocao/osc'
   $('#oscHelp').textContent=sim.wave==='square'?'Tín hiệu mẫu của Pintek trong giáo trình là sóng vuông 2 Vpp, 1 kHz. Ở chế độ DC, sóng nằm trọn phía trên vạch 0 V, từ 0 lên 2 V. Ở AC, sóng chia đều hai bên vạch giữa. Kiểm tra nhãn CAL và GND trên máy trước khi nối CH1.':'Hình 1-30 dùng máy phát sin 1 kHz, 8 Vpp và offset 0 V. Xác nhận chung mốc, trở tải và giới hạn đầu vào. Chỉnh thang để thấy trọn sóng.'

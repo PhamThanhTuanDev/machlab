@@ -206,27 +206,27 @@ function equations(p,r,i,a,print){
  let h=''
  if(p.load&&t!=='adj'){
   const sign=t==='neg'?' − 1':t==='z'?' + 3':' + 1'
-  h+=eq('Nguồn giữ cố định',vin,'V<sub>iôđ</sub>'+sign,n(a.onset)+sign,fmtU(v.vi))
+  h+=eq('Nguồn giữ cố định',vin,mlDo('V<sub>iôđ</sub>')+sign,mlDo(n(a.onset))+sign,fmtU(v.vi))
  }
  if(t==='z'){
   const x=vi??v.vi
-  h+=eq(vi===null?'Zener · dùng Vi đặt':'Zener · dùng Vi đã ghi',out,'min(V<sub>Z</sub>, '+frac(vin+' · '+rt,'R + '+rt)+')','min('+n(vz)+', '+frac(n(x)+mul+n(rl),n(rs)+' + '+n(rl))+')',fmtU(Math.min(vz,x*rl/(rs+rl))))
+  h+=eq(vi===null?'Zener · dùng Vi đặt':'Zener · dùng Vi đã ghi',out,'min(V<sub>Z</sub>, '+frac((vi===null?vin:mlDo(vin))+' · '+rt,'R + '+rt)+')','min('+n(vz)+', '+frac((vi===null?n(x):mlDo(n(x)))+mul+n(rl),n(rs)+' + '+n(rl))+')',fmtU(Math.min(vz,x*rl/(rs+rl))))
  }else if(t==='pass'||t==='shunt'){
   let op=t==='pass'?' − ':' + '
   h+=eq('Trong vùng ổn áp',out,'V<sub>Z</sub>'+op+'V<sub>BE</sub>',n(vz)+op+n(be),fmtU(v.goal))
  }else if(t==='duo'){
   h+=eq('Điện áp lấy mẫu lý tưởng','V<sub>VR1</sub>','V<sub>Z</sub> + V<sub>BE12</sub>',n(vz)+' + '+n(be),fmtU(vz+be))
-  h+=eq('Hồi tiếp · bỏ qua dòng B của T12',out,'V<sub>VR1</sub> (1 + '+frac('R<sub>42</sub>','VR<sub>1</sub>')+')',n(read(r,'vvr',i)??(vz+be))+' (1 + '+frac(n(a.r42),n(pot))+')',fmtU((read(r,'vvr',i)??vz+be)*(1+a.r42/pot)))
+  h+=eq('Hồi tiếp · bỏ qua dòng B của T12',out,(read(r,'vvr',i)===null?'V<sub>VR1</sub>':mlDo('V<sub>VR1</sub>'))+' (1 + '+frac('R<sub>42</sub>','VR<sub>1</sub>')+')',(read(r,'vvr',i)===null?n(vz+be):mlDo(n(read(r,'vvr',i))))+' (1 + '+frac(n(a.r42),n(pot))+')',fmtU((read(r,'vvr',i)??vz+be)*(1+a.r42/pot)))
  }else if(t==='pos'||t==='neg'){
   h+=eq('Độ lớn tối thiểu ước lượng','|V<sub>i,min</sub>|','|V<sub>o,đm</sub>| + V<sub>dự trữ</sub>','5 + '+n(a.drop),fmtU(5+a.drop))
  }else if(t==='adj'){
   h+=eq('Cầu và tụ · xấp xỉ đỉnh không tải','V<sub>i,đỉnh</sub>','√2 V<sub>AC</sub> − 2V<sub>D</sub>','√2 × '+n(a.ac)+' − 2 × '+n(a.vd),fmtU(v.peak))
   h+=eq('Công thức rút gọn tr. 115 nếu chỉ tính VR1',out,'1,25 (1 + '+frac('VR','R')+')','1,25 (1 + '+frac(n(v.rv),n(a.r67))+')',fmtU(1.25*(1+v.rv/a.r67)))
   h+=eq('Theo Hình 12-12, bỏ qua dòng ADJ',vGoal,'1,25 (1 + '+frac('R<sub>68</sub> + VR<sub>1</sub>','R<sub>67</sub>')+')','1,25 (1 + '+frac(n(a.r68)+' + '+n(v.rv),n(a.r67))+')',fmtU(v.goal))
-  if(p.load)h+=eq('VR1 để đặt 5 V','VR<sub>1</sub>','R<sub>67</sub> ('+frac('5','1,25')+' − 1) − R<sub>68</sub>',n(a.r67)+' × 3 − '+n(a.r68),fmtU(3*a.r67-a.r68,'Ω'))
+  if(p.load)h+=eq('VR1 để đặt 5 V','VR<sub>1</sub>','R<sub>67</sub> ('+frac('5','1,25')+' − 1) − R<sub>68</sub>',n(a.r67)+' × ('+frac('5','1,25')+' − 1) − '+n(a.r68),fmtU(3*a.r67-a.r68,'Ω'))
  }else{
   h+=eq('Mỗi nửa cuộn · một diode trên mỗi rail','|V<sub>p</sub>|','√2 V<sub>AC</sub> − V<sub>D</sub>','√2 × '+n(a.ac)+' − '+n(a.vd),fmtU(v.peak))
-  h+=eq('Gợn đỉnh–đỉnh xấp xỉ','ΔV',frac('I<sub>tổng</sub>','2fC'),frac(L(a.draw),'2 × '+n(a.f)+' × '+n(a.cap,7)),fmtU(v.ripple))
+  h+=eq('Gợn đỉnh–đỉnh xấp xỉ','ΔV',frac('I<sub>tổng</sub>','2fC'),frac(L(a.draw),'2 × '+n(a.f)+' × '+mlFarad(a.cap)),fmtU(v.ripple))
   h+=eq('Đáy sau lọc','|V<sub>min</sub>|','|V<sub>p</sub>| − ΔV',n(v.peak)+' − '+n(v.ripple),fmtU(v.peak-v.ripple))
   if(i===4)h+=eq('Điện áp đặt LM317',vGoal,'1,25 (1 + '+frac('VR','R')+')','1,25 (1 + '+frac(n(a.pot),n(a.ref))+')',fmtU(v.goal))
   h+=hint('Cần |Vmin| ≥ '+fmtU(Math.abs(v.goal)+a.drop)+'. '+(v.ok?'Đủ dự trữ theo mẫu.':'Có thể mất ổn áp. Kiểm tra bằng máy.'))
@@ -234,24 +234,24 @@ function equations(p,r,i,a,print){
  if(!discrete(p)&&!v.ok)h+=hint('Giá trị đặt vượt khả năng nguồn giả định. Mô hình cho Vo ≈ '+fmtU(v.vo)+'.','warn')
  if(!print||vo!=null||vi!=null)h+=hint('Từ phiếu · '+p.rows[i]+(metrics(p,i).some(k=>r.origin[mark(k,i)])?' · có số mô phỏng *':''))
  if(vo!==null){
-  h+=eq('Dòng tải từ áp ghi trên tải','|I<sub>L</sub>|',frac('|'+out+'|',rt),frac(n(Math.abs(vo)),n(rl)),fmtU(Math.abs(vo)/rl,'mA'))
-  h+=eq('Công suất tải','P<sub>L</sub>',frac(out+'²',rt),frac('('+n(vo)+')²',n(rl)),fmtU(vo*vo/rl,'mW',5))
-  if(il!==null)h+=eq('Độ lệch dòng đo và dòng suy ra','ΔI','||I<sub>đo</sub>| − |I<sub>tính</sub>||','|'+n(Math.abs(il)*1000)+' − '+n(Math.abs(vo)*1000/rl)+'|',fmtU(Math.abs(Math.abs(il)-Math.abs(vo)/rl),'mA'))
+  h+=eq('Dòng tải từ áp ghi trên tải','|I<sub>L</sub>|',frac('|<span class="ml-do">'+out+'</span>|',rt),frac(mlDo(n(Math.abs(vo))),n(rl)),fmtU(Math.abs(vo)/rl,'mA'))
+  h+=eq('Công suất tải','P<sub>L</sub>',frac(mlDo(out)+'²',rt),frac('('+mlDo(n(vo))+')²',n(rl)),fmtU(vo*vo/rl,'mW',5))
+  if(il!==null)h+=eq('Độ lệch dòng đo và dòng suy ra','ΔI','||<span class="ml-do">I<sub>đo</sub></span>| − |<span class="ml-do">I<sub>tính</sub></span>||','|'+mlDo(n(Math.abs(il)*1000))+' − '+mlDo(n(Math.abs(vo)*1000/rl))+'|',fmtU(Math.abs(Math.abs(il)-Math.abs(vo)/rl),'mA'))
   if(vi!==null){
    if(['z','shunt'].includes(t)){
     const ir=(vi-vo)/rs
-    h+=eq('Dòng qua điện trở nối tiếp','I<sub>R</sub>',frac(vin+' − '+out,'R'),frac(n(vi)+' − '+n(vo),n(rs)),fmtU(ir,'mA'))
-    h+=eq('Công suất điện trở nối tiếp','P<sub>R</sub>',frac('('+vin+' − '+out+')²','R'),frac('('+n(vi)+' − '+n(vo)+')²',n(rs)),fmtU(ir*ir*rs,'mW'))
-    if(t==='z')h+=eq('Định luật nút · giá trị âm báo cần kiểm tra','I<sub>Z</sub>','I<sub>R</sub> − I<sub>L</sub>',n(ir*1000)+' − '+n(vo/rl*1000),fmtU(ir-vo/rl,'mA'))
-    else if(iz!=null)h+=eq('Nhánh transistor','I<sub>C</sub>','I<sub>R</sub> − I<sub>L</sub> − I<sub>Z</sub>',n(ir*1000)+' − '+n(vo/rl*1000)+' − '+n(iz*1000),fmtU(ir-vo/rl-iz,'mA'))
+    h+=eq('Dòng qua điện trở nối tiếp','I<sub>R</sub>',frac(mlDo(vin)+' − '+mlDo(out),'R'),frac(mlDo(n(vi))+' − '+mlDo(n(vo)),n(rs)),fmtU(ir,'mA'))
+    h+=eq('Công suất điện trở nối tiếp','P<sub>R</sub>',frac('(<span class="ml-do">'+vin+'</span> − <span class="ml-do">'+out+'</span>)²','R'),frac('('+mlDo(n(vi))+' − '+mlDo(n(vo))+')²',n(rs)),fmtU(ir*ir*rs,'mW'))
+    if(t==='z')h+=eq('Định luật nút · giá trị âm báo cần kiểm tra','I<sub>Z</sub>','<span class="ml-do">I<sub>R</sub></span> − <span class="ml-do">I<sub>L</sub></span>',mlDo(n(ir*1000))+' − '+mlDo(n(vo/rl*1000)),fmtU(ir-vo/rl,'mA'))
+    else if(iz!=null)h+=eq('Nhánh transistor','I<sub>C</sub>','<span class="ml-do">I<sub>R</sub></span> − <span class="ml-do">I<sub>L</sub></span> − <span class="ml-do">I<sub>Z</sub></span>',mlDo(n(ir*1000))+' − '+mlDo(n(vo/rl*1000))+' − '+mlDo(n(iz*1000)),fmtU(ir-vo/rl-iz,'mA'))
    }else if(t==='pass'){
-    h+=eq('Ước tính khi Zener đã dẫn','I<sub>Z</sub>',frac(vin+' − V<sub>Z</sub>','R')+' − '+frac(out,rt+'(β + 1)'),frac(n(vi)+' − '+n(vz),n(rs))+' − '+frac(n(vo),n(rl)+' × '+n(a.beta+1)),fmtU(Math.max(0,(vi-vz)/rs-vo/rl/(a.beta+1)),'mA'))
-    h+=eq('Khi DZ dẫn','P<sub>R</sub>',frac('(Vᵢ − VZ)²','R'),frac('('+n(vi)+' − '+n(vz)+')²',n(rs)),fmtU((vi-vz)**2/rs,'mW'))
+    h+=eq('Ước tính khi Zener đã dẫn','I<sub>Z</sub>',frac(mlDo(vin)+' − V<sub>Z</sub>','R')+' − '+frac(mlDo(out),rt+'(β + 1)'),frac(mlDo(n(vi))+' − '+n(vz),n(rs))+' − '+frac(mlDo(n(vo)),n(rl)+' × ('+n(a.beta)+' + 1)'),fmtU(Math.max(0,(vi-vz)/rs-vo/rl/(a.beta+1)),'mA'))
+    h+=eq('Khi DZ dẫn','P<sub>R</sub>',frac('('+mlDo('Vᵢ')+' − VZ)²','R'),frac('('+mlDo(n(vi))+' − '+n(vz)+')²',n(rs)),fmtU((vi-vz)**2/rs,'mW'))
    }else if(t==='duo'){
     const vr=read(r,'vvr',i)??vo*pot/(a.r42+pot)
-    for(const [name,hi,lo,R,label] of [['38',vi,vo+be,a.r38,'Vᵢ − (Vₒ + VBE)'],['25',vi,vz,a.r25,'Vᵢ − VZ'],['42',vo,vr,a.r42,'Vₒ − VVR']])
-     h+=eq('Ước tính trong vùng ổn áp','P<sub>'+name+'</sub>',frac('('+label+')²','R<sub>'+name+'</sub>'),frac('('+n(hi)+' − '+n(lo)+')²',n(R)),fmtU((hi-lo)**2/R,'mW'))
-   }else h+=eq('Bỏ qua dòng phụ','P<sub>IC</sub>','(|Vᵢ| − |Vₒ|) |I<sub>L</sub>|','('+n(Math.abs(vi))+' − '+n(Math.abs(vo))+') × '+n(Math.abs(vo)/rl*1000),fmtU((Math.abs(vi)-Math.abs(vo))*Math.abs(vo)/rl,'mW'))
+    for(const [name,hi,lo,R,label,low] of [['38',vi,vo+be,a.r38,mlDo('Vᵢ')+' − ('+mlDo('Vₒ')+' + VBE)','('+mlDo(n(vo))+' + '+n(be)+')'],['25',vi,vz,a.r25,mlDo('Vᵢ')+' − VZ',n(vz)],['42',vo,vr,a.r42,mlDo('Vₒ')+' − '+mlDo('VVR'),mlDo(n(vr))]])
+     h+=eq('Ước tính trong vùng ổn áp','P<sub>'+name+'</sub>',frac('('+label+')²','R<sub>'+name+'</sub>'),frac('('+mlDo(n(hi))+' − '+low+')²',n(R)),fmtU((hi-lo)**2/R,'mW'))
+   }else h+=eq('Bỏ qua dòng phụ','P<sub>IC</sub>','(|<span class="ml-do">Vᵢ</span>| − |<span class="ml-do">Vₒ</span>|) |<span class="ml-do">I<sub>L</sub></span>|','('+mlDo(n(Math.abs(vi)))+' − '+mlDo(n(Math.abs(vo)))+') × '+mlDo(n(Math.abs(vo)/rl*1000)),fmtU((Math.abs(vi)-Math.abs(vo))*Math.abs(vo)/rl,'mW'))
   }
  }else if(!print)h+=hint('Nhập Vo để tính dòng và công suất tải. Nhập thêm Vi để tính sụt áp trên mạch.')
  if((vo!=null&&vo*(v.neg?-1:1)<0)||(vi!=null&&vi*(v.neg?-1:1)<0)||il<0||iz<0)h+=hint('Dấu khác quy ước. Kiểm tra cọc và chiều đo trước khi kết luận.','warn')

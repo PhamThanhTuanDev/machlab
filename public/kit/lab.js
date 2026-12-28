@@ -25,7 +25,7 @@ try{
   store['12/13']={...v,ci:Math.max(0,['R1308','R1306','R1305','R1601'].indexOf(o.load))};if(o.load==='R1305')store['12/12']={...v,ci:o.vr>=1000?1:0}
  }
 }catch{}
-let st=null,D=null,H=null,name='',view=null,sim=null,last=null,cmp=null,past=[],blink=0,seen='',saved='',cursor=.25,shownTab='dmm'
+let st=null,D=null,H=null,name='',view=null,sim=null,last=null,cmp=null,past=[],blink=0,seen='',saved='',cursor=.25,shownTab='dmm',rings=true
 const lim=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d
 const cases=()=>D.cases||[{name:''}]
 const kase=()=>({...cases()[st.ci],i:st.ci,...(D.opt?{opt:st.opt}:{})})
@@ -40,7 +40,7 @@ const scope=()=>{
 function open(lesson,id){
  name=lesson+'/'+id;D=KitBook[lesson][id]
  const o=store[name]||{},c=lim(o.ci,0,cases().length-1,0)|0
- st={wires:[],plug:{},knob:{...D.knobs},vdc:D.vdc??5,sw:[0,0],dark:0,ci:c,on:false,sel:'',pick:-1,tips:['',''],osc:['','','',''],tool:'wire',color:'auto',follow:true,msg:'',bad:'',want:[],need:[],open:-1,end:'',far:'',mem:{},pulse:0,press:'',m:0,def:D,gen:D.gen,amm:false,own:{}}
+ st={wires:[],plug:{},knob:{...D.knobs},vdc:D.vdc??5,sw:[0,0],dark:0,ci:c,on:false,sel:'',pick:-1,tips:['',''],osc:['','','',''],tool:'wire',color:'auto',follow:true,msg:'',bad:'',want:[],need:[],open:-1,end:'',far:'',mem:{},pulse:0,press:'',m:0,aim:-1,marks:[],def:D,gen:D.gen,amm:false,own:{}}
  if(D.opt){const v=o.opt??H.opt?.(D.opt.key);st.opt=D.opt.list.includes(+v)&&v!==''&&v!=null?+v:D.opt.def}
  set(cases()[c])
  if(Array.isArray(o.wires))st.wires=o.wires.filter(w=>Array.isArray(w)&&B.pins[w[0]]&&B.pins[w[1]]&&w[0]!==w[1]).slice(0,90).map(w=>[w[0],w[1],COLORS[w[2]]?w[2]:'green'])
@@ -88,6 +88,24 @@ function add(a,b){
 const live=()=>{if(!st.on)return false;st.msg='Tắt nguồn trước khi đổi dây hoặc linh kiện.';return true}
 const shut=()=>{st.open=-1;st.end=st.far=''}
 const TOOL={red:['tips',0,'que đỏ'],black:['tips',1,'que đen'],t1:['osc',0,'mũi CH1'],g1:['osc',1,'kẹp mass CH1'],t2:['osc',2,'mũi CH2'],g2:['osc',3,'kẹp mass CH2']}
+// Các chỗ phiếu yêu cầu đặt que, để khoanh tròn ngay trên bo.
+const HUE={red:'#d2232a',black:'#16181b',t1:'#f2b21a',g1:'#f2b21a',t2:'#25a5dc',g2:'#25a5dc',cut:'#e0701a'}
+const HUES={red:'đỏ',black:'đen',t1:'vàng',g1:'vàng',t2:'xanh dương',g2:'xanh dương',cut:'cam'}
+const aimed=()=>{const m=meas();if(m[st.aim])return st.aim;let i=m.findIndex(x=>!got[name]?.[st.ci+x[0]]);if(i<0)i=m.findIndex(x=>match(x));return i<0?0:i}
+function targets(){
+ const tool=st.tool,probing=tool!=='wire',real=k=>k&&cmp.real(k),put=(t,k,l)=>({t,k,l,color:HUE[t],now:tool===t,done:!!TOOL[t]&&same(st[TOOL[t][0]][TOOL[t][1]],k)})
+ if(probing?!TOOL[tool][0].startsWith('tips'):shownTab==='osc'){
+  const s=scope();if(!s)return []
+  return ['t1','g1','t2','g2'].map((t,i)=>s.pins[i]&&put(t,real(s.pins[i]),(i%2?'Mass CH':'Mũi CH')+(i<2?1:2))).filter(Boolean)
+ }
+ const m=meas()[aimed()];if(!m)return []
+ const [,,kind,a,b,,op]=m,pin=real(kind==='adc'?a:op),open=st.open>=0&&!!pin&&st.wires[st.open]?.includes(pin)
+ if(kind==='adc'){
+  if(!open)return [put('cut',pin,'Mở dây ở đây')]
+  const own=put(b==='vào'?'black':'red',pin,b==='vào'?'Que đen':'Que đỏ');return [own]
+ }
+ return [put('red',real(a),'Que đỏ'),put('black',real(b),'Que đen'),...(op&&!open?[put('cut',pin,'Mở dây ở đây')]:[])]
+}
 const NEXT={red:'black',black:'red',t1:'g1',g1:'t1',t2:'g2',g2:'t2'}
 function click(h){
  st.msg=''
@@ -96,7 +114,8 @@ function click(h){
   st.pick=-1
   const t=TOOL[st.tool]
   if(t){
-   st[t[0]][t[1]]=h.pin;st.msg='Đã đặt '+t[2]+' ở '+say(h.pin)+'.';shownTab=t[0]==='tips'?'dmm':'osc'
+   st[t[0]][t[1]]=h.pin;shownTab=t[0]==='tips'?'dmm':'osc'
+   const goal=targets().find(x=>x.t===st.tool);st.msg='Đã đặt '+t[2]+' ở '+say(h.pin)+'.'+(goal&&!goal.done?' Phiếu cần đặt ở '+say(goal.k)+'.':'')
    const n=TOOL[NEXT[st.tool]];if(!st[n[0]][n[1]])st.tool=NEXT[st.tool]
   }else if(!live()){if(!st.sel)st.sel=h.pin;else{if(st.sel!==h.pin){shut();add(st.sel,h.pin)}st.sel=''}}
  }else if(h.part)touch(h.part)
@@ -143,12 +162,13 @@ function choose(i){
   st.tips=['','']
  }
  if('rl' in c||'rl' in old){if(st.on)st.on=false;shut();st.tips=['',''];st.msg='Hàng này nối khác hàng trước. Sửa dây theo các bước hoặc bấm Nối mẫu.'}
+ st.aim=-1
  if(c.meas){st.tips=['',''];shut();st.m=0}
  if(c.pulses!=null&&st.on){st.mem={};K.simulate(st);for(let n=0;n<c.pulses;n++){st.pulse=1;K.simulate(st);st.pulse=0;K.simulate(st)}}
 }
 /* Đặt que đúng chỗ của một phép đo trong phiếu. */
 function place(i){
- const m=meas()[i],[,n,kind,a,b,,op]=m;st.m=i;shut();shownTab='dmm';st.tool='wire';saved=''
+ const m=meas()[i],[,n,kind,a,b,,op]=m;st.m=st.aim=i;shut();shownTab='dmm';st.tool='wire';saved=''
  if(kind==='adc'||op){
   const pin=cmp.real(kind==='adc'?a:op),own=st.wires.map((w,j)=>w.includes(pin)?j:-1).filter(j=>j>=0)
   if(!own.length)return st.msg='Chốt '+say(pin)+' chưa có dây. Nối xong mạch rồi đo.'
@@ -239,7 +259,8 @@ function meter(){
  if(!why&&H.save)recordControl(box,()=>{const x=D.extra&&st.on?D.extra(null,P()):{};return H.save({D,c,i:st.ci,m,k:m[0],kind:m[2],value,unit:u,extra:x,more:D.recExtra?D.recExtra(P()):{},d:D.d?.(P(),c),st})&&done(m)},'Ghi số này vào báo cáo')
 }
 const got={}
-function done(m){(got[name]??={})[st.ci+m[0]]=1;list();return H.report()}
+function done(m){(got[name]??={})[st.ci+m[0]]=1;st.aim=-1;list();ringing();return H.report()}
+function ringing(){st.marks=rings?targets():[];view?.update(st)}
 function lcd(r,m){const e=$('#kitLcd');e.hidden=shownTab!=='dmm'||!st.tips[0]&&!st.tips[1];e.innerHTML='<b>'+esc(r.text)+'</b><span>'+(m?m[1]:r.off?'Đồng hồ đang tắt':'DE-241')+'</span>'}
 function osc(){
  const host=$('#kitOsc');if(!host||shownTab!=='osc')return
@@ -298,7 +319,7 @@ function result(){
 function shell(){
  const s=scope()||(typeof D.scope?.when==='function'?D.scope:null)
  H.work.innerHTML='<div class="kit-page"><div class="kit-left"><article class="boardbox box kit-board"><div class="kit-bar"><strong id="kitLamp"></strong><div class="kit-tools" role="group" aria-label="Thao tác khi bấm chốt">'+[['wire','Nối dây'],['red','Que đỏ'],['black','Que đen']].map(([k,l])=>'<button type="button" data-tool="'+k+'"><i class="dot-'+k+'"></i>'+l+'</button>').join('')+'</div>'+btn('kitPower','','main')+'</div>'+
- '<div class="kit-bar kit-views">'+[['all','Toàn bo'],['mine','Phần của mạch này'],['next','Chỗ đang làm'],['top','Nhìn thẳng']].map(([k,l])=>'<button type="button" data-view="'+k+'">'+l+'</button>').join('')+'<button type="button" id="kitPan" aria-pressed="false">Kéo để dời bo</button><button type="button" id="kitOut" aria-label="Thu nhỏ">−</button><button type="button" id="kitIn" aria-label="Phóng to">+</button></div>'+
+ '<div class="kit-bar kit-views">'+[['all','Toàn bo'],['mine','Phần của mạch này'],['next','Chỗ đang làm'],['top','Nhìn thẳng']].map(([k,l])=>'<button type="button" data-view="'+k+'">'+l+'</button>').join('')+'<button type="button" id="kitRing" aria-pressed="'+rings+'">Khoanh chỗ đo</button><button type="button" id="kitPan" aria-pressed="false">Kéo để dời bo</button><button type="button" id="kitOut" aria-label="Thu nhỏ">−</button><button type="button" id="kitIn" aria-label="Phóng to">+</button></div>'+
  '<div id="kit3d" tabindex="0" role="application" aria-label="Kit 3D. Kéo để xoay, bấm hai chốt để nối dây."><div id="kitLcd" hidden></div>'+'<span class="kit-tag" hidden></span>'.repeat(4)+'</div>'+
  '<div class="kit-next" id="kitNext" aria-live="polite"></div></article><div class="kit-more">'+
  (steps().length?box('Đối chiếu sơ đồ <span class="counter" id="kitScore"></span>','<ul class="kit-check" id="kitCheck"></ul>','kit-match'):'')+
@@ -316,15 +337,25 @@ function render(lesson,id,host){
  act('[data-tool]',b=>pickTool(b.dataset.tool))
  act('[data-view]',b=>look(b.dataset.view));act('#kitIn',()=>view?.zoom(.8));act('#kitOut',()=>view?.zoom(1.25))
  act('#kitPan',b=>{const p=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',p);view?.mode(p?'pan':'turn')})
+ act('#kitRing',b=>{rings=!rings;b.setAttribute('aria-pressed',rings);refresh()})
  act('#kitPower',toggle);act('[data-tab]',b=>{shownTab=b.dataset.tab;saved='';refresh()})
  knobs();refresh(true)
  return ()=>{view?.destroy();view=null;cancelAnimationFrame(blink);st.on=false;sim=last=null}
 }
-function pickTool(k){st.tool=k;st.sel='';st.msg=k==='wire'?'':'Bấm một chốt để đặt '+TOOL[k][2]+'.';refresh()}
+function pickTool(k){st.tool=k;st.sel='';st.msg=''
+ if(k!=='wire'){
+  shownTab=TOOL[k][0]==='tips'?'dmm':'osc'
+  const g=targets(),x=g.find(q=>q.t===k),cut=g.find(q=>q.t==='cut')
+  st.msg=!rings?'Bấm một chốt để đặt '+TOOL[k][2]+'.':cut?'Phép đo này phải mở dây ở '+say(cut.k)+' trước. Bấm Đặt que ở khung đo để làm từng bước.':x?'Đặt '+TOOL[k][2]+' vào '+say(x.k)+', chỗ khoanh màu '+HUES[k]+'.':'Bấm một chốt để đặt '+TOOL[k][2]+'.'
+ }
+ refresh();if(k!=='wire'&&rings)seek()
+}
+// Chỉ dời khung nhìn khi có vòng khoanh nằm ngoài màn hình.
+function seek(force){const g=st.marks.map(x=>x.k);if(view&&g.length&&(force||g.some(k=>!view.inside(k))))view.near(g,{tall:1})}
 function look(k){
  const own=[...new Set([...steps().flatMap(s=>s.slice(0,2)),...(steps().length?[]:meas().flatMap(m=>[m[3],m[4]]))])].filter(k=>B.pins[k]).map(k=>cmp.real(k))
  if(k==='mine'&&own.length)view?.near(own)
- else if(k==='next'){const g=[...st.want,...st.tips,...st.osc].filter(Boolean);view&&(g.length?view.near(g,{tall:!st.want.length}):own.length?view.near(own):view.view('all'))}
+ else if(k==='next'){const g=[...st.want,...st.tips,...st.osc,...(st.want.length?[]:st.marks.map(x=>x.k))].filter(Boolean);view&&(g.length?view.near(g,{tall:!st.want.length}):own.length?view.near(own):view.view('all'))}
  else view?.view(k)
 }
 /* Khung điều khiển dựng một lần để thanh trượt không mất tay khi đang kéo. */
@@ -370,10 +401,11 @@ function list(){
  const more=$('.kit-more'),home=$(o?'.kit-page':'.kit-left');if(more.parentNode!==home){if(o)home.append($('#kitOsc'),more);else{home.append(more);$('.kit-right').append($('#kitOsc'))}}
  $('#kitList').innerHTML=o?(s?'<div class="kit-chs">'+[s.a,s.b].map((c,i)=>c?'<p><i class="ch'+(i+1)+'"></i><b>'+c[0]+'</b> mũi ở '+say(cmp.real(c[1]))+', mass ở '+say(cmp.real(c[2]))+'</p>':'').join('')+(s.tip?'<p>'+s.tip+'</p>':'')+'</div>':'<p class="kit-small">Phiếu của mạch này không yêu cầu máy hiện sóng. Bạn vẫn có thể đặt đầu dò để xem.</p>')+
  '<div class="kit-quick">'+(s?btn('kitProbe','Đặt đầu dò giúp tôi','main'):'')+[['t1','Mũi CH1'],['g1','Mass CH1'],['t2','Mũi CH2'],['g2','Mass CH2']].map(([k,l])=>'<button type="button" data-tool2="'+k+'" aria-pressed="'+(st.tool===k)+'">'+l+'</button>').join('')+(st.osc.some(Boolean)?btn('kitUnclip','Gỡ đầu dò'):'')+'</div>'
- :(m.length?'<ul class="kit-meas">'+m.map((x,i)=>{const on=match(x);return '<li class="'+(on?'on':'')+'"><div><b>'+x[1]+'</b><small>'+KIND[x[2]]+' · '+(x[2]==='adc'?'mở dây ở '+say(cmp.real(x[3]))+', dòng đi '+x[4]:'đỏ '+say(cmp.real(x[3]))+', đen '+say(cmp.real(x[4])))+'</small></div>'+(fin[st.ci+x[0]]?'<span class="kit-got" title="Đã ghi">'+tick+'</span>':'')+'<button type="button" data-q="'+i+'" aria-pressed="'+!!on+'">Đặt que</button></li>'}).join('')+'</ul>':'<p class="kit-small">Phiếu của mạch này đọc trên máy hiện sóng. Bạn vẫn có thể đặt que để thử.</p>')+
+ :(m.length?'<ul class="kit-meas">'+m.map((x,i)=>{const on=match(x),aim=rings&&i===aimed();return '<li class="'+(on?'on':'')+(aim?' aim':'')+'"><div><b>'+x[1]+'</b><small>'+KIND[x[2]]+' · '+(x[2]==='adc'?'mở dây ở '+say(cmp.real(x[3]))+', dòng đi '+x[4]:'đỏ '+say(cmp.real(x[3]))+', đen '+say(cmp.real(x[4])))+'</small></div>'+(fin[st.ci+x[0]]?'<span class="kit-got" title="Đã ghi">'+tick+'</span>':'')+'<button type="button" data-aim="'+i+'" aria-label="Khoanh chỗ đo '+esc(x[1])+' trên bo">Chỉ chỗ</button><button type="button" data-q="'+i+'" aria-pressed="'+!!on+'">Đặt que</button></li>'}).join('')+'</ul>':'<p class="kit-small">Phiếu của mạch này đọc trên máy hiện sóng. Bạn vẫn có thể đặt que để thử.</p>')+
  (st.tips[0]||st.tips[1]?'<div class="kit-quick">'+btn('kitSwap','Đảo hai que')+btn('kitLift',st.open>=0?'Nhấc que, nối lại dây':'Nhấc que')+'<span>Đỏ: '+(say(st.tips[0])||'chưa đặt')+' · Đen: '+(say(st.tips[1])||'chưa đặt')+'</span></div>':'')
  const go=(q,f)=>all(q).forEach(b=>b.onclick=()=>{st.msg='';f(b);refresh()})
  go('[data-q]',b=>{st.bad='';place(+b.dataset.q);const g=st.tips.filter(Boolean);if(g.length)view?.near(g,{tall:1})})
+ go('[data-aim]',b=>{st.aim=+b.dataset.aim;rings=true;$('#kitRing').setAttribute('aria-pressed',true);if(st.tool!=='wire'&&TOOL[st.tool][0]!=='tips')st.tool='wire';setTimeout(()=>seek(true))})
  go('#kitProbe',()=>{probe();view?.near(st.osc.filter(Boolean),{tall:1})});go('#kitUnclip',()=>{st.osc=['','','',''];saved=''})
  go('#kitSwap',()=>{st.tips.reverse();saved=''});go('#kitLift',()=>{if(st.open>=0)st.on=false;shut();st.tips=['',''];saved=''})
  all('[data-tool2]').forEach(b=>b.onclick=()=>pickTool(b.dataset.tool2))
@@ -392,13 +424,14 @@ function refresh(first){
  const next=s.findIndex(x=>!x.done),q=s[next],fin=cmp.ok&&s.length>0
  st.need=plugs().filter(k=>!st.plug[k])
  st.want=st.on||fin||st.tool!=='wire'||st.need.length?[]:q?[q.a,q.b]:[]
+ st.marks=rings&&(st.tool!=='wire'||!s.length||fin)&&!st.need.length?targets():[]
  view?.update(st);glow()
  $('#kitLamp').innerHTML='<i class="lamp '+(st.on?'on':'')+'"></i>'+(st.on?'Nguồn đang bật':'Nguồn đã tắt')
  $('#kitPower').textContent=st.on?'Tắt nguồn':'Bật nguồn'
  all('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===st.tool))
  const w=st.wires[st.pick],miss=st.need[0],part=miss&&(B.byName[miss].kind==='socket'?'LED':B.byName[miss].text)
  const head=st.tool!=='wire'?'Đang cầm '+TOOL[st.tool][2]+'. Bấm chốt cần đo.':w?'Đang chọn dây '+say(w[0])+' → '+say(w[1]):st.sel?'Đang giữ một đầu dây ở '+say(st.sel)+'. Bấm chốt thứ hai.':st.open>=0?'Đang mở dây ở '+say(st.end)+' để đo.':miss?'Bắt đầu: cắm '+part+' vào '+miss+'.':fin?'Mạch đã đúng sơ đồ.':!s.length?D.title:q?'Bước '+(next+1)+': nối '+say(q.a)+' → '+say(q.b):'Đủ dây theo trình tự nhưng còn điểm sai. Xem phần đối chiếu.'
- $('#kitNext').innerHTML='<div><b>'+head+'</b><p>'+(st.bad||st.msg||(w?'':st.tool!=='wire'?'Đo xong thì chọn lại Nối dây để nối tiếp.':fin?'Bấm Đặt que ở khung đo để đo từng dòng của phiếu.':miss?'Đế đang trống như trong ảnh chụp kit.':q?q.why:D.bare||''))+'</p></div><div class="actions">'+
+ $('#kitNext').innerHTML='<div><b>'+head+'</b><p>'+(st.bad||st.msg||(w?'':st.tool!=='wire'?'Đo xong thì chọn lại Nối dây để nối tiếp.':fin?''+(st.marks.length?'Vòng khoanh trên bo là chỗ đặt que. ':'')+'Bấm Đặt que ở khung đo để đo từng dòng của phiếu.':miss?'Đế đang trống như trong ảnh chụp kit.':q?q.why:D.bare||''))+'</p></div><div class="actions">'+
  (w?btn('kitCut','Tháo dây này','main')+btn('kitSplit','Mở dây để đo dòng'):'')+(!st.on&&!w&&miss?btn('kitPlug','Cắm '+part,'main'):'')+(!st.on&&!w&&st.need.length>1?btn('kitPlugAll','Cắm hết '+st.need.length+' linh kiện'):'')+
  (!st.on&&!w&&!miss&&q&&!fin?[q.a,q.b].map(k=>'<button type="button" class="pale" data-pin-go="'+k+'">'+say(k)+'</button>').join(''):'')+
  (s.length?btn('kitUndo','Hoàn tác')+btn('kitSample','Nối mẫu','pale')+btn('kitClear','Tháo hết'):past.length?btn('kitUndo','Hoàn tác'):'')+

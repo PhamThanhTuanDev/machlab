@@ -63,12 +63,12 @@ function calculation(i,d,j){
  if(Math.abs(q.x)>5||Math.abs(q.y)>4)s+=hint('Điểm ngoài lưới 10 × 8 khi đặt tâm giữa. Kiểm tra cách đếm ô.','warn')
  for(const [k,l,v,vv] of [['x','1',q.x,q.ux],['y','2',q.y,q.uy]]){
   const m=d['i'+k]?'−':'',axis=k.toUpperCase(),scale=q['s'+k]
-  s+=eq('CH'+l+' · '+axis+' sau khi khôi phục dấu, thang tính bằng V/ô','U<sub>CH'+l+'</sub>',m+'N<sub>'+axis+'</sub> × S<sub>'+axis+'</sub> × k<sub>'+axis+'</sub>',m+'('+fmt(v)+') × '+fmt(scale||null,7)+' × '+d['k'+k],fmt(vv,6)+' V')
+  s+=eq('CH'+l+' · '+axis+' sau khi khôi phục dấu, thang tính bằng V/ô','U<sub>CH'+l+'</sub>',m+mlDo('N<sub>'+axis+'</sub>')+' × S<sub>'+axis+'</sub> × k<sub>'+axis+'</sub>',m+'('+mlDo(fmt(v))+') × '+fmt(scale||null,7)+' × '+d['k'+k],fmt(vv,6)+' V')
  }
- s+=eq('Điện áp A so với K','V<sub>D</sub>',(a<0?'−':'')+'U<sub>CH1</sub>',(a<0?'−':'')+'('+fmt(q.ux,6)+')',fmt(q.vd,6)+' V')
- s+=eq('Dòng qua diode · R đổi sang kΩ','I<sub>D</sub>',frac((a>0?'−':'')+'U<sub>CH2</sub>','R'),frac((a>0?'−':'')+'('+fmt(q.uy,6)+') V',fmt(q.r?q.r/1000:null,7)+' kΩ'),fmt(q.amp,6)+' mA')
- if(q.type!=='p'&&q.knee!=null)s+=eq('Ghi nhận từ gối đã chọn',q.type==='g'?'Vγ':'V<sub>Z</sub>','|V<sub>D</sub>|','|'+fmt(q.vd,6)+'|',fmt(q.knee,6)+' V')
- if(q.amp!=null&&q.vd!==null)s+=eq('Công suất tại điểm đo','P<sub>D</sub>','V<sub>D</sub> × I<sub>D</sub>','('+fmt(q.vd)+') × ('+fmt(q.amp)+')',fmt(q.vd*q.amp,6)+' mW')
+ s+=eq('Điện áp A so với K','V<sub>D</sub>',(a<0?'−':'')+mlDo('U<sub>CH1</sub>'),(a<0?'−':'')+'('+mlDo(fmt(q.ux,6))+')',fmt(q.vd,6)+' V')
+ s+=eq('Dòng qua diode · R đổi sang kΩ','I<sub>D</sub>',frac((a>0?'−':'')+mlDo('U<sub>CH2</sub>'),'R'),frac((a>0?'−':'')+'('+mlDo(fmt(q.uy,6))+') V',fmt(q.r?q.r/1000:null,7)+' kΩ'),fmt(q.amp,6)+' mA')
+ if(q.type!=='p'&&q.knee!=null)s+=eq('Ghi nhận từ gối đã chọn',q.type==='g'?'Vγ':'V<sub>Z</sub>','|'+mlDo('V<sub>D</sub>')+'|','|'+mlDo(fmt(q.vd,6))+'|',fmt(q.knee,6)+' V')
+ if(q.amp!=null&&q.vd!==null)s+=eq('Công suất tại điểm đo','P<sub>D</sub>',mlDo('V<sub>D</sub>')+' × '+mlDo('I<sub>D</sub>'),'('+mlDo(fmt(q.vd))+') × ('+mlDo(fmt(q.amp))+')',fmt(q.vd*q.amp,6)+' mW')
  return s
 }
 function figure(i,d,iv=false){
@@ -110,7 +110,7 @@ function compare(i,d){
   s+='<p>Gối thuận đọc được ở '+fmt(g.knee)+' V'+(g.amp==null?' (chưa có dòng tương ứng)':', dòng '+fmt(g.amp)+' mA')+'. Datasheet nêu V<sub>F</sub> tối đa 1,1 V tại 1 A. Hai điều kiện khác nhau nên không tính sai số phần trăm giữa hai giá trị. Mạch này không kiểm tra được dòng xung, dòng định mức hay đánh thủng ngược.</p>'
  }
  if(i===1&&g.knee!=null)s+='<p>LED bắt đầu dẫn rõ ở '+fmt(g.knee)+' V. So sánh V<sub>F</sub> theo đúng màu, mã và dòng. Vγ ở gối không đồng nhất với V<sub>F</sub> tại 20 mA.</p>'
- if(z&&z.knee!=null)s+=eq('Độ lệch của gối so với mốc 4V7 · chỉ tham khảo','δ',frac('|V<sub>Z</sub> − V₀|','V₀')+' × 100%',frac('|'+fmt(z.knee,6)+' − 4,7|','4,7')+' × 100%',fmt(Math.abs(z.knee-4.7)/4.7*100,3)+'%')+'<p>Để đối chiếu giới hạn của hãng, cần đúng mã, dòng thử và nhiệt độ. Điểm gối do người đo chọn.</p>'
+ if(z&&z.knee!=null)s+=eq('Độ lệch của gối so với mốc 4V7 · chỉ tham khảo','δ',frac('|'+mlDo('V<sub>Z</sub>')+' − V₀|','V₀')+' × 100%',frac('|'+mlDo(fmt(z.knee,6))+' − 4,7|','4,7')+' × 100%',fmt(Math.abs(z.knee-4.7)/4.7*100,3)+'%')+'<p>Để đối chiếu giới hạn của hãng, cần đúng mã, dòng thử và nhiệt độ. Điểm gối do người đo chọn.</p>'
  if(rows.some(q=>q.opposite||q.wrong))s+=hint('Có điểm sai dấu. Kiểm tra lại trước khi chép.','warn')
  return s
 }

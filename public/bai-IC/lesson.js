@@ -135,23 +135,23 @@ function equations(p,r,i,a){
  if(p.g===0){
   const A=logic(read(r,'va',i)),B=logic(read(r,'vb',i)),Y=logic(read(r,'vy',i)),can=A!=null&&(!p.idx||B!=null)
   const x=can?A:w.A,y=can?B:w.B,z=[1-x,x|y,x&y,1-(x&y)][p.idx]
-  return h+eq(can?'Từ mức đầu vào đã ghi':'Theo công tắc mẫu','Y',['¬A','A ∨ B','A ∧ B','¬(A ∧ B)'][p.idx],['¬'+x,x+' ∨ '+y,x+' ∧ '+y,'¬('+x+' ∧ '+y+')'][p.idx],z)+
+  return h+eq(can?'Từ mức đầu vào đã ghi':'Theo công tắc mẫu','Y',['¬A','A ∨ B','A ∧ B','¬(A ∧ B)'][p.idx],((x,y)=>['¬'+x,x+' ∨ '+y,x+' ∧ '+y,'¬('+x+' ∧ '+y+')'])(...[x,y].map(q=>can?mlDo(q):q))[p.idx],z)+
   (Y==null?hint('Ghi VY. Nếu bảng có dấu ?, hãy kiểm tra thang, chân và mức áp.'):hint(Y===z?'Đầu ra khớp phép logic.':'Kiểm tra lại đầu vào, nguồn và chân Y.'))
  }
  if(p.g===2){
   h+=eq('Sau khi xóa về 0','N','Số xung mod M',i+' mod '+p.mod,w.count)
   const x=codeAt(r,i)
-  return h+(x===null?hint('Cần bốn điện áp ngõ ra cùng xung ở mức rõ ràng.'):eq('Giá trị từ bốn số ghi','N','8QD + 4QC + 2QB + QA',[3,2,1,0].map(j=>(1<<j)+' × '+logic(read(r,bits[j],i))).join(' + '),x)+hint(x===w.count?'Khớp trạng thái dự kiến.':'Kiểm tra thứ tự QA đến QD và chân xóa.'))
+  return h+(x===null?hint('Cần bốn điện áp ngõ ra cùng xung ở mức rõ ràng.'):eq('Giá trị từ bốn số ghi','N','8<span class="ml-do">QD</span> + 4<span class="ml-do">QC</span> + 2<span class="ml-do">QB</span> + <span class="ml-do">QA</span>',[3,2,1,0].map(j=>(1<<j)+' × '+mlDo(logic(read(r,bits[j],i)))).join(' + '),x)+hint(x===w.count?'Khớp trạng thái dự kiến.':'Kiểm tra thứ tự QA đến QD và chân xóa.'))
  }
  const high=read(r,'th',i),low=read(r,'tl',i),T=high+low,ok=high>0&&low>0
- h+=eq('Nạp tụ · Ω và F','t<sub>H</sub>','ln 2 (R<sub>A</sub> + R<sub>B</sub>) C','ln 2 × '+n(a.ra+a.rb)+' × '+n(a.c,11),fmtU(w.th,'ms',7))+
- eq('Xả tụ','t<sub>L</sub>','ln 2 R<sub>B</sub> C','ln 2 × '+n(a.rb)+' × '+n(a.c,11),fmtU(w.tl,'ms',7))+
- eq('Tần số dự báo · ln 2 ≈ 0,693','f',frac('1','ln 2 (R<sub>A</sub> + 2R<sub>B</sub>) C'),frac('1','ln 2 × '+n(a.ra+2*a.rb)+' × '+n(a.c,11)),fmtU(w.f,'Hz'))
+ h+=eq('Nạp tụ · Ω và F','t<sub>H</sub>','ln 2 (R<sub>A</sub> + R<sub>B</sub>) C','ln 2 × ('+n(a.ra)+' + '+n(a.rb)+') × '+mlFarad(a.c),fmtU(w.th,'ms',7))+
+ eq('Xả tụ','t<sub>L</sub>','ln 2 R<sub>B</sub> C','ln 2 × '+n(a.rb)+' × '+mlFarad(a.c),fmtU(w.tl,'ms',7))+
+ eq('Tần số dự báo · ln 2 ≈ 0,693','f',frac('1','ln 2 (R<sub>A</sub> + 2R<sub>B</sub>) C'),frac('1','ln 2 × ('+n(a.ra)+' + 2 × '+n(a.rb)+') × '+mlFarad(a.c)),fmtU(w.f,'Hz'))
  if(!ok)return h+hint('Nhập hai khoảng thời gian lớn hơn 0 để tính từ số đo.')
- return h+eq('Chu kỳ đã ghi','T','t<sub>H</sub> + t<sub>L</sub>',n(high*1000,8)+' + '+n(low*1000,8),fmtU(T,'ms',7))+
- eq('Tần số từ chu kỳ','f',frac('1','T'),frac('1',n(T,12)),fmtU(1/T,'Hz'))+
- eq('Phần trăm thời gian mức cao','D',frac('t<sub>H</sub>','T')+' × 100%',frac(n(high*1000,7),n(T*1000,7))+' × 100%',n(100*high/T)+' %')+
- eq('Sai lệch tần số','ε',frac('|f<sub>đo</sub> − f<sub>LT</sub>|','f<sub>LT</sub>')+' × 100%',frac('|'+n(1/T)+' − '+n(w.f)+'|',n(w.f))+' × 100%',n(100*Math.abs(1/T-w.f)/w.f)+' %')
+ return h+eq('Chu kỳ đã ghi','T','<span class="ml-do">t<sub>H</sub></span> + <span class="ml-do">t<sub>L</sub></span>',mlDo(n(high*1000,8))+' + '+mlDo(n(low*1000,8)),fmtU(T,'ms',7))+
+ eq('Tần số từ chu kỳ','f',frac('1','<span class="ml-do">T</span>'),frac('1',mlDo(mlSecond(T))),fmtU(1/T,'Hz'))+
+ eq('Phần trăm thời gian mức cao','D',frac('<span class="ml-do">t<sub>H</sub></span>','<span class="ml-do">T</span>')+' × 100%',frac(mlDo(n(high*1000,7)),mlDo(n(T*1000,7)))+' × 100%',n(100*high/T)+' %')+
+ eq('Sai lệch tần số','ε',frac('|<span class="ml-do">f<sub>đo</sub></span> − f<sub>LT</sub>|','f<sub>LT</sub>')+' × 100%',frac('|'+mlDo(n(1/T))+' − '+n(w.f)+'|',n(w.f))+' × 100%',n(100*Math.abs(1/T-w.f)/w.f)+' %')
 }
 function plots(p,r,a){
  if(p.g===1){

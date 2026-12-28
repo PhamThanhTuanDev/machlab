@@ -127,7 +127,7 @@ function tables(n,print=false){
 }
 function vrAnalysis(s){
  const r=qty(rec,s+'m'),ar=[0,25,50,75,100].map((v,i)=>[v,qty(rec,s+'a'+i),qty(rec,s+'b'+i)])
- let html=ar.filter(([v,a,b])=>a!==null&&b!==null).map(([v,a,b])=>eq(v+'% hành trình · đơn vị Ω','R₁₂ + R₂₃ = '+fmt(a)+' + '+fmt(b)+' = <b>'+fmt(a+b)+'</b>'+(r==null?'':' · Lệch '+fmt(Math.abs(a+b-r))+' Ω'))).join('')
+ let html=ar.filter(([v,a,b])=>a!==null&&b!==null).map(([v,a,b])=>eq(v+'% hành trình · đơn vị Ω',mlDo('R₁₂')+' + '+mlDo('R₂₃')+' = '+mlDo(fmt(a))+' + '+mlDo(fmt(b))+' = <b>'+fmt(a+b)+'</b>'+(r==null?'':' · Lệch '+fmt(Math.abs(a+b-r))+' Ω'))).join('')
  if(!html)html=warn('Nhập R₁₂ và R₂₃ ở cùng một vị trí để kiểm tra tổng. Giá trị ghi vào bảng lấy từ số đo R₁₃.')
  const has=ar.some(([v,a,b])=>a!==null||b!==null)
  return (has?potGraph(r,0,0,0,ar)+'<p class="hint">Chỉ nối các điểm đã nhập. Đường nối giữa hai điểm là nội suy.</p>':'')+html
@@ -151,7 +151,7 @@ function extraResult(k){
  }
  if(k==='pha'){
  const t=parseN(rec.pt),a=parseN(rec.pg),u=qty(rec,'ps','ms','T')
- return eq('Độ lệch thời gian','Δt = N<sub>Δ</sub> × Sₜ = '+fmt(a)+' × '+fmt(u==null?null:u*1e3)+' = '+fmt(u&&a!=null?u*a*1000:null)+' ms')+eq('Độ lớn lệch pha','|φ| = '+frac('Δt','T')+' × 360° = '+frac('N<sub>Δ</sub>','Nₜ')+' × 360° = '+frac(fmt(a),fmt(t))+' × 360° = '+fmt(a!=null&&t?a/t*360:null)+'°')+phasePlot(t,a,rec.pl)
+ return eq('Độ lệch thời gian','Δt = '+mlDo('N<sub>Δ</sub>')+' × Sₜ = '+mlDo(fmt(a))+' × '+fmt(u==null?null:u*1e3)+' = '+fmt(u&&a!=null?u*a*1000:null)+' ms')+eq('Độ lớn lệch pha','|φ| = '+frac(mlDo('Δt'),mlDo('T'))+' × 360° = '+frac(mlDo('N<sub>Δ</sub>'),mlDo('Nₜ'))+' × 360° = '+frac(mlDo(fmt(a)),mlDo(fmt(t)))+' × 360° = '+fmt(a!=null&&t?a/t*360:null)+'°')+phasePlot(t,a,rec.pl)
  }
  if(k==='note')return ''
  const o=scopeCalc(rec,k)

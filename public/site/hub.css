@@ -315,6 +315,10 @@ math.ml-expr{
 math.ml-expr mtext{font-style:normal}
 math.ml-expr mfrac mfrac{math-style:compact}
 math.ml-expr .ml-answer{color:var(--sea,#007965)}
+/* Màu cam dành cho số đo và số tính ra từ số đo. */
+math.ml-expr .ml-do,.ml-do{color:#c2410c}
+body :is(.eq,.equ):has(.ml-do)>small::after,body .ml-math:has(.ml-do)::after{content:"● số đo";color:#c2410c;font:600 .92em/1.4 Inter,system-ui,sans-serif;margin-left:8px;white-space:nowrap}
+body .ml-math:has(.ml-do)::after{display:block;margin:4px 0 0;font-size:13px}
 body :is(.eq,.equ) .term{vertical-align:baseline}
 body :is(.eq,.equ,.ml-math)>div{max-width:100%;min-width:0}
 @media screen{
@@ -327,9 +331,8 @@ body :is(.eq,.equ,.ml-math)>div{max-width:100%;min-width:0}
 
 @media screen{
  body :is(.eq,.equ,.ml-math)>div{container-type:inline-size}
- @container (max-width:330px){
-  math.ml-expr.ml-long{font-size:clamp(15px,6.1cqi,1em)}
- }
+ /* --len là số ký tự của phần dài nhất, do mlMathSymbols ghi vào. */
+ math.ml-expr.ml-long{font-size:min(1em,max(12.5px,calc(100cqi / (var(--len,20) * .66 + 2.1))))}
 }
 .ml-jump{margin-bottom:4px}.ml-set{scroll-margin-top:12px}
 .ml-watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:22px;align-items:start}
